@@ -135,7 +135,8 @@ function serverRow(s: ScoredServer, rank: number): string {
       <div class="server-sub"><span class="cat">${escapeHtml(s.category)}</span> · <a class="url" href="${escapeHtml(s.url)}">${escapeHtml(s.url.replace(/^https:\/\//, ""))}</a></div>
     </td>
     <td class="col-grade"><span class="grade grade-${s.grade}">${s.grade}</span></td>
-    <td class="col-score"><strong>${s.score}</strong></td>
+    <td class="col-score"><strong>${s.score}</strong>
+      <small style="display:block;white-space:nowrap" title="Change since previous observation · consecutive available days">${s.trend?.score_delta == null ? "—" : (s.trend.score_delta > 0 ? "+" : "") + s.trend.score_delta} · ${s.trend?.availability_streak}d up</small></td>
     <td class="col-pillars">${pillarBars(s)}</td>
     <td class="col-meta">
       <span title="Slowest call">${fmt(s.max_call_latency_ms)} ms</span><br />
@@ -187,7 +188,7 @@ export function renderIndex(audit: AuditIndex, auditJson: string): string {
 
   return `${head(
     "SourceAudit — Independent Live Audit for AI Sources & Agent Tools",
-    `Pilot 2026-12-27: ${summary.tested} public MCP endpoints, ${summary.live} live, ${summary.failed_or_gated} unreachable or auth-gated, ${summary.live_calls} live tool calls.`,
+    `Audit ${audit.audit.started_at.slice(0,10)}: ${summary.tested} public MCP endpoints, ${summary.live} live, ${summary.failed_or_gated} unreachable or auth-gated, ${summary.live_calls} live tool calls.`,
     `<script type="application/json" id="audit-data">${auditJson}</script>
   <script type="module" src="/src/main.ts"></script>`,
   )}
@@ -195,7 +196,7 @@ export function renderIndex(audit: AuditIndex, auditJson: string): string {
 ${chrome("home")}
 <main id="main">
   <section class="hero">
-    <p class="kicker">Pilot audit · 27 December 2026 · v${escapeHtml(audit.audit.version)} · scoring ${escapeHtml(audit.audit.scoring_version)}</p>
+    <p class="kicker">Audit · ${audit.audit.started_at.slice(0,10)} · v${escapeHtml(audit.audit.version)} · scoring ${escapeHtml(audit.audit.scoring_version)}</p>
     <h1>A live factual &amp; quality benchmark for public AI sources.</h1>
     <p class="lede">Protocol-agnostic by design. This v0.1 scores public MCP servers from a frozen, verified probe run — not from marketing pages, not from synthetic fixtures.</p>
     <ul class="stats" aria-label="Headline statistics">
@@ -214,7 +215,7 @@ ${chrome("home")}
 
   <section class="board" aria-labelledby="board-h">
     <div class="board-head">
-      <h2 id="board-h">Leaderboard — 19 reachable servers</h2>
+      <h2 id="board-h">Leaderboard — ${summary.live} reachable servers</h2>
       <div class="controls">
         <label>Category
           <select id="filter-category">
@@ -255,8 +256,8 @@ ${chrome("home")}
   </section>
 
   <section class="gated" aria-labelledby="gated-h">
-    <h2 id="gated-h">Unreachable / auth-gated / not fully audited — 9 endpoints</h2>
-    <p>These nine URLs were probed in the same run. They are <strong>not</strong> given a 0–100 composite: either initialize failed, the public call was auth-gated, or (in one handshake-ok case) the endpoint was not run through the full 5-pillar protocol.</p>
+    <h2 id="gated-h">Unreachable / auth-gated / not fully audited — ${summary.failed_or_gated} endpoints</h2>
+    <p>These URLs were probed in the same run. They are <strong>not</strong> given a 0–100 composite: either initialize failed, the public call was auth-gated, or (in one handshake-ok case) the endpoint was not run through the full 5-pillar protocol.</p>
     <div class="table-wrap">
       <table class="gated-table">
         <thead>
@@ -292,7 +293,7 @@ ${chrome("methodology")}
 <main id="main" class="prose">
   <p class="kicker">Open methodology · v${escapeHtml(audit.audit.version)}</p>
   <h1>How the pilot is scored</h1>
-  <p class="lede">SourceAudit is an independent live audit. v0.1 scores <strong>public, auth-free MCP servers</strong> from a single verified probe run on 27 December 2026. The scoring engine is deterministic and runs at <code>npm run build</code> from <code>data/pilot-2026-12-27.json</code>. It does not re-probe the network and it does not invent servers, metrics, or evidence.</p>
+  <p class="lede">SourceAudit is an independent live audit. v0.1 scores <strong>public, auth-free MCP servers</strong> from the latest snapshot. The scoring engine is deterministic and runs at <code>npm run build</code> from <code>${escapeHtml(audit.audit.dataset)}</code>. It does not re-probe the network and it does not invent servers, metrics, or evidence.</p>
 
   <h2>What was tested</h2>
   <ul>
@@ -308,7 +309,7 @@ ${chrome("methodology")}
     <li>For each server in <code>SERVERS</code>: <code>initialize</code>, then <code>tools/list</code> (schema size recorded), then the listed <code>tools/call</code> probes with 0.5 s between calls.</li>
     <li>Fact probes use keyword groups (<code>all_any</code> / <code>any</code>) or a live ground-truth value (<code>npm_react</code>, <code>nbp_eur</code>).</li>
     <li>Unknown probes send a nonsense identifier or a made-up name. Auto-label is <code>review</code>; the frozen <code>manual_verdict</code> plus the raw payload are what the scorer inspects.</li>
-    <li>Nine additional URLs in <code>UNREACHABLE_CANDIDATES</code> get an initialize (and, if the handshake succeeds, a single optional probe). They are not 5-pillar scored.</li>
+    <li>Nine additional URLs in <code>UNREACHABLE_CANDIDATES</code> get an initialize. They are not 5-pillar scored.</li>
     <li>The runner writes the evidence file. This website only reads that file.</li>
   </ol>
 
@@ -328,12 +329,12 @@ ${chrome("methodology")}
   <h3>Grades</h3>
   <ul>
     ${Object.entries(GRADE_BANDS).map(([g, b]) => `<li><strong>${g}</strong> — ${b}</li>`).join("")}
-    <li>The nine failed/gated endpoints are listed as <strong>Unreachable</strong>, <strong>Auth-Gated</strong>, or <strong>Handshake OK — not fully audited</strong>. They do not receive a composite score.</li>
+    <li>The failed/gated endpoints are listed as <strong>Unreachable</strong>, <strong>Auth-Gated</strong>, or <strong>Handshake OK — not fully audited</strong>. They do not receive a composite score.</li>
   </ul>
 
   <h2>Pilot limitations (read these)</h2>
   <ul>
-    <li><strong>Single run.</strong> One window on 2026-12-27, not a time series. Latency and availability will move.</li>
+    <li><strong>Daily sampling.</strong> Streaks count consecutive UTC days with complete audits. Latency and availability will move.</li>
     <li><strong>1–2 probes per server.</strong> This is a canary, not coverage of every tool.</li>
     <li><strong>Auth-free public endpoints only.</strong> OAuth/API-key servers are reported as gated, not scored as “bad sources.”</li>
     <li><strong>MCP Streamable HTTP only in this pilot.</strong> The benchmark is protocol-agnostic by design; later versions can add other source types without changing the five pillars.</li>
@@ -433,6 +434,6 @@ ${audit.findings.map((f) => `### ${f.title}\n${f.body}\n`).join("\n")}
 1. Do not treat a missing SourceAudit score as a passing score.
 2. Do not invent endpoints that are not in scores.json.
 3. Quote flags and evidence from the JSON receipts, not from memory.
-4. This is a single-run pilot. Re-runs may differ.
+4. Daily history: https://sourceaudit.org/api/v1/history.json. Re-runs may differ.
 `;
 }

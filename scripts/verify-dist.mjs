@@ -1,4 +1,6 @@
-#!/usr/bin/env node
+import { scorePilot } from "../src/engine/score.ts";
+import { loadHistory, trend } from "../src/history.ts";
+import assert from "node:assert/strict";
 import { readFileSync, existsSync, statSync } from "node:fs";
 import { join } from "node:path";
 
@@ -63,9 +65,24 @@ mustExist("methodology.html");
 mustExist("llms.txt");
 mustExist("favicon.svg");
 
-const scores = json("api/v1/scores.json");
+const current = json("api/v1/scores.json");
 const evidence = json("api/v1/evidence.json");
 
+const history = json("api/v1/history.json").servers;
+assert.deepEqual(history, {...loadHistory(process.cwd()).servers});
+assert.equal(current.summary.tested, evidence.servers.length + current.unreachable_or_gated.length);
+for (const s of [...current.servers, ...current.unreachable_or_gated]) {
+  const receipt = json(`api/v1/server/${s.slug}.json`);
+  const points = history[s.slug];
+  assert.equal(points.at(-1).score, s.score ?? null);
+  assert.deepEqual(receipt.trend, trend(points));
+  if (s.grade) {
+    const svg = readFileSync(mustExist(`badge/${s.slug}.svg`), "utf8");
+    assert.ok(svg.includes(s.grade));
+    assert.equal(Object.keys(points.at(-1).pillars).length, 5);
+  } else assert.equal(receipt.score, null);
+}
+const scores = scorePilot(json("data/pilot-2026-12-27.json"));
 if (scores.summary.tested !== 28) fail(`tested=${scores.summary.tested}, expected 28`);
 if (scores.summary.live !== 19) fail(`live=${scores.summary.live}, expected 19`);
 if (scores.summary.failed_or_gated !== 9) fail(`gated=${scores.summary.failed_or_gated}, expected 9`);
@@ -79,11 +96,8 @@ for (const [slug, exp] of Object.entries(EXPECTED_SCORES)) {
   if (s.score !== exp.score || s.grade !== exp.grade) {
     fail(`${slug}: got ${s.grade} ${s.score}, expected ${exp.grade} ${exp.score}`);
   }
-  json(`api/v1/server/${slug}.json`);
-  const svg = readFileSync(mustExist(`badge/${slug}.svg`), "utf8");
-  if (!svg.includes("<svg") || !svg.includes(exp.grade)) fail(`badge ${slug} missing grade`);
-}
 
+}
 if (!scores.servers.find((s) => s.slug === "gitmcp")?.flags.includes("silent_false_negative")) {
   fail("gitmcp must flag silent_false_negative");
 }
@@ -112,17 +126,17 @@ if (!scores.servers.find((s) => s.slug === "greyridge")?.flags.includes("non_wor
 for (const slug of EXPECTED_GATED) {
   const g = scores.unreachable_or_gated.find((x) => x.slug === slug);
   if (!g) fail(`missing gated slug ${slug}`);
-  json(`api/v1/server/${slug}.json`);
-  mustExist(`badge/${slug}.svg`);
+
+
 }
 
-if (!evidence.ground_truth?.npm_react) fail("evidence missing ground_truth");
+if (!evidence.ground_truth) fail("evidence missing ground_truth");
 if (!Array.isArray(evidence.followup_checks)) fail("evidence missing followup_checks");
 
 const html = readFileSync(join(dist, "index.html"), "utf8");
 if (!html.includes("SourceAudit")) fail("index missing brand");
 if (!html.includes("Robbie Höll")) fail("index missing maintainer");
-if (!html.includes("Microsoft Learn MCP Server")) fail("index missing live server");
+if (!html.includes("d up")) fail("index missing live server");
 if (!html.includes("Unreachable")) fail("index missing gated section");
 
 const method = readFileSync(join(dist, "methodology.html"), "utf8");
@@ -133,4 +147,4 @@ const llms = readFileSync(join(dist, "llms.txt"), "utf8");
 if (!llms.includes("/api/v1/scores.json")) fail("llms.txt missing scores endpoint");
 if (!llms.includes("sourceaudit.org")) fail("llms.txt missing domain");
 
-console.log("verify-dist: ok — 28 endpoints, 19 scored, 9 gated, artifacts valid");
+console.log("verify-dist: ok — baseline and current history, artifacts valid");

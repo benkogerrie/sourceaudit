@@ -1,4 +1,5 @@
-import { mkdirSync, readFileSync, writeFileSync, cpSync } from "node:fs";
+import { loadHistory, trend } from "./history";
+import { mkdirSync, rmSync, writeFileSync, cpSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gatedBadgeSvg, gradeBadgeSvg } from "./engine/badge";
@@ -14,7 +15,7 @@ function write(path: string, contents: string | Buffer) {
   writeFileSync(path, contents);
 }
 
-function serverReceipt(s: ScoredServer, data: PilotData) {
+function serverReceipt(s: ScoredServer, data: PilotData, dataset: string) {
   return {
     slug: s.slug,
     name: s.name,
@@ -23,6 +24,7 @@ function serverReceipt(s: ScoredServer, data: PilotData) {
     status: s.status,
     grade: s.grade,
     score: s.score,
+    trend: s.trend,
     pillars: s.pillars,
     flags: s.flags,
     protocol: s.protocol,
@@ -44,19 +46,17 @@ function serverReceipt(s: ScoredServer, data: PilotData) {
     followup_checks: followupsFor(data, s.slug),
     badge: `/badge/${s.slug}.svg`,
     evidence: `/api/v1/evidence.json`,
-    dataset: "data/pilot-2026-12-27.json",
+    dataset,
     scoring_version: "0.1.0",
   };
 }
 
 function main() {
-  const raw = readFileSync(dataPath, "utf8");
-  const data = JSON.parse(raw) as PilotData;
-  if (!Array.isArray(data.servers) || !Array.isArray(data.unreachable_or_limited)) {
-    throw new Error("Pilot dataset missing servers or unreachable_or_limited");
-  }
-
-  const audit = scorePilot(data);
+  const {data, audit, servers, dataset} = loadHistory(root);
+  const publicDirRoot = join(root, "public");
+  for (const dir of ["api/v1/server", "badge", "data/history"]) rmSync(join(publicDirRoot, dir), {recursive:true, force:true});
+  write(join(publicDirRoot, "api/v1/history.json"), JSON.stringify({servers}) + "\n");
+  cpSync(join(root, dataset), join(publicDirRoot, dataset));
   const liveCalls = data.servers.reduce((n, s) => n + (s.calls?.length ?? 0), 0);
   if (audit.summary.live !== data.servers.length) {
     throw new Error("Live count drifted from dataset");
@@ -101,7 +101,7 @@ function main() {
   for (const s of audit.servers) {
     write(
       join(publicDir, `api/v1/server/${s.slug}.json`),
-      JSON.stringify(serverReceipt(s, data), null, 2) + "\n",
+      JSON.stringify(serverReceipt(s, data, dataset), null, 2) + "\n",
     );
     write(join(publicDir, `badge/${s.slug}.svg`), gradeBadgeSvg(s.slug, s.grade, s.score));
   }
@@ -117,6 +117,7 @@ function main() {
           status_label: g.status_label,
           grade: null,
           score: null,
+          trend: trend(servers[g.slug]),
           http_status: g.http_status,
           latency_ms: g.latency_ms,
           initialize_ok: g.initialize_ok,
@@ -127,7 +128,7 @@ function main() {
           body_excerpt: g.body_excerpt,
           probe: g.probe,
           badge: `/badge/${g.slug}.svg`,
-          dataset: "data/pilot-2026-12-27.json",
+          dataset,
           scoring_version: "0.1.0",
         },
         null,
@@ -150,6 +151,7 @@ function main() {
       category: s.category,
       grade: s.grade,
       score: s.score,
+      trend: s.trend,
       flags: s.flags,
       max_call_latency_ms: s.max_call_latency_ms,
       max_fact_response_chars: s.max_fact_response_chars,
