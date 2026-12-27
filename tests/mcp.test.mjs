@@ -5,7 +5,7 @@ import { onRequest } from "../functions/mcp.ts";
 
 const env = { ASSETS: { async fetch(req) {
   const path = new URL(req.url).pathname;
-  assert.match(path, /^\/api\/v1\/(scores|server\/[a-z0-9_-]+)\.json$/);
+  assert.match(path, /^\/api\/v1\/(scores|tasks|server\/[a-z0-9_-]+)\.json$/);
   return new Response(await readFile("dist" + path));
 }}};
 const scores = JSON.parse(await readFile("dist/api/v1/scores.json"));
@@ -38,7 +38,7 @@ test("initialize, notification, tools and transport guards",async () => {
   assert.deepEqual(result.capabilities,{tools:{}});
   assert.equal((await post({method:"notifications/initialized"})).status,202);
   const tools = (await rpc("tools/list")).result.tools;
-  assert.equal(tools.length,4);
+  assert.equal(tools.length,6);
   assert.ok(tools.every(t => t.annotations.readOnlyHint && !t.inputSchema.additionalProperties));
   assert.equal((await onRequest({request:new Request(endpoint),env})).status,405);
   assert.equal((await post({}, {Origin:"https://example.org"})).status,403);
@@ -80,4 +80,18 @@ test("no unrelated results or silent failures",async () => {
   assert.equal((await rpc("tools/call",{name:"delete"})).error.code,-32602);
   const res = await post({method:"tools/call",id:2,params:{name:"get_methodology"}},{},{});
   assert.equal((await res.json()).error.code,-32603);
+});
+
+test("task discovery, unsupported scope and malformed filters", async () => {
+  const list = await invoke("list_tasks",{query:"geocode"});
+  assert.deepEqual(list.tasks.map(t=>t.id),["geocode_place"]);
+  const unsupported = await invoke("recommend_source",{
+    task:"Verify inspection company accreditation",jurisdiction:"NL",require_primary_source:true,
+  });
+  assert.equal(unsupported.status,"unsupported");
+  assert.ok(!unsupported.recommendation);
+  const mismatch = await invoke("recommend_source",{task:"sec_company",jurisdiction:"NL"});
+  assert.equal(mismatch.status,"no_match");
+  const invalid = await rpc("tools/call",{name:"recommend_source",arguments:{task:"population",require_current_data:"yes"}});
+  assert.equal(invalid.result.isError,true);
 });

@@ -1,3 +1,4 @@
+import { catalog } from "./catalog";
 import { loadHistory, trend } from "./history";
 import { mkdirSync, rmSync, writeFileSync, cpSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -52,7 +53,7 @@ function serverReceipt(s: ScoredServer, data: PilotData, dataset: string) {
 }
 
 function main() {
-  const {data, audit, servers, dataset} = loadHistory(root);
+  const {data, audit, servers, dataset, recent} = loadHistory(root);
   const publicDirRoot = join(root, "public");
   for (const dir of ["api/v1/server", "badge", "data/history"]) rmSync(join(publicDirRoot, dir), {recursive:true, force:true});
   write(join(publicDirRoot, "api/v1/history.json"), JSON.stringify({servers}) + "\n");
@@ -68,6 +69,7 @@ function main() {
     throw new Error("Call count drifted from dataset");
   }
 
+  write(join(root, "public/api/v1/tasks.json"), JSON.stringify(catalog(audit, data, recent)) + "\n");
   const scoresDoc = {
     audit: audit.audit,
     summary: audit.summary,

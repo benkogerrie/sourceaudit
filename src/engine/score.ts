@@ -622,7 +622,7 @@ export function scorePilot(data: PilotData): AuditIndex {
   return {
     audit: {
       id: AUDIT_ID,
-      version: "0.1.0",
+      version: "0.5.0",
       scoring_version: SCORING_VERSION,
       brand: "SourceAudit",
       tagline: "Independent Live Audit for AI Sources & Agent Tools",

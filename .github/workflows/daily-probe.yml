@@ -24,7 +24,7 @@ jobs:
       - run: python -m unittest discover -s scripts
       - run: python scripts/pilot.py
       - run: python scripts/daily.py
-      - run: npm run build && npm run verify
+      - run: npm run build && npm run verify && npm test
       - run: |
           git add -- data/latest.json data/history/*.json
           git diff --cached --quiet && exit 0
