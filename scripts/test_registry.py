@@ -24,3 +24,9 @@ class RegistryTests(unittest.TestCase):
             del data["servers"][0][field]
             with self.assertRaises(ValidationError):
                 compile_registry(data, datetime.date.today())
+
+    def test_auth_language_in_docs(self):
+        from pilot import authentication_failure
+        self.assertFalse(authentication_failure({"result": {}}, "HTTP 401 Unauthorized means authentication required"))
+        self.assertTrue(authentication_failure({"error": {}}, "RPC_ERROR: Unauthorized"))
+        self.assertTrue(authentication_failure({"result": {}}, "API key required."))

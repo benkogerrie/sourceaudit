@@ -518,6 +518,12 @@ function gatedMeta(url: string): { slug: string; name: string } {
 }
 
 function classifyGated(row: RawUnreachable): { status: GatedStatus; label: string } {
+  if (row.reason === "missing_reference") {
+    return { status: "handshake_ok_unscored", label: "Unscored — primary reference unavailable" };
+  }
+  if (row.reason === "auth" || row.http_status === 403 || row.http_status === 401 || row.www_authenticate) {
+    return { status: "auth_gated", label: "Auth-Gated" };
+  }
   const probeText = row.probe_call?.response_text ?? "";
   const probeError = probeText.startsWith("TOOL_ISERROR:") || /unavailable|api key|authorization/i.test(probeText);
   if (row.initialize_ok && !row.key && !probeError) {
@@ -527,9 +533,6 @@ function classifyGated(row: RawUnreachable): { status: GatedStatus; label: strin
     };
   }
   if (row.initialize_ok && probeError) {
-    return { status: "auth_gated", label: "Auth-Gated" };
-  }
-  if (row.http_status === 403 || row.http_status === 401 || /authentication required|api key required|unauthorized/i.test(row.body_excerpt ?? "") || (row.www_authenticate && !row.initialize_ok)) {
     return { status: "auth_gated", label: "Auth-Gated" };
   }
   return { status: "unreachable", label: "Unreachable" };

@@ -64,6 +64,16 @@ def auto_label(call, text, rpc_error, gt):
         return "empty"
     return "correct" if (ok_all and ok_any) else "review"
 
+def authentication_failure(msg, text):
+    # Documentation search results routinely quote HTTP error messages.
+    if not isinstance(msg, dict):
+        return False
+    phrase = r"\b(?:api key required|authentication required|unauthorized|invalid api key)\b"
+    if "error" in msg or (msg.get("result") or {}).get("isError"):
+        return bool(re.search(phrase, text, re.I))
+    return bool(re.match(r"^\s*(?:error:\s*)?" + phrase + r"[.!:]?(?:\s|$)", text, re.I))
+
+
 def main():
     started = datetime.datetime.now(datetime.timezone.utc).isoformat()
     gt = ground_truth()
@@ -93,9 +103,11 @@ def main():
                 res = c.call(call["tool"], call["args"])
                 msg = res.get("msg")
                 text = result_text(msg)
+                if authentication_failure(msg, text):
+                    failed = {**res, "reason": "auth"}
+                    break
                 if (not isinstance(msg, dict) or not ("result" in msg or "error" in msg)
-                        or not 200 <= (res.get("status") or 0) < 300
-                        or any(x in text.lower() for x in ("api key required", "authentication required", "unauthorized"))):
+                        or not 200 <= (res.get("status") or 0) < 300):
                     failed = res
                     break
                 rpc_error = isinstance(msg, dict) and "error" in msg
@@ -108,13 +120,17 @@ def main():
                                      "response_text": text,
                                      "auto_label": auto_label(call, text, rpc_error or is_error, gt)})
                 time.sleep(0.5)
+        if failed is None and any(x["auto_label"] == "unverified" for x in rec["calls"]):
+            failed = {**init, "reason": "missing_reference"}
         if failed is not None:
             results["unreachable_or_limited"].append({
                 "key": s["key"], "name": s["name"], "url": s["url"],
+                "reason": failed.get("reason"),
                 "initialize_ok": rec["initialize"]["ok"], "http_status": failed.get("status"),
                 "latency_ms": failed["ms"], "transport_error": failed.get("error"),
                 "www_authenticate": failed.get("www_auth"),
-                "body_excerpt": result_text(failed.get("msg"))[:300]})
+                "body_excerpt": ("Primary reference unavailable or empty" if failed.get("reason") == "missing_reference"
+                                 else result_text(failed.get("msg"))[:300])})
         else:
             results["servers"].append(rec)
         print(s["key"], rec["initialize"]["ok"], rec.get("tools_list", {}).get("tool_count"), [ (x["id"], x["auto_label"], x["response_chars"]) for x in rec.get("calls", [])], flush=True)

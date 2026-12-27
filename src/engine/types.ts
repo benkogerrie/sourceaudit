@@ -102,6 +102,7 @@ export interface RawServer {
 }
 
 export interface RawUnreachable {
+  reason?: "auth" | "missing_reference" | null;
   key?: string; name?: string;
   url: string;
   http_status: number | null;
