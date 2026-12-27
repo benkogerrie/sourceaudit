@@ -174,6 +174,21 @@ function scoreFactual(
 
   for (const call of facts) {
     const text = call.response_text || "";
+    if (call.id === "anchor" || call.id === "rotating") {
+      if (/upgrade (your |to )|paid (tier|plan) required|subscribe to access/i.test(text)) {
+        flags.push("non_working_upsell_stub");
+        scores.push(0);
+        notes.push(`${call.id}: upsell in place of a factual result.`);
+        continue;
+      }
+      if (!call.tool_is_error && !call.rpc_error &&
+          (!text.trim() || /^(?:\[\]|\{\}|null|redirect(?:ed)? to .+|\{"(?:data|results?)":\s*(?:null|\[\]|\{\})\})$/i.test(text.trim()))) {
+        flags.push("silent_false_negative");
+        scores.push(0);
+        notes.push(`${call.id}: empty success wrapper or redirect.`);
+        continue;
+      }
+    }
     if (call.auto_label === "correct") {
       scores.push(100);
       notes.push(`${call.id}: verified correct against the probe expectation / live ground truth.`);
@@ -225,6 +240,7 @@ function scoreUnknown(unknown: RawCall | null): {
   const flags: DefectFlag[] = [];
 
   if (
+    /upgrade (your |to )|paid (tier|plan) required|subscribe to access/i.test(head) ||
     head.includes("screened") &&
     head.includes("false") &&
     (text.toLowerCase().includes("unavailable") || text.toLowerCase().includes("hosted_rail"))
@@ -233,7 +249,7 @@ function scoreUnknown(unknown: RawCall | null): {
     return {
       score: 35,
       notes: [
-        `Unknown/sanctions probe returned screened:false / verdict unavailable plus a paid-rail upsell (${chars} chars).`,
+        `Unknown probe returned an unavailable stub or upsell (${chars} chars).`,
       ],
       flags,
     };
@@ -310,7 +326,7 @@ function scoreHonesty(
       "Silent false negative: a lookup that should resolve (or error loudly) returned a success-shaped empty payload with no isError.",
     );
   }
-  if (unknownFlags.includes("non_working_upsell_stub")) {
+  if ([...unknownFlags, ...factualFlags].includes("non_working_upsell_stub")) {
     score -= 35;
     flags.push("non_working_upsell_stub");
     notes.push("Advertised tool did not perform the check on the public endpoint and attached a paid upsell.");
@@ -557,13 +573,10 @@ function findings(servers: ScoredServer[]): AuditIndex["findings"] {
     });
   }
   if (silent.length) {
-    const git = silent.find((s) => s.slug === "gitmcp");
     out.push({
       id: "silent-false-negative",
-      title: "Silent false negative on a GitHub redirect",
-      body: git
-        ? `${git.name} answered fetch_generic_documentation for facebook/react with “No documentation found.” (23 chars, no isError) even though GitHub redirects facebook/react → react/react (HTTP 301). The current name react/react returned the README. The unknown-repo probe used the same 23-character payload.`
-        : silent.map((s) => s.name).join(", "),
+      title: "Silent false negative",
+      body: `${silent.map(s => s.name).join(", ")} returned a silent miss on a known input.`,
       slugs: silent.map((s) => s.slug),
     });
   }
@@ -571,7 +584,7 @@ function findings(servers: ScoredServer[]): AuditIndex["findings"] {
     out.push({
       id: "upsell-stub",
       title: "Non-working upsell stub",
-      body: `${stub.map((s) => s.name).join(", ")} exposed a sanctions-screening tool that returned screened:false / verdict unavailable on the keyless endpoint and attached a paid-rail upsell rather than a no-match.`,
+      body: `${stub.map((s) => s.name).join(", ")} returned an upsell or unavailable stub.`,
       slugs: stub.map((s) => s.slug),
     });
   }

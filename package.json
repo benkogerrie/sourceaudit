@@ -8,9 +8,9 @@
     "node": ">=20"
   },
   "scripts": {
-    "generate": "tsx src/generate.ts",
-    "dev": "tsx src/generate.ts && vite",
-    "build": "tsx src/generate.ts && vite build",
+    "generate": "node --import tsx src/generate.ts",
+    "dev": "node --import tsx src/generate.ts && vite",
+    "build": "node --import tsx src/generate.ts && vite build",
     "preview": "vite preview",
     "verify": "node scripts/verify-dist.mjs",
     "typecheck": "tsc --noEmit"
