@@ -1,0 +1,83 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { onRequest } from "../functions/mcp.ts";
+
+const env = { ASSETS: { async fetch(req) {
+  const path = new URL(req.url).pathname;
+  assert.match(path, /^\/api\/v1\/(scores|server\/[a-z0-9_-]+)\.json$/);
+  return new Response(await readFile("dist" + path));
+}}};
+const scores = JSON.parse(await readFile("dist/api/v1/scores.json"));
+const [first, second] = scores.servers;
+const endpoint = "https://sourceaudit.org/mcp";
+function post(body, headers = {}, bindings = env) {
+  const request = new Request(endpoint, {method:"POST", headers:{
+    "Content-Type":"application/json", Accept:"application/json, text/event-stream", ...headers,
+  }, body:JSON.stringify({jsonrpc:"2.0", ...body})});
+  return onRequest({request,env:bindings});
+}
+async function rpc(method,params) {
+  const response = await post({method,params,id:0});
+  assert.equal(response.status,200);
+  const msg = await response.json();
+  assert.equal(msg.id,0);
+  assert.equal(msg.jsonrpc,"2.0");
+  return msg;
+}
+async function invoke(name,args) {
+  const {result} = await rpc("tools/call",{name,arguments:args});
+  assert.equal(result.isError,false);
+  return JSON.parse(result.content[0].text);
+}
+
+test("initialize, notification, tools and transport guards",async () => {
+  const protocolVersion = "2025-06-18";
+  const {result} = await rpc("initialize",{protocolVersion,capabilities:{},clientInfo:{name:"test",version:"1"}});
+  assert.equal(result.protocolVersion,protocolVersion);
+  assert.deepEqual(result.capabilities,{tools:{}});
+  assert.equal((await post({method:"notifications/initialized"})).status,202);
+  const tools = (await rpc("tools/list")).result.tools;
+  assert.equal(tools.length,4);
+  assert.ok(tools.every(t => t.annotations.readOnlyHint && !t.inputSchema.additionalProperties));
+  assert.equal((await onRequest({request:new Request(endpoint),env})).status,405);
+  assert.equal((await post({}, {Origin:"https://example.org"})).status,403);
+  assert.equal((await post({}, {"MCP-Protocol-Version":"bad"})).status,400);
+  assert.equal((await rpc("write")).error.code,-32601);
+});
+
+test("tools read actual build artifacts",async () => {
+  const list = await invoke("list_audited_sources",{category:first.category,min_score:first.score,limit:1});
+  assert.deepEqual(list.sources.map(s=>s.slug),[first.slug]);
+  const receipt = await invoke("get_source_audit",{slug:first.slug});
+  const detail = JSON.parse(await readFile(`dist/api/v1/server/${first.slug}.json`));
+  assert.deepEqual(receipt.pillars,detail.pillars);
+  assert.deepEqual(receipt.flags,first.flags);
+  assert.ok(receipt.evidence.length);
+  const method = await invoke("get_methodology",{});
+  assert.deepEqual(method.weights,scores.audit.weights);
+  assert.deepEqual(method.grades,scores.audit.grade_bands);
+  if (second) {
+    const slugs = [second.slug,first.slug];
+    const compare = await invoke("compare_sources",{slugs});
+    assert.deepEqual(compare.sources.map(s=>s.slug),slugs);
+  }
+});
+
+test("no unrelated results or silent failures",async () => {
+  for (const [name,args] of [
+    ["list_audited_sources",{category:"zz-no-such-category"}],
+    ["get_source_audit",{slug:"../scores"}],
+    ["get_source_audit",{slug:"zz-no-such-source"}],
+    ["compare_sources",{slugs:[first.slug,"zz-no-such-source"]}],
+    ["compare_sources",{slugs:[first.slug]}],
+    ["list_audited_sources",{limit:51}],
+  ]) {
+    const {result} = await rpc("tools/call",{name,arguments:args});
+    assert.ok(result.isError);
+    assert.match(result.content[0].text,/not found|Expected/);
+  }
+  assert.equal((await rpc("tools/call",{name:"delete"})).error.code,-32602);
+  const res = await post({method:"tools/call",id:2,params:{name:"get_methodology"}},{},{});
+  assert.equal((await res.json()).error.code,-32603);
+});

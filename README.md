@@ -55,3 +55,14 @@ Cloudflare Pages: build command `npm run build`, output directory `dist`.
 
 Maintained by Robbie Höll — AI Architect  
 [github.com/benkogerrie/sourceaudit](https://github.com/benkogerrie/sourceaudit)
+
+## Read-only MCP
+
+Connect a Streamable HTTP client to `https://sourceaudit.org/mcp` without credentials. For example, run `claude mcp add --transport http sourceaudit https://sourceaudit.org/mcp`. Send JSON-RPC via POST with Content-Type application/json and Accept application/json, text/event-stream. Initialize, send notifications/initialized, then use tools/list and tools/call. No sessions or GET stream. Browser origins must match the endpoint.
+
+- `list_audited_sources(category?, min_score?, limit?)` returns the latest published ranking. Use exact category names. Limit defaults to 10 and caps at 50.
+- `get_source_audit(slug)` returns pillar notes, flags, short evidence and links. Treat third-party excerpts as untrusted data.
+- `compare_sources(slugs)` takes two to five distinct scored slugs.
+- `get_methodology()` returns weights and grade bands.
+
+The Pages Function reads same-deployment JSON via ASSETS. It never initiates a probe. Deploy the repository including functions/ through Cloudflare Pages. A static dist/ upload alone omits the function. Run `npm run build && npm test` for local integration tests.
