@@ -102,6 +102,7 @@ export interface RawServer {
 }
 
 export interface RawUnreachable {
+  key?: string; name?: string;
   url: string;
   http_status: number | null;
   latency_ms: number | null;
@@ -164,6 +165,7 @@ export interface ScoredCall {
 }
 
 export interface ScoredServer {
+  trend?: { score_delta: number | null; availability_streak: number };
   slug: string;
   name: string;
   url: string;

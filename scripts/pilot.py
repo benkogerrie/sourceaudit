@@ -156,11 +156,11 @@ def auto_label(call, text, rpc_error, gt):
     return "correct" if (ok_all and ok_any) else "review"
 
 def main():
-    started = datetime.datetime.now().astimezone().isoformat()
+    started = datetime.datetime.now(datetime.timezone.utc).isoformat()
     gt = ground_truth()
-    results = {"started_at": started, "ground_truth": gt, "servers": [], "unreachable_or_limited": []}
+    results = {"started_at": started, "ground_truth": gt, "followup_checks": [], "servers": [], "unreachable_or_limited": []}
     for s in SERVERS:
-        c = MCP(s["url"], timeout=90)
+        c = MCP(s["url"], timeout=25)
         rec = {"key": s["key"], "name": s["name"], "url": s["url"], "category": s["category"]}
         init = c.initialize()
         m = init.get("msg") or {}
@@ -170,8 +170,11 @@ def main():
                              "protocol": (m.get("result") or {}).get("protocolVersion") if isinstance(m, dict) else None,
                              "serverInfo": (m.get("result") or {}).get("serverInfo") if isinstance(m, dict) else None,
                              "error": init.get("error")}
-        if rec["initialize"]["ok"]:
+        failed = None if rec["initialize"]["ok"] else init
+        if failed is None:
             tools, pages = c.list_tools()
+            failed = next((p for p in pages if not isinstance(p.get("msg"), dict) or not isinstance(p["msg"].get("result"), dict)), None)
+        if failed is None:
             schema_chars = len(json.dumps(tools, ensure_ascii=False, separators=(",", ":")))
             rec["tools_list"] = {"latency_ms": sum(p.get("ms", 0) for p in pages), "tool_count": len(tools),
                                  "schema_chars": schema_chars, "schema_tokens_est": round(schema_chars / 4),
@@ -181,6 +184,11 @@ def main():
                 res = c.call(call["tool"], call["args"])
                 msg = res.get("msg")
                 text = result_text(msg)
+                if (not isinstance(msg, dict) or not ("result" in msg or "error" in msg)
+                        or not 200 <= (res.get("status") or 0) < 300
+                        or any(x in text.lower() for x in ("api key required", "authentication required", "unauthorized"))):
+                    failed = res
+                    break
                 rpc_error = isinstance(msg, dict) and "error" in msg
                 is_error = isinstance(msg, dict) and isinstance(msg.get("result"), dict) and bool(msg["result"].get("isError"))
                 rec["calls"].append({"id": call["id"], "tool": call["tool"], "args": call["args"], "expected": call["expect"],
@@ -189,9 +197,17 @@ def main():
                                      "rpc_error": rpc_error, "tool_is_error": is_error,
                                      "response_chars": len(text), "response_tokens_est": round(len(text) / 4),
                                      "response_text": text,
-                                     "auto_label": auto_label(call, text, rpc_error, gt)})
+                                     "auto_label": auto_label(call, text, rpc_error or is_error, gt)})
                 time.sleep(0.5)
-        results["servers"].append(rec)
+        if failed is not None:
+            results["unreachable_or_limited"].append({
+                "key": s["key"], "name": s["name"], "url": s["url"],
+                "initialize_ok": rec["initialize"]["ok"], "http_status": failed.get("status"),
+                "latency_ms": failed["ms"], "transport_error": failed.get("error"),
+                "www_authenticate": failed.get("www_auth"),
+                "body_excerpt": result_text(failed.get("msg"))[:300]})
+        else:
+            results["servers"].append(rec)
         print(s["key"], rec["initialize"]["ok"], rec.get("tools_list", {}).get("tool_count"), [ (x["id"], x["auto_label"], x["response_chars"]) for x in rec.get("calls", [])], flush=True)
     for url in UNREACHABLE_CANDIDATES:
         c = MCP(url, timeout=40)
@@ -201,19 +217,9 @@ def main():
         entry = {"url": url, "http_status": init.get("status"), "latency_ms": init.get("ms"), "initialize_ok": ok,
                  "transport_error": init.get("error"), "www_authenticate": init.get("www_auth"),
                  "body_excerpt": json.dumps(m, ensure_ascii=False)[:300] if m else None}
-        if ok:
-            # handshake ok: check whether a tools/call works anonymously
-            tools, pages = c.list_tools()
-            entry["tool_count"] = len(tools)
-            entry["tool_names"] = [t.get("name") for t in tools]
-            probe = {"https://mcp.exa.ai/mcp": ("web_search_exa", {"query": "capital of the Netherlands", "objective": "find the capital of the Netherlands", "numResults": 3}),
-                     "https://mcp.firecrawl.dev/v2/mcp": ("firecrawl_scrape", {"url": "https://example.com", "objective": "read the page"})}.get(url)
-            if probe:
-                res = c.call(*probe)
-                entry["probe_call"] = {"tool": probe[0], "args": probe[1], "latency_ms": res.get("ms"), "response_text": result_text(res.get("msg"))[:1500]}
         results["unreachable_or_limited"].append(entry)
         print("cand", url, entry["http_status"], ok, flush=True)
-    results["finished_at"] = datetime.datetime.now().astimezone().isoformat()
+    results["finished_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
     json.dump(results, open("results.json", "w"), indent=1, ensure_ascii=False)
     print("written results.json")
 
