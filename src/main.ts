@@ -82,3 +82,4 @@ function init() {
 }
 
 init();
+import "./picker";

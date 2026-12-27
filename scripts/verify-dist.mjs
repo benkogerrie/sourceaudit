@@ -147,4 +147,19 @@ const llms = readFileSync(join(dist, "llms.txt"), "utf8");
 if (!llms.includes("/api/v1/scores.json")) fail("llms.txt missing scores endpoint");
 if (!llms.includes("sourceaudit.org")) fail("llms.txt missing domain");
 
-console.log("verify-dist: ok — baseline and current history, artifacts valid");
+
+const catalog = json("api/v1/tasks.json");
+assert.equal(catalog.as_of,current.audit.started_at);
+assert.equal(catalog.sources.length,JSON.parse(readFileSync("probes/registry.json","utf8")).servers.length);
+for (const s of catalog.sources) {
+  assert.ok(s.passed <= s.checks && s.successful_days <= s.observations && s.observations <= 30);
+  if (!s.reasons.length) {
+    const receipt = json(s.receipt.slice(1));
+    assert.equal(receipt.url,s.endpoint);
+    assert.ok(receipt.tool_names.includes(s.tool));
+    assert.equal(receipt.score,s.score);
+    assert.ok(s.example_arguments && s.successful_days > 0);
+  }
+}
+assert.ok(llms.includes("recommend_source") && html.includes('id="pick"'));
+console.log("verify-dist: ok — baseline, history, task catalog and receipts valid");

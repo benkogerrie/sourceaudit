@@ -42,6 +42,7 @@ export type GatedStatus =
   | "handshake_ok_unscored";
 
 export interface GroundTruth {
+  [key: string]: unknown;
   npm_react: string;
   nbp_eur: { mid: number; effectiveDate: string; no: string };
   worldbank_deu_pop_2024: number;

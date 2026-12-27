@@ -507,3 +507,22 @@ code {
     display: none;
   }
 }
+
+.picker {
+  border-block: 1px solid var(--ink);
+  padding: 1.35rem 0;
+  margin-block: 2rem;
+}
+.picker h2 { margin-top: 0; }
+#pick { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: 1rem; align-items: end; }
+#pick select, #pick button { display: block; width: 100%; min-width: 0; height: 44px; margin-top: 4px; }
+#pick button { background: var(--a); color: var(--card); padding-inline: 1.4rem; border: 0; font: 600 1rem var(--sans); cursor: pointer; }
+#pick button:disabled { opacity: .5; }
+.constraints { grid-column: 1/-1; display: flex; flex-wrap: wrap; gap: .55rem 1.5rem; }
+.constraints input { accent-color: var(--a); }
+.picker small, #selection { display: block; margin-top: 1rem; overflow-wrap: anywhere; color: var(--muted); }
+#selection article { background: var(--card); padding: 1rem; margin-bottom: .75rem; border-left: 3px solid var(--a); }
+#selection strong { color: var(--ink); font-size: 1.1rem; }
+#selection code { display: block; margin-top: .5rem; }
+#selection p { margin: .4rem 0; }
+@media (max-width: 680px) { #pick { grid-template-columns: minmax(0,1fr); } .constraints { grid-row: 3; } }

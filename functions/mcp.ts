@@ -1,3 +1,5 @@
+import { filters, select, tasks, valid } from "../src/select";
+import type { Catalog } from "../src/catalog";
 import { PILLAR_LABELS, type PillarId, type ScoredServer } from "../src/engine/types";
 
 type Assets = { fetch(request: Request): Promise<Response> };
@@ -15,6 +17,12 @@ function tool(name: string, description: string, properties: Args, required: str
     inputSchema: { type: "object", properties, required, additionalProperties: false } };
 }
 const tools = [
+  tool("list_tasks", "Supported task IDs and scopes. Optional text filter.", {
+    query: {type:"string",maxLength:80},
+  }),
+  tool("recommend_source", "Select an audited MCP tool by task ID or short English/Dutch task. Does not execute it. Check status and limitations.", {
+    task:{type:"string",minLength:1,maxLength:250}, ...filters,
+  }, ["task"]),
   tool("list_audited_sources", "Ranked scores. Exact category, default 10.", {
     category: { type: "string", minLength: 1 },
     min_score: { type: "number", minimum: 0, maximum: 100 },
@@ -53,6 +61,17 @@ async function call(ctx: Context, name: string, args: Args) {
     const response = await ctx.env.ASSETS.fetch(new Request(new URL("/api/v1/" + path, ctx.request.url)));
     if (!response.ok) throw Error("Asset unavailable");
     return response.json() as Promise<T>;
+  }
+  if (name === "list_tasks" || name === "recommend_source") {
+    const data = await asset<Catalog>("tasks.json");
+    if (name === "recommend_source") {
+      if (!valid(args)) return invalid("Invalid task or selection constraints");
+      return result(select(data,args));
+    }
+    const query = args.query ?? "";
+    if (typeof query !== "string" || query.length > 80) return invalid("Invalid query");
+    const matches = tasks(data).filter(t => (t.id+" "+t.title+" "+t.jurisdiction).toLowerCase().includes(query.trim().toLowerCase()));
+    return result({as_of:data.as_of,tasks:matches});
   }
   const { audit, servers, unreachable_or_gated } = await asset<Scores>("scores.json");
   const bySlug = new Map(servers.map(s => [s.slug,s]));
@@ -129,7 +148,7 @@ export async function onRequest(ctx: Context): Promise<Response> {
       return error(-32602,"Invalid initialize params");
     }
     return ok({ protocolVersion: versions.includes(requested) ? requested : versions[0],
-      capabilities: {tools:{}}, serverInfo: {name:"sourceaudit", version:"0.4.0"} });
+      capabilities: {tools:{}}, serverInfo: {name:"sourceaudit", version:"0.5.0"} });
   }
   if (method === "ping") return ok({});
   if (method === "tools/list") return ok({tools});

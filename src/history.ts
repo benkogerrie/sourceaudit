@@ -34,9 +34,12 @@ export function loadHistory(root: string) {
     files.set(file.slice(0, 10), "data/history/" + file);
   }
   const servers: Record<string, Point[]> = Object.create(null);
+  const recent: PilotData[] = [];
+  const cutoff = Date.parse([...files.keys()].sort().at(-1)!) - 29 * 86400000;
   function read(date: string, dataset: string) {
     const data: PilotData = JSON.parse(readFileSync(join(root, dataset), "utf8"));
     if (new Date(data.started_at).toISOString().slice(0, 10) !== date) throw Error(dataset);
+    if (Date.parse(date) >= cutoff && dataset.includes("/history/")) recent.push(data);
     const audit = scorePilot(data);
     audit.audit.dataset = dataset;
     if (dataset.includes("/history/")) audit.audit.id = "daily-" + date;
@@ -55,5 +58,5 @@ export function loadHistory(root: string) {
   }
   let latest;
   for (const date of [...files.keys()].sort()) latest = read(date, files.get(date)!);
-  return { ...latest!, servers };
+  return { ...latest!, servers, recent };
 }
