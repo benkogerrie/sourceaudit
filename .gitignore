@@ -1,0 +1,11 @@
+node_modules/
+dist/
+index.html
+methodology.html
+public/api/
+public/badge/
+public/data/
+public/llms.txt
+src/generated/
+.DS_Store
+*.log

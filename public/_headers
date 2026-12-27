@@ -1,0 +1,22 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+
+/api/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+
+/badge/*
+  Access-Control-Allow-Origin: *
+  Content-Type: image/svg+xml; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/llms.txt
+  Access-Control-Allow-Origin: *
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=300
+
+/data/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
