@@ -1,0 +1,176 @@
+import { mkdirSync, readFileSync, writeFileSync, cpSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { gatedBadgeSvg, gradeBadgeSvg } from "./engine/badge";
+import { renderIndex, renderLlmsTxt, renderMethodology } from "./engine/html";
+import { compactServer, followupsFor, scorePilot } from "./engine/score";
+import type { PilotData, ScoredServer } from "./engine/types";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const dataPath = join(root, "data", "pilot-2026-12-27.json");
+
+function write(path: string, contents: string | Buffer) {
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, contents);
+}
+
+function serverReceipt(s: ScoredServer, data: PilotData) {
+  return {
+    slug: s.slug,
+    name: s.name,
+    url: s.url,
+    category: s.category,
+    status: s.status,
+    grade: s.grade,
+    score: s.score,
+    pillars: s.pillars,
+    flags: s.flags,
+    protocol: s.protocol,
+    server_info: s.server_info,
+    tool_count: s.tool_count,
+    tool_names: s.tool_names,
+    schema_chars: s.schema_chars,
+    schema_tokens_est: s.schema_tokens_est,
+    max_fact_response_chars: s.max_fact_response_chars,
+    max_fact_response_tokens_est: s.max_fact_response_tokens_est,
+    initialize_latency_ms: s.initialize_latency_ms,
+    tools_list_latency_ms: s.tools_list_latency_ms,
+    handshake_latency_ms: s.handshake_latency_ms,
+    max_call_latency_ms: s.max_call_latency_ms,
+    median_call_latency_ms: s.median_call_latency_ms,
+    call_count: s.call_count,
+    auditor_notes: s.auditor_notes,
+    calls: s.calls,
+    followup_checks: followupsFor(data, s.slug),
+    badge: `/badge/${s.slug}.svg`,
+    evidence: `/api/v1/evidence.json`,
+    dataset: "data/pilot-2026-12-27.json",
+    scoring_version: "0.1.0",
+  };
+}
+
+function main() {
+  const raw = readFileSync(dataPath, "utf8");
+  const data = JSON.parse(raw) as PilotData;
+  if (!Array.isArray(data.servers) || !Array.isArray(data.unreachable_or_limited)) {
+    throw new Error("Pilot dataset missing servers or unreachable_or_limited");
+  }
+
+  const audit = scorePilot(data);
+  const liveCalls = data.servers.reduce((n, s) => n + (s.calls?.length ?? 0), 0);
+  if (audit.summary.live !== data.servers.length) {
+    throw new Error("Live count drifted from dataset");
+  }
+  if (audit.summary.failed_or_gated !== data.unreachable_or_limited.length) {
+    throw new Error("Gated count drifted from dataset");
+  }
+  if (audit.summary.live_calls !== liveCalls) {
+    throw new Error("Call count drifted from dataset");
+  }
+
+  const scoresDoc = {
+    audit: audit.audit,
+    summary: audit.summary,
+    findings: audit.findings,
+    servers: audit.servers.map(compactServer),
+    unreachable_or_gated: audit.unreachable_or_gated,
+  };
+
+  const evidenceDoc = {
+    audit: audit.audit,
+    summary: audit.summary,
+    ground_truth: data.ground_truth,
+    findings: audit.findings,
+    servers: data.servers.map((rawServer) => {
+      const scored = audit.servers.find((s) => s.slug === rawServer.key);
+      return {
+        scored: scored ? compactServer(scored) : null,
+        raw: rawServer,
+      };
+    }),
+    unreachable_or_limited: data.unreachable_or_limited,
+    followup_checks: data.followup_checks,
+    started_at: data.started_at,
+    finished_at: data.finished_at,
+  };
+
+  const publicDir = join(root, "public");
+  write(join(publicDir, "api/v1/scores.json"), JSON.stringify(scoresDoc, null, 2) + "\n");
+  write(join(publicDir, "api/v1/evidence.json"), JSON.stringify(evidenceDoc, null, 2) + "\n");
+
+  for (const s of audit.servers) {
+    write(
+      join(publicDir, `api/v1/server/${s.slug}.json`),
+      JSON.stringify(serverReceipt(s, data), null, 2) + "\n",
+    );
+    write(join(publicDir, `badge/${s.slug}.svg`), gradeBadgeSvg(s.slug, s.grade, s.score));
+  }
+  for (const g of audit.unreachable_or_gated) {
+    write(
+      join(publicDir, `api/v1/server/${g.slug}.json`),
+      JSON.stringify(
+        {
+          slug: g.slug,
+          name: g.name,
+          url: g.url,
+          status: g.status,
+          status_label: g.status_label,
+          grade: null,
+          score: null,
+          http_status: g.http_status,
+          latency_ms: g.latency_ms,
+          initialize_ok: g.initialize_ok,
+          transport_error: g.transport_error,
+          www_authenticate: g.www_authenticate,
+          tool_count: g.tool_count,
+          tool_names: g.tool_names,
+          body_excerpt: g.body_excerpt,
+          probe: g.probe,
+          badge: `/badge/${g.slug}.svg`,
+          dataset: "data/pilot-2026-12-27.json",
+          scoring_version: "0.1.0",
+        },
+        null,
+        2,
+      ) + "\n",
+    );
+    write(join(publicDir, `badge/${g.slug}.svg`), gatedBadgeSvg(g.slug, g.status));
+  }
+
+  write(join(publicDir, "llms.txt"), renderLlmsTxt(audit));
+
+  const compact = {
+    audit: audit.audit,
+    summary: audit.summary,
+    findings: audit.findings,
+    servers: audit.servers.map((s) => ({
+      slug: s.slug,
+      name: s.name,
+      url: s.url,
+      category: s.category,
+      grade: s.grade,
+      score: s.score,
+      flags: s.flags,
+      max_call_latency_ms: s.max_call_latency_ms,
+      max_fact_response_chars: s.max_fact_response_chars,
+    })),
+    unreachable_or_gated: audit.unreachable_or_gated.map((g) => ({
+      slug: g.slug,
+      name: g.name,
+      status: g.status,
+      status_label: g.status_label,
+    })),
+  };
+  write(join(root, "src/generated/audit.json"), JSON.stringify(compact, null, 2) + "\n");
+
+  const auditJson = JSON.stringify(compact).replaceAll("<", "\\u003c");
+  write(join(root, "index.html"), renderIndex(audit, auditJson));
+  write(join(root, "methodology.html"), renderMethodology(audit));
+  cpSync(dataPath, join(publicDir, "data/pilot-2026-12-27.json"));
+
+  console.log(
+    `SourceAudit generate: ${audit.summary.live} scored, ${audit.summary.failed_or_gated} gated, ${audit.summary.live_calls} calls`,
+  );
+}
+
+main();

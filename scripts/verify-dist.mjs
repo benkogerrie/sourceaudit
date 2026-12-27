@@ -1,0 +1,136 @@
+#!/usr/bin/env node
+import { readFileSync, existsSync, statSync } from "node:fs";
+import { join } from "node:path";
+
+const dist = join(process.cwd(), "dist");
+const fail = (msg) => {
+  console.error(`verify-dist: ${msg}`);
+  process.exit(1);
+};
+
+const EXPECTED_SCORES = {
+  packages: { score: 99, grade: "A" },
+  deepwiki: { score: 97, grade: "A" },
+  dogoda: { score: 96, grade: "A" },
+  mslearn: { score: 96, grade: "A" },
+  groundrules: { score: 95, grade: "A" },
+  nbp: { score: 94, grade: "A" },
+  regulations_ai: { score: 94, grade: "A" },
+  sidetrip_weather: { score: 94, grade: "A" },
+  countrystats: { score: 93, grade: "A" },
+  hf: { score: 93, grade: "A" },
+  papers: { score: 90, grade: "A" },
+  cfdocs: { score: 88, grade: "B" },
+  rules: { score: 85, grade: "B" },
+  sidetrip_countries: { score: 81, grade: "B" },
+  astro: { score: 72, grade: "C" },
+  context7: { score: 72, grade: "C" },
+  aws: { score: 70, grade: "C" },
+  greyridge: { score: 67, grade: "D" },
+  gitmcp: { score: 50, grade: "F" },
+};
+
+const EXPECTED_GATED = [
+  "exa",
+  "firecrawl",
+  "sancera",
+  "beefi",
+  "knowra",
+  "dynamicfeed",
+  "eurocomply",
+  "frtracker",
+  "agent-reference",
+];
+
+function mustExist(rel) {
+  const p = join(dist, rel);
+  if (!existsSync(p)) fail(`missing ${rel}`);
+  if (statSync(p).size < 8) fail(`empty ${rel}`);
+  return p;
+}
+
+function json(rel) {
+  const p = mustExist(rel);
+  try {
+    return JSON.parse(readFileSync(p, "utf8"));
+  } catch (err) {
+    fail(`invalid JSON ${rel}: ${err.message}`);
+  }
+}
+
+mustExist("index.html");
+mustExist("methodology.html");
+mustExist("llms.txt");
+mustExist("favicon.svg");
+
+const scores = json("api/v1/scores.json");
+const evidence = json("api/v1/evidence.json");
+
+if (scores.summary.tested !== 28) fail(`tested=${scores.summary.tested}, expected 28`);
+if (scores.summary.live !== 19) fail(`live=${scores.summary.live}, expected 19`);
+if (scores.summary.failed_or_gated !== 9) fail(`gated=${scores.summary.failed_or_gated}, expected 9`);
+if (scores.summary.live_calls !== 40) fail(`live_calls=${scores.summary.live_calls}, expected 40`);
+if (scores.servers.length !== 19) fail("scores.servers length");
+if (scores.unreachable_or_gated.length !== 9) fail("unreachable length");
+
+for (const [slug, exp] of Object.entries(EXPECTED_SCORES)) {
+  const s = scores.servers.find((x) => x.slug === slug);
+  if (!s) fail(`missing scored slug ${slug}`);
+  if (s.score !== exp.score || s.grade !== exp.grade) {
+    fail(`${slug}: got ${s.grade} ${s.score}, expected ${exp.grade} ${exp.score}`);
+  }
+  json(`api/v1/server/${slug}.json`);
+  const svg = readFileSync(mustExist(`badge/${slug}.svg`), "utf8");
+  if (!svg.includes("<svg") || !svg.includes(exp.grade)) fail(`badge ${slug} missing grade`);
+}
+
+if (!scores.servers.find((s) => s.slug === "gitmcp")?.flags.includes("silent_false_negative")) {
+  fail("gitmcp must flag silent_false_negative");
+}
+if (!scores.servers.find((s) => s.slug === "cfdocs")?.flags.includes("token_bloat_response")) {
+  fail("cfdocs must flag token_bloat_response");
+}
+if (!scores.servers.find((s) => s.slug === "rules")?.flags.includes("token_bloat_response")) {
+  fail("rules must flag token_bloat_response");
+}
+if (!scores.servers.find((s) => s.slug === "hf")?.flags.includes("token_bloat_schema")) {
+  fail("hf must flag token_bloat_schema");
+}
+if (!scores.servers.find((s) => s.slug === "astro")?.flags.includes("unrelated_unknown_results")) {
+  fail("astro must flag unrelated_unknown_results");
+}
+if (!scores.servers.find((s) => s.slug === "aws")?.flags.includes("unrelated_unknown_results")) {
+  fail("aws must flag unrelated_unknown_results");
+}
+if (!scores.servers.find((s) => s.slug === "context7")?.flags.includes("unrelated_unknown_results")) {
+  fail("context7 must flag unrelated_unknown_results");
+}
+if (!scores.servers.find((s) => s.slug === "greyridge")?.flags.includes("non_working_upsell_stub")) {
+  fail("greyridge must flag non_working_upsell_stub");
+}
+
+for (const slug of EXPECTED_GATED) {
+  const g = scores.unreachable_or_gated.find((x) => x.slug === slug);
+  if (!g) fail(`missing gated slug ${slug}`);
+  json(`api/v1/server/${slug}.json`);
+  mustExist(`badge/${slug}.svg`);
+}
+
+if (!evidence.ground_truth?.npm_react) fail("evidence missing ground_truth");
+if (!Array.isArray(evidence.followup_checks)) fail("evidence missing followup_checks");
+
+const html = readFileSync(join(dist, "index.html"), "utf8");
+if (!html.includes("SourceAudit")) fail("index missing brand");
+if (!html.includes("Robbie Höll")) fail("index missing maintainer");
+if (!html.includes("Microsoft Learn MCP Server")) fail("index missing live server");
+if (!html.includes("Unreachable")) fail("index missing gated section");
+
+const method = readFileSync(join(dist, "methodology.html"), "utf8");
+if (!method.includes("scripts/pilot.py")) fail("methodology missing pilot.py");
+if (!method.includes("Factual Accuracy")) fail("methodology missing pillars");
+
+const llms = readFileSync(join(dist, "llms.txt"), "utf8");
+if (!llms.includes("/api/v1/scores.json")) fail("llms.txt missing scores endpoint");
+if (!llms.includes("sourceaudit.org")) fail("llms.txt missing domain");
+
+console.log("verify-dist: ok — 28 endpoints, 19 scored, 9 gated, artifacts valid");
