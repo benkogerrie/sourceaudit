@@ -57,7 +57,7 @@ class MCP:
             body["id"] = id_
         t0 = time.perf_counter()
         try:
-            r = self.s.post(self.url, json=body, headers=self.headers(), timeout=self.timeout, allow_redirects=True)
+            r = self.s.post(self.url, json=body, headers=self.headers(), timeout=self.timeout, allow_redirects=False)
         except Exception as e:
             return {"error": f"{type(e).__name__}: {e}", "ms": round((time.perf_counter()-t0)*1000)}
         ms = round((time.perf_counter()-t0)*1000)
@@ -68,8 +68,17 @@ class MCP:
         for m in msgs:
             if isinstance(m, dict) and m.get("id") == id_:
                 match = m
-        if match is None and msgs and not notify:
-            match = msgs[0]
+        if isinstance(match, dict) and "result" in match:
+            result = match["result"]
+            if not isinstance(result, dict):
+                match = None
+            elif method == "initialize" and not isinstance(result.get("protocolVersion"), str):
+                match = None
+            elif method == "tools/list" and (
+                not isinstance(result.get("tools"), list) or
+                not all(isinstance(t, dict) and isinstance(t.get("name"), str) for t in result["tools"])
+            ):
+                match = None
         return {"status": r.status_code, "ms": ms, "msg": match, "final_url": r.url,
                 "ctype": r.headers.get("content-type"), "www_auth": r.headers.get("www-authenticate")}
 
@@ -77,7 +86,7 @@ class MCP:
         res = self.rpc("initialize", {"protocolVersion": PROTO, "capabilities": {},
                                       "clientInfo": {"name": "mcp-trust-pilot", "version": "0.1"}}, id_=1)
         m = res.get("msg") or {}
-        if isinstance(m, dict) and "result" in m:
+        if isinstance(m, dict) and isinstance(m.get("result"), dict):
             self.proto = m["result"].get("protocolVersion") or PROTO
             self.rpc("notifications/initialized", notify=True)
         return res
@@ -91,7 +100,7 @@ class MCP:
             res = self.rpc("tools/list", params, id_=10+i)
             pages.append(res)
             m = res.get("msg") or {}
-            if not isinstance(m, dict) or "result" not in m:
+            if not isinstance(m, dict) or not isinstance(m.get("result"), dict):
                 break
             tools += m["result"].get("tools", [])
             cursor = m["result"].get("nextCursor")
@@ -108,6 +117,8 @@ def result_text(msg):
     if "error" in msg:
         return "RPC_ERROR: " + json.dumps(msg["error"], ensure_ascii=False)
     res = msg.get("result", {})
+    if not isinstance(res, dict):
+        return ""
     parts = []
     for c in res.get("content", []) or []:
         if isinstance(c, dict):

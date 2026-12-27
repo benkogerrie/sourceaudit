@@ -1,0 +1,219 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "fact": {
+      "type": "object",
+      "properties": {
+        "tool": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.-]+$"
+        },
+        "args": {
+          "type": "object"
+        },
+        "expect": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^https://[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}/?[^\\s@]*$"
+        },
+        "check": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "all_any": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "all_any"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "all_any": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "any": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "all_any",
+                "any"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "dynamic": {
+                  "enum": [
+                    "npm",
+                    "nbp",
+                    "worldbank",
+                    "ny"
+                  ]
+                }
+              },
+              "required": [
+                "dynamic"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "tool",
+        "args",
+        "expect",
+        "source",
+        "check"
+      ],
+      "additionalProperties": false
+    },
+    "unknown": {
+      "type": "object",
+      "properties": {
+        "tool": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.-]+$"
+        },
+        "args": {
+          "type": "object"
+        },
+        "expect": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "check": {
+          "type": "object",
+          "properties": {
+            "unknown": {
+              "const": true
+            }
+          },
+          "required": [
+            "unknown"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "tool",
+        "args",
+        "expect",
+        "check"
+      ],
+      "additionalProperties": false
+    },
+    "server": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]*$"
+        },
+        "name": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}/?[^\\s@]*$"
+        },
+        "category": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "anchor": {
+          "$ref": "#/$defs/fact"
+        },
+        "rotating": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/fact"
+          },
+          "minItems": 2,
+          "uniqueItems": true
+        },
+        "unknown": {
+          "$ref": "#/$defs/unknown"
+        }
+      },
+      "required": [
+        "key",
+        "name",
+        "url",
+        "category",
+        "anchor",
+        "rotating",
+        "unknown"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "servers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/server"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^https://[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}/?[^\\s@]*$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "version",
+    "servers",
+    "candidates"
+  ],
+  "additionalProperties": false
+}

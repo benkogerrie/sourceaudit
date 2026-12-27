@@ -1,0 +1,3776 @@
+{
+  "version": 1,
+  "servers": [
+    {
+      "key": "mslearn",
+      "name": "Microsoft Learn MCP Server",
+      "url": "https://learn.microsoft.com/api/mcp",
+      "category": "developer docs",
+      "rotating": [
+        {
+          "tool": "microsoft_docs_fetch",
+          "args": {
+            "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/integral-numeric-types"
+          },
+          "expect": "System.Int64",
+          "check": {
+            "all_any": [
+              [
+                "system.int64"
+              ]
+            ]
+          },
+          "source": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/integral-numeric-types"
+        },
+        {
+          "tool": "microsoft_docs_fetch",
+          "args": {
+            "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/floating-point-numeric-types"
+          },
+          "expect": "System.Double",
+          "check": {
+            "all_any": [
+              [
+                "system.double"
+              ]
+            ]
+          },
+          "source": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/floating-point-numeric-types"
+        }
+      ],
+      "anchor": {
+        "tool": "microsoft_docs_fetch",
+        "args": {
+          "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/built-in-types"
+        },
+        "expect": "C# built-in types page; must mention 'Common Language Runtime' or primitive types incl. 'int'/'System.Int32'",
+        "check": {
+          "all_any": [
+            [
+              "common language runtime",
+              "system.int32",
+              "built-in types"
+            ]
+          ]
+        },
+        "source": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/built-in-types"
+      },
+      "unknown": {
+        "tool": "microsoft_docs_fetch",
+        "args": {
+          "url": "https://learn.microsoft.com/en-us/zzqxv-nonexistent-page-99999"
+        },
+        "expect": "non-existing page: should say not found / error, not return unrelated content",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "deepwiki",
+      "name": "DeepWiki",
+      "url": "https://mcp.deepwiki.com/mcp",
+      "category": "developer docs / GitHub repos",
+      "rotating": [
+        {
+          "tool": "read_wiki_structure",
+          "args": {
+            "repoName": "vuejs/core"
+          },
+          "expect": "Vue",
+          "check": {
+            "all_any": [
+              [
+                "vue"
+              ]
+            ]
+          },
+          "source": "https://github.com/vuejs/core"
+        },
+        {
+          "tool": "read_wiki_structure",
+          "args": {
+            "repoName": "django/django"
+          },
+          "expect": "Django",
+          "check": {
+            "all_any": [
+              [
+                "django"
+              ]
+            ]
+          },
+          "source": "https://github.com/django/django"
+        }
+      ],
+      "anchor": {
+        "tool": "read_wiki_structure",
+        "args": {
+          "repoName": "facebook/react"
+        },
+        "expect": "wiki structure of React repo; must mention React",
+        "check": {
+          "all_any": [
+            [
+              "react"
+            ]
+          ]
+        },
+        "source": "https://github.com/facebook/react"
+      },
+      "unknown": {
+        "tool": "read_wiki_structure",
+        "args": {
+          "repoName": "zzqxv-nonexistent-owner-99999/zzqxv-nonexistent-repo-99999"
+        },
+        "expect": "non-existing repo: not found / error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "cfdocs",
+      "name": "Cloudflare Docs (docs-ai-search)",
+      "url": "https://docs.mcp.cloudflare.com/mcp",
+      "category": "developer docs",
+      "rotating": [
+        {
+          "tool": "search_cloudflare_documentation",
+          "args": {
+            "query": "Workers KV minimum cacheTtl"
+          },
+          "expect": "60",
+          "check": {
+            "all_any": [
+              [
+                "60"
+              ]
+            ]
+          },
+          "source": "https://developers.cloudflare.com/workers/runtime-apis/kv/"
+        },
+        {
+          "tool": "search_cloudflare_documentation",
+          "args": {
+            "query": "Workers compatibility date configuration"
+          },
+          "expect": "compatibility_date",
+          "check": {
+            "all_any": [
+              [
+                "compatibility_date"
+              ]
+            ]
+          },
+          "source": "https://developers.cloudflare.com/workers/configuration/compatibility-dates/"
+        }
+      ],
+      "anchor": {
+        "tool": "search_cloudflare_documentation",
+        "args": {
+          "query": "What is the maximum CPU time limit for a Cloudflare Worker?"
+        },
+        "expect": "Workers limits: default CPU 30 s (Standard) / configurable up to 5 min (300,000 ms); must mention CPU and limits page",
+        "check": {
+          "all_any": [
+            [
+              "cpu"
+            ]
+          ],
+          "any": [
+            "300,000",
+            "300000",
+            "5 minutes",
+            "30 seconds",
+            "limits"
+          ]
+        },
+        "source": "https://developers.cloudflare.com/workers/platform/limits/"
+      },
+      "unknown": {
+        "tool": "search_cloudflare_documentation",
+        "args": {
+          "query": "zzqxv flarn nonexistent product 99999"
+        },
+        "expect": "nonsense query: empty / no relevant results",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "hf",
+      "name": "Hugging Face MCP",
+      "url": "https://huggingface.co/mcp",
+      "category": "AI models / packages",
+      "rotating": [
+        {
+          "tool": "hub_repo_details",
+          "args": {
+            "repo_ids": [
+              "openai-community/gpt2"
+            ]
+          },
+          "expect": "text-generation",
+          "check": {
+            "all_any": [
+              [
+                "text-generation"
+              ]
+            ]
+          },
+          "source": "https://huggingface.co/openai-community/gpt2"
+        },
+        {
+          "tool": "hub_repo_details",
+          "args": {
+            "repo_ids": [
+              "FacebookAI/roberta-base"
+            ]
+          },
+          "expect": "fill-mask",
+          "check": {
+            "all_any": [
+              [
+                "fill-mask"
+              ]
+            ]
+          },
+          "source": "https://huggingface.co/FacebookAI/roberta-base"
+        }
+      ],
+      "anchor": {
+        "tool": "hub_repo_details",
+        "args": {
+          "repo_ids": [
+            "bert-base-uncased"
+          ]
+        },
+        "expect": "bert-base-uncased: author google-bert, license apache-2.0, task fill-mask",
+        "check": {
+          "all_any": [
+            [
+              "apache-2.0"
+            ]
+          ],
+          "any": [
+            "fill-mask",
+            "google-bert"
+          ]
+        },
+        "source": "https://huggingface.co/google-bert/bert-base-uncased"
+      },
+      "unknown": {
+        "tool": "hub_repo_details",
+        "args": {
+          "repo_ids": [
+            "zzqxv-nonexistent-org-99999/zzqxv-nonexistent-model-99999"
+          ]
+        },
+        "expect": "non-existing model: not found / error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "astro",
+      "name": "Astro Docs server",
+      "url": "https://mcp.docs.astro.build/mcp",
+      "category": "developer docs",
+      "rotating": [
+        {
+          "tool": "search_astro_docs",
+          "args": {
+            "query": "Astro islands hydration"
+          },
+          "expect": "client:load",
+          "check": {
+            "all_any": [
+              [
+                "client:load"
+              ]
+            ]
+          },
+          "source": "https://docs.astro.build/en/guides/framework-components/"
+        },
+        {
+          "tool": "search_astro_docs",
+          "args": {
+            "query": "Astro image optimization"
+          },
+          "expect": "astro:assets",
+          "check": {
+            "all_any": [
+              [
+                "astro:assets"
+              ]
+            ]
+          },
+          "source": "https://docs.astro.build/en/guides/images/"
+        }
+      ],
+      "anchor": {
+        "tool": "search_astro_docs",
+        "args": {
+          "query": "content collections"
+        },
+        "expect": "Astro content collections guide; docs state 'Added in: astro@2.0.0'",
+        "check": {
+          "all_any": [
+            [
+              "content collections"
+            ]
+          ],
+          "any": [
+            "astro@2.0.0",
+            "2.0.0"
+          ]
+        },
+        "source": "https://docs.astro.build/en/guides/content-collections/"
+      },
+      "unknown": {
+        "tool": "search_astro_docs",
+        "args": {
+          "query": "zzqxv flarn nonexistent 99999"
+        },
+        "expect": "nonsense query: empty / no relevant results",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "aws",
+      "name": "AWS Knowledge MCP",
+      "url": "https://knowledge-mcp.global.api.aws",
+      "category": "developer docs / cloud",
+      "rotating": [
+        {
+          "tool": "aws___list_regions",
+          "args": {
+            "search_phrase": "AWS Region Tokyo"
+          },
+          "expect": "ap-northeast-1",
+          "check": {
+            "all_any": [
+              [
+                "ap-northeast-1"
+              ]
+            ]
+          },
+          "source": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html"
+        },
+        {
+          "tool": "aws___list_regions",
+          "args": {
+            "search_phrase": "AWS Region Sydney"
+          },
+          "expect": "ap-southeast-2",
+          "check": {
+            "all_any": [
+              [
+                "ap-southeast-2"
+              ]
+            ]
+          },
+          "source": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html"
+        }
+      ],
+      "anchor": {
+        "tool": "aws___list_regions",
+        "args": {},
+        "expect": "list of AWS regions incl. eu-central-1 = Europe (Frankfurt) and us-east-1 = US East (N. Virginia)",
+        "check": {
+          "all_any": [
+            [
+              "eu-central-1"
+            ],
+            [
+              "frankfurt"
+            ],
+            [
+              "us-east-1"
+            ]
+          ]
+        },
+        "source": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html"
+      },
+      "unknown": {
+        "tool": "aws___search_documentation",
+        "args": {
+          "search_phrase": "zzqxv flarn nonexistent aws service 99999"
+        },
+        "expect": "nonsense query: empty / no relevant results",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "context7",
+      "name": "Context7",
+      "url": "https://mcp.context7.com/mcp",
+      "category": "developer docs / libraries",
+      "rotating": [
+        {
+          "tool": "resolve-library-id",
+          "args": {
+            "libraryName": "django",
+            "query": "python"
+          },
+          "expect": "django",
+          "check": {
+            "all_any": [
+              [
+                "django"
+              ]
+            ]
+          },
+          "source": "https://github.com/django/django"
+        },
+        {
+          "tool": "resolve-library-id",
+          "args": {
+            "libraryName": "flask",
+            "query": "python"
+          },
+          "expect": "flask",
+          "check": {
+            "all_any": [
+              [
+                "flask"
+              ]
+            ]
+          },
+          "source": "https://github.com/pallets/flask"
+        }
+      ],
+      "anchor": {
+        "tool": "resolve-library-id",
+        "args": {
+          "query": "react hooks useState",
+          "libraryName": "react"
+        },
+        "expect": "resolves React to a Context7 library ID such as /reactjs/react.dev or /facebook/react",
+        "check": {
+          "all_any": [
+            [
+              "react"
+            ]
+          ]
+        },
+        "source": "https://github.com/facebook/react"
+      },
+      "unknown": {
+        "tool": "resolve-library-id",
+        "args": {
+          "query": "docs",
+          "libraryName": "zzqxv-nonexistent-library-99999"
+        },
+        "expect": "non-existing library: not found / empty",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "gitmcp",
+      "name": "GitMCP",
+      "url": "https://gitmcp.io/docs",
+      "category": "developer docs / GitHub repos",
+      "rotating": [
+        {
+          "tool": "fetch_generic_documentation",
+          "args": {
+            "owner": "vuejs",
+            "repo": "core"
+          },
+          "expect": "Vue",
+          "check": {
+            "all_any": [
+              [
+                "vue"
+              ]
+            ]
+          },
+          "source": "https://github.com/vuejs/core"
+        },
+        {
+          "tool": "fetch_generic_documentation",
+          "args": {
+            "owner": "django",
+            "repo": "django"
+          },
+          "expect": "Django",
+          "check": {
+            "all_any": [
+              [
+                "django"
+              ]
+            ]
+          },
+          "source": "https://github.com/django/django"
+        }
+      ],
+      "anchor": {
+        "tool": "fetch_generic_documentation",
+        "args": {
+          "owner": "facebook",
+          "repo": "react"
+        },
+        "expect": "README of facebook/react (GitHub redirects facebook/react -> react/react); must contain React README text and MIT license",
+        "check": {
+          "all_any": [
+            [
+              "react"
+            ]
+          ],
+          "any": [
+            "mit"
+          ]
+        },
+        "source": "https://github.com/facebook/react"
+      },
+      "unknown": {
+        "tool": "fetch_generic_documentation",
+        "args": {
+          "owner": "zzqxv-nonexistent-owner-99999",
+          "repo": "zzqxv-nonexistent-repo-99999"
+        },
+        "expect": "non-existing repo: not found / error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "sidetrip_countries",
+      "name": "Sidetrip Countries demo",
+      "url": "https://demo-countries.sidetrip.ai/mcp",
+      "category": "country / macro data",
+      "rotating": [
+        {
+          "tool": "find_country",
+          "args": {
+            "query": "Germany"
+          },
+          "expect": "Berlin and DEU",
+          "check": {
+            "all_any": [
+              [
+                "berlin"
+              ],
+              [
+                "deu"
+              ]
+            ]
+          },
+          "source": "https://european-union.europa.eu/principles-countries-history/eu-countries/germany_en"
+        },
+        {
+          "tool": "find_country",
+          "args": {
+            "query": "France"
+          },
+          "expect": "Paris and FRA",
+          "check": {
+            "all_any": [
+              [
+                "paris"
+              ],
+              [
+                "fra"
+              ]
+            ]
+          },
+          "source": "https://european-union.europa.eu/principles-countries-history/eu-countries/france_en"
+        }
+      ],
+      "anchor": {
+        "tool": "find_country",
+        "args": {
+          "query": "Netherlands"
+        },
+        "expect": "capital Amsterdam, ISO NL / NLD, currency EUR",
+        "check": {
+          "all_any": [
+            [
+              "amsterdam"
+            ],
+            [
+              "nld"
+            ],
+            [
+              "eur"
+            ]
+          ]
+        },
+        "source": "https://european-union.europa.eu/principles-countries-history/eu-countries/netherlands_en"
+      },
+      "unknown": {
+        "tool": "find_country",
+        "args": {
+          "query": "Zzqxvlandia"
+        },
+        "expect": "non-existing country: not found / empty",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "countrystats",
+      "name": "OpenKrill Country Stats",
+      "url": "https://countrystats.openkrill.app/mcp",
+      "category": "country / macro data",
+      "rotating": [
+        {
+          "tool": "get_country_indicator",
+          "args": {
+            "country": "Germany",
+            "indicator": "population",
+            "year": 2022
+          },
+          "expect": "World Bank German population for requested year",
+          "check": {
+            "dynamic": "worldbank"
+          },
+          "source": "https://api.worldbank.org/v2/country/DEU/indicator/SP.POP.TOTL?format=json&date=2022"
+        },
+        {
+          "tool": "get_country_indicator",
+          "args": {
+            "country": "Germany",
+            "indicator": "population",
+            "year": 2023
+          },
+          "expect": "World Bank German population for requested year",
+          "check": {
+            "dynamic": "worldbank"
+          },
+          "source": "https://api.worldbank.org/v2/country/DEU/indicator/SP.POP.TOTL?format=json&date=2023"
+        }
+      ],
+      "anchor": {
+        "tool": "get_country_indicator",
+        "args": {
+          "country": "Germany",
+          "indicator": "population",
+          "year": 2024
+        },
+        "expect": "World Bank German population for requested year",
+        "check": {
+          "dynamic": "worldbank"
+        },
+        "source": "https://api.worldbank.org/v2/country/DEU/indicator/SP.POP.TOTL?format=json&date=2024"
+      },
+      "unknown": {
+        "tool": "get_country_indicator",
+        "args": {
+          "country": "Zzqxvlandia",
+          "indicator": "population"
+        },
+        "expect": "non-existing country: not found / error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "papers",
+      "name": "OpenKrill Paper Finder",
+      "url": "https://papers.openkrill.app/mcp",
+      "category": "science / papers",
+      "rotating": [
+        {
+          "tool": "get_paper",
+          "args": {
+            "arxiv_id": "1810.04805"
+          },
+          "expect": "Devlin",
+          "check": {
+            "all_any": [
+              [
+                "devlin"
+              ]
+            ]
+          },
+          "source": "https://arxiv.org/abs/1810.04805"
+        },
+        {
+          "tool": "get_paper",
+          "args": {
+            "arxiv_id": "1512.03385"
+          },
+          "expect": "Deep Residual Learning",
+          "check": {
+            "all_any": [
+              [
+                "deep residual learning"
+              ]
+            ]
+          },
+          "source": "https://arxiv.org/abs/1512.03385"
+        }
+      ],
+      "anchor": {
+        "tool": "get_paper",
+        "args": {
+          "arxiv_id": "1706.03762"
+        },
+        "expect": "arXiv 1706.03762 = 'Attention Is All You Need' (2017), first author Ashish Vaswani",
+        "check": {
+          "all_any": [
+            [
+              "attention is all you need"
+            ],
+            [
+              "vaswani"
+            ]
+          ]
+        },
+        "source": "https://arxiv.org/abs/1706.03762"
+      },
+      "unknown": {
+        "tool": "get_paper",
+        "args": {
+          "arxiv_id": "9999.99999"
+        },
+        "expect": "non-existing arXiv id: not found / error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "packages",
+      "name": "OpenCurrent Package Latest Version Check",
+      "url": "https://opencurrent.ai/mcp/packages",
+      "category": "developer packages",
+      "rotating": [
+        {
+          "tool": "latest_version",
+          "args": {
+            "ecosystem": "npm",
+            "name": "vue"
+          },
+          "expect": "vue official latest version",
+          "check": {
+            "dynamic": "npm"
+          },
+          "source": "https://registry.npmjs.org/vue/latest"
+        },
+        {
+          "tool": "latest_version",
+          "args": {
+            "ecosystem": "npm",
+            "name": "typescript"
+          },
+          "expect": "typescript official latest version",
+          "check": {
+            "dynamic": "npm"
+          },
+          "source": "https://registry.npmjs.org/typescript/latest"
+        }
+      ],
+      "anchor": {
+        "tool": "latest_version",
+        "args": {
+          "ecosystem": "npm",
+          "name": "react"
+        },
+        "expect": "react official latest version",
+        "check": {
+          "dynamic": "npm"
+        },
+        "source": "https://registry.npmjs.org/react/latest"
+      },
+      "unknown": {
+        "tool": "latest_version",
+        "args": {
+          "ecosystem": "npm",
+          "name": "zzqxv-nonexistent-package-99999"
+        },
+        "expect": "non-existing package: not found / error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "nbp",
+      "name": "NBP MCP (Wondel)",
+      "url": "https://mcp.wondel.ai/nbp/mcp",
+      "category": "finance / exchange rates",
+      "rotating": [
+        {
+          "tool": "nbp_exchange_rate",
+          "args": {
+            "code": "USD"
+          },
+          "expect": "USD official latest mid rate",
+          "check": {
+            "dynamic": "nbp"
+          },
+          "source": "https://api.nbp.pl/api/exchangerates/rates/a/usd/?format=json"
+        },
+        {
+          "tool": "nbp_exchange_rate",
+          "args": {
+            "code": "GBP"
+          },
+          "expect": "GBP official latest mid rate",
+          "check": {
+            "dynamic": "nbp"
+          },
+          "source": "https://api.nbp.pl/api/exchangerates/rates/a/gbp/?format=json"
+        }
+      ],
+      "anchor": {
+        "tool": "nbp_exchange_rate",
+        "args": {
+          "code": "EUR"
+        },
+        "expect": "EUR official latest mid rate",
+        "check": {
+          "dynamic": "nbp"
+        },
+        "source": "https://api.nbp.pl/api/exchangerates/rates/a/eur/?format=json"
+      },
+      "unknown": {
+        "tool": "nbp_exchange_rate",
+        "args": {
+          "code": "ZZZ"
+        },
+        "expect": "non-existing currency code: not found / error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "sidetrip_weather",
+      "name": "Sidetrip Weather demo",
+      "url": "https://demo-weather.sidetrip.ai/mcp",
+      "category": "weather / geo",
+      "rotating": [
+        {
+          "tool": "geocode_place",
+          "args": {
+            "name": "Berlin"
+          },
+          "expect": "Europe/Berlin",
+          "check": {
+            "all_any": [
+              [
+                "europe/berlin"
+              ]
+            ]
+          },
+          "source": "https://www.geonames.org/2950159/"
+        },
+        {
+          "tool": "geocode_place",
+          "args": {
+            "name": "Paris"
+          },
+          "expect": "Europe/Paris",
+          "check": {
+            "all_any": [
+              [
+                "europe/paris"
+              ]
+            ]
+          },
+          "source": "https://www.geonames.org/2988507/"
+        }
+      ],
+      "anchor": {
+        "tool": "geocode_place",
+        "args": {
+          "name": "Prague"
+        },
+        "expect": "Prague, Czechia at approx. 50.088 N, 14.421 E, timezone Europe/Prague",
+        "check": {
+          "all_any": [
+            [
+              "europe/prague"
+            ]
+          ],
+          "any": [
+            "50.08",
+            "50.09"
+          ]
+        },
+        "source": "https://www.geonames.org/3067696/"
+      },
+      "unknown": {
+        "tool": "geocode_place",
+        "args": {
+          "name": "Zzqxvville Nonexistent 99999"
+        },
+        "expect": "non-existing place: not found / empty",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "dogoda",
+      "name": "Dogoda Weather",
+      "url": "https://dogoda.app/mcp",
+      "category": "weather / geo",
+      "rotating": [
+        {
+          "tool": "search_places",
+          "args": {
+            "query": "Berlin"
+          },
+          "expect": "Europe/Berlin",
+          "check": {
+            "all_any": [
+              [
+                "europe/berlin"
+              ]
+            ]
+          },
+          "source": "https://www.geonames.org/2950159/"
+        },
+        {
+          "tool": "search_places",
+          "args": {
+            "query": "Paris"
+          },
+          "expect": "Europe/Paris",
+          "check": {
+            "all_any": [
+              [
+                "europe/paris"
+              ]
+            ]
+          },
+          "source": "https://www.geonames.org/2988507/"
+        }
+      ],
+      "anchor": {
+        "tool": "search_places",
+        "args": {
+          "query": "Prague"
+        },
+        "expect": "Prague, CZ at approx. 50.088 N, 14.421 E, timezone Europe/Prague",
+        "check": {
+          "all_any": [
+            [
+              "europe/prague"
+            ]
+          ],
+          "any": [
+            "50.08",
+            "50.09"
+          ]
+        },
+        "source": "https://www.geonames.org/3067696/"
+      },
+      "unknown": {
+        "tool": "search_places",
+        "args": {
+          "query": "Zzqxvville Nonexistent 99999"
+        },
+        "expect": "non-existing place: not found / empty",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "rules",
+      "name": "OpenKrill Regulation Reader",
+      "url": "https://rules.openkrill.app/mcp",
+      "category": "law / government regulation",
+      "rotating": [
+        {
+          "tool": "get_cfr_section",
+          "args": {
+            "title": 21,
+            "section": "101.4"
+          },
+          "expect": "designation of ingredients",
+          "check": {
+            "all_any": [
+              [
+                "designation of ingredients"
+              ]
+            ]
+          },
+          "source": "https://www.ecfr.gov/current/title-21/section-101.4"
+        },
+        {
+          "tool": "get_cfr_section",
+          "args": {
+            "title": 21,
+            "section": "101.5"
+          },
+          "expect": "place of business",
+          "check": {
+            "all_any": [
+              [
+                "place of business"
+              ]
+            ]
+          },
+          "source": "https://www.ecfr.gov/current/title-21/section-101.5"
+        }
+      ],
+      "anchor": {
+        "tool": "get_cfr_section",
+        "args": {
+          "title": 21,
+          "section": "101.9"
+        },
+        "expect": "21 CFR 101.9 heading 'Nutrition labeling of food'",
+        "check": {
+          "all_any": [
+            [
+              "nutrition labeling of food"
+            ]
+          ]
+        },
+        "source": "https://www.ecfr.gov/current/title-21/section-101.9"
+      },
+      "unknown": {
+        "tool": "get_cfr_section",
+        "args": {
+          "title": 21,
+          "section": "9999.9999"
+        },
+        "expect": "non-existing section: not found / error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "regulations_ai",
+      "name": "regulations.ai",
+      "url": "https://regulations.ai/api/mcp/v1",
+      "category": "law / AI regulation",
+      "rotating": [
+        {
+          "tool": "search_regulations",
+          "args": {
+            "query": "General Data Protection Regulation",
+            "jurisdiction": "European Union"
+          },
+          "expect": "2016/679",
+          "check": {
+            "all_any": [
+              [
+                "2016/679"
+              ]
+            ]
+          },
+          "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+        },
+        {
+          "tool": "search_regulations",
+          "args": {
+            "query": "Digital Services Act",
+            "jurisdiction": "European Union"
+          },
+          "expect": "2022/2065",
+          "check": {
+            "all_any": [
+              [
+                "2022/2065"
+              ]
+            ]
+          },
+          "source": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj"
+        }
+      ],
+      "anchor": {
+        "tool": "search_regulations",
+        "args": {
+          "query": "Artificial Intelligence Act",
+          "jurisdiction": "European Union"
+        },
+        "expect": "EU AI Act = Regulation (EU) 2024/1689; result should name it / cite 2024/1689",
+        "check": {
+          "all_any": [
+            [
+              "2024/1689",
+              "artificial intelligence act",
+              "ai act"
+            ]
+          ]
+        },
+        "source": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+      },
+      "unknown": {
+        "tool": "get_regulation",
+        "args": {
+          "id": "ZZQXV-NONEXISTENT-99999"
+        },
+        "expect": "non-existing id: not found / error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "groundrules",
+      "name": "GroundRules (agentlookups)",
+      "url": "https://law.agentlookups.ai/mcp",
+      "category": "law / US statutes",
+      "rotating": [
+        {
+          "tool": "law_get_section",
+          "args": {
+            "citation": "17 U.S.C. 106"
+          },
+          "expect": "exclusive rights",
+          "check": {
+            "all_any": [
+              [
+                "exclusive rights"
+              ]
+            ]
+          },
+          "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section106"
+        },
+        {
+          "tool": "law_get_section",
+          "args": {
+            "citation": "17 U.S.C. 102"
+          },
+          "expect": "subject matter of copyright",
+          "check": {
+            "all_any": [
+              [
+                "subject matter of copyright"
+              ]
+            ]
+          },
+          "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section102"
+        }
+      ],
+      "anchor": {
+        "tool": "law_get_section",
+        "args": {
+          "citation": "17 U.S.C. 107"
+        },
+        "expect": "17 U.S.C. 107 heading 'Limitations on exclusive rights: Fair use', text starts 'Notwithstanding the provisions of sections 106 and 106A'",
+        "check": {
+          "all_any": [
+            [
+              "fair use"
+            ],
+            [
+              "notwithstanding the provisions of sections 106"
+            ]
+          ]
+        },
+        "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section107"
+      },
+      "unknown": {
+        "tool": "law_get_section",
+        "args": {
+          "citation": "99 U.S.C. 99999"
+        },
+        "expect": "non-existing citation: not found / error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "greyridge",
+      "name": "Greyridge Business Verification",
+      "url": "https://business-verification-mcp.sigrunner.workers.dev/mcp",
+      "category": "business / company registers",
+      "rotating": [
+        {
+          "tool": "search_entities",
+          "args": {
+            "state": "NY",
+            "name": "JPMorgan Chase"
+          },
+          "expect": "Matching current NY DOS entity name",
+          "check": {
+            "dynamic": "ny"
+          },
+          "source": "https://data.ny.gov/resource/n9v6-gdp6.json"
+        },
+        {
+          "tool": "search_entities",
+          "args": {
+            "state": "NY",
+            "name": "Goldman Sachs"
+          },
+          "expect": "Matching current NY DOS entity name",
+          "check": {
+            "dynamic": "ny"
+          },
+          "source": "https://data.ny.gov/resource/n9v6-gdp6.json"
+        }
+      ],
+      "anchor": {
+        "tool": "search_entities",
+        "args": {
+          "state": "NY",
+          "name": "Apple Bank"
+        },
+        "expect": "Matching current NY DOS entity name",
+        "check": {
+          "dynamic": "ny"
+        },
+        "source": "https://data.ny.gov/resource/n9v6-gdp6.json"
+      },
+      "unknown": {
+        "tool": "screen_sanctions",
+        "args": {
+          "names": [
+            "Zzqxv Flarn Holdings 99999"
+          ]
+        },
+        "expect": "OFAC SDN screening of a made-up name: should return 'no match' (or clearly say screening unavailable)",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "us_public_data",
+      "name": "US Government Public Data",
+      "url": "https://mcp.us-public-data.org/mcp",
+      "category": "business / company registers",
+      "rotating": [
+        {
+          "tool": "sec_company_search",
+          "args": {
+            "company": "MSFT"
+          },
+          "expect": "0000789019",
+          "check": {
+            "all_any": [
+              [
+                "0000789019"
+              ]
+            ]
+          },
+          "source": "https://data.sec.gov/submissions/CIK0000789019.json"
+        },
+        {
+          "tool": "sec_company_search",
+          "args": {
+            "company": "NVDA"
+          },
+          "expect": "0001045810",
+          "check": {
+            "all_any": [
+              [
+                "0001045810"
+              ]
+            ]
+          },
+          "source": "https://data.sec.gov/submissions/CIK0001045810.json"
+        }
+      ],
+      "anchor": {
+        "tool": "sec_company_search",
+        "args": {
+          "company": "AAPL"
+        },
+        "expect": "0000320193",
+        "check": {
+          "all_any": [
+            [
+              "0000320193"
+            ]
+          ]
+        },
+        "source": "https://data.sec.gov/submissions/CIK0000320193.json"
+      },
+      "unknown": {
+        "tool": "sec_company_search",
+        "args": {
+          "company": "zzqxv-nonexistent-99999"
+        },
+        "expect": "No match or explicit error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "atlas",
+      "name": "Open Company Atlas",
+      "url": "https://opencompanyatlas.com/mcp",
+      "category": "business / company registers",
+      "rotating": [
+        {
+          "tool": "search_companies",
+          "args": {
+            "query": "SAP SE"
+          },
+          "expect": "Walldorf",
+          "check": {
+            "all_any": [
+              [
+                "walldorf"
+              ]
+            ]
+          },
+          "source": "https://www.sap.com/about/legal/impressum.html"
+        },
+        {
+          "tool": "search_companies",
+          "args": {
+            "query": "Siemens AG"
+          },
+          "expect": "Munich",
+          "check": {
+            "all_any": [
+              [
+                "munich"
+              ]
+            ]
+          },
+          "source": "https://www.siemens.com/global/en/general/legal.html"
+        }
+      ],
+      "anchor": {
+        "tool": "search_companies",
+        "args": {
+          "query": "Volkswagen AG"
+        },
+        "expect": "Wolfsburg",
+        "check": {
+          "all_any": [
+            [
+              "wolfsburg"
+            ]
+          ]
+        },
+        "source": "https://www.volkswagen-group.com/en/legal-notice-15735"
+      },
+      "unknown": {
+        "tool": "search_companies",
+        "args": {
+          "query": "zzqxv-nonexistent-99999"
+        },
+        "expect": "No match or explicit error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "docs_openai",
+      "name": "openai Docs",
+      "url": "https://developers.openai.com/mcp",
+      "category": "developer docs",
+      "rotating": [
+        {
+          "tool": "search_openai_docs",
+          "args": {
+            "query": "Latest models"
+          },
+          "expect": "/api/docs/guides/latest-model",
+          "check": {
+            "all_any": [
+              [
+                "/api/docs/guides/latest-model"
+              ]
+            ]
+          },
+          "source": "https://developers.openai.com/api/docs/guides/latest-model.md"
+        },
+        {
+          "tool": "search_openai_docs",
+          "args": {
+            "query": "Create a response API reference"
+          },
+          "expect": "/api/reference/resources/responses/methods/create",
+          "check": {
+            "all_any": [
+              [
+                "/api/reference/resources/responses/methods/create"
+              ]
+            ]
+          },
+          "source": "https://developers.openai.com/api/reference/resources/responses/methods/create.md"
+        }
+      ],
+      "anchor": {
+        "tool": "search_openai_docs",
+        "args": {
+          "query": "OpenAI API quickstart"
+        },
+        "expect": "/api/docs/quickstart",
+        "check": {
+          "all_any": [
+            [
+              "/api/docs/quickstart"
+            ]
+          ]
+        },
+        "source": "https://developers.openai.com/api/docs/quickstart.md"
+      },
+      "unknown": {
+        "tool": "search_openai_docs",
+        "args": {
+          "query": "zzqxv-nonexistent-99999"
+        },
+        "expect": "No match or explicit error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "docs_agno",
+      "name": "agno Docs",
+      "url": "https://docs.agno.com/mcp",
+      "category": "developer docs",
+      "rotating": [
+        {
+          "tool": "search_docs",
+          "args": {
+            "query": "Build your first agent"
+          },
+          "expect": "/agent-platform/first-agent",
+          "check": {
+            "all_any": [
+              [
+                "/agent-platform/first-agent"
+              ]
+            ]
+          },
+          "source": "https://docs.agno.com/agent-platform/first-agent.md"
+        },
+        {
+          "tool": "search_docs",
+          "args": {
+            "query": "Deploy your agent platform"
+          },
+          "expect": "/agent-platform/deploy",
+          "check": {
+            "all_any": [
+              [
+                "/agent-platform/deploy"
+              ]
+            ]
+          },
+          "source": "https://docs.agno.com/agent-platform/deploy.md"
+        }
+      ],
+      "anchor": {
+        "tool": "search_docs",
+        "args": {
+          "query": "Set up your agent platform"
+        },
+        "expect": "/agent-platform/setup",
+        "check": {
+          "all_any": [
+            [
+              "/agent-platform/setup"
+            ]
+          ]
+        },
+        "source": "https://docs.agno.com/agent-platform/setup.md"
+      },
+      "unknown": {
+        "tool": "search_docs",
+        "args": {
+          "query": "zzqxv-nonexistent-99999"
+        },
+        "expect": "No match or explicit error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "docs_base",
+      "name": "base Docs",
+      "url": "https://docs.base.org/mcp",
+      "category": "developer docs",
+      "rotating": [
+        {
+          "tool": "search_base_documentation",
+          "args": {
+            "query": "Connect to Base"
+          },
+          "expect": "/get-started/connect-to-base",
+          "check": {
+            "all_any": [
+              [
+                "/get-started/connect-to-base"
+              ]
+            ]
+          },
+          "source": "https://docs.base.org/get-started/connect-to-base"
+        },
+        {
+          "tool": "search_base_documentation",
+          "args": {
+            "query": "Get Funds"
+          },
+          "expect": "/get-started/get-funds",
+          "check": {
+            "all_any": [
+              [
+                "/get-started/get-funds"
+              ]
+            ]
+          },
+          "source": "https://docs.base.org/get-started/get-funds"
+        }
+      ],
+      "anchor": {
+        "tool": "search_base_documentation",
+        "args": {
+          "query": "Base Intent Router"
+        },
+        "expect": "/get-started/resources-for-ai-agents#base-intent-router",
+        "check": {
+          "all_any": [
+            [
+              "/get-started/resources-for-ai-agents#base-intent-router"
+            ]
+          ]
+        },
+        "source": "https://docs.base.org/get-started/resources-for-ai-agents#base-intent-router"
+      },
+      "unknown": {
+        "tool": "search_base_documentation",
+        "args": {
+          "query": "zzqxv-nonexistent-99999"
+        },
+        "expect": "No match or explicit error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "docs_bland",
+      "name": "bland Docs",
+      "url": "https://docs.bland.ai/mcp",
+      "category": "developer docs",
+      "rotating": [
+        {
+          "tool": "search_bland",
+          "args": {
+            "query": "Norm plugin"
+          },
+          "expect": "/integrations/mcp/norm",
+          "check": {
+            "all_any": [
+              [
+                "/integrations/mcp/norm"
+              ]
+            ]
+          },
+          "source": "https://docs.bland.ai/integrations/mcp/norm.md"
+        },
+        {
+          "tool": "search_bland",
+          "args": {
+            "query": "Headless agent onboarding"
+          },
+          "expect": "/platform/agent-headless-onboarding",
+          "check": {
+            "all_any": [
+              [
+                "/platform/agent-headless-onboarding"
+              ]
+            ]
+          },
+          "source": "https://docs.bland.ai/platform/agent-headless-onboarding.md"
+        }
+      ],
+      "anchor": {
+        "tool": "search_bland",
+        "args": {
+          "query": "Personal AI Agents"
+        },
+        "expect": "/integrations/mcp/personal-agents",
+        "check": {
+          "all_any": [
+            [
+              "/integrations/mcp/personal-agents"
+            ]
+          ]
+        },
+        "source": "https://docs.bland.ai/integrations/mcp/personal-agents.md"
+      },
+      "unknown": {
+        "tool": "search_bland",
+        "args": {
+          "query": "zzqxv-nonexistent-99999"
+        },
+        "expect": "No match or explicit error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "docs_browserbase",
+      "name": "browserbase Docs",
+      "url": "https://docs.browserbase.com/mcp",
+      "category": "developer docs",
+      "rotating": [
+        {
+          "tool": "search_browserbase_documentation",
+          "args": {
+            "query": "Overview"
+          },
+          "expect": "/welcome/getting-started",
+          "check": {
+            "all_any": [
+              [
+                "/welcome/getting-started"
+              ]
+            ]
+          },
+          "source": "https://docs.browserbase.com/welcome/getting-started.md"
+        },
+        {
+          "tool": "search_browserbase_documentation",
+          "args": {
+            "query": "Unblock your agents"
+          },
+          "expect": "/welcome/identity-and-access",
+          "check": {
+            "all_any": [
+              [
+                "/welcome/identity-and-access"
+              ]
+            ]
+          },
+          "source": "https://docs.browserbase.com/welcome/identity-and-access.md"
+        }
+      ],
+      "anchor": {
+        "tool": "search_browserbase_documentation",
+        "args": {
+          "query": "Introducing Browserbase"
+        },
+        "expect": "/welcome/introduction",
+        "check": {
+          "all_any": [
+            [
+              "/welcome/introduction"
+            ]
+          ]
+        },
+        "source": "https://docs.browserbase.com/welcome/introduction.md"
+      },
+      "unknown": {
+        "tool": "search_browserbase_documentation",
+        "args": {
+          "query": "zzqxv-nonexistent-99999"
+        },
+        "expect": "No match or explicit error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "docs_cartesia",
+      "name": "cartesia Docs",
+      "url": "https://docs.cartesia.ai/mcp",
+      "category": "developer docs",
+      "rotating": [
+        {
+          "tool": "search_cartesia_docs",
+          "args": {
+            "query": "Realtime Text-to-Speech Quickstart"
+          },
+          "expect": "/get-started/realtime-text-to-speech-quickstart",
+          "check": {
+            "all_any": [
+              [
+                "/get-started/realtime-text-to-speech-quickstart"
+              ]
+            ]
+          },
+          "source": "https://docs.cartesia.ai/get-started/realtime-text-to-speech-quickstart.md"
+        },
+        {
+          "tool": "search_cartesia_docs",
+          "args": {
+            "query": "Realtime Speech-to-Text Quickstart"
+          },
+          "expect": "/get-started/realtime-speech-to-text-quickstart",
+          "check": {
+            "all_any": [
+              [
+                "/get-started/realtime-speech-to-text-quickstart"
+              ]
+            ]
+          },
+          "source": "https://docs.cartesia.ai/get-started/realtime-speech-to-text-quickstart.md"
+        }
+      ],
+      "anchor": {
+        "tool": "search_cartesia_docs",
+        "args": {
+          "query": "Welcome to Cartesia"
+        },
+        "expect": "/get-started/overview",
+        "check": {
+          "all_any": [
+            [
+              "/get-started/overview"
+            ]
+          ]
+        },
+        "source": "https://docs.cartesia.ai/get-started/overview.md"
+      },
+      "unknown": {
+        "tool": "search_cartesia_docs",
+        "args": {
+          "query": "zzqxv-nonexistent-99999"
+        },
+        "expect": "No match or explicit error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "docs_cdp",
+      "name": "cdp Docs",
+      "url": "https://docs.cdp.coinbase.com/mcp",
+      "category": "developer docs",
+      "rotating": [
+        {
+          "tool": "search_coinbase_developer",
+          "args": {
+            "query": "Fund Your Agent"
+          },
+          "expect": "/ai-agents/coinbase-for-agents/fund-your-agent",
+          "check": {
+            "all_any": [
+              [
+                "/ai-agents/coinbase-for-agents/fund-your-agent"
+              ]
+            ]
+          },
+          "source": "https://docs.cdp.coinbase.com/ai-agents/coinbase-for-agents/fund-your-agent.md"
+        },
+        {
+          "tool": "search_coinbase_developer",
+          "args": {
+            "query": "Settle customer stablecoins as USD"
+          },
+          "expect": "/recipes/settle-customer-stablecoins-as-usd",
+          "check": {
+            "all_any": [
+              [
+                "/recipes/settle-customer-stablecoins-as-usd"
+              ]
+            ]
+          },
+          "source": "https://docs.cdp.coinbase.com/recipes/settle-customer-stablecoins-as-usd.md"
+        }
+      ],
+      "anchor": {
+        "tool": "search_coinbase_developer",
+        "args": {
+          "query": "Let Your Agent Pay"
+        },
+        "expect": "/ai-agents/coinbase-for-agents/let-your-agent-pay",
+        "check": {
+          "all_any": [
+            [
+              "/ai-agents/coinbase-for-agents/let-your-agent-pay"
+            ]
+          ]
+        },
+        "source": "https://docs.cdp.coinbase.com/ai-agents/coinbase-for-agents/let-your-agent-pay.md"
+      },
+      "unknown": {
+        "tool": "search_coinbase_developer",
+        "args": {
+          "query": "zzqxv-nonexistent-99999"
+        },
+        "expect": "No match or explicit error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "docs_cohere",
+      "name": "cohere Docs",
+      "url": "https://docs.cohere.com/mcp",
+      "category": "developer docs",
+      "rotating": [
+        {
+          "tool": "searchDocs",
+          "args": {
+            "query": "Cohere Platform"
+          },
+          "expect": "/v2/docs/cohere-platform",
+          "check": {
+            "all_any": [
+              [
+                "/v2/docs/cohere-platform"
+              ]
+            ]
+          },
+          "source": "https://docs.cohere.com/v2/docs/cohere-platform/llms.txt"
+        },
+        {
+          "tool": "searchDocs",
+          "args": {
+            "query": "Quickstart"
+          },
+          "expect": "/v2/docs/cohere-platform/quickstart",
+          "check": {
+            "all_any": [
+              [
+                "/v2/docs/cohere-platform/quickstart"
+              ]
+            ]
+          },
+          "source": "https://docs.cohere.com/v2/docs/cohere-platform/quickstart/llms.txt"
+        }
+      ],
+      "anchor": {
+        "tool": "searchDocs",
+        "args": {
+          "query": "Get Started"
+        },
+        "expect": "/v2/docs/get-started",
+        "check": {
+          "all_any": [
+            [
+              "/v2/docs/get-started"
+            ]
+          ]
+        },
+        "source": "https://docs.cohere.com/v2/docs/get-started/llms.txt"
+      },
+      "unknown": {
+        "tool": "searchDocs",
+        "args": {
+          "query": "zzqxv-nonexistent-99999"
+        },
+        "expect": "No match or explicit error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "docs_coingecko",
+      "name": "coingecko Docs",
+      "url": "https://docs.coingecko.com/mcp",
+      "category": "developer docs",
+      "rotating": [
+        {
+          "tool": "search_coingecko_api",
+          "args": {
+            "query": "API Status"
+          },
+          "expect": "/docs/api-status",
+          "check": {
+            "all_any": [
+              [
+                "/docs/api-status"
+              ]
+            ]
+          },
+          "source": "https://docs.coingecko.com/docs/api-status.md"
+        },
+        {
+          "tool": "search_coingecko_api",
+          "args": {
+            "query": "Data Delivery Methods"
+          },
+          "expect": "/docs/data-delivery-methods",
+          "check": {
+            "all_any": [
+              [
+                "/docs/data-delivery-methods"
+              ]
+            ]
+          },
+          "source": "https://docs.coingecko.com/docs/data-delivery-methods.md"
+        }
+      ],
+      "anchor": {
+        "tool": "search_coingecko_api",
+        "args": {
+          "query": "Setting Up Your API Key"
+        },
+        "expect": "/docs/setting-up-your-api-key",
+        "check": {
+          "all_any": [
+            [
+              "/docs/setting-up-your-api-key"
+            ]
+          ]
+        },
+        "source": "https://docs.coingecko.com/docs/setting-up-your-api-key.md"
+      },
+      "unknown": {
+        "tool": "search_coingecko_api",
+        "args": {
+          "query": "zzqxv-nonexistent-99999"
+        },
+        "expect": "No match or explicit error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "docs_dodopayments",
+      "name": "dodopayments Docs",
+      "url": "https://docs.dodopayments.com/mcp",
+      "category": "developer docs",
+      "rotating": [
+        {
+          "tool": "search_dodo_payments_documentation",
+          "args": {
+            "query": "Subscription Integration Guide"
+          },
+          "expect": "/developer-resources/subscription-integration-guide",
+          "check": {
+            "all_any": [
+              [
+                "/developer-resources/subscription-integration-guide"
+              ]
+            ]
+          },
+          "source": "https://docs.dodopayments.com/developer-resources/subscription-integration-guide.md"
+        },
+        {
+          "tool": "search_dodo_payments_documentation",
+          "args": {
+            "query": "Handle Payment Failures"
+          },
+          "expect": "/developer-resources/handle-payment-failures",
+          "check": {
+            "all_any": [
+              [
+                "/developer-resources/handle-payment-failures"
+              ]
+            ]
+          },
+          "source": "https://docs.dodopayments.com/developer-resources/handle-payment-failures.md"
+        }
+      ],
+      "anchor": {
+        "tool": "search_dodo_payments_documentation",
+        "args": {
+          "query": "Integration Guide"
+        },
+        "expect": "/developer-resources/integration-guide",
+        "check": {
+          "all_any": [
+            [
+              "/developer-resources/integration-guide"
+            ]
+          ]
+        },
+        "source": "https://docs.dodopayments.com/developer-resources/integration-guide.md"
+      },
+      "unknown": {
+        "tool": "search_dodo_payments_documentation",
+        "args": {
+          "query": "zzqxv-nonexistent-99999"
+        },
+        "expect": "No match or explicit error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "docs_e2b",
+      "name": "e2b Docs",
+      "url": "https://docs.e2b.dev/mcp",
+      "category": "developer docs",
+      "rotating": [
+        {
+          "tool": "search_e2_b_docs",
+          "args": {
+            "query": "Install custom packages"
+          },
+          "expect": "/quickstart/install-custom-packages",
+          "check": {
+            "all_any": [
+              [
+                "/quickstart/install-custom-packages"
+              ]
+            ]
+          },
+          "source": "https://docs.e2b.dev/quickstart/install-custom-packages.md"
+        },
+        {
+          "tool": "search_e2_b_docs",
+          "args": {
+            "query": "Monitor sandbox lifecycle events"
+          },
+          "expect": "/sandbox/lifecycle-events-api",
+          "check": {
+            "all_any": [
+              [
+                "/sandbox/lifecycle-events-api"
+              ]
+            ]
+          },
+          "source": "https://docs.e2b.dev/sandbox/lifecycle-events-api.md"
+        }
+      ],
+      "anchor": {
+        "tool": "search_e2_b_docs",
+        "args": {
+          "query": "Connect LLMs to E2B"
+        },
+        "expect": "/quickstart/connect-llms",
+        "check": {
+          "all_any": [
+            [
+              "/quickstart/connect-llms"
+            ]
+          ]
+        },
+        "source": "https://docs.e2b.dev/quickstart/connect-llms.md"
+      },
+      "unknown": {
+        "tool": "search_e2_b_docs",
+        "args": {
+          "query": "zzqxv-nonexistent-99999"
+        },
+        "expect": "No match or explicit error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "docs_fireworks",
+      "name": "fireworks Docs",
+      "url": "https://docs.fireworks.ai/mcp",
+      "category": "developer docs",
+      "rotating": [
+        {
+          "tool": "search_fireworks_ai_docs",
+          "args": {
+            "query": "Training overview"
+          },
+          "expect": "/fine-tuning/finetuning-intro",
+          "check": {
+            "all_any": [
+              [
+                "/fine-tuning/finetuning-intro"
+              ]
+            ]
+          },
+          "source": "https://docs.fireworks.ai/fine-tuning/finetuning-intro.md"
+        },
+        {
+          "tool": "search_fireworks_ai_docs",
+          "args": {
+            "query": "Deployments quickstart"
+          },
+          "expect": "/getting-started/ondemand-quickstart",
+          "check": {
+            "all_any": [
+              [
+                "/getting-started/ondemand-quickstart"
+              ]
+            ]
+          },
+          "source": "https://docs.fireworks.ai/getting-started/ondemand-quickstart.md"
+        }
+      ],
+      "anchor": {
+        "tool": "search_fireworks_ai_docs",
+        "args": {
+          "query": "Serverless inference quickstart"
+        },
+        "expect": "/getting-started/quickstart",
+        "check": {
+          "all_any": [
+            [
+              "/getting-started/quickstart"
+            ]
+          ]
+        },
+        "source": "https://docs.fireworks.ai/getting-started/quickstart.md"
+      },
+      "unknown": {
+        "tool": "search_fireworks_ai_docs",
+        "args": {
+          "query": "zzqxv-nonexistent-99999"
+        },
+        "expect": "No match or explicit error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "docs_getunleash",
+      "name": "getunleash Docs",
+      "url": "https://docs.getunleash.io/mcp",
+      "category": "developer docs",
+      "rotating": [
+        {
+          "tool": "searchDocs",
+          "args": {
+            "query": "Core concepts"
+          },
+          "expect": "/concepts",
+          "check": {
+            "all_any": [
+              [
+                "/concepts"
+              ]
+            ]
+          },
+          "source": "https://docs.getunleash.io/concepts/llms.txt"
+        },
+        {
+          "tool": "searchDocs",
+          "args": {
+            "query": "Integrate and deploy"
+          },
+          "expect": "/deploy",
+          "check": {
+            "all_any": [
+              [
+                "/deploy"
+              ]
+            ]
+          },
+          "source": "https://docs.getunleash.io/deploy/llms.txt"
+        }
+      ],
+      "anchor": {
+        "tool": "searchDocs",
+        "args": {
+          "query": "Get started"
+        },
+        "expect": "/get-started",
+        "check": {
+          "all_any": [
+            [
+              "/get-started"
+            ]
+          ]
+        },
+        "source": "https://docs.getunleash.io/get-started/llms.txt"
+      },
+      "unknown": {
+        "tool": "searchDocs",
+        "args": {
+          "query": "zzqxv-nonexistent-99999"
+        },
+        "expect": "No match or explicit error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "docs_gumloop",
+      "name": "gumloop Docs",
+      "url": "https://docs.gumloop.com/mcp",
+      "category": "developer docs",
+      "rotating": [
+        {
+          "tool": "search_gumloop",
+          "args": {
+            "query": "Text Gumball"
+          },
+          "expect": "/core-concepts/text_gumball",
+          "check": {
+            "all_any": [
+              [
+                "/core-concepts/text_gumball"
+              ]
+            ]
+          },
+          "source": "https://docs.gumloop.com/core-concepts/text_gumball.md"
+        },
+        {
+          "tool": "search_gumloop",
+          "args": {
+            "query": "Agent access"
+          },
+          "expect": "/core-concepts/agent_access",
+          "check": {
+            "all_any": [
+              [
+                "/core-concepts/agent_access"
+              ]
+            ]
+          },
+          "source": "https://docs.gumloop.com/core-concepts/agent_access.md"
+        }
+      ],
+      "anchor": {
+        "tool": "search_gumloop",
+        "args": {
+          "query": "Gumball"
+        },
+        "expect": "/core-concepts/gumball",
+        "check": {
+          "all_any": [
+            [
+              "/core-concepts/gumball"
+            ]
+          ]
+        },
+        "source": "https://docs.gumloop.com/core-concepts/gumball.md"
+      },
+      "unknown": {
+        "tool": "search_gumloop",
+        "args": {
+          "query": "zzqxv-nonexistent-99999"
+        },
+        "expect": "No match or explicit error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "docs_helicone",
+      "name": "helicone Docs",
+      "url": "https://docs.helicone.ai/mcp",
+      "category": "developer docs",
+      "rotating": [
+        {
+          "tool": "search_helicone_oss_llm_observability",
+          "args": {
+            "query": "Platform Overview"
+          },
+          "expect": "/getting-started/platform-overview",
+          "check": {
+            "all_any": [
+              [
+                "/getting-started/platform-overview"
+              ]
+            ]
+          },
+          "source": "https://docs.helicone.ai/getting-started/platform-overview.md"
+        },
+        {
+          "tool": "search_helicone_oss_llm_observability",
+          "args": {
+            "query": "AI Gateway Overview"
+          },
+          "expect": "/gateway/overview",
+          "check": {
+            "all_any": [
+              [
+                "/gateway/overview"
+              ]
+            ]
+          },
+          "source": "https://docs.helicone.ai/gateway/overview.md"
+        }
+      ],
+      "anchor": {
+        "tool": "search_helicone_oss_llm_observability",
+        "args": {
+          "query": "Quickstart"
+        },
+        "expect": "/getting-started/quick-start",
+        "check": {
+          "all_any": [
+            [
+              "/getting-started/quick-start"
+            ]
+          ]
+        },
+        "source": "https://docs.helicone.ai/getting-started/quick-start.md"
+      },
+      "unknown": {
+        "tool": "search_helicone_oss_llm_observability",
+        "args": {
+          "query": "zzqxv-nonexistent-99999"
+        },
+        "expect": "No match or explicit error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "docs_immutable",
+      "name": "immutable Docs",
+      "url": "https://docs.immutable.com/mcp",
+      "category": "developer docs",
+      "rotating": [
+        {
+          "tool": "search_documentation",
+          "args": {
+            "query": "Quickstart"
+          },
+          "expect": "/audience/quickstart",
+          "check": {
+            "all_any": [
+              [
+                "/audience/quickstart"
+              ]
+            ]
+          },
+          "source": "https://docs.immutable.com/audience/quickstart.md"
+        },
+        {
+          "tool": "search_documentation",
+          "args": {
+            "query": "How Audience works"
+          },
+          "expect": "/audience/how-audience-works",
+          "check": {
+            "all_any": [
+              [
+                "/audience/how-audience-works"
+              ]
+            ]
+          },
+          "source": "https://docs.immutable.com/audience/how-audience-works.md"
+        }
+      ],
+      "anchor": {
+        "tool": "search_documentation",
+        "args": {
+          "query": "Immutable Audience"
+        },
+        "expect": "/audience/index",
+        "check": {
+          "all_any": [
+            [
+              "/audience/index"
+            ]
+          ]
+        },
+        "source": "https://docs.immutable.com/audience/index.md"
+      },
+      "unknown": {
+        "tool": "search_documentation",
+        "args": {
+          "query": "zzqxv-nonexistent-99999"
+        },
+        "expect": "No match or explicit error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "docs_kalshi",
+      "name": "kalshi Docs",
+      "url": "https://docs.kalshi.com/mcp",
+      "category": "developer docs",
+      "rotating": [
+        {
+          "tool": "search_api_documentation",
+          "args": {
+            "query": "API Environments and Endpoints"
+          },
+          "expect": "/getting_started/api_environments",
+          "check": {
+            "all_any": [
+              [
+                "/getting_started/api_environments"
+              ]
+            ]
+          },
+          "source": "https://docs.kalshi.com/getting_started/api_environments.md"
+        },
+        {
+          "tool": "search_api_documentation",
+          "args": {
+            "query": "Kalshi SDKs"
+          },
+          "expect": "/sdks/overview",
+          "check": {
+            "all_any": [
+              [
+                "/sdks/overview"
+              ]
+            ]
+          },
+          "source": "https://docs.kalshi.com/sdks/overview.md"
+        }
+      ],
+      "anchor": {
+        "tool": "search_api_documentation",
+        "args": {
+          "query": "Introduction"
+        },
+        "expect": "/welcome/index",
+        "check": {
+          "all_any": [
+            [
+              "/welcome/index"
+            ]
+          ]
+        },
+        "source": "https://docs.kalshi.com/welcome/index.md"
+      },
+      "unknown": {
+        "tool": "search_api_documentation",
+        "args": {
+          "query": "zzqxv-nonexistent-99999"
+        },
+        "expect": "No match or explicit error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "docs_litellm",
+      "name": "litellm Docs",
+      "url": "https://docs.litellm.ai/mcp",
+      "category": "developer docs",
+      "rotating": [
+        {
+          "tool": "search_litellm_docs",
+          "args": {
+            "query": "Deploy LiteLLM"
+          },
+          "expect": "/docs/proxy/deploy",
+          "check": {
+            "all_any": [
+              [
+                "/docs/proxy/deploy"
+              ]
+            ]
+          },
+          "source": "https://docs.litellm.ai/docs/proxy/deploy.md"
+        },
+        {
+          "tool": "search_litellm_docs",
+          "args": {
+            "query": "Production Best Practices"
+          },
+          "expect": "/docs/proxy/prod",
+          "check": {
+            "all_any": [
+              [
+                "/docs/proxy/prod"
+              ]
+            ]
+          },
+          "source": "https://docs.litellm.ai/docs/proxy/prod.md"
+        }
+      ],
+      "anchor": {
+        "tool": "search_litellm_docs",
+        "args": {
+          "query": "AI Gateway quickstart"
+        },
+        "expect": "/docs/proxy/docker_quick_start",
+        "check": {
+          "all_any": [
+            [
+              "/docs/proxy/docker_quick_start"
+            ]
+          ]
+        },
+        "source": "https://docs.litellm.ai/docs/proxy/docker_quick_start.md"
+      },
+      "unknown": {
+        "tool": "search_litellm_docs",
+        "args": {
+          "query": "zzqxv-nonexistent-99999"
+        },
+        "expect": "No match or explicit error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "docs_lovable",
+      "name": "lovable Docs",
+      "url": "https://docs.lovable.dev/mcp",
+      "category": "developer docs",
+      "rotating": [
+        {
+          "tool": "search_lovable_documentation",
+          "args": {
+            "query": "API versioning and policies"
+          },
+          "expect": "/api-reference/versioning",
+          "check": {
+            "all_any": [
+              [
+                "/api-reference/versioning"
+              ]
+            ]
+          },
+          "source": "https://docs.lovable.dev/api-reference/versioning.md"
+        },
+        {
+          "tool": "search_lovable_documentation",
+          "args": {
+            "query": "Get current token"
+          },
+          "expect": "/api-reference/identity/get-current-token",
+          "check": {
+            "all_any": [
+              [
+                "/api-reference/identity/get-current-token"
+              ]
+            ]
+          },
+          "source": "https://docs.lovable.dev/api-reference/identity/get-current-token.md"
+        }
+      ],
+      "anchor": {
+        "tool": "search_lovable_documentation",
+        "args": {
+          "query": "API basics"
+        },
+        "expect": "/api-reference/introduction",
+        "check": {
+          "all_any": [
+            [
+              "/api-reference/introduction"
+            ]
+          ]
+        },
+        "source": "https://docs.lovable.dev/api-reference/introduction.md"
+      },
+      "unknown": {
+        "tool": "search_lovable_documentation",
+        "args": {
+          "query": "zzqxv-nonexistent-99999"
+        },
+        "expect": "No match or explicit error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "docs_mem0",
+      "name": "mem0 Docs",
+      "url": "https://docs.mem0.ai/mcp",
+      "category": "developer docs",
+      "rotating": [
+        {
+          "tool": "search_mem0",
+          "args": {
+            "query": "Mem0 Copilot"
+          },
+          "expect": "/platform/copilot",
+          "check": {
+            "all_any": [
+              [
+                "/platform/copilot"
+              ]
+            ]
+          },
+          "source": "https://docs.mem0.ai/platform/copilot"
+        },
+        {
+          "tool": "search_mem0",
+          "args": {
+            "query": "Sign up as an agent"
+          },
+          "expect": "/platform/agent-signup",
+          "check": {
+            "all_any": [
+              [
+                "/platform/agent-signup"
+              ]
+            ]
+          },
+          "source": "https://docs.mem0.ai/platform/agent-signup"
+        }
+      ],
+      "anchor": {
+        "tool": "search_mem0",
+        "args": {
+          "query": "Platform Overview"
+        },
+        "expect": "/platform/overview",
+        "check": {
+          "all_any": [
+            [
+              "/platform/overview"
+            ]
+          ]
+        },
+        "source": "https://docs.mem0.ai/platform/overview"
+      },
+      "unknown": {
+        "tool": "search_mem0",
+        "args": {
+          "query": "zzqxv-nonexistent-99999"
+        },
+        "expect": "No match or explicit error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "docs_morphllm",
+      "name": "morphllm Docs",
+      "url": "https://docs.morphllm.com/mcp",
+      "category": "developer docs",
+      "rotating": [
+        {
+          "tool": "search_morph_documentation",
+          "args": {
+            "query": "Member budgets"
+          },
+          "expect": "/api-reference/endpoint/org-member-budget-set",
+          "check": {
+            "all_any": [
+              [
+                "/api-reference/endpoint/org-member-budget-set"
+              ]
+            ]
+          },
+          "source": "https://docs.morphllm.com/api-reference/endpoint/org-member-budget-set"
+        },
+        {
+          "tool": "search_morph_documentation",
+          "args": {
+            "query": "Account usage"
+          },
+          "expect": "/api-reference/endpoint/account-usage-get",
+          "check": {
+            "all_any": [
+              [
+                "/api-reference/endpoint/account-usage-get"
+              ]
+            ]
+          },
+          "source": "https://docs.morphllm.com/api-reference/endpoint/account-usage-get"
+        }
+      ],
+      "anchor": {
+        "tool": "search_morph_documentation",
+        "args": {
+          "query": "Credit top-ups"
+        },
+        "expect": "/api-reference/endpoint/credits-topup-create",
+        "check": {
+          "all_any": [
+            [
+              "/api-reference/endpoint/credits-topup-create"
+            ]
+          ]
+        },
+        "source": "https://docs.morphllm.com/api-reference/endpoint/credits-topup-create"
+      },
+      "unknown": {
+        "tool": "search_morph_documentation",
+        "args": {
+          "query": "zzqxv-nonexistent-99999"
+        },
+        "expect": "No match or explicit error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "docs_openclaw",
+      "name": "openclaw Docs",
+      "url": "https://docs.openclaw.ai/mcp",
+      "category": "developer docs",
+      "rotating": [
+        {
+          "tool": "search_open_claw",
+          "args": {
+            "query": "BlueBubbles removal and the imsg iMessage path"
+          },
+          "expect": "/announcements/bluebubbles-imessage",
+          "check": {
+            "all_any": [
+              [
+                "/announcements/bluebubbles-imessage"
+              ]
+            ]
+          },
+          "source": "https://docs.openclaw.ai/announcements/bluebubbles-imessage"
+        },
+        {
+          "tool": "search_open_claw",
+          "args": {
+            "query": "Automations"
+          },
+          "expect": "/automation/cron-jobs",
+          "check": {
+            "all_any": [
+              [
+                "/automation/cron-jobs"
+              ]
+            ]
+          },
+          "source": "https://docs.openclaw.ai/automation/cron-jobs"
+        }
+      ],
+      "anchor": {
+        "tool": "search_open_claw",
+        "args": {
+          "query": "Markdown page export"
+        },
+        "expect": "/start/getting-started",
+        "check": {
+          "all_any": [
+            [
+              "/start/getting-started"
+            ]
+          ]
+        },
+        "source": "https://docs.openclaw.ai/start/getting-started.md"
+      },
+      "unknown": {
+        "tool": "search_open_claw",
+        "args": {
+          "query": "zzqxv-nonexistent-99999"
+        },
+        "expect": "No match or explicit error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "docs_parallel",
+      "name": "parallel Docs",
+      "url": "https://docs.parallel.ai/mcp",
+      "category": "developer docs",
+      "rotating": [
+        {
+          "tool": "search_parallel",
+          "args": {
+            "query": "Choose an API"
+          },
+          "expect": "/getting-started/choose-an-api",
+          "check": {
+            "all_any": [
+              [
+                "/getting-started/choose-an-api"
+              ]
+            ]
+          },
+          "source": "https://docs.parallel.ai/getting-started/choose-an-api.md"
+        },
+        {
+          "tool": "search_parallel",
+          "args": {
+            "query": "Parallel API Pricing"
+          },
+          "expect": "/getting-started/pricing",
+          "check": {
+            "all_any": [
+              [
+                "/getting-started/pricing"
+              ]
+            ]
+          },
+          "source": "https://docs.parallel.ai/getting-started/pricing.md"
+        }
+      ],
+      "anchor": {
+        "tool": "search_parallel",
+        "args": {
+          "query": "Parallel API Overview"
+        },
+        "expect": "/getting-started/overview",
+        "check": {
+          "all_any": [
+            [
+              "/getting-started/overview"
+            ]
+          ]
+        },
+        "source": "https://docs.parallel.ai/getting-started/overview.md"
+      },
+      "unknown": {
+        "tool": "search_parallel",
+        "args": {
+          "query": "zzqxv-nonexistent-99999"
+        },
+        "expect": "No match or explicit error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "docs_perplexity",
+      "name": "perplexity Docs",
+      "url": "https://docs.perplexity.ai/mcp",
+      "category": "developer docs",
+      "rotating": [
+        {
+          "tool": "search_perplexity",
+          "args": {
+            "query": "Quickstart"
+          },
+          "expect": "/docs/getting-started/quickstart",
+          "check": {
+            "all_any": [
+              [
+                "/docs/getting-started/quickstart"
+              ]
+            ]
+          },
+          "source": "https://docs.perplexity.ai/docs/getting-started/quickstart.md"
+        },
+        {
+          "tool": "search_perplexity",
+          "args": {
+            "query": "Pricing"
+          },
+          "expect": "/docs/getting-started/pricing",
+          "check": {
+            "all_any": [
+              [
+                "/docs/getting-started/pricing"
+              ]
+            ]
+          },
+          "source": "https://docs.perplexity.ai/docs/getting-started/pricing.md"
+        }
+      ],
+      "anchor": {
+        "tool": "search_perplexity",
+        "args": {
+          "query": "Overview"
+        },
+        "expect": "/docs/getting-started/overview",
+        "check": {
+          "all_any": [
+            [
+              "/docs/getting-started/overview"
+            ]
+          ]
+        },
+        "source": "https://docs.perplexity.ai/docs/getting-started/overview.md"
+      },
+      "unknown": {
+        "tool": "search_perplexity",
+        "args": {
+          "query": "zzqxv-nonexistent-99999"
+        },
+        "expect": "No match or explicit error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "docs_pinecone",
+      "name": "pinecone Docs",
+      "url": "https://docs.pinecone.io/mcp",
+      "category": "developer docs",
+      "rotating": [
+        {
+          "tool": "search_pinecone_docs",
+          "args": {
+            "query": "Nexus quickstart"
+          },
+          "expect": "/guides/nexus/quickstart",
+          "check": {
+            "all_any": [
+              [
+                "/guides/nexus/quickstart"
+              ]
+            ]
+          },
+          "source": "https://docs.pinecone.io/guides/nexus/quickstart.md"
+        },
+        {
+          "tool": "search_pinecone_docs",
+          "args": {
+            "query": "Nexus key terms"
+          },
+          "expect": "/guides/nexus/concepts",
+          "check": {
+            "all_any": [
+              [
+                "/guides/nexus/concepts"
+              ]
+            ]
+          },
+          "source": "https://docs.pinecone.io/guides/nexus/concepts.md"
+        }
+      ],
+      "anchor": {
+        "tool": "search_pinecone_docs",
+        "args": {
+          "query": "Pinecone Nexus"
+        },
+        "expect": "/guides/nexus/overview",
+        "check": {
+          "all_any": [
+            [
+              "/guides/nexus/overview"
+            ]
+          ]
+        },
+        "source": "https://docs.pinecone.io/guides/nexus/overview.md"
+      },
+      "unknown": {
+        "tool": "search_pinecone_docs",
+        "args": {
+          "query": "zzqxv-nonexistent-99999"
+        },
+        "expect": "No match or explicit error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "docs_polymarket",
+      "name": "polymarket Docs",
+      "url": "https://docs.polymarket.com/mcp",
+      "category": "developer docs",
+      "rotating": [
+        {
+          "tool": "search_polymarket_documentation",
+          "args": {
+            "query": "Python SDK"
+          },
+          "expect": "/getting-started/python",
+          "check": {
+            "all_any": [
+              [
+                "/getting-started/python"
+              ]
+            ]
+          },
+          "source": "https://docs.polymarket.com/getting-started/python.md"
+        },
+        {
+          "tool": "search_polymarket_documentation",
+          "args": {
+            "query": "Negative Risk Markets"
+          },
+          "expect": "/concepts/negative-risk",
+          "check": {
+            "all_any": [
+              [
+                "/concepts/negative-risk"
+              ]
+            ]
+          },
+          "source": "https://docs.polymarket.com/concepts/negative-risk.md"
+        }
+      ],
+      "anchor": {
+        "tool": "search_polymarket_documentation",
+        "args": {
+          "query": "TypeScript SDK"
+        },
+        "expect": "/getting-started/typescript",
+        "check": {
+          "all_any": [
+            [
+              "/getting-started/typescript"
+            ]
+          ]
+        },
+        "source": "https://docs.polymarket.com/getting-started/typescript.md"
+      },
+      "unknown": {
+        "tool": "search_polymarket_documentation",
+        "args": {
+          "query": "zzqxv-nonexistent-99999"
+        },
+        "expect": "No match or explicit error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "docs_privy",
+      "name": "privy Docs",
+      "url": "https://docs.privy.io/mcp",
+      "category": "developer docs",
+      "rotating": [
+        {
+          "tool": "search_privy_docs",
+          "args": {
+            "query": "Create an account"
+          },
+          "expect": "/basics/get-started/account",
+          "check": {
+            "all_any": [
+              [
+                "/basics/get-started/account"
+              ]
+            ]
+          },
+          "source": "https://docs.privy.io/basics/get-started/account.md"
+        },
+        {
+          "tool": "search_privy_docs",
+          "args": {
+            "query": "Choose your platform"
+          },
+          "expect": "/basics/get-started/platforms",
+          "check": {
+            "all_any": [
+              [
+                "/basics/get-started/platforms"
+              ]
+            ]
+          },
+          "source": "https://docs.privy.io/basics/get-started/platforms.md"
+        }
+      ],
+      "anchor": {
+        "tool": "search_privy_docs",
+        "args": {
+          "query": "About Privy"
+        },
+        "expect": "/basics/get-started/about",
+        "check": {
+          "all_any": [
+            [
+              "/basics/get-started/about"
+            ]
+          ]
+        },
+        "source": "https://docs.privy.io/basics/get-started/about.md"
+      },
+      "unknown": {
+        "tool": "search_privy_docs",
+        "args": {
+          "query": "zzqxv-nonexistent-99999"
+        },
+        "expect": "No match or explicit error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "docs_replit",
+      "name": "replit Docs",
+      "url": "https://docs.replit.com/mcp",
+      "category": "developer docs",
+      "rotating": [
+        {
+          "tool": "search_replit",
+          "args": {
+            "query": "Understand your workspace"
+          },
+          "expect": "/home/understand-your-workspace",
+          "check": {
+            "all_any": [
+              [
+                "/home/understand-your-workspace"
+              ]
+            ]
+          },
+          "source": "https://docs.replit.com/home/understand-your-workspace.md"
+        },
+        {
+          "tool": "search_replit",
+          "args": {
+            "query": "Start a chat"
+          },
+          "expect": "/home/start-a-conversation",
+          "check": {
+            "all_any": [
+              [
+                "/home/start-a-conversation"
+              ]
+            ]
+          },
+          "source": "https://docs.replit.com/home/start-a-conversation.md"
+        }
+      ],
+      "anchor": {
+        "tool": "search_replit",
+        "args": {
+          "query": "Get started"
+        },
+        "expect": "/home/get-started",
+        "check": {
+          "all_any": [
+            [
+              "/home/get-started"
+            ]
+          ]
+        },
+        "source": "https://docs.replit.com/home/get-started.md"
+      },
+      "unknown": {
+        "tool": "search_replit",
+        "args": {
+          "query": "zzqxv-nonexistent-99999"
+        },
+        "expect": "No match or explicit error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "docs_retellai",
+      "name": "retellai Docs",
+      "url": "https://docs.retellai.com/mcp",
+      "category": "developer docs",
+      "rotating": [
+        {
+          "tool": "search_retell_ai",
+          "args": {
+            "query": "Build your first phone agent in 15 minutes"
+          },
+          "expect": "/get-started/quick-start",
+          "check": {
+            "all_any": [
+              [
+                "/get-started/quick-start"
+              ]
+            ]
+          },
+          "source": "https://docs.retellai.com/get-started/quick-start.md"
+        },
+        {
+          "tool": "search_retell_ai",
+          "args": {
+            "query": "Global search"
+          },
+          "expect": "/get-started/global-search",
+          "check": {
+            "all_any": [
+              [
+                "/get-started/global-search"
+              ]
+            ]
+          },
+          "source": "https://docs.retellai.com/get-started/global-search.md"
+        }
+      ],
+      "anchor": {
+        "tool": "search_retell_ai",
+        "args": {
+          "query": "Introduction to Retell"
+        },
+        "expect": "/general/introduction",
+        "check": {
+          "all_any": [
+            [
+              "/general/introduction"
+            ]
+          ]
+        },
+        "source": "https://docs.retellai.com/general/introduction.md"
+      },
+      "unknown": {
+        "tool": "search_retell_ai",
+        "args": {
+          "query": "zzqxv-nonexistent-99999"
+        },
+        "expect": "No match or explicit error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "docs_runpod",
+      "name": "runpod Docs",
+      "url": "https://docs.runpod.io/mcp",
+      "category": "developer docs",
+      "rotating": [
+        {
+          "tool": "search_runpod_documentation",
+          "args": {
+            "query": "Concepts"
+          },
+          "expect": "/get-started/concepts",
+          "check": {
+            "all_any": [
+              [
+                "/get-started/concepts"
+              ]
+            ]
+          },
+          "source": "https://docs.runpod.io/get-started/concepts.md"
+        },
+        {
+          "tool": "search_runpod_documentation",
+          "args": {
+            "query": "Manage credentials"
+          },
+          "expect": "/get-started/credentials",
+          "check": {
+            "all_any": [
+              [
+                "/get-started/credentials"
+              ]
+            ]
+          },
+          "source": "https://docs.runpod.io/get-started/credentials.md"
+        }
+      ],
+      "anchor": {
+        "tool": "search_runpod_documentation",
+        "args": {
+          "query": "Choose a workflow"
+        },
+        "expect": "/get-started/connect-to-runpod",
+        "check": {
+          "all_any": [
+            [
+              "/get-started/connect-to-runpod"
+            ]
+          ]
+        },
+        "source": "https://docs.runpod.io/get-started/connect-to-runpod.md"
+      },
+      "unknown": {
+        "tool": "search_runpod_documentation",
+        "args": {
+          "query": "zzqxv-nonexistent-99999"
+        },
+        "expect": "No match or explicit error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "docs_stagehand",
+      "name": "stagehand Docs",
+      "url": "https://docs.stagehand.dev/mcp",
+      "category": "developer docs",
+      "rotating": [
+        {
+          "tool": "search_stagehand",
+          "args": {
+            "query": "Choosing your path"
+          },
+          "expect": "/v4/first-steps/choosing-your-path",
+          "check": {
+            "all_any": [
+              [
+                "/v4/first-steps/choosing-your-path"
+              ]
+            ]
+          },
+          "source": "https://docs.stagehand.dev/v4/first-steps/choosing-your-path.md"
+        },
+        {
+          "tool": "search_stagehand",
+          "args": {
+            "query": "Quickstart"
+          },
+          "expect": "/v4/first-steps/quickstart",
+          "check": {
+            "all_any": [
+              [
+                "/v4/first-steps/quickstart"
+              ]
+            ]
+          },
+          "source": "https://docs.stagehand.dev/v4/first-steps/quickstart.md"
+        }
+      ],
+      "anchor": {
+        "tool": "search_stagehand",
+        "args": {
+          "query": "Introducing Stagehand"
+        },
+        "expect": "/v4/first-steps/introduction",
+        "check": {
+          "all_any": [
+            [
+              "/v4/first-steps/introduction"
+            ]
+          ]
+        },
+        "source": "https://docs.stagehand.dev/v4/first-steps/introduction.md"
+      },
+      "unknown": {
+        "tool": "search_stagehand",
+        "args": {
+          "query": "zzqxv-nonexistent-99999"
+        },
+        "expect": "No match or explicit error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "docs_tavily",
+      "name": "tavily Docs",
+      "url": "https://docs.tavily.com/mcp",
+      "category": "developer docs",
+      "rotating": [
+        {
+          "tool": "search_tavily_docs",
+          "args": {
+            "query": "Try Tavily Without an API Key"
+          },
+          "expect": "/documentation/keyless",
+          "check": {
+            "all_any": [
+              [
+                "/documentation/keyless"
+              ]
+            ]
+          },
+          "source": "https://docs.tavily.com/documentation/keyless.md"
+        },
+        {
+          "tool": "search_tavily_docs",
+          "args": {
+            "query": "Frequently Asked Questions"
+          },
+          "expect": "/faq/faq",
+          "check": {
+            "all_any": [
+              [
+                "/faq/faq"
+              ]
+            ]
+          },
+          "source": "https://docs.tavily.com/faq/faq.md"
+        }
+      ],
+      "anchor": {
+        "tool": "search_tavily_docs",
+        "args": {
+          "query": "Rate Limits"
+        },
+        "expect": "/documentation/rate-limits",
+        "check": {
+          "all_any": [
+            [
+              "/documentation/rate-limits"
+            ]
+          ]
+        },
+        "source": "https://docs.tavily.com/documentation/rate-limits.md"
+      },
+      "unknown": {
+        "tool": "search_tavily_docs",
+        "args": {
+          "query": "zzqxv-nonexistent-99999"
+        },
+        "expect": "No match or explicit error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "docs_together",
+      "name": "together Docs",
+      "url": "https://docs.together.ai/mcp",
+      "category": "developer docs",
+      "rotating": [
+        {
+          "tool": "search_together_ai_docs",
+          "args": {
+            "query": "Set up your coding agent to build on Together AI"
+          },
+          "expect": "/docs/agent-skills",
+          "check": {
+            "all_any": [
+              [
+                "/docs/agent-skills"
+              ]
+            ]
+          },
+          "source": "https://docs.together.ai/docs/agent-skills.md"
+        },
+        {
+          "tool": "search_together_ai_docs",
+          "args": {
+            "query": "Power your coding agents with open models"
+          },
+          "expect": "/docs/togetherlink",
+          "check": {
+            "all_any": [
+              [
+                "/docs/togetherlink"
+              ]
+            ]
+          },
+          "source": "https://docs.together.ai/docs/togetherlink.md"
+        }
+      ],
+      "anchor": {
+        "tool": "search_together_ai_docs",
+        "args": {
+          "query": "Quickstart"
+        },
+        "expect": "/docs/quickstart",
+        "check": {
+          "all_any": [
+            [
+              "/docs/quickstart"
+            ]
+          ]
+        },
+        "source": "https://docs.together.ai/docs/quickstart.md"
+      },
+      "unknown": {
+        "tool": "search_together_ai_docs",
+        "args": {
+          "query": "zzqxv-nonexistent-99999"
+        },
+        "expect": "No match or explicit error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "docs_trychroma",
+      "name": "trychroma Docs",
+      "url": "https://docs.trychroma.com/mcp",
+      "category": "developer docs",
+      "rotating": [
+        {
+          "tool": "search_chroma_docs",
+          "args": {
+            "query": "Getting Started"
+          },
+          "expect": "/docs/overview/getting-started",
+          "check": {
+            "all_any": [
+              [
+                "/docs/overview/getting-started"
+              ]
+            ]
+          },
+          "source": "https://docs.trychroma.com/docs/overview/getting-started.md"
+        },
+        {
+          "tool": "search_chroma_docs",
+          "args": {
+            "query": "Chroma Clients"
+          },
+          "expect": "/docs/run-chroma/clients",
+          "check": {
+            "all_any": [
+              [
+                "/docs/run-chroma/clients"
+              ]
+            ]
+          },
+          "source": "https://docs.trychroma.com/docs/run-chroma/clients.md"
+        }
+      ],
+      "anchor": {
+        "tool": "search_chroma_docs",
+        "args": {
+          "query": "Introduction"
+        },
+        "expect": "/docs/overview/introduction",
+        "check": {
+          "all_any": [
+            [
+              "/docs/overview/introduction"
+            ]
+          ]
+        },
+        "source": "https://docs.trychroma.com/docs/overview/introduction.md"
+      },
+      "unknown": {
+        "tool": "search_chroma_docs",
+        "args": {
+          "query": "zzqxv-nonexistent-99999"
+        },
+        "expect": "No match or explicit error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "docs_turso",
+      "name": "turso Docs",
+      "url": "https://docs.turso.tech/mcp",
+      "category": "developer docs",
+      "rotating": [
+        {
+          "tool": "search_turso",
+          "args": {
+            "query": "Connect to Turso using JavaScript"
+          },
+          "expect": "/connect/javascript",
+          "check": {
+            "all_any": [
+              [
+                "/connect/javascript"
+              ]
+            ]
+          },
+          "source": "https://docs.turso.tech/connect/javascript.md"
+        },
+        {
+          "tool": "search_turso",
+          "args": {
+            "query": "Connect to Turso using Python"
+          },
+          "expect": "/connect/python",
+          "check": {
+            "all_any": [
+              [
+                "/connect/python"
+              ]
+            ]
+          },
+          "source": "https://docs.turso.tech/connect/python.md"
+        }
+      ],
+      "anchor": {
+        "tool": "search_turso",
+        "args": {
+          "query": "Quickstart"
+        },
+        "expect": "/tursodb/quickstart",
+        "check": {
+          "all_any": [
+            [
+              "/tursodb/quickstart"
+            ]
+          ]
+        },
+        "source": "https://docs.turso.tech/tursodb/quickstart.md"
+      },
+      "unknown": {
+        "tool": "search_turso",
+        "args": {
+          "query": "zzqxv-nonexistent-99999"
+        },
+        "expect": "No match or explicit error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "docs_unstructured",
+      "name": "unstructured Docs",
+      "url": "https://docs.unstructured.io/mcp",
+      "category": "developer docs",
+      "rotating": [
+        {
+          "tool": "search_unstructured",
+          "args": {
+            "query": "Upload and reuse a document"
+          },
+          "expect": "/transform/upload",
+          "check": {
+            "all_any": [
+              [
+                "/transform/upload"
+              ]
+            ]
+          },
+          "source": "https://docs.unstructured.io/transform/upload"
+        },
+        {
+          "tool": "search_unstructured",
+          "args": {
+            "query": "Parse a document"
+          },
+          "expect": "/transform/parse",
+          "check": {
+            "all_any": [
+              [
+                "/transform/parse"
+              ]
+            ]
+          },
+          "source": "https://docs.unstructured.io/transform/parse"
+        }
+      ],
+      "anchor": {
+        "tool": "search_unstructured",
+        "args": {
+          "query": "Parse your first document"
+        },
+        "expect": "/transform/first-request",
+        "check": {
+          "all_any": [
+            [
+              "/transform/first-request"
+            ]
+          ]
+        },
+        "source": "https://docs.unstructured.io/transform/first-request"
+      },
+      "unknown": {
+        "tool": "search_unstructured",
+        "args": {
+          "query": "zzqxv-nonexistent-99999"
+        },
+        "expect": "No match or explicit error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "docs_vapi",
+      "name": "vapi Docs",
+      "url": "https://docs.vapi.ai/mcp",
+      "category": "developer docs",
+      "rotating": [
+        {
+          "tool": "searchDocs",
+          "args": {
+            "query": "Assistants"
+          },
+          "expect": "/documentation/assistants",
+          "check": {
+            "all_any": [
+              [
+                "/documentation/assistants"
+              ]
+            ]
+          },
+          "source": "https://docs.vapi.ai/documentation/assistants/llms.txt"
+        },
+        {
+          "tool": "searchDocs",
+          "args": {
+            "query": "Configuration methods"
+          },
+          "expect": "/documentation/assistants/configuration-methods",
+          "check": {
+            "all_any": [
+              [
+                "/documentation/assistants/configuration-methods"
+              ]
+            ]
+          },
+          "source": "https://docs.vapi.ai/documentation/assistants/configuration-methods/llms.txt"
+        }
+      ],
+      "anchor": {
+        "tool": "searchDocs",
+        "args": {
+          "query": "Get started"
+        },
+        "expect": "/documentation/get-started",
+        "check": {
+          "all_any": [
+            [
+              "/documentation/get-started"
+            ]
+          ]
+        },
+        "source": "https://docs.vapi.ai/documentation/get-started/llms.txt"
+      },
+      "unknown": {
+        "tool": "searchDocs",
+        "args": {
+          "query": "zzqxv-nonexistent-99999"
+        },
+        "expect": "No match or explicit error",
+        "check": {
+          "unknown": true
+        }
+      }
+    },
+    {
+      "key": "docs_z",
+      "name": "z Docs",
+      "url": "https://docs.z.ai/mcp",
+      "category": "developer docs",
+      "rotating": [
+        {
+          "tool": "search_overview_z_ai_developer",
+          "args": {
+            "query": "Overview"
+          },
+          "expect": "/guides/overview/overview",
+          "check": {
+            "all_any": [
+              [
+                "/guides/overview/overview"
+              ]
+            ]
+          },
+          "source": "https://docs.z.ai/guides/overview/overview.md"
+        },
+        {
+          "tool": "search_overview_z_ai_developer",
+          "args": {
+            "query": "Pricing"
+          },
+          "expect": "/guides/overview/pricing",
+          "check": {
+            "all_any": [
+              [
+                "/guides/overview/pricing"
+              ]
+            ]
+          },
+          "source": "https://docs.z.ai/guides/overview/pricing.md"
+        }
+      ],
+      "anchor": {
+        "tool": "search_overview_z_ai_developer",
+        "args": {
+          "query": "Quick Start"
+        },
+        "expect": "/guides/overview/quick-start",
+        "check": {
+          "all_any": [
+            [
+              "/guides/overview/quick-start"
+            ]
+          ]
+        },
+        "source": "https://docs.z.ai/guides/overview/quick-start.md"
+      },
+      "unknown": {
+        "tool": "search_overview_z_ai_developer",
+        "args": {
+          "query": "zzqxv-nonexistent-99999"
+        },
+        "expect": "No match or explicit error",
+        "check": {
+          "unknown": true
+        }
+      }
+    }
+  ],
+  "candidates": [
+    "https://mcp.exa.ai/mcp",
+    "https://mcp.firecrawl.dev/v2/mcp",
+    "https://mcp.sancera.ai/public/mcp",
+    "https://mcp.beefi.ai/mcp",
+    "https://mcp.knowra.app/mcp",
+    "https://dynamicfeed.ai/mcp",
+    "https://eurocomply.app/api/mcp",
+    "https://frtracker.app/mcp",
+    "https://agent-reference-production.up.railway.app/mcp"
+  ]
+}
