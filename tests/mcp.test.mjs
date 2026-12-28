@@ -186,7 +186,7 @@ test("every comparison is bound to an exact task and excludes duplicate operator
     assert.equal(row.task,item.task);
     assert.equal(row.cases.length,2);
     assert.ok(row.sources.length>=3);
-    const operators=new Set(row.sources.filter(s=>s.complete&&s.operator!=="specialist").map(s=>s.operator));
+    const operators=new Set(row.sources.filter(s=>s.complete&&!s.archive&&s.operator!=="specialist").map(s=>s.operator));
     assert.equal(operators.size,item.completed_operators);
     assert.equal(row.coverage,operators.size>=3?"three_or_more":"limited");
   }

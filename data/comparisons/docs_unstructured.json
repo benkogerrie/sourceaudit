@@ -111,6 +111,62 @@
       ],
       "passed": 2,
       "complete": true
+    },
+    {
+      "name": "Context7",
+      "operator": "context7.com",
+      "url": "https://context7.com/websites/unstructured_io/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/transform/first-request",
+            "/transform/parse",
+            "/transform/output",
+            "/transform/upload",
+            "/transform/get-started/crewai"
+          ],
+          "sha256": "5709ae676ae7669bef697a2c98a5dc69c8e826f959790d5b0695d25ddc1a9483",
+          "ms": 3632
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/transform/parse",
+            "/transform/first-request",
+            "/transform/get-started/crewai",
+            "/transform/get-started/dspy",
+            "/transform/api/parseRun"
+          ],
+          "sha256": "71c5df77d937e9621f4f73200e9394e42f237aabbc6d73d41219c1f277282e33",
+          "ms": 3255
+        }
+      ],
+      "archive": false,
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Sempite sample · Aug 2026",
+      "operator": "sempite",
+      "url": "https://huggingface.co/datasets/sempite/llmstxt-corpus/resolve/dbb5ec94fbae04256ecacfea29988ab27dd3f5ec/data/llmstxt_links.csv",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [],
+          "sha256": "1b46c5573335b844d0b992ddfa27094ef285d3e13c666a6bd15238a2df7d822e",
+          "ms": 0
+        },
+        {
+          "status": "miss",
+          "evidence": [],
+          "sha256": "1b46c5573335b844d0b992ddfa27094ef285d3e13c666a6bd15238a2df7d822e",
+          "ms": 0
+        }
+      ],
+      "archive": true,
+      "passed": 0,
+      "complete": true
     }
   ],
   "started_at": "2026-12-28T08:01:19.512787+00:00"

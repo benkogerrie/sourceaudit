@@ -110,6 +110,40 @@
       ],
       "passed": 2,
       "complete": true
+    },
+    {
+      "name": "Context7",
+      "operator": "context7.com",
+      "url": "https://context7.com/websites/mem0_ai/llms.txt",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [
+            "/migration/oss-to-platform",
+            "/integrations/hermes",
+            "/core-concepts/memory-operations/search",
+            "/cookbooks/operations/content-writing",
+            "/cookbooks/essentials/building-ai-companion"
+          ],
+          "sha256": "78c1f82ec6ed29630f66bd56d27d83089ccf2246f20205d5b8d90ea679d07653",
+          "ms": 3888
+        },
+        {
+          "status": "miss",
+          "evidence": [
+            "/integrations/crewai",
+            "/cookbooks/essentials/building-ai-companion",
+            "/core-concepts/memory-evaluation",
+            "/integrations/mastra",
+            "/integrations/langchain"
+          ],
+          "sha256": "d801a0af4cc68ec5e7c9475cd7399ce07307eb79b714ca05e843aca5c35caccb",
+          "ms": 3508
+        }
+      ],
+      "archive": false,
+      "passed": 0,
+      "complete": true
     }
   ],
   "started_at": "2026-12-28T08:01:19.512787+00:00"

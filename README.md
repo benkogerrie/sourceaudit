@@ -166,3 +166,10 @@ Mixed publisher references are excluded from operator counts. Coverage below
 three remains explicitly limited. A missing target is different from a timeout
 or an unavailable reference. No aggregate rank is inferred from two probes.
 The existing five-pillar scores and recommendations remain separate.
+
+Documentation comparisons also check confirmed Context7 indexes. When available,
+historical links from [Sempite](https://huggingface.co/datasets/sempite/llmstxt-corpus)
+(August 2026, CC BY 4.0, filtered by host and ranked locally) and
+[Common Crawl](https://huggingface.co/datasets/commoncrawl/llms.txt)
+(CC-MAIN-2026-30, exact URI among the first five search hits) are marked as
+archives. These samples may omit pages. Neither counts as a live operator.

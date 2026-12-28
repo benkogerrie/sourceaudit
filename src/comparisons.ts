@@ -10,6 +10,7 @@ type Observation = {
   error?: string;
 };
 type Channel = {
+  archive?: boolean;
   name: string;
   operator: string;
   url: string;
@@ -59,6 +60,7 @@ export function comparison(root: string, task: string) {
     row.sources.length,
   );
   const services = new Set<string>();
+  const matched = new Set<string>();
   for (const s of row.sources) {
     https(s.url);
     if (s.urls) {
@@ -88,11 +90,15 @@ export function comparison(root: string, task: string) {
       s.complete,
       s.results.every((r) => r.status !== "unavailable"),
     );
-    if (s.complete && s.operator !== "specialist") services.add(s.operator);
+    if (s.complete && !s.archive && s.operator !== "specialist") {
+      services.add(s.operator);
+      if (s.passed===row.cases.length) matched.add(s.operator);
+    }
   }
   return {
     ...row,
     completed_operators: services.size,
+    matched_operators: matched.size,
     coverage: services.size >= 3 ? "three_or_more" : "limited",
     caveat:
       "Two shared checks. Channels can share publishers or underlying data. Field or URL matches do not establish correctness or a winner. See /methodology#paired.",

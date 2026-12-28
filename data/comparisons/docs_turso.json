@@ -112,6 +112,64 @@
       ],
       "passed": 2,
       "complete": true
+    },
+    {
+      "name": "Context7",
+      "operator": "context7.com",
+      "url": "https://context7.com/websites/turso_tech/llms.txt",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [
+            "/sdk/kotlin/quickstart",
+            "/sdk/python/quickstart",
+            "/sdk/ruby/quickstart",
+            "/sdk/swift/quickstart",
+            "/quickstart"
+          ],
+          "sha256": "21382c598fa4e27925193b81cd6eaa52e669318ff9b9e6358b817245749a150b",
+          "ms": 4341
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/connect/javascript",
+            "/connect/go",
+            "/connect/dart",
+            "/connect/python",
+            "/sdk/authorization"
+          ],
+          "sha256": "73546f4a28a424ad13f709fb22e79370dad99d08f93d04a5508e2d6ae48460c0",
+          "ms": 3767
+        }
+      ],
+      "archive": false,
+      "passed": 1,
+      "complete": true
+    },
+    {
+      "name": "Sempite sample · Aug 2026",
+      "operator": "sempite",
+      "url": "https://huggingface.co/datasets/sempite/llmstxt-corpus/resolve/dbb5ec94fbae04256ecacfea29988ab27dd3f5ec/data/llmstxt_links.csv",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [
+            "/sdk/ts/quickstart"
+          ],
+          "sha256": "766f84b07cc191b3b7e2fa57f77c9033b62eeeebf54298222913572f97b8f89d",
+          "ms": 0
+        },
+        {
+          "status": "miss",
+          "evidence": [],
+          "sha256": "766f84b07cc191b3b7e2fa57f77c9033b62eeeebf54298222913572f97b8f89d",
+          "ms": 0
+        }
+      ],
+      "archive": true,
+      "passed": 0,
+      "complete": true
     }
   ],
   "started_at": "2026-12-28T08:01:19.512787+00:00"

@@ -33,7 +33,7 @@
             "grondwet"
           ],
           "sha256": "0930b4ff08ac2b9c760d26d4051d4af4d2a74e3515c9e87ed64cfc0be933ce57",
-          "ms": 4489
+          "ms": 4546
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "burgerlijk wetboek boek 6"
           ],
           "sha256": "2cb909336e7d84284f7c6c2d16ef62f44547421648c38073c34173054be4c3b4",
-          "ms": 4996
+          "ms": 4837
         }
       ],
       "passed": 2,
@@ -62,7 +62,7 @@
             "grondwet"
           ],
           "sha256": "805e9410b2a063abdd6f26bf6e1bd4b34d97506f120883c0a8adda7978e85a71",
-          "ms": 5329
+          "ms": 4408
         },
         {
           "status": "pass",
@@ -70,7 +70,36 @@
             "burgerlijk wetboek boek 6"
           ],
           "sha256": "3b19313ae1fc29fc8baa616e7af8a04db8d8835402aa717082ae4190269450a7",
-          "ms": 4512
+          "ms": 4096
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "InView",
+      "operator": "wolterskluwer",
+      "url": "https://www.inview.nl/openCitation/idd5b247459d18f62e26c2ac9f700efdb3/grondwet",
+      "urls": [
+        "https://www.inview.nl/openCitation/idd5b247459d18f62e26c2ac9f700efdb3/grondwet",
+        "https://www.inview.nl/openCitation/id56005436c4ff530be444014fc67c050a/burgerlijk-wetboek-boek-6-boek-6"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "grondwet"
+          ],
+          "sha256": "15eb90f7a2e78169eca13eb95c346a896eefcc1bd8441c054020b15094c045ef",
+          "ms": 5341
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "burgerlijk wetboek boek 6"
+          ],
+          "sha256": "b3f5943a6ac63af4e92c4dc3cfd2fa3c3f8e0281dc3b1c42225b3ab7c22b6e6a",
+          "ms": 4768
         }
       ],
       "passed": 2,
@@ -91,7 +120,7 @@
             "grondwet"
           ],
           "sha256": "1e8d85141c7a27fd2e6d830d8e70ef53f149c51b430b41dc0a542360412a807d",
-          "ms": 3286
+          "ms": 4111
         },
         {
           "status": "pass",
@@ -99,12 +128,12 @@
             "burgerlijk wetboek boek 6"
           ],
           "sha256": "dcccad947af23f87b036f1da00de151717a10a2cf2b72aa87edd419e2f4e3684",
-          "ms": 4396
+          "ms": 3616
         }
       ],
       "passed": 2,
       "complete": true
     }
   ],
-  "started_at": "2026-12-28T08:06:36.665128+00:00"
+  "started_at": "2026-12-28T08:16:13.759634+00:00"
 }

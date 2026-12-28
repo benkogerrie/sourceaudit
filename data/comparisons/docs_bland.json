@@ -107,6 +107,40 @@
       ],
       "passed": 2,
       "complete": true
+    },
+    {
+      "name": "Context7",
+      "operator": "context7.com",
+      "url": "https://context7.com/websites/bland_ai/llms.txt",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [
+            "/platform/connect-your-agent",
+            "/integrations/mcp/tools",
+            "/platform/sounding-human",
+            "/platform/migrate-to-agents",
+            "/platform/agent-headless-onboarding"
+          ],
+          "sha256": "8f7f32c776aacfa4552acbb7df024e6692bbf08fb458f277624ff9a9222ddeb0",
+          "ms": 3907
+        },
+        {
+          "status": "miss",
+          "evidence": [
+            "/platform/migrate-to-agents",
+            "/integrations/mcp/tools",
+            "/integrations/mcp/meta-muse",
+            "/platform/agent-quickstart",
+            "/tutorials/custom-twilio"
+          ],
+          "sha256": "58cf5e0895760be7ac5c3785dae2a8ac015ed4c1503b62613a3794679e6b114f",
+          "ms": 3607
+        }
+      ],
+      "archive": false,
+      "passed": 0,
+      "complete": true
     }
   ],
   "started_at": "2026-12-28T08:01:19.512787+00:00"

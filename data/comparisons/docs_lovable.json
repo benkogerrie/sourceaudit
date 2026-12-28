@@ -112,6 +112,40 @@
       ],
       "passed": 2,
       "complete": true
+    },
+    {
+      "name": "Context7",
+      "operator": "context7.com",
+      "url": "https://context7.com/websites/lovable_dev/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/api-reference/introduction",
+            "/api-reference/projects/delete-project",
+            "/api-reference/projects/get-project",
+            "/api-reference/deploy-domains/publish-project",
+            "/api-reference/projects/list-projects"
+          ],
+          "sha256": "824a1208bccbe56fc7bb4446c0565aa5bf188f994fa392fdb0982d98ad03c994",
+          "ms": 3344
+        },
+        {
+          "status": "miss",
+          "evidence": [
+            "/api-reference/introduction",
+            "/integrations/amazon-redshift",
+            "/api-reference/changelog",
+            "/api-reference/deploy-domains/update-publish-settings",
+            "/api-reference/deploy-domains/publish-project"
+          ],
+          "sha256": "503af7abd1e636cad7610eab3669d63222a426e4346c9392f1752729f0c8a9b4",
+          "ms": 4239
+        }
+      ],
+      "archive": false,
+      "passed": 1,
+      "complete": true
     }
   ],
   "started_at": "2026-12-28T08:01:19.512787+00:00"

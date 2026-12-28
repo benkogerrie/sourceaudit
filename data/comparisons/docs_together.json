@@ -112,6 +112,40 @@
       ],
       "passed": 1,
       "complete": true
+    },
+    {
+      "name": "Context7",
+      "operator": "context7.com",
+      "url": "https://context7.com/websites/together_ai/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/docs/post-training/quickstart-sft",
+            "/docs/fine-tuning/quickstart",
+            "/docs/gpu-clusters-quickstart",
+            "/docs/dedicated-endpoints/quickstart",
+            "/docs/quickstart"
+          ],
+          "sha256": "a2da801ff31a4ef804d5234eae05a207dfaf2df0a38ff8dd68d552da7fdbb02f",
+          "ms": 3555
+        },
+        {
+          "status": "miss",
+          "evidence": [
+            "/docs/how-to-build-coding-agents",
+            "/docs/how-to-use-opencode",
+            "/docs/autogen",
+            "/docs/agent-skills",
+            "/docs/nextjs-chat-quickstart"
+          ],
+          "sha256": "b722f563159a52a5545c3d2fdff7a4a09320214b26e0fa152d49496e2306fb6f",
+          "ms": 3128
+        }
+      ],
+      "archive": false,
+      "passed": 1,
+      "complete": true
     }
   ],
   "started_at": "2026-12-28T08:01:19.512787+00:00"

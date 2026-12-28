@@ -36,7 +36,7 @@
             "hoge raad"
           ],
           "sha256": "3ba5ee01add758b3680270ac8a72bac3e9ac350cf350783c003d33ccba960d2f",
-          "ms": 3685
+          "ms": 3963
         },
         {
           "status": "pass",
@@ -45,7 +45,69 @@
             "hoge raad"
           ],
           "sha256": "01e12846d849205e1c1cb0956b1f71419141192e6c46b09d30d0969af38e6847",
-          "ms": 3041
+          "ms": 2453
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "InView",
+      "operator": "wolterskluwer",
+      "url": "https://www.inview.nl/document/id4353831af7344d9eaac0136e9c33d7f7/hr-20-12-2019-nr-19-00135",
+      "urls": [
+        "https://www.inview.nl/document/id4353831af7344d9eaac0136e9c33d7f7/hr-20-12-2019-nr-19-00135",
+        "https://www.inview.nl/document/id24219651105admusp4/hr-05-11-1965"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "ECLI:NL:HR:2019:2006",
+            "hoge raad"
+          ],
+          "sha256": "6975f012945241b327e97a296dc8a30a3757394450f28fb65d731cdb4bbb9c76",
+          "ms": 6771
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "ECLI:NL:HR:1965:AB7079",
+            "hoge raad"
+          ],
+          "sha256": "5f5888bc45a6844e81c18ca5b8f7003492939120069c2ef8ffaab4bfaa14a4a2",
+          "ms": 3358
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Lawreader",
+      "operator": "lawreader",
+      "url": "https://rechtspraak.lawreader.nl/ecli/ECLI%3ANL%3AHR%3A2019%3A2006",
+      "urls": [
+        "https://rechtspraak.lawreader.nl/ecli/ECLI%3ANL%3AHR%3A2019%3A2006",
+        "https://rechtspraak.lawreader.nl/ecli/ECLI%3ANL%3AHR%3A1965%3AAB7079"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "ECLI:NL:HR:2019:2006",
+            "hoge raad"
+          ],
+          "sha256": "f98091744eda572667c4343a6f2bffb8f70c6181f83edcfabae91ad39115b56f",
+          "ms": 3400
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "ECLI:NL:HR:1965:AB7079",
+            "hoge raad"
+          ],
+          "sha256": "23cf4a6197508029119fdeb8fe17354b44e6976adcd5240d3f46725768356b3b",
+          "ms": 3600
         }
       ],
       "passed": 2,
@@ -63,12 +125,12 @@
         {
           "status": "unavailable",
           "error": "HTTP 429",
-          "ms": 3830
+          "ms": 3464
         },
         {
           "status": "unavailable",
           "error": "HTTP 429",
-          "ms": 2830
+          "ms": 3307
         }
       ],
       "passed": 0,
@@ -86,17 +148,17 @@
         {
           "status": "unavailable",
           "error": "ValueError",
-          "ms": 3398
+          "ms": 4750
         },
         {
           "status": "unavailable",
           "error": "ValueError",
-          "ms": 3589
+          "ms": 2484
         }
       ],
       "passed": 0,
       "complete": false
     }
   ],
-  "started_at": "2026-12-28T08:06:36.665128+00:00"
+  "started_at": "2026-12-28T08:16:13.759634+00:00"
 }

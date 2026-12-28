@@ -104,6 +104,40 @@
       ],
       "passed": 0,
       "complete": true
+    },
+    {
+      "name": "Context7",
+      "operator": "context7.com",
+      "url": "https://context7.com/websites/vapi_ai/llms.txt",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [
+            "/calls/call-handling-with-vapi-and-twilio",
+            "/quickstart/web",
+            "/api-reference/simulations/simulation-controller-get-concurrency",
+            "/assistants/versioning/traffic-tab",
+            "/api-reference/sessions/list"
+          ],
+          "sha256": "4a87dffb47100ecca2075ac2ad4b2379868077195d74f5ea4cd5d1489a437f9a",
+          "ms": 4611
+        },
+        {
+          "status": "miss",
+          "evidence": [
+            "/customization/custom-voices/custom-tts",
+            "/security-and-privacy/pci",
+            "/tools/custom-tools-troubleshooting",
+            "/cli/auth",
+            "/cli"
+          ],
+          "sha256": "ec9582d7c2f1801164f156554a93c1eea02e2797c646c876348891acc2042785",
+          "ms": 3581
+        }
+      ],
+      "archive": false,
+      "passed": 0,
+      "complete": true
     }
   ],
   "started_at": "2026-12-28T08:01:19.512787+00:00"

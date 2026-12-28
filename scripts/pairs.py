@@ -332,6 +332,14 @@ def plans():
             ],
         ),
         web(
+            "InView",
+            "wolterskluwer",
+            [
+                "https://www.inview.nl/openCitation/idd5b247459d18f62e26c2ac9f700efdb3/grondwet",
+                "https://www.inview.nl/openCitation/id56005436c4ff530be444014fc67c050a/burgerlijk-wetboek-boek-6-boek-6",
+            ],
+        ),
+        web(
             "Lawreader",
             "lawreader",
             [f"https://wetten.lawreader.nl/bwb/{k}" for k in keys],
@@ -346,6 +354,19 @@ def plans():
             "Rechtspraak",
             "rechtspraak",
             [f"https://data.rechtspraak.nl/uitspraken/content?id={k}" for k in keys],
+        ),
+        web(
+            "InView",
+            "wolterskluwer",
+            [
+                "https://www.inview.nl/document/id4353831af7344d9eaac0136e9c33d7f7/hr-20-12-2019-nr-19-00135",
+                "https://www.inview.nl/document/id24219651105admusp4/hr-05-11-1965",
+            ],
+        ),
+        web(
+            "Lawreader",
+            "lawreader",
+            ["https://rechtspraak.lawreader.nl/ecli/" + quote(k) for k in keys],
         ),
         web(
             "Lexboost",
@@ -399,6 +420,14 @@ def plans():
             [
                 f"https://www.govinfo.gov/content/pkg/FR-2021-01-25/html/{k}.htm"
                 for k in keys
+            ],
+        ),
+        web(
+            "American Presidency Project",
+            "ucsb",
+            [
+                "https://www.presidency.ucsb.edu/documents/executive-order-13990-protecting-public-health-and-the-environment-and-restoring-science",
+                "https://www.presidency.ucsb.edu/documents/executive-order-13991-protecting-the-federal-workforce-and-requiring-mask-wearing",
             ],
         ),
         web(

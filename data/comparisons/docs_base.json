@@ -145,6 +145,40 @@
       ],
       "passed": 0,
       "complete": true
+    },
+    {
+      "name": "Common Crawl · July 2026",
+      "operator": "commoncrawl",
+      "url": "https://datasets-server.huggingface.co/search?dataset=commoncrawl%2Fllms.txt&config=CC-MAIN-2026-30&split=train&query=docs.base.org&length=5",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [
+            "/get-started/base",
+            "/base-chain/overview",
+            "/mcp",
+            "/base-chain/specs/overview",
+            "/base-account/basenames/basenames-faq"
+          ],
+          "sha256": "a8c6a183e8861e1d7fb5a8cd37d2b625878f64cfab5f03281e1f2637c5823eb5",
+          "ms": 15
+        },
+        {
+          "status": "miss",
+          "evidence": [
+            "/base-chain/quickstart/connecting-to-base",
+            "/base-account/contribute/contribute-to-base-account-docs",
+            "/get-started/base",
+            "/base-chain/overview",
+            "/base-account/reference/core/provider-rpc-methods/wallet_connect"
+          ],
+          "sha256": "a8c6a183e8861e1d7fb5a8cd37d2b625878f64cfab5f03281e1f2637c5823eb5",
+          "ms": 6
+        }
+      ],
+      "archive": true,
+      "passed": 0,
+      "complete": true
     }
   ],
   "started_at": "2026-12-28T08:02:56.369825+00:00"

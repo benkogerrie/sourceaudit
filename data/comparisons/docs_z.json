@@ -98,6 +98,40 @@
       ],
       "passed": 2,
       "complete": true
+    },
+    {
+      "name": "Context7",
+      "operator": "context7.com",
+      "url": "https://context7.com/websites/z_ai/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/devpack/quick-start",
+            "/guides/overview/quick-start",
+            "/devpack/extension/coding-tool-helper",
+            "/guides/llm/glm-5.2",
+            "/guides/llm/glm-5.1"
+          ],
+          "sha256": "9cc2b1ba49d76029619c5097102899c8f3dc69717b7646b3793686470850860d",
+          "ms": 4574
+        },
+        {
+          "status": "miss",
+          "evidence": [
+            "/guides/overview/migrate-to-glm-new",
+            "/guides/develop/python/introduction",
+            "/guides/vlm/glm-ocr",
+            "/api-reference/agents/agent",
+            "/guides/llm/glm-5.3"
+          ],
+          "sha256": "9221dd77d27e8b60fd2845a0b658e33ec074f6d7cab44238a64b7e24e5ae011a",
+          "ms": 3519
+        }
+      ],
+      "archive": false,
+      "passed": 1,
+      "complete": true
     }
   ],
   "started_at": "2026-12-28T08:01:19.512787+00:00"

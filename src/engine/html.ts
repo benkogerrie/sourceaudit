@@ -181,10 +181,11 @@ function paired(rows:Paired[],ratings:Report[]){
  <label>Compare a task<select id="paired-task"><option value="">Choose a task…</option>${rows.map(r=>`<option value="${e(r.task)}">${e(ratings.find(s=>s.task===r.task)!.title)} · ${r.completed_operators} operators</option>`).join("")}</select></label>
  ${rows.map(r=>`<article id="pair-${e(r.task)}" hidden>
  <h3>${e(r.task)} · ${r.started_at.slice(0,10)} · ${r.coverage==="limited"?"Limited comparison":"Three or more operators"}</h3>
+ <p>${r.completed_operators} live operators returned both results. ${r.matched_operators} matched both targets.</p>
  <p>${r.method==="page_top5"?"Expected documentation page among the first five results":"Expected fields in returned content or preselected record"}</p>
  <ol>${r.cases.map(c=>`<li>${e(c.query)} → ${e(Array.isArray(c.target)?c.target.join(" + ")||"Reference unavailable":c.target)}</li>`).join("")}</ol>
  <table><thead><tr><th>Channel / operator</th><th>Test 1</th><th>Test 2</th></tr></thead>
- <tbody>${r.sources.map(s=>`<tr><td>${e(s.name)}<small>${e(s.operator)}</small></td>${s.results.map(t=>`<td>${state[t.status]}<small>${t.ms} ms</small></td>`).join("")}</tr>`).join("")}</tbody></table>
+ <tbody>${r.sources.map(s=>`<tr><td>${e(s.name)}<small>${e(s.operator)}</small></td>${s.results.map(t=>`<td>${state[t.status]}<small>${s.archive?"Archive":t.ms+" ms"}</small></td>`).join("")}</tr>`).join("")}</tbody></table>
  <p><a href="/api/v1/comparisons/${e(r.task)}.json">Inputs and evidence</a> · <a href="#pair-${e(r.task)}">Permalink</a></p></article>`).join("")}
  <p><a href="/methodology#paired">How comparisons work</a> · <a href="/api/v1/comparisons.json">Coverage by task</a></p></section>`
 }
@@ -401,7 +402,7 @@ ${chrome("methodology")}
   </ol>
 
   <h2 id="paired">Paired daily checks</h2>
-  <p>Two public fixtures per task share the same target across channels. Documentation searches use a fixed query and a weekly query. We compare exact page paths within the first five unique same-host links, ignoring fragments and Markdown extensions. Publisher indexes and sitemaps use local word overlap (intersection divided by union), with file order breaking ties. Context7 uses topic search where an index was confirmed.</p>
+  <p>Two public fixtures per task share the same target across channels. Documentation searches use a fixed query and a weekly query. We compare exact page paths within the first five unique same-host links, ignoring fragments and Markdown extensions. Publisher indexes and sitemaps use local word overlap (intersection divided by union), with file order breaking ties. Context7 uses topic search where an index was confirmed. Historical samples from <a href="https://huggingface.co/datasets/sempite/llmstxt-corpus">Sempite (CC BY 4.0, filtered links)</a> and <a href="https://huggingface.co/datasets/commoncrawl/llms.txt">Common Crawl</a> are shown separately when found. They can be truncated and never count as live operators.</p>
   <p>Other checks use fixed records and expected fragments, with live reference values for npm, ECB and NBP. A preselected page can test retrieval but cannot establish search quality. Matching a name or number alone cannot verify an entity, edition or effective date. Timing includes adapter work and can include initialization or cached indexes. Do not rank speed from this sample.</p>
   <p>Only channels returning both results count toward completed operators. Different interfaces to one operator count once. Mixed publisher collections are excluded from that count. Upstream data can overlap. Unavailable includes timeouts, missing references and access restrictions. A miss means the target was absent from returned results. These observations remain separate from recommendations and server scores.</p>
   <h2 id="selection">Task ratings and independence</h2>

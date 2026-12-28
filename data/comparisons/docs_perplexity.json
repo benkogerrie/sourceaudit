@@ -105,6 +105,36 @@
       ],
       "passed": 2,
       "complete": true
+    },
+    {
+      "name": "Sempite sample · Aug 2026",
+      "operator": "sempite",
+      "url": "https://huggingface.co/datasets/sempite/llmstxt-corpus/resolve/dbb5ec94fbae04256ecacfea29988ab27dd3f5ec/data/llmstxt_links.csv",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/docs/cli/overview",
+            "/docs/sdk/overview",
+            "/docs/getting-started/overview",
+            "/docs/agent-api/tools/overview",
+            "/docs/agent-api/migrate-from-sonar/overview"
+          ],
+          "sha256": "a29cbcce48af56615575a72d7768f500c61ebf051085f95ad45ae790a0dad2e6",
+          "ms": 2
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/docs/getting-started/pricing"
+          ],
+          "sha256": "a29cbcce48af56615575a72d7768f500c61ebf051085f95ad45ae790a0dad2e6",
+          "ms": 1
+        }
+      ],
+      "archive": true,
+      "passed": 2,
+      "complete": true
     }
   ],
   "started_at": "2026-12-28T08:01:19.512787+00:00"

@@ -101,6 +101,40 @@
       ],
       "passed": 1,
       "complete": true
+    },
+    {
+      "name": "Context7",
+      "operator": "context7.com",
+      "url": "https://context7.com/websites/stagehand_dev/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/v4/first-steps/introduction",
+            "/v3/references/stagehand",
+            "/v3/configuration/models",
+            "/v4/reference/stagehand",
+            "/v3/first-steps/introduction"
+          ],
+          "sha256": "25d178407fc077761ce24cc1c37b75059fd30c06e5b32b3fd2e1f5aa8c615eb7",
+          "ms": 3834
+        },
+        {
+          "status": "miss",
+          "evidence": [
+            "/v4/best-practices/prompting-best-practices",
+            "/v3/best-practices/prompting-best-practices",
+            "/v4/reference/page",
+            "/v4/reference/context",
+            "/v3/references/context"
+          ],
+          "sha256": "350ba77ad4e317f2ae20df5000982c4b16eb012945a33dc8608dc62ea76fa92c",
+          "ms": 3031
+        }
+      ],
+      "archive": false,
+      "passed": 1,
+      "complete": true
     }
   ],
   "started_at": "2026-12-28T08:01:19.512787+00:00"
