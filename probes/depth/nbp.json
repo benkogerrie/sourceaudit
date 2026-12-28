@@ -1,0 +1,402 @@
+{
+ "server": "nbp",
+ "scope": "Latest official mid rate against PLN",
+ "reference": "National Bank of Poland API, fetched at test time",
+ "proposed_by": "Claude",
+ "checked_by": null,
+ "get": "rate.mid",
+ "questions": [
+  {
+   "tool": "nbp_exchange_rate",
+   "args": {
+    "code": "USD"
+   },
+   "live": {
+    "kind": "nbp",
+    "key": "USD"
+   },
+   "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+   "id": "q01"
+  },
+  {
+   "tool": "nbp_exchange_rate",
+   "args": {
+    "code": "AUD"
+   },
+   "live": {
+    "kind": "nbp",
+    "key": "AUD"
+   },
+   "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+   "id": "q02"
+  },
+  {
+   "tool": "nbp_exchange_rate",
+   "args": {
+    "code": "HKD"
+   },
+   "live": {
+    "kind": "nbp",
+    "key": "HKD"
+   },
+   "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+   "id": "q03"
+  },
+  {
+   "tool": "nbp_exchange_rate",
+   "args": {
+    "code": "CAD"
+   },
+   "live": {
+    "kind": "nbp",
+    "key": "CAD"
+   },
+   "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+   "id": "q04"
+  },
+  {
+   "tool": "nbp_exchange_rate",
+   "args": {
+    "code": "NZD"
+   },
+   "live": {
+    "kind": "nbp",
+    "key": "NZD"
+   },
+   "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+   "id": "q05"
+  },
+  {
+   "tool": "nbp_exchange_rate",
+   "args": {
+    "code": "SGD"
+   },
+   "live": {
+    "kind": "nbp",
+    "key": "SGD"
+   },
+   "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+   "id": "q06"
+  },
+  {
+   "tool": "nbp_exchange_rate",
+   "args": {
+    "code": "EUR"
+   },
+   "live": {
+    "kind": "nbp",
+    "key": "EUR"
+   },
+   "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+   "id": "q07"
+  },
+  {
+   "tool": "nbp_exchange_rate",
+   "args": {
+    "code": "HUF"
+   },
+   "live": {
+    "kind": "nbp",
+    "key": "HUF"
+   },
+   "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+   "id": "q08"
+  },
+  {
+   "tool": "nbp_exchange_rate",
+   "args": {
+    "code": "CHF"
+   },
+   "live": {
+    "kind": "nbp",
+    "key": "CHF"
+   },
+   "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+   "id": "q09"
+  },
+  {
+   "tool": "nbp_exchange_rate",
+   "args": {
+    "code": "GBP"
+   },
+   "live": {
+    "kind": "nbp",
+    "key": "GBP"
+   },
+   "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+   "id": "q10"
+  },
+  {
+   "tool": "nbp_exchange_rate",
+   "args": {
+    "code": "UAH"
+   },
+   "live": {
+    "kind": "nbp",
+    "key": "UAH"
+   },
+   "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+   "id": "q11"
+  },
+  {
+   "tool": "nbp_exchange_rate",
+   "args": {
+    "code": "JPY"
+   },
+   "live": {
+    "kind": "nbp",
+    "key": "JPY"
+   },
+   "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+   "id": "q12"
+  },
+  {
+   "tool": "nbp_exchange_rate",
+   "args": {
+    "code": "CZK"
+   },
+   "live": {
+    "kind": "nbp",
+    "key": "CZK"
+   },
+   "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+   "id": "q13"
+  },
+  {
+   "tool": "nbp_exchange_rate",
+   "args": {
+    "code": "DKK"
+   },
+   "live": {
+    "kind": "nbp",
+    "key": "DKK"
+   },
+   "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+   "id": "q14"
+  },
+  {
+   "tool": "nbp_exchange_rate",
+   "args": {
+    "code": "ISK"
+   },
+   "live": {
+    "kind": "nbp",
+    "key": "ISK"
+   },
+   "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+   "id": "q15"
+  },
+  {
+   "tool": "nbp_exchange_rate",
+   "args": {
+    "code": "NOK"
+   },
+   "live": {
+    "kind": "nbp",
+    "key": "NOK"
+   },
+   "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+   "id": "q16"
+  },
+  {
+   "tool": "nbp_exchange_rate",
+   "args": {
+    "code": "SEK"
+   },
+   "live": {
+    "kind": "nbp",
+    "key": "SEK"
+   },
+   "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+   "id": "q17"
+  },
+  {
+   "tool": "nbp_exchange_rate",
+   "args": {
+    "code": "RON"
+   },
+   "live": {
+    "kind": "nbp",
+    "key": "RON"
+   },
+   "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+   "id": "q18"
+  },
+  {
+   "tool": "nbp_exchange_rate",
+   "args": {
+    "code": "TRY"
+   },
+   "live": {
+    "kind": "nbp",
+    "key": "TRY"
+   },
+   "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+   "id": "q19"
+  },
+  {
+   "tool": "nbp_exchange_rate",
+   "args": {
+    "code": "ILS"
+   },
+   "live": {
+    "kind": "nbp",
+    "key": "ILS"
+   },
+   "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+   "id": "q20"
+  },
+  {
+   "tool": "nbp_exchange_rate",
+   "args": {
+    "code": "CLP"
+   },
+   "live": {
+    "kind": "nbp",
+    "key": "CLP"
+   },
+   "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+   "id": "q21"
+  },
+  {
+   "tool": "nbp_exchange_rate",
+   "args": {
+    "code": "PHP"
+   },
+   "live": {
+    "kind": "nbp",
+    "key": "PHP"
+   },
+   "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+   "id": "q22"
+  },
+  {
+   "tool": "nbp_exchange_rate",
+   "args": {
+    "code": "MXN"
+   },
+   "live": {
+    "kind": "nbp",
+    "key": "MXN"
+   },
+   "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+   "id": "q23"
+  },
+  {
+   "tool": "nbp_exchange_rate",
+   "args": {
+    "code": "ZAR"
+   },
+   "live": {
+    "kind": "nbp",
+    "key": "ZAR"
+   },
+   "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+   "id": "q24"
+  },
+  {
+   "tool": "nbp_exchange_rate",
+   "args": {
+    "code": "BRL"
+   },
+   "live": {
+    "kind": "nbp",
+    "key": "BRL"
+   },
+   "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+   "id": "q25"
+  },
+  {
+   "tool": "nbp_exchange_rate",
+   "args": {
+    "code": "MYR"
+   },
+   "live": {
+    "kind": "nbp",
+    "key": "MYR"
+   },
+   "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+   "id": "q26"
+  },
+  {
+   "tool": "nbp_exchange_rate",
+   "args": {
+    "code": "IDR"
+   },
+   "live": {
+    "kind": "nbp",
+    "key": "IDR"
+   },
+   "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+   "id": "q27"
+  },
+  {
+   "tool": "nbp_exchange_rate",
+   "args": {
+    "code": "INR"
+   },
+   "live": {
+    "kind": "nbp",
+    "key": "INR"
+   },
+   "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+   "id": "q28"
+  },
+  {
+   "tool": "nbp_exchange_rate",
+   "args": {
+    "code": "KRW"
+   },
+   "live": {
+    "kind": "nbp",
+    "key": "KRW"
+   },
+   "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+   "id": "q29"
+  },
+  {
+   "tool": "nbp_exchange_rate",
+   "args": {
+    "code": "CNY"
+   },
+   "live": {
+    "kind": "nbp",
+    "key": "CNY"
+   },
+   "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+   "id": "q30"
+  },
+  {
+   "tool": "nbp_exchange_rate",
+   "args": {
+    "code": "ZZZ"
+   },
+   "unknown": true,
+   "id": "u31"
+  },
+  {
+   "tool": "nbp_exchange_rate",
+   "args": {
+    "code": "QQX"
+   },
+   "unknown": true,
+   "id": "u32"
+  },
+  {
+   "tool": "nbp_exchange_rate",
+   "args": {
+    "code": "XQZ"
+   },
+   "unknown": true,
+   "id": "u33"
+  },
+  {
+   "tool": "nbp_exchange_rate",
+   "args": {
+    "code": "VZK"
+   },
+   "unknown": true,
+   "id": "u34"
+  }
+ ]
+}

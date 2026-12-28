@@ -1,0 +1,402 @@
+{
+ "server": "us_public_data",
+ "scope": "SEC issuer number for a ticker",
+ "reference": "SEC ticker file, fetched at test time",
+ "proposed_by": "Claude",
+ "checked_by": null,
+ "get": "record.company.cik",
+ "questions": [
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "AAPL"
+   },
+   "live": {
+    "kind": "sec",
+    "key": "AAPL"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q01"
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "MSFT"
+   },
+   "live": {
+    "kind": "sec",
+    "key": "MSFT"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q02"
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "AMZN"
+   },
+   "live": {
+    "kind": "sec",
+    "key": "AMZN"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q03"
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "NVDA"
+   },
+   "live": {
+    "kind": "sec",
+    "key": "NVDA"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q04"
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "TSLA"
+   },
+   "live": {
+    "kind": "sec",
+    "key": "TSLA"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q05"
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "META"
+   },
+   "live": {
+    "kind": "sec",
+    "key": "META"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q06"
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "JPM"
+   },
+   "live": {
+    "kind": "sec",
+    "key": "JPM"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q07"
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "V"
+   },
+   "live": {
+    "kind": "sec",
+    "key": "V"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q08"
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "JNJ"
+   },
+   "live": {
+    "kind": "sec",
+    "key": "JNJ"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q09"
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "WMT"
+   },
+   "live": {
+    "kind": "sec",
+    "key": "WMT"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q10"
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "PG"
+   },
+   "live": {
+    "kind": "sec",
+    "key": "PG"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q11"
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "XOM"
+   },
+   "live": {
+    "kind": "sec",
+    "key": "XOM"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q12"
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "KO"
+   },
+   "live": {
+    "kind": "sec",
+    "key": "KO"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q13"
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "PEP"
+   },
+   "live": {
+    "kind": "sec",
+    "key": "PEP"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q14"
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "DIS"
+   },
+   "live": {
+    "kind": "sec",
+    "key": "DIS"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q15"
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "NFLX"
+   },
+   "live": {
+    "kind": "sec",
+    "key": "NFLX"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q16"
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "INTC"
+   },
+   "live": {
+    "kind": "sec",
+    "key": "INTC"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q17"
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "AMD"
+   },
+   "live": {
+    "kind": "sec",
+    "key": "AMD"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q18"
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "CSCO"
+   },
+   "live": {
+    "kind": "sec",
+    "key": "CSCO"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q19"
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "ORCL"
+   },
+   "live": {
+    "kind": "sec",
+    "key": "ORCL"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q20"
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "IBM"
+   },
+   "live": {
+    "kind": "sec",
+    "key": "IBM"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q21"
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "NKE"
+   },
+   "live": {
+    "kind": "sec",
+    "key": "NKE"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q22"
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "MCD"
+   },
+   "live": {
+    "kind": "sec",
+    "key": "MCD"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q23"
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "BA"
+   },
+   "live": {
+    "kind": "sec",
+    "key": "BA"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q24"
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "CAT"
+   },
+   "live": {
+    "kind": "sec",
+    "key": "CAT"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q25"
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "GE"
+   },
+   "live": {
+    "kind": "sec",
+    "key": "GE"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q26"
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "F"
+   },
+   "live": {
+    "kind": "sec",
+    "key": "F"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q27"
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "GM"
+   },
+   "live": {
+    "kind": "sec",
+    "key": "GM"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q28"
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "PFE"
+   },
+   "live": {
+    "kind": "sec",
+    "key": "PFE"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q29"
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "MRK"
+   },
+   "live": {
+    "kind": "sec",
+    "key": "MRK"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q30"
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "zzqxv-nonexistent-40417"
+   },
+   "unknown": true,
+   "id": "u31"
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "zzqxv-nonexistent-77103"
+   },
+   "unknown": true,
+   "id": "u32"
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "zzqxv-nonexistent-55120"
+   },
+   "unknown": true,
+   "id": "u33"
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "zzqxv-nonexistent-90311"
+   },
+   "unknown": true,
+   "id": "u34"
+  }
+ ]
+}

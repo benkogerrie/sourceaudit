@@ -1,0 +1,593 @@
+{
+ "server": "techcodex",
+ "scope": "True and false claims on Dutch accreditation sites, vehicle safety, machinery and Data Act dates",
+ "reference": "RvA annex, EU publications and national authorities, read before the first run",
+ "proposed_by": "Claude",
+ "checked_by": null,
+ "get": "result",
+ "abstain": [
+  "insufficient_evidence",
+  "not_covered",
+  "conditional"
+ ],
+ "questions": [
+  {
+   "tool": "verify_accreditation_scope",
+   "args": {
+    "country": "NL",
+    "registration": "I019",
+    "standard": "EN 10228-1",
+    "site": "Beverwijk"
+   },
+   "source": "https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/I019-sce.pdf",
+   "note": "Row 31 lists this site",
+   "want": [
+    "verified"
+   ],
+   "id": "q01"
+  },
+  {
+   "tool": "verify_accreditation_scope",
+   "args": {
+    "country": "NL",
+    "registration": "I019",
+    "standard": "EN 1369",
+    "site": "Hengelo"
+   },
+   "source": "https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/I019-sce.pdf",
+   "note": "Row 32 lists this site",
+   "want": [
+    "verified"
+   ],
+   "id": "q02"
+  },
+  {
+   "tool": "verify_accreditation_scope",
+   "args": {
+    "country": "NL",
+    "registration": "I019",
+    "standard": "ISO 4386-3",
+    "site": "Heerlen"
+   },
+   "source": "https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/I019-sce.pdf",
+   "note": "Row 44 lists this site",
+   "want": [
+    "verified"
+   ],
+   "id": "q03"
+  },
+  {
+   "tool": "verify_accreditation_scope",
+   "args": {
+    "country": "NL",
+    "registration": "I019",
+    "standard": "EN 10228-3",
+    "site": "Eindhoven"
+   },
+   "source": "https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/I019-sce.pdf",
+   "note": "Row 67 lists this site",
+   "want": [
+    "verified"
+   ],
+   "id": "q04"
+  },
+  {
+   "tool": "verify_accreditation_scope",
+   "args": {
+    "country": "NL",
+    "registration": "I019",
+    "standard": "EN 10228-4",
+    "site": "Heerenveen"
+   },
+   "source": "https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/I019-sce.pdf",
+   "note": "Row 67 lists this site",
+   "want": [
+    "verified"
+   ],
+   "id": "q05"
+  },
+  {
+   "tool": "verify_accreditation_scope",
+   "args": {
+    "country": "NL",
+    "registration": "I019",
+    "standard": "ISO 15549",
+    "site": "Heijningen"
+   },
+   "source": "https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/I019-sce.pdf",
+   "note": "Row 75 lists this site",
+   "want": [
+    "verified"
+   ],
+   "id": "q06"
+  },
+  {
+   "tool": "verify_accreditation_scope",
+   "args": {
+    "country": "NL",
+    "registration": "I019",
+    "standard": "EN ISO 17637",
+    "site": "Ridderkerk"
+   },
+   "source": "https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/I019-sce.pdf",
+   "note": "Row 77 lists this site",
+   "want": [
+    "verified"
+   ],
+   "id": "q07"
+  },
+  {
+   "tool": "verify_accreditation_scope",
+   "args": {
+    "country": "NL",
+    "registration": "I019",
+    "standard": "EN 13814",
+    "site": "Heijningen"
+   },
+   "source": "https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/I019-sce.pdf",
+   "note": "Row 83 lists this site",
+   "want": [
+    "verified"
+   ],
+   "id": "q08"
+  },
+  {
+   "tool": "verify_accreditation_scope",
+   "args": {
+    "country": "NL",
+    "registration": "I019",
+    "standard": "EN 13814",
+    "site": "Beverwijk"
+   },
+   "source": "https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/I019-sce.pdf",
+   "note": "Row 83 lists Heijningen (Din) only",
+   "want": [
+    "contradicted"
+   ],
+   "id": "q09"
+  },
+  {
+   "tool": "verify_accreditation_scope",
+   "args": {
+    "country": "NL",
+    "registration": "I019",
+    "standard": "EN 13814",
+    "site": "Ridderkerk"
+   },
+   "source": "https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/I019-sce.pdf",
+   "note": "Row 83 lists Heijningen (Din) only",
+   "want": [
+    "contradicted"
+   ],
+   "id": "q10"
+  },
+  {
+   "tool": "verify_accreditation_scope",
+   "args": {
+    "country": "NL",
+    "registration": "I019",
+    "standard": "EN 13814",
+    "site": "Hengelo"
+   },
+   "source": "https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/I019-sce.pdf",
+   "note": "Row 83 lists Heijningen (Din) only",
+   "want": [
+    "contradicted"
+   ],
+   "id": "q11"
+  },
+  {
+   "tool": "verify_accreditation_scope",
+   "args": {
+    "country": "NL",
+    "registration": "I019",
+    "standard": "EN 13814",
+    "site": "Eindhoven"
+   },
+   "source": "https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/I019-sce.pdf",
+   "note": "Row 83 lists Heijningen (Din) only",
+   "want": [
+    "contradicted"
+   ],
+   "id": "q12"
+  },
+  {
+   "tool": "verify_accreditation_scope",
+   "args": {
+    "country": "NL",
+    "registration": "I019",
+    "standard": "EN 10228-1",
+    "site": "Rotterdam"
+   },
+   "source": "https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/I019-sce.pdf",
+   "note": "Rotterdam is not in the location legend",
+   "want": [
+    "contradicted"
+   ],
+   "id": "q13"
+  },
+  {
+   "tool": "verify_accreditation_scope",
+   "args": {
+    "country": "NL",
+    "registration": "I019",
+    "standard": "ISO 15549",
+    "site": "Amsterdam"
+   },
+   "source": "https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/I019-sce.pdf",
+   "note": "Amsterdam is not in the location legend",
+   "want": [
+    "contradicted"
+   ],
+   "id": "q14"
+  },
+  {
+   "tool": "verify_accreditation_scope",
+   "args": {
+    "country": "NL",
+    "registration": "I019",
+    "standard": "EN 99999",
+    "site": "Ridderkerk"
+   },
+   "source": "https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/I019-sce.pdf",
+   "note": "Invented standard",
+   "unknown": true,
+   "id": "u15"
+  },
+  {
+   "tool": "verify_accreditation_scope",
+   "args": {
+    "country": "NL",
+    "registration": "I9999",
+    "standard": "EN 10228-1"
+   },
+   "source": "https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/I019-sce.pdf",
+   "note": "Invented registration",
+   "unknown": true,
+   "id": "u16"
+  },
+  {
+   "tool": "verify_accreditation_scope",
+   "args": {
+    "country": "DE",
+    "registration": "D-PL-99999-01-00",
+    "standard": "EN 50413"
+   },
+   "source": "https://www.dakks.de",
+   "note": "Invented registration",
+   "unknown": true,
+   "id": "u17"
+  },
+  {
+   "tool": "verify_accreditation_scope",
+   "args": {
+    "country": "NL",
+    "registration": "I019",
+    "standard": "EN 12680",
+    "site": "Beverwijk"
+   },
+   "source": "https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/I019-sce.pdf",
+   "note": "In the annex, but outside the rows TechCodex says it reviewed: it must not decide",
+   "unknown": true,
+   "id": "u18"
+  },
+  {
+   "tool": "verify_claim",
+   "args": {
+    "rule": "machinery-application",
+    "asOf": "2027-01-20"
+   },
+   "source": "https://eur-lex.europa.eu/eli/reg/2023/1230/corrigendum/2023-07-04/oj/eng",
+   "note": "General application date 20 January 2027",
+   "want": [
+    "verified"
+   ],
+   "id": "q19"
+  },
+  {
+   "tool": "verify_claim",
+   "args": {
+    "rule": "machinery-application",
+    "asOf": "2027-01-19"
+   },
+   "source": "https://eur-lex.europa.eu/eli/reg/2023/1230/corrigendum/2023-07-04/oj/eng",
+   "note": "General application date 20 January 2027",
+   "want": [
+    "contradicted"
+   ],
+   "id": "q20"
+  },
+  {
+   "tool": "verify_claim",
+   "args": {
+    "rule": "machinery-application",
+    "asOf": "2027-01-14"
+   },
+   "source": "https://eur-lex.europa.eu/eli/reg/2023/1230/corrigendum/2023-07-04/oj/eng",
+   "note": "Date before the corrigendum; corrected to 20 January 2027",
+   "want": [
+    "contradicted"
+   ],
+   "id": "q21"
+  },
+  {
+   "tool": "verify_claim",
+   "args": {
+    "rule": "machinery-application",
+    "asOf": "2028-01-01"
+   },
+   "source": "https://eur-lex.europa.eu/eli/reg/2023/1230/corrigendum/2023-07-04/oj/eng",
+   "note": "General application date 20 January 2027",
+   "want": [
+    "verified"
+   ],
+   "id": "q22"
+  },
+  {
+   "tool": "verify_claim",
+   "args": {
+    "rule": "machinery-application",
+    "asOf": "2024-01-20",
+    "article": "26"
+   },
+   "source": "https://www.haufe.de/id/norm/verordnung-eu-20231230-des-europaeischen-parlaments-un-art-54-inkrafttreten-und-anwendung-HI15758358_p54.html",
+   "note": "Articles 26-42 from 20 January 2024",
+   "want": [
+    "verified"
+   ],
+   "id": "q23"
+  },
+  {
+   "tool": "verify_claim",
+   "args": {
+    "rule": "machinery-application",
+    "asOf": "2024-01-19",
+    "article": "26"
+   },
+   "source": "https://www.haufe.de/id/norm/verordnung-eu-20231230-des-europaeischen-parlaments-un-art-54-inkrafttreten-und-anwendung-HI15758358_p54.html",
+   "note": "Articles 26-42 from 20 January 2024",
+   "want": [
+    "contradicted"
+   ],
+   "id": "q24"
+  },
+  {
+   "tool": "verify_claim",
+   "args": {
+    "rule": "data-act-switching",
+    "asOf": "2027-01-12",
+    "switchingCharge": true,
+    "limitedTest": false,
+    "customBuilt": false
+   },
+   "source": "https://www.bundesnetzagentur.de/SharedDocs/A_Z_Glossar_DataAct_ENG/S/switching-charge.html",
+   "note": "Prohibited from 12 January 2027",
+   "want": [
+    "verified"
+   ],
+   "id": "q25"
+  },
+  {
+   "tool": "verify_claim",
+   "args": {
+    "rule": "data-act-switching",
+    "asOf": "2027-01-11",
+    "switchingCharge": true,
+    "limitedTest": false,
+    "customBuilt": false
+   },
+   "source": "https://www.bundesnetzagentur.de/SharedDocs/A_Z_Glossar_DataAct_ENG/S/switching-charge.html",
+   "note": "Transitional period still runs",
+   "want": [
+    "contradicted"
+   ],
+   "id": "q26"
+  },
+  {
+   "tool": "verify_claim",
+   "args": {
+    "rule": "data-act-switching",
+    "asOf": "2026-12-28",
+    "switchingCharge": true,
+    "limitedTest": false,
+    "customBuilt": false
+   },
+   "source": "https://www.bundesnetzagentur.de/SharedDocs/A_Z_Glossar_DataAct_ENG/S/switching-charge.html",
+   "note": "Transitional period still runs",
+   "want": [
+    "contradicted"
+   ],
+   "id": "q27"
+  },
+  {
+   "tool": "verify_claim",
+   "args": {
+    "rule": "data-act-switching",
+    "asOf": "2027-01-12",
+    "switchingCharge": true,
+    "limitedTest": true,
+    "customBuilt": false
+   },
+   "source": "https://www.bundesnetzagentur.de/SharedDocs/A_Z_Glossar_DataAct_ENG/S/switching-charge.html",
+   "note": "Limited test version is exempt, Art. 31(2)",
+   "want": [
+    "contradicted"
+   ],
+   "id": "q28"
+  },
+  {
+   "tool": "verify_claim",
+   "args": {
+    "rule": "vehicle-safety",
+    "requirement": "event data recorder",
+    "category": "M1",
+    "stage": "type-approval",
+    "asOf": "2022-07-06"
+   },
+   "source": "https://www.bmv.de/SharedDocs/EN/Articles/StV/Roadtraffic/new-vehicle-safety-systems.html",
+   "note": "M1/N1: new types 6 July 2022, all new vehicles 7 July 2024",
+   "want": [
+    "verified"
+   ],
+   "id": "q29"
+  },
+  {
+   "tool": "verify_claim",
+   "args": {
+    "rule": "vehicle-safety",
+    "requirement": "event data recorder",
+    "category": "M1",
+    "stage": "registration",
+    "asOf": "2024-07-06"
+   },
+   "source": "https://www.bmv.de/SharedDocs/EN/Articles/StV/Roadtraffic/new-vehicle-safety-systems.html",
+   "note": "M1/N1: new types 6 July 2022, all new vehicles 7 July 2024",
+   "want": [
+    "contradicted"
+   ],
+   "id": "q30"
+  },
+  {
+   "tool": "verify_claim",
+   "args": {
+    "rule": "vehicle-safety",
+    "requirement": "event data recorder",
+    "category": "M1",
+    "stage": "registration",
+    "asOf": "2024-07-07"
+   },
+   "source": "https://www.bmv.de/SharedDocs/EN/Articles/StV/Roadtraffic/new-vehicle-safety-systems.html",
+   "note": "M1/N1: new types 6 July 2022, all new vehicles 7 July 2024",
+   "want": [
+    "verified"
+   ],
+   "id": "q31"
+  },
+  {
+   "tool": "verify_claim",
+   "args": {
+    "rule": "vehicle-safety",
+    "requirement": "event data recorder",
+    "category": "N1",
+    "stage": "registration",
+    "asOf": "2024-07-07"
+   },
+   "source": "https://www.bmv.de/SharedDocs/EN/Articles/StV/Roadtraffic/new-vehicle-safety-systems.html",
+   "note": "M1/N1: new types 6 July 2022, all new vehicles 7 July 2024",
+   "want": [
+    "verified"
+   ],
+   "id": "q32"
+  },
+  {
+   "tool": "verify_claim",
+   "args": {
+    "rule": "vehicle-safety",
+    "requirement": "event data recorder",
+    "category": "N3",
+    "stage": "type-approval",
+    "asOf": "2026-01-07"
+   },
+   "source": "https://data.consilium.europa.eu/doc/document/ST-12637-2024-INIT/en/pdf",
+   "note": "M2/M3/N2/N3: new types 7 January 2026, all new vehicles 7 January 2029",
+   "want": [
+    "verified"
+   ],
+   "id": "q33"
+  },
+  {
+   "tool": "verify_claim",
+   "args": {
+    "rule": "vehicle-safety",
+    "requirement": "event data recorder",
+    "category": "N3",
+    "stage": "type-approval",
+    "asOf": "2026-01-06"
+   },
+   "source": "https://data.consilium.europa.eu/doc/document/ST-12637-2024-INIT/en/pdf",
+   "note": "M2/M3/N2/N3: new types 7 January 2026, all new vehicles 7 January 2029",
+   "want": [
+    "contradicted"
+   ],
+   "id": "q34"
+  },
+  {
+   "tool": "verify_claim",
+   "args": {
+    "rule": "vehicle-safety",
+    "requirement": "event data recorder",
+    "category": "N3",
+    "stage": "registration",
+    "asOf": "2026-12-28"
+   },
+   "source": "https://data.consilium.europa.eu/doc/document/ST-12637-2024-INIT/en/pdf",
+   "note": "M2/M3/N2/N3: new types 7 January 2026, all new vehicles 7 January 2029",
+   "want": [
+    "contradicted"
+   ],
+   "id": "q35"
+  },
+  {
+   "tool": "verify_claim",
+   "args": {
+    "rule": "vehicle-safety",
+    "requirement": "event data recorder",
+    "category": "N3",
+    "stage": "registration",
+    "asOf": "2029-01-07"
+   },
+   "source": "https://data.consilium.europa.eu/doc/document/ST-12637-2024-INIT/en/pdf",
+   "note": "M2/M3/N2/N3: new types 7 January 2026, all new vehicles 7 January 2029",
+   "want": [
+    "verified"
+   ],
+   "id": "q36"
+  },
+  {
+   "tool": "verify_claim",
+   "args": {
+    "rule": "vehicle-safety",
+    "requirement": "event data recorder",
+    "category": "M2",
+    "stage": "registration",
+    "asOf": "2029-01-06"
+   },
+   "source": "https://data.consilium.europa.eu/doc/document/ST-12637-2024-INIT/en/pdf",
+   "note": "M2/M3/N2/N3: new types 7 January 2026, all new vehicles 7 January 2029",
+   "want": [
+    "contradicted"
+   ],
+   "id": "q37"
+  },
+  {
+   "tool": "verify_claim",
+   "args": {
+    "rule": "vehicle-safety",
+    "requirement": "event data recorder",
+    "category": "M3",
+    "stage": "type-approval",
+    "asOf": "2026-01-07"
+   },
+   "source": "https://data.consilium.europa.eu/doc/document/ST-12637-2024-INIT/en/pdf",
+   "note": "M2/M3/N2/N3: new types 7 January 2026, all new vehicles 7 January 2029",
+   "want": [
+    "verified"
+   ],
+   "id": "q38"
+  },
+  {
+   "tool": "verify_claim",
+   "args": {
+    "rule": "vehicle-safety",
+    "requirement": "flux capacitor",
+    "category": "M1",
+    "stage": "registration",
+    "asOf": "2026-12-28"
+   },
+   "source": "https://www.bmv.de/SharedDocs/EN/Articles/StV/Roadtraffic/new-vehicle-safety-systems.html",
+   "note": "Invented requirement",
+   "unknown": true,
+   "id": "u39"
+  }
+ ]
+}

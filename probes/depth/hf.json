@@ -1,0 +1,470 @@
+{
+ "server": "hf",
+ "scope": "Task label of a public model",
+ "reference": "Hugging Face API, fetched at test time. The server and the reference share one operator, so this measures consistency.",
+ "proposed_by": "Claude",
+ "checked_by": null,
+ "get": "re:\\*\\*Task:\\*\\* ([\\w-]+)",
+ "questions": [
+  {
+   "tool": "hub_repo_details",
+   "args": {
+    "repo_ids": [
+     "google-bert/bert-base-uncased"
+    ]
+   },
+   "live": {
+    "kind": "hf",
+    "key": "google-bert/bert-base-uncased"
+   },
+   "source": "https://huggingface.co/google-bert/bert-base-uncased",
+   "id": "q01"
+  },
+  {
+   "tool": "hub_repo_details",
+   "args": {
+    "repo_ids": [
+     "FacebookAI/roberta-base"
+    ]
+   },
+   "live": {
+    "kind": "hf",
+    "key": "FacebookAI/roberta-base"
+   },
+   "source": "https://huggingface.co/FacebookAI/roberta-base",
+   "id": "q02"
+  },
+  {
+   "tool": "hub_repo_details",
+   "args": {
+    "repo_ids": [
+     "distilbert/distilbert-base-uncased"
+    ]
+   },
+   "live": {
+    "kind": "hf",
+    "key": "distilbert/distilbert-base-uncased"
+   },
+   "source": "https://huggingface.co/distilbert/distilbert-base-uncased",
+   "id": "q03"
+  },
+  {
+   "tool": "hub_repo_details",
+   "args": {
+    "repo_ids": [
+     "openai/whisper-large-v3"
+    ]
+   },
+   "live": {
+    "kind": "hf",
+    "key": "openai/whisper-large-v3"
+   },
+   "source": "https://huggingface.co/openai/whisper-large-v3",
+   "id": "q04"
+  },
+  {
+   "tool": "hub_repo_details",
+   "args": {
+    "repo_ids": [
+     "openai/clip-vit-base-patch32"
+    ]
+   },
+   "live": {
+    "kind": "hf",
+    "key": "openai/clip-vit-base-patch32"
+   },
+   "source": "https://huggingface.co/openai/clip-vit-base-patch32",
+   "id": "q05"
+  },
+  {
+   "tool": "hub_repo_details",
+   "args": {
+    "repo_ids": [
+     "google/vit-base-patch16-224"
+    ]
+   },
+   "live": {
+    "kind": "hf",
+    "key": "google/vit-base-patch16-224"
+   },
+   "source": "https://huggingface.co/google/vit-base-patch16-224",
+   "id": "q06"
+  },
+  {
+   "tool": "hub_repo_details",
+   "args": {
+    "repo_ids": [
+     "facebook/bart-large-cnn"
+    ]
+   },
+   "live": {
+    "kind": "hf",
+    "key": "facebook/bart-large-cnn"
+   },
+   "source": "https://huggingface.co/facebook/bart-large-cnn",
+   "id": "q07"
+  },
+  {
+   "tool": "hub_repo_details",
+   "args": {
+    "repo_ids": [
+     "facebook/bart-large-mnli"
+    ]
+   },
+   "live": {
+    "kind": "hf",
+    "key": "facebook/bart-large-mnli"
+   },
+   "source": "https://huggingface.co/facebook/bart-large-mnli",
+   "id": "q08"
+  },
+  {
+   "tool": "hub_repo_details",
+   "args": {
+    "repo_ids": [
+     "sentence-transformers/all-MiniLM-L6-v2"
+    ]
+   },
+   "live": {
+    "kind": "hf",
+    "key": "sentence-transformers/all-MiniLM-L6-v2"
+   },
+   "source": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
+   "id": "q09"
+  },
+  {
+   "tool": "hub_repo_details",
+   "args": {
+    "repo_ids": [
+     "sentence-transformers/all-mpnet-base-v2"
+    ]
+   },
+   "live": {
+    "kind": "hf",
+    "key": "sentence-transformers/all-mpnet-base-v2"
+   },
+   "source": "https://huggingface.co/sentence-transformers/all-mpnet-base-v2",
+   "id": "q10"
+  },
+  {
+   "tool": "hub_repo_details",
+   "args": {
+    "repo_ids": [
+     "google-t5/t5-small"
+    ]
+   },
+   "live": {
+    "kind": "hf",
+    "key": "google-t5/t5-small"
+   },
+   "source": "https://huggingface.co/google-t5/t5-small",
+   "id": "q11"
+  },
+  {
+   "tool": "hub_repo_details",
+   "args": {
+    "repo_ids": [
+     "openai-community/gpt2"
+    ]
+   },
+   "live": {
+    "kind": "hf",
+    "key": "openai-community/gpt2"
+   },
+   "source": "https://huggingface.co/openai-community/gpt2",
+   "id": "q12"
+  },
+  {
+   "tool": "hub_repo_details",
+   "args": {
+    "repo_ids": [
+     "microsoft/resnet-50"
+    ]
+   },
+   "live": {
+    "kind": "hf",
+    "key": "microsoft/resnet-50"
+   },
+   "source": "https://huggingface.co/microsoft/resnet-50",
+   "id": "q13"
+  },
+  {
+   "tool": "hub_repo_details",
+   "args": {
+    "repo_ids": [
+     "facebook/detr-resnet-50"
+    ]
+   },
+   "live": {
+    "kind": "hf",
+    "key": "facebook/detr-resnet-50"
+   },
+   "source": "https://huggingface.co/facebook/detr-resnet-50",
+   "id": "q14"
+  },
+  {
+   "tool": "hub_repo_details",
+   "args": {
+    "repo_ids": [
+     "dslim/bert-base-NER"
+    ]
+   },
+   "live": {
+    "kind": "hf",
+    "key": "dslim/bert-base-NER"
+   },
+   "source": "https://huggingface.co/dslim/bert-base-NER",
+   "id": "q15"
+  },
+  {
+   "tool": "hub_repo_details",
+   "args": {
+    "repo_ids": [
+     "deepset/roberta-base-squad2"
+    ]
+   },
+   "live": {
+    "kind": "hf",
+    "key": "deepset/roberta-base-squad2"
+   },
+   "source": "https://huggingface.co/deepset/roberta-base-squad2",
+   "id": "q16"
+  },
+  {
+   "tool": "hub_repo_details",
+   "args": {
+    "repo_ids": [
+     "ProsusAI/finbert"
+    ]
+   },
+   "live": {
+    "kind": "hf",
+    "key": "ProsusAI/finbert"
+   },
+   "source": "https://huggingface.co/ProsusAI/finbert",
+   "id": "q17"
+  },
+  {
+   "tool": "hub_repo_details",
+   "args": {
+    "repo_ids": [
+     "Helsinki-NLP/opus-mt-en-de"
+    ]
+   },
+   "live": {
+    "kind": "hf",
+    "key": "Helsinki-NLP/opus-mt-en-de"
+   },
+   "source": "https://huggingface.co/Helsinki-NLP/opus-mt-en-de",
+   "id": "q18"
+  },
+  {
+   "tool": "hub_repo_details",
+   "args": {
+    "repo_ids": [
+     "Helsinki-NLP/opus-mt-nl-en"
+    ]
+   },
+   "live": {
+    "kind": "hf",
+    "key": "Helsinki-NLP/opus-mt-nl-en"
+   },
+   "source": "https://huggingface.co/Helsinki-NLP/opus-mt-nl-en",
+   "id": "q19"
+  },
+  {
+   "tool": "hub_repo_details",
+   "args": {
+    "repo_ids": [
+     "BAAI/bge-small-en-v1.5"
+    ]
+   },
+   "live": {
+    "kind": "hf",
+    "key": "BAAI/bge-small-en-v1.5"
+   },
+   "source": "https://huggingface.co/BAAI/bge-small-en-v1.5",
+   "id": "q20"
+  },
+  {
+   "tool": "hub_repo_details",
+   "args": {
+    "repo_ids": [
+     "BAAI/bge-m3"
+    ]
+   },
+   "live": {
+    "kind": "hf",
+    "key": "BAAI/bge-m3"
+   },
+   "source": "https://huggingface.co/BAAI/bge-m3",
+   "id": "q21"
+  },
+  {
+   "tool": "hub_repo_details",
+   "args": {
+    "repo_ids": [
+     "stabilityai/stable-diffusion-xl-base-1.0"
+    ]
+   },
+   "live": {
+    "kind": "hf",
+    "key": "stabilityai/stable-diffusion-xl-base-1.0"
+   },
+   "source": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
+   "id": "q22"
+  },
+  {
+   "tool": "hub_repo_details",
+   "args": {
+    "repo_ids": [
+     "black-forest-labs/FLUX.1-schnell"
+    ]
+   },
+   "live": {
+    "kind": "hf",
+    "key": "black-forest-labs/FLUX.1-schnell"
+   },
+   "source": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+   "id": "q23"
+  },
+  {
+   "tool": "hub_repo_details",
+   "args": {
+    "repo_ids": [
+     "facebook/wav2vec2-base-960h"
+    ]
+   },
+   "live": {
+    "kind": "hf",
+    "key": "facebook/wav2vec2-base-960h"
+   },
+   "source": "https://huggingface.co/facebook/wav2vec2-base-960h",
+   "id": "q24"
+  },
+  {
+   "tool": "hub_repo_details",
+   "args": {
+    "repo_ids": [
+     "Salesforce/blip-image-captioning-base"
+    ]
+   },
+   "live": {
+    "kind": "hf",
+    "key": "Salesforce/blip-image-captioning-base"
+   },
+   "source": "https://huggingface.co/Salesforce/blip-image-captioning-base",
+   "id": "q25"
+  },
+  {
+   "tool": "hub_repo_details",
+   "args": {
+    "repo_ids": [
+     "microsoft/speecht5_tts"
+    ]
+   },
+   "live": {
+    "kind": "hf",
+    "key": "microsoft/speecht5_tts"
+   },
+   "source": "https://huggingface.co/microsoft/speecht5_tts",
+   "id": "q26"
+  },
+  {
+   "tool": "hub_repo_details",
+   "args": {
+    "repo_ids": [
+     "facebook/nllb-200-distilled-600M"
+    ]
+   },
+   "live": {
+    "kind": "hf",
+    "key": "facebook/nllb-200-distilled-600M"
+   },
+   "source": "https://huggingface.co/facebook/nllb-200-distilled-600M",
+   "id": "q27"
+  },
+  {
+   "tool": "hub_repo_details",
+   "args": {
+    "repo_ids": [
+     "FacebookAI/xlm-roberta-base"
+    ]
+   },
+   "live": {
+    "kind": "hf",
+    "key": "FacebookAI/xlm-roberta-base"
+   },
+   "source": "https://huggingface.co/FacebookAI/xlm-roberta-base",
+   "id": "q28"
+  },
+  {
+   "tool": "hub_repo_details",
+   "args": {
+    "repo_ids": [
+     "cross-encoder/ms-marco-MiniLM-L6-v2"
+    ]
+   },
+   "live": {
+    "kind": "hf",
+    "key": "cross-encoder/ms-marco-MiniLM-L6-v2"
+   },
+   "source": "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2",
+   "id": "q29"
+  },
+  {
+   "tool": "hub_repo_details",
+   "args": {
+    "repo_ids": [
+     "distilbert/distilbert-base-uncased-finetuned-sst-2-english"
+    ]
+   },
+   "live": {
+    "kind": "hf",
+    "key": "distilbert/distilbert-base-uncased-finetuned-sst-2-english"
+   },
+   "source": "https://huggingface.co/distilbert/distilbert-base-uncased-finetuned-sst-2-english",
+   "id": "q30"
+  },
+  {
+   "tool": "hub_repo_details",
+   "args": {
+    "repo_ids": [
+     "zzqxv-nonexistent-org-40417/zzqxv-model"
+    ]
+   },
+   "unknown": true,
+   "id": "u31"
+  },
+  {
+   "tool": "hub_repo_details",
+   "args": {
+    "repo_ids": [
+     "zzqxv-nonexistent-org-77103/zzqxv-model"
+    ]
+   },
+   "unknown": true,
+   "id": "u32"
+  },
+  {
+   "tool": "hub_repo_details",
+   "args": {
+    "repo_ids": [
+     "zzqxv-nonexistent-org-55120/zzqxv-model"
+    ]
+   },
+   "unknown": true,
+   "id": "u33"
+  },
+  {
+   "tool": "hub_repo_details",
+   "args": {
+    "repo_ids": [
+     "zzqxv-nonexistent-org-90311/zzqxv-model"
+    ]
+   },
+   "unknown": true,
+   "id": "u34"
+  }
+ ]
+}

@@ -1,0 +1,436 @@
+{
+ "server": "packages",
+ "scope": "Latest version of an npm package",
+ "reference": "npm registry, fetched at test time",
+ "proposed_by": "Claude",
+ "checked_by": null,
+ "get": "latest",
+ "questions": [
+  {
+   "tool": "latest_version",
+   "args": {
+    "ecosystem": "npm",
+    "name": "react"
+   },
+   "live": {
+    "kind": "npm",
+    "key": "react"
+   },
+   "source": "https://registry.npmjs.org/react/latest",
+   "id": "q01"
+  },
+  {
+   "tool": "latest_version",
+   "args": {
+    "ecosystem": "npm",
+    "name": "vue"
+   },
+   "live": {
+    "kind": "npm",
+    "key": "vue"
+   },
+   "source": "https://registry.npmjs.org/vue/latest",
+   "id": "q02"
+  },
+  {
+   "tool": "latest_version",
+   "args": {
+    "ecosystem": "npm",
+    "name": "svelte"
+   },
+   "live": {
+    "kind": "npm",
+    "key": "svelte"
+   },
+   "source": "https://registry.npmjs.org/svelte/latest",
+   "id": "q03"
+  },
+  {
+   "tool": "latest_version",
+   "args": {
+    "ecosystem": "npm",
+    "name": "express"
+   },
+   "live": {
+    "kind": "npm",
+    "key": "express"
+   },
+   "source": "https://registry.npmjs.org/express/latest",
+   "id": "q04"
+  },
+  {
+   "tool": "latest_version",
+   "args": {
+    "ecosystem": "npm",
+    "name": "typescript"
+   },
+   "live": {
+    "kind": "npm",
+    "key": "typescript"
+   },
+   "source": "https://registry.npmjs.org/typescript/latest",
+   "id": "q05"
+  },
+  {
+   "tool": "latest_version",
+   "args": {
+    "ecosystem": "npm",
+    "name": "webpack"
+   },
+   "live": {
+    "kind": "npm",
+    "key": "webpack"
+   },
+   "source": "https://registry.npmjs.org/webpack/latest",
+   "id": "q06"
+  },
+  {
+   "tool": "latest_version",
+   "args": {
+    "ecosystem": "npm",
+    "name": "vite"
+   },
+   "live": {
+    "kind": "npm",
+    "key": "vite"
+   },
+   "source": "https://registry.npmjs.org/vite/latest",
+   "id": "q07"
+  },
+  {
+   "tool": "latest_version",
+   "args": {
+    "ecosystem": "npm",
+    "name": "eslint"
+   },
+   "live": {
+    "kind": "npm",
+    "key": "eslint"
+   },
+   "source": "https://registry.npmjs.org/eslint/latest",
+   "id": "q08"
+  },
+  {
+   "tool": "latest_version",
+   "args": {
+    "ecosystem": "npm",
+    "name": "prettier"
+   },
+   "live": {
+    "kind": "npm",
+    "key": "prettier"
+   },
+   "source": "https://registry.npmjs.org/prettier/latest",
+   "id": "q09"
+  },
+  {
+   "tool": "latest_version",
+   "args": {
+    "ecosystem": "npm",
+    "name": "lodash"
+   },
+   "live": {
+    "kind": "npm",
+    "key": "lodash"
+   },
+   "source": "https://registry.npmjs.org/lodash/latest",
+   "id": "q10"
+  },
+  {
+   "tool": "latest_version",
+   "args": {
+    "ecosystem": "npm",
+    "name": "axios"
+   },
+   "live": {
+    "kind": "npm",
+    "key": "axios"
+   },
+   "source": "https://registry.npmjs.org/axios/latest",
+   "id": "q11"
+  },
+  {
+   "tool": "latest_version",
+   "args": {
+    "ecosystem": "npm",
+    "name": "zod"
+   },
+   "live": {
+    "kind": "npm",
+    "key": "zod"
+   },
+   "source": "https://registry.npmjs.org/zod/latest",
+   "id": "q12"
+  },
+  {
+   "tool": "latest_version",
+   "args": {
+    "ecosystem": "npm",
+    "name": "next"
+   },
+   "live": {
+    "kind": "npm",
+    "key": "next"
+   },
+   "source": "https://registry.npmjs.org/next/latest",
+   "id": "q13"
+  },
+  {
+   "tool": "latest_version",
+   "args": {
+    "ecosystem": "npm",
+    "name": "astro"
+   },
+   "live": {
+    "kind": "npm",
+    "key": "astro"
+   },
+   "source": "https://registry.npmjs.org/astro/latest",
+   "id": "q14"
+  },
+  {
+   "tool": "latest_version",
+   "args": {
+    "ecosystem": "npm",
+    "name": "jest"
+   },
+   "live": {
+    "kind": "npm",
+    "key": "jest"
+   },
+   "source": "https://registry.npmjs.org/jest/latest",
+   "id": "q15"
+  },
+  {
+   "tool": "latest_version",
+   "args": {
+    "ecosystem": "npm",
+    "name": "vitest"
+   },
+   "live": {
+    "kind": "npm",
+    "key": "vitest"
+   },
+   "source": "https://registry.npmjs.org/vitest/latest",
+   "id": "q16"
+  },
+  {
+   "tool": "latest_version",
+   "args": {
+    "ecosystem": "npm",
+    "name": "chalk"
+   },
+   "live": {
+    "kind": "npm",
+    "key": "chalk"
+   },
+   "source": "https://registry.npmjs.org/chalk/latest",
+   "id": "q17"
+  },
+  {
+   "tool": "latest_version",
+   "args": {
+    "ecosystem": "npm",
+    "name": "commander"
+   },
+   "live": {
+    "kind": "npm",
+    "key": "commander"
+   },
+   "source": "https://registry.npmjs.org/commander/latest",
+   "id": "q18"
+  },
+  {
+   "tool": "latest_version",
+   "args": {
+    "ecosystem": "npm",
+    "name": "uuid"
+   },
+   "live": {
+    "kind": "npm",
+    "key": "uuid"
+   },
+   "source": "https://registry.npmjs.org/uuid/latest",
+   "id": "q19"
+  },
+  {
+   "tool": "latest_version",
+   "args": {
+    "ecosystem": "npm",
+    "name": "dayjs"
+   },
+   "live": {
+    "kind": "npm",
+    "key": "dayjs"
+   },
+   "source": "https://registry.npmjs.org/dayjs/latest",
+   "id": "q20"
+  },
+  {
+   "tool": "latest_version",
+   "args": {
+    "ecosystem": "npm",
+    "name": "rxjs"
+   },
+   "live": {
+    "kind": "npm",
+    "key": "rxjs"
+   },
+   "source": "https://registry.npmjs.org/rxjs/latest",
+   "id": "q21"
+  },
+  {
+   "tool": "latest_version",
+   "args": {
+    "ecosystem": "npm",
+    "name": "three"
+   },
+   "live": {
+    "kind": "npm",
+    "key": "three"
+   },
+   "source": "https://registry.npmjs.org/three/latest",
+   "id": "q22"
+  },
+  {
+   "tool": "latest_version",
+   "args": {
+    "ecosystem": "npm",
+    "name": "d3"
+   },
+   "live": {
+    "kind": "npm",
+    "key": "d3"
+   },
+   "source": "https://registry.npmjs.org/d3/latest",
+   "id": "q23"
+  },
+  {
+   "tool": "latest_version",
+   "args": {
+    "ecosystem": "npm",
+    "name": "fastify"
+   },
+   "live": {
+    "kind": "npm",
+    "key": "fastify"
+   },
+   "source": "https://registry.npmjs.org/fastify/latest",
+   "id": "q24"
+  },
+  {
+   "tool": "latest_version",
+   "args": {
+    "ecosystem": "npm",
+    "name": "koa"
+   },
+   "live": {
+    "kind": "npm",
+    "key": "koa"
+   },
+   "source": "https://registry.npmjs.org/koa/latest",
+   "id": "q25"
+  },
+  {
+   "tool": "latest_version",
+   "args": {
+    "ecosystem": "npm",
+    "name": "mongoose"
+   },
+   "live": {
+    "kind": "npm",
+    "key": "mongoose"
+   },
+   "source": "https://registry.npmjs.org/mongoose/latest",
+   "id": "q26"
+  },
+  {
+   "tool": "latest_version",
+   "args": {
+    "ecosystem": "npm",
+    "name": "prisma"
+   },
+   "live": {
+    "kind": "npm",
+    "key": "prisma"
+   },
+   "source": "https://registry.npmjs.org/prisma/latest",
+   "id": "q27"
+  },
+  {
+   "tool": "latest_version",
+   "args": {
+    "ecosystem": "npm",
+    "name": "playwright"
+   },
+   "live": {
+    "kind": "npm",
+    "key": "playwright"
+   },
+   "source": "https://registry.npmjs.org/playwright/latest",
+   "id": "q28"
+  },
+  {
+   "tool": "latest_version",
+   "args": {
+    "ecosystem": "npm",
+    "name": "rollup"
+   },
+   "live": {
+    "kind": "npm",
+    "key": "rollup"
+   },
+   "source": "https://registry.npmjs.org/rollup/latest",
+   "id": "q29"
+  },
+  {
+   "tool": "latest_version",
+   "args": {
+    "ecosystem": "npm",
+    "name": "esbuild"
+   },
+   "live": {
+    "kind": "npm",
+    "key": "esbuild"
+   },
+   "source": "https://registry.npmjs.org/esbuild/latest",
+   "id": "q30"
+  },
+  {
+   "tool": "latest_version",
+   "args": {
+    "ecosystem": "npm",
+    "name": "zzqxv-nonexistent-package-40417"
+   },
+   "unknown": true,
+   "id": "u31"
+  },
+  {
+   "tool": "latest_version",
+   "args": {
+    "ecosystem": "npm",
+    "name": "zzqxv-nonexistent-package-77103"
+   },
+   "unknown": true,
+   "id": "u32"
+  },
+  {
+   "tool": "latest_version",
+   "args": {
+    "ecosystem": "npm",
+    "name": "zzqxv-nonexistent-package-55120"
+   },
+   "unknown": true,
+   "id": "u33"
+  },
+  {
+   "tool": "latest_version",
+   "args": {
+    "ecosystem": "npm",
+    "name": "zzqxv-nonexistent-package-90311"
+   },
+   "unknown": true,
+   "id": "u34"
+  }
+ ]
+}

@@ -1,4 +1,5 @@
 import {comparison} from "./comparisons";
+import { loadDepth } from "./depth";
 import {reports} from "./ratings";
 import {buildLaw} from "./law-build"
 import { loadOfficial } from "./official-catalog";
@@ -76,6 +77,8 @@ function main() {
 
   const official = loadOfficial(join(root, "data/official"));
   const tasks = catalog(audit, data, recent, official.sources);
+  const depth = loadDepth(root);
+  if (depth) write(join(root,"public/api/v1/depth.json"),JSON.stringify(depth)+"\n");
   const ratings=reports(tasks);
   const pairs=[...new Set(ratings.map(r=>r.task))].sort().map(task=>comparison(root,task));
   const coverage=pairs.map(({task,method,started_at,completed_operators,matched_operators,coverage,sources})=>({task,method,started_at,completed_operators,matched_operators,coverage,channels:sources.length,path:"/api/v1/comparisons/"+task+".json"}));
@@ -187,7 +190,7 @@ function main() {
   write(join(root, "src/generated/audit.json"), JSON.stringify(compact, null, 2) + "\n");
 
   const auditJson = JSON.stringify(compact).replaceAll("<", "\\u003c");
-  write(join(root, "index.html"), renderIndex(audit, auditJson,ratings,pairs));
+  write(join(root, "index.html"), renderIndex(audit, auditJson,ratings,pairs,depth));
   write(join(root, "methodology.html"), renderMethodology(audit));
   cpSync(dataPath, join(publicDir, "data/pilot-2026-12-27.json"));
 
