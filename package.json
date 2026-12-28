@@ -1,6 +1,6 @@
 {
   "name": "sourceaudit",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "description": "Independent live factual & quality benchmark for public AI sources and agent tools (sourceaudit.org)",
   "type": "module",
@@ -8,6 +8,7 @@
     "node": ">=20"
   },
   "scripts": {
+    "probe:official": "node --import tsx scripts/official.ts",
     "generate": "node --import tsx src/generate.ts",
     "dev": "node --import tsx src/generate.ts && vite",
     "build": "node --import tsx src/generate.ts && vite build",

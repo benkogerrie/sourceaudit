@@ -24,9 +24,10 @@ jobs:
       - run: python -m unittest discover -s scripts
       - run: python scripts/pilot.py
       - run: python scripts/daily.py
+      - run: npm run probe:official
       - run: npm run build && npm run verify && npm test
       - run: |
-          git add -- data/latest.json data/history/*.json
+          git add -- data/latest.json data/history/*.json data/official/*.json
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

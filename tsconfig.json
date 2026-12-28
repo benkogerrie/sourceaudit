@@ -13,5 +13,5 @@
     "verbatimModuleSyntax": false,
     "types": ["node", "vite/client"]
   },
-  "include": ["src/**/*.ts", "functions/**/*.ts", "vite.config.ts"]
+  "include": ["src/**/*.ts", "functions/**/*.ts", "scripts/official.ts", "vite.config.ts"]
 }

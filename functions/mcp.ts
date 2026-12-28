@@ -1,3 +1,4 @@
+import { providers,lookup,type Snapshot } from "../src/official";
 import { filters, select, tasks, valid } from "../src/select";
 import type { Catalog } from "../src/catalog";
 import { PILLAR_LABELS, type PillarId, type ScoredServer } from "../src/engine/types";
@@ -17,6 +18,9 @@ function tool(name: string, description: string, properties: Args, required: str
     inputSchema: { type: "object", properties, required, additionalProperties: false } };
 }
 const tools = [
+  tool("lookup_official","Read one official NL/EU/US record. Use a task ID and public key from recommend_source. Check retrieval mode and date.",{
+    task:{type:"string",enum:providers.map(p=>p.id)},key:{type:"string",minLength:1,maxLength:64}
+  },["task","key"]),
   tool("list_tasks", "Supported task IDs and scopes. Optional text filter.", {
     query: {type:"string",maxLength:80},
   }),
@@ -62,6 +66,23 @@ async function call(ctx: Context, name: string, args: Args) {
     if (!response.ok) throw Error("Asset unavailable");
     return response.json() as Promise<T>;
   }
+  if (name === "lookup_official") {
+    const p = providers.find(p=>p.id===args.task);
+    if (!p) return invalid("Official task not found");
+    if (typeof args.key !== "string" || args.key.length>64 || !p.pattern.test(args.key.trim().toUpperCase()))
+      return invalid("Invalid key. "+p.help);
+    const key=args.key.trim().toUpperCase();
+    try {
+      const hit = await lookup(p,key);
+      return result({publisher:p.name,mode:"live",...hit,scope:p.help});
+    } catch {
+      const snapshot=await asset<Snapshot>("official.json");
+      const saved=snapshot.sources.find(s=>s.id===p.id)?.checks.find(c=>c.key===key);
+      if (saved?.ok && Date.now()-Date.parse(saved.retrieved_at)<48*3600000)
+        return result({publisher:p.name,mode:"snapshot",...saved,scope:p.help,warning:"Live lookup failed. This is a stored observation."});
+      return invalid("No verified record returned. Check the identifier or try the publisher later.");
+    }
+  }
   if (name === "list_tasks" || name === "recommend_source") {
     const data = await asset<Catalog>("tasks.json");
     if (name === "recommend_source") {
@@ -71,7 +92,7 @@ async function call(ctx: Context, name: string, args: Args) {
     const query = args.query ?? "";
     if (typeof query !== "string" || query.length > 80) return invalid("Invalid query");
     const matches = tasks(data).filter(t => (t.id+" "+t.title+" "+t.jurisdiction).toLowerCase().includes(query.trim().toLowerCase()));
-    return result({as_of:data.as_of,tasks:matches});
+    return result({as_of:data.as_of,official_as_of:data.official_as_of,tasks:matches});
   }
   const { audit, servers, unreachable_or_gated } = await asset<Scores>("scores.json");
   const bySlug = new Map(servers.map(s => [s.slug,s]));
@@ -148,7 +169,7 @@ export async function onRequest(ctx: Context): Promise<Response> {
       return error(-32602,"Invalid initialize params");
     }
     return ok({ protocolVersion: versions.includes(requested) ? requested : versions[0],
-      capabilities: {tools:{}}, serverInfo: {name:"sourceaudit", version:"0.5.0"} });
+      capabilities: {tools:{}}, serverInfo: {name:"sourceaudit", version:"0.6.0"} });
   }
   if (method === "ping") return ok({});
   if (method === "tools/list") return ok({tools});

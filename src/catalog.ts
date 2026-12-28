@@ -1,3 +1,4 @@
+import type { loadOfficial } from "./official-catalog";
 import registry from "../probes/registry.json";
 import type { AuditIndex, PilotData } from "./engine/types";
 
@@ -143,6 +144,7 @@ export function catalog(
   audit: AuditIndex,
   data: PilotData,
   recent: PilotData[],
+  official: ReturnType<typeof loadOfficial>["sources"] = [],
 ) {
   const sources = registry.servers.map((spec) => {
     const { key, url, anchor } = spec;
@@ -223,6 +225,7 @@ export function catalog(
     }
     const example = facts.find((c) => c.id === "anchor");
     return {
+      kind:"mcp" as const, checked_at:data.started_at,
       id,
       title,
       jurisdiction,
@@ -247,6 +250,6 @@ export function catalog(
       passed: samples.reduce((n, s) => n + s.passed, 0),
     };
   });
-  return { as_of: data.started_at, sources };
+  return { as_of: data.started_at, official_as_of:official[0]?.checked_at, sources:[...official,...sources] };
 }
 export type Catalog = ReturnType<typeof catalog>;
