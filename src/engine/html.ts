@@ -225,6 +225,25 @@ ${chrome("home")}
     <small>For agents, call <code>recommend_source</code> on <code>https://sourceaudit.org/mcp</code>. <a href="/methodology#selection">Selection rules</a> · <a href="/api/v1/tasks.json">Task data</a></small>
   </section>
 
+  <details class="picker" id="legal">
+    <summary>Legal research · Netherlands, EU &amp; US</summary>
+    <p>Read provisions, review selected decisions or check which facts matter. Fixed editions omit annexes and editorial notes. EU texts © European Union, reformatted.</p>
+    <p id="legal-status" role="status">Loading editions…</p>
+    <div hidden id="law-controls">
+      <label>Collection<select id="law-code"></select></label>
+      <label>Article or section<select id="law-number"></select></label>
+      <p><a id="publisher">Publisher</a></p>
+      <div id="provision" tabindex="0" role="region" aria-label="Full text"></div>
+      <h3>Case analysis</h3>
+      <label>Decision<select id="decision"></select></label>
+      <div id="reasoning"></div>
+      <h3>Applicability check</h3>
+      <p>Choose an issue independently of the text above. Leave uncertain facts unanswered. Answers stay in your browser.</p>
+      <label>Issue<select id="issue"></select></label>
+      <div id="questions"></div>
+      <div id="implications" aria-live="polite"></div>
+    </div>
+  </details>
   <section class="findings" aria-labelledby="findings-h">
     <h2 id="findings-h">Key findings</h2>
     <div class="finding-grid">${findings}</div>
@@ -310,7 +329,7 @@ ${chrome("methodology")}
 <main id="main" class="prose">
   <p class="kicker">Open methodology · v${escapeHtml(audit.audit.version)}</p>
   <h1>How SourceAudit selects and scores sources</h1>
-  <p class="lede">SourceAudit is an independent live audit. v0.6 scores <strong>public, auth-free MCP servers</strong> from the latest snapshot. The scoring engine is deterministic and runs at <code>npm run build</code> from <code>${escapeHtml(audit.audit.dataset)}</code>. It does not re-probe the network and it does not invent servers, metrics, or evidence.</p>
+  <p class="lede">SourceAudit is an independent live audit. v0.7 scores <strong>public, auth-free MCP servers</strong> from the latest snapshot. The scoring engine is deterministic and runs at <code>npm run build</code> from <code>${escapeHtml(audit.audit.dataset)}</code>. It does not re-probe the network and it does not invent servers, metrics, or evidence.</p>
 
   <h2>What was tested</h2>
   <ul>
@@ -400,13 +419,15 @@ export function renderLlmsTxt(audit: AuditIndex): string {
 > Maintained by Robbie Höll — AI Architect
 > https://github.com/benkogerrie/sourceaudit
 
-SourceAudit is a live factual and quality benchmark for public AI sources and agent tools. v0.6 scores public MCP servers. The design is protocol-agnostic; MCP is the first adapter.
+SourceAudit is a live factual and quality benchmark for public AI sources and agent tools. v0.7 scores public MCP servers. The design is protocol-agnostic; MCP is the first adapter.
 
 This file is for agents. Prefer the JSON endpoints over scraping HTML.
 
 ## Read-only MCP
 
 Connect via Streamable HTTP POST https://sourceaudit.org/mcp without authentication. Initialize, then tools/list and tools/call.
+Legal research at /#legal or /api/v1/legal.json. Call list_legal_coverage, get_legal_article({"code":"bw6","article":"162"}), analyze_case({"case_id":"C-300/21"}) or assess_applicability({"issue":"eu_privacy"}). Supply only known boolean facts. Fixed editions and selected holdings only. Check effective law and later authority independently.
+
 For official records, use lookup_official(task, key) on this same endpoint. Example {"task":"eu_celex","key":"32016R0679"}. For NL use nl_law, nl_judgment, nl_gazette or nl_cpi. EU includes eu_celex, ecb_rate and eurostat_population. US includes sec_cik, us_debt, us_register and ecfr_title. Check mode (live or snapshot), record date, retrieved_at and URL. Metadata does not establish legal applicability. Evidence: https://sourceaudit.org/api/v1/official.json
 
 Use list_tasks(query?) to discover a supported ID, then recommend_source with {"task":"geocode_place"}. Optional constraints are jurisdiction, require_primary_source, require_current_data, min_observations, max_age_hours and exclude_slugs. Check status before using recommendation or alternatives. For ambiguous, unsupported or no_match, abstain or clarify. Example arguments are measured inputs, not the user’s request. Verify the destination tool schema and fresh data before use. Static catalog: https://sourceaudit.org/api/v1/tasks.json

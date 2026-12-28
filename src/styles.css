@@ -535,3 +535,10 @@ code {
 .record-query dt { font-weight:600; }
 .record-query dd { margin:0; }
 @media(max-width:580px){ .record-query,.record-query dl { grid-template-columns:minmax(0,1fr); } }
+
+#legal { overflow-wrap: anywhere; }
+#legal summary { cursor: pointer; font: 600 1.25rem var(--sans); }
+#legal label { display: block; margin-block: .8rem; }
+#legal select { display: block; font: inherit; max-width: 100%; margin-top: .25rem; padding: .5rem; min-height: 44px; }
+#provision { white-space: pre-wrap; max-height: 24rem; overflow: auto; line-height: 1.65; border: 1px solid var(--muted); padding: 1rem; }
+#legal-status, #reasoning, #implications { color: var(--muted); }

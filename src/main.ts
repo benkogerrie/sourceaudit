@@ -83,3 +83,4 @@ function init() {
 
 init();
 import "./picker";
+import "./law-ui";
