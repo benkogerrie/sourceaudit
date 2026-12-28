@@ -1,6 +1,6 @@
 {
   "name": "sourceaudit",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "private": true,
   "description": "Independent live factual & quality benchmark for public AI sources and agent tools (sourceaudit.org)",
   "type": "module",

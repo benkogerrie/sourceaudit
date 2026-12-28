@@ -3,7 +3,11 @@
 **Independent Live Audit for AI Sources & Agent Tools**  
 [sourceaudit.org](https://sourceaudit.org)
 
-SourceAudit is a public, evidence-backed benchmark for the sources that agents actually call. v0.6 selects tools and scores **public MCP servers**. The five pillars are protocol-agnostic; MCP Streamable HTTP is the first adapter.
+SourceAudit publishes **independent source ratings by task**. Each report covers a named operation and dated observations. Start at [ratings](https://sourceaudit.org/#ratings) or use [ratings.json](https://sourceaudit.org/api/v1/ratings.json).
+
+Call MCP `get_task_ratings` with `{"task":"geocode_place"}` to see every measured candidate, including failures. Use `recommend_source` separately to apply freshness and selection requirements. A sole qualifying source has no demonstrated advantage over untested alternatives.
+
+Reports distinguish tool probe results from publisher retrieval checks. Fewer than seven observed days means limited evidence. Results cover at most 30 days and expire for default selection after 48 hours. Reports preserve dates and limitations after expiry. No rating certifies a publisher. SourceAudit’s own legal library is excluded. Payment and sponsorship are not scoring inputs. See [methodology](https://sourceaudit.org/methodology#selection) for corrections and scope.
 
 This repository ships a frozen, verified probe run (`data/pilot-2026-12-27.json`) and daily snapshots under `data/history/`. The build scores the latest available snapshot. **Nothing is invented.** If a server, metric, or quote is not in the dataset, it does not appear on the site.
 

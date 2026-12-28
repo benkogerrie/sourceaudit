@@ -1,3 +1,4 @@
+import type {Report} from "../src/ratings";
 import {editions, cases, issues, assess, notice} from "../src/legal";
 import { providers,lookup,type Snapshot } from "../src/official";
 import { filters, select, tasks, valid } from "../src/select";
@@ -19,6 +20,7 @@ function tool(name: string, description: string, properties: Args, required: str
     inputSchema: { type: "object", properties, required, additionalProperties: false } };
 }
 const tools = [
+  tool("get_task_ratings","All measured sources for one exact list_tasks ID, including failed and unrated results. Historical evidence only.",{task:slug},["task"]),
   tool("list_legal_coverage","Available codes, case IDs and legal issue screens. Article numbers are strings.",{}),
   tool("get_legal_article","Full statutory text from one fixed edition. Examples bw6 162, awb 6:7, gdpr 82, usc17 107.",{
     code:{type:"string",enum:Object.keys(editions)},article:{type:"string",maxLength:24}
@@ -114,6 +116,13 @@ async function call(ctx: Context, name: string, args: Args) {
       return invalid("No verified record returned. Check the identifier or try the publisher later.");
     }
   }
+  if(name==="get_task_ratings"){
+    if(typeof args.task!=="string"||!/^[a-z0-9_-]{1,100}$/.test(args.task))return invalid("Invalid task ID");
+    const {ratings,method,window_days}=await asset<{ratings:Report[],method:string,window_days:number}>("ratings.json");
+    const matches=ratings.filter(r=>r.task===args.task);
+    if(!matches.length)return invalid("Task not found");
+    return result({method,window_days,ratings:matches,caution:"Historical checks only. Retrieval measures access. Use recommend_source for freshness and eligibility."});
+  }
   if (name === "list_tasks" || name === "recommend_source") {
     const data = await asset<Catalog>("tasks.json");
     if (name === "recommend_source") {
@@ -200,7 +209,7 @@ export async function onRequest(ctx: Context): Promise<Response> {
       return error(-32602,"Invalid initialize params");
     }
     return ok({ protocolVersion: versions.includes(requested) ? requested : versions[0],
-      capabilities: {tools:{}}, serverInfo: {name:"sourceaudit", version:"0.7.0"} });
+      capabilities: {tools:{}}, serverInfo: {name:"sourceaudit", version:"0.8.0"} });
   }
   if (method === "ping") return ok({});
   if (method === "tools/list") return ok({tools});

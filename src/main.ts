@@ -84,3 +84,29 @@ function init() {
 init();
 import "./picker";
 import "./law-ui";
+
+const search = document.querySelector<HTMLInputElement>("#rating-search");
+const outcome = document.querySelector<HTMLSelectElement>("#rating-outcome");
+if (search && outcome) {
+  const rows = [...document.querySelectorAll<HTMLDetailsElement>(".rating-list details")];
+  const filter = () => {
+    let count = 0;
+    for (const row of rows) {
+      row.hidden = (!!outcome.value && row.dataset.outcome !== outcome.value) ||
+        !row.textContent?.toLowerCase().includes(search.value.trim().toLowerCase());
+      if (!row.hidden) count++;
+    }
+    document.getElementById("rating-count")!.textContent = count + " ratings";
+  };
+  function reveal() {
+    const row = rows.find(r => "#" + r.id === location.hash);
+    if (!row) return;
+    search!.value = outcome!.value = "";
+    filter();
+    row.open = true;
+    row.scrollIntoView();
+  }
+  search.oninput = outcome.onchange = filter;
+  window.addEventListener("hashchange", reveal);
+  reveal();
+}

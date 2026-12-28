@@ -5,7 +5,7 @@ import { onRequest } from "../functions/mcp.ts";
 
 const env = { ASSETS: { async fetch(req) {
   const path = new URL(req.url).pathname;
-  assert.match(path, /^\/api\/v1\/(scores|tasks|official|legal|law\/[a-z0-9]+\/[a-zA-Z0-9_-]+|server\/[a-z0-9_-]+)\.json$/);
+  assert.match(path, /^\/api\/v1\/(scores|ratings|tasks|official|legal|law\/[a-z0-9]+\/[a-zA-Z0-9_-]+|server\/[a-z0-9_-]+)\.json$/);
   return new Response(await readFile("dist" + path));
 }}};
 const scores = JSON.parse(await readFile("dist/api/v1/scores.json"));
@@ -38,7 +38,7 @@ test("initialize, notification, tools and transport guards",async () => {
   assert.deepEqual(result.capabilities,{tools:{}});
   assert.equal((await post({method:"notifications/initialized"})).status,202);
   const tools = (await rpc("tools/list")).result.tools;
-  assert.equal(tools.length,11);
+  assert.equal(tools.length,12);
   assert.ok(tools.every(t => t.annotations.readOnlyHint && !t.inputSchema.additionalProperties));
   assert.equal((await onRequest({request:new Request(endpoint),env})).status,405);
   assert.equal((await post({}, {Origin:"https://example.org"})).status,403);
@@ -161,4 +161,20 @@ test("unspecified facts remain unknown and screens never decide liability",async
     ["assess_applicability",{issue:"us_fair_use",facts:{harm:true}}],
     ["assess_applicability",{issue:"eu_privacy",facts:{cause:"false"}}]
   ])assert.equal((await rpc("tools/call",{name,arguments:args})).result.isError,true);
+});
+
+test("task ratings keep all candidates and separate publisher checks",async()=>{
+  const {ratings}=JSON.parse(await readFile("dist/api/v1/ratings.json"));
+  for(const task of ["geocode_place","nl_judgment","ny_entity","company_search"]){
+    const response=await invoke("get_task_ratings",{task});
+    assert.deepEqual(response.ratings,ratings.filter(r=>r.task===task));
+    if(task==="geocode_place")assert.equal(response.ratings.length,2);
+    for(const r of response.ratings){
+      assert.ok(!("score" in r));
+      if(r.kind==="official")assert.notEqual(r.outcome,"probe_pass");
+    }
+  }
+  for(const task of ["","unknown_task","../tasks",null]){
+    assert.equal((await rpc("tools/call",{name:"get_task_ratings",arguments:{task}})).result.isError,true);
+  }
 });

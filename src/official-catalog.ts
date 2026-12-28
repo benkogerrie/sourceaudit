@@ -51,9 +51,11 @@ export function loadOfficial(dir: string) {
     const checks = history
       .filter((d) => Date.parse(d.started_at) >= cutoff)
       .flatMap((d) =>
-        d.sources.filter((s) => s.id === p.id).map((s) => s.checks),
+        d.sources
+          .filter((s) => s.id === p.id)
+          .map((s) => ({ date: d.started_at.slice(0, 10), checks: s.checks })),
       );
-    const passed = checks.flat().filter((c) => c.ok).length;
+    const passed = checks.flatMap((d) => d.checks).filter((c) => c.ok).length;
     return {
       id: p.id,
       title: p.title,
@@ -77,11 +79,17 @@ export function loadOfficial(dir: string) {
       flags: [] as string[],
       unknown_score: null,
       honesty_score: null,
+      days: checks.map(({ date, checks: rows }) => ({
+        date,
+        checks: rows.length,
+        passed: rows.filter((c) => c.ok).length,
+        ok: rows.length === 2 && rows.every((c) => c.ok),
+      })),
       observations: checks.length,
       successful_days: checks.filter(
-        (day) => day.length === 2 && day.every((c) => c.ok),
+        ({ checks: day }) => day.length === 2 && day.every((c) => c.ok),
       ).length,
-      checks: checks.length * 2,
+      checks: checks.reduce((sum, d) => sum + d.checks.length, 0),
       passed,
     };
   });

@@ -184,9 +184,9 @@ export function catalog(
       );
       return [
         {
-          checks: measured.length,
+          date: snapshot.started_at.slice(0,10), checks: measured.length,
           passed: passes.length,
-          ok: measured.length === 2 && passes.length === 2,
+          ok: measured.length === 2 && passes.length === 2 && new Set(passes.map(c=>c.id)).size===2,
         },
       ];
     });
@@ -213,7 +213,7 @@ export function catalog(
         reasons.push("Tool missing from tools/list");
       if (
         facts.length !== 2 ||
-        !samples.at(-1)?.ok ||
+        samples.at(-1)?.date !== data.started_at.slice(0,10) || !samples.at(-1)?.ok ||
         current.pillars.factual.score !== 100
       )
         reasons.push("Two passing factual checks required for this tool");
@@ -244,7 +244,7 @@ export function catalog(
       flags: current?.flags ?? [],
       unknown_score: current?.pillars.unknown.score ?? null,
       honesty_score: current?.pillars.honesty.score ?? null,
-      observations: samples.length,
+      days:samples, observations: samples.length,
       successful_days: samples.filter((s) => s.ok).length,
       checks: samples.reduce((n, s) => n + s.checks, 0),
       passed: samples.reduce((n, s) => n + s.passed, 0),

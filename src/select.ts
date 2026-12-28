@@ -1,3 +1,4 @@
+import { rating } from "./ratings";
 import type { Catalog } from "./catalog";
 
 export const filters = {
@@ -167,6 +168,7 @@ export function select(data: Catalog, args: Options, now = Date.now()) {
     .filter((s) => s.id === id)
     .filter((s) => {
       const reasons = [...s.reasons];
+      if (rating(s).outcome==="unrated" && !reasons.length) reasons.push("Incomplete current evidence");
       if (args.exclude_slugs?.includes(s.slug))
         reasons.push("Excluded by caller");
       if (
@@ -210,8 +212,8 @@ export function select(data: Catalog, args: Options, now = Date.now()) {
     ...base,
     task: id,
     status: "matched",
-    recommendation: best,
-    alternatives,
+    recommendation: {...best,rating:rating(best)},
+    alternatives: alternatives.map(s=>({...s,rating:rating(s)})),
     rejected,
     basis:
       best.kind === "official"
