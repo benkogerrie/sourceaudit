@@ -29,7 +29,7 @@
             "/guides/llm/glm-5.3"
           ],
           "sha256": "57300e4482b1047d69244087176bcf8874bf8a21a42add988c7313c256917baf",
-          "ms": 4085
+          "ms": 920
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/devpack/transition"
           ],
           "sha256": "e8be1fbf9334c24f30d8cc968edb4f54415b221c0ec97dbc0356e786e8f75b99",
-          "ms": 1052
+          "ms": 433
         }
       ],
       "passed": 2,
@@ -59,7 +59,7 @@
             "/guides/overview/quick-start"
           ],
           "sha256": "9b349a711fc89c028c3de9b4d9ceb941a769451226acf3e1a116e8b6239837e5",
-          "ms": 2816
+          "ms": 109
         },
         {
           "status": "pass",
@@ -85,7 +85,7 @@
             "/guides/overview/quick-start"
           ],
           "sha256": "f705787469dbaa7738c42bb95796388a6295da6644c095b799c96cd46e3d04af",
-          "ms": 3344
+          "ms": 98
         },
         {
           "status": "pass",
@@ -93,7 +93,7 @@
             "/guides/overview/pricing"
           ],
           "sha256": "f705787469dbaa7738c42bb95796388a6295da6644c095b799c96cd46e3d04af",
-          "ms": 1
+          "ms": 0
         }
       ],
       "passed": 2,
@@ -114,7 +114,7 @@
             "/guides/llm/glm-5.1"
           ],
           "sha256": "9cc2b1ba49d76029619c5097102899c8f3dc69717b7646b3793686470850860d",
-          "ms": 4574
+          "ms": 611
         },
         {
           "status": "miss",
@@ -126,7 +126,7 @@
             "/guides/llm/glm-5.3"
           ],
           "sha256": "9221dd77d27e8b60fd2845a0b658e33ec074f6d7cab44238a64b7e24e5ae011a",
-          "ms": 3519
+          "ms": 511
         }
       ],
       "archive": false,
@@ -134,5 +134,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-28T08:01:19.512787+00:00"
+  "started_at": "2026-12-28T12:54:29.592080+00:00"
 }

@@ -28,18 +28,24 @@
       ],
       "results": [
         {
-          "status": "unavailable",
-          "error": "HTTP 403",
-          "ms": 2891
+          "status": "pass",
+          "evidence": [
+            "eu-central-1"
+          ],
+          "sha256": "8e14c5d7be20314f1081d16c95153a509d37b2cd375c3c3cabc6c5ad3cf3e603",
+          "ms": 92
         },
         {
-          "status": "unavailable",
-          "error": "HTTP 403",
-          "ms": 2718
+          "status": "pass",
+          "evidence": [
+            "ap-northeast-1"
+          ],
+          "sha256": "8e14c5d7be20314f1081d16c95153a509d37b2cd375c3c3cabc6c5ad3cf3e603",
+          "ms": 40
         }
       ],
-      "passed": 0,
-      "complete": false
+      "passed": 2,
+      "complete": true
     },
     {
       "name": "AWS SDK for JavaScript",
@@ -54,7 +60,7 @@
           "status": "miss",
           "evidence": [],
           "sha256": "1eb1045a5058aff37b47d130c3972565626d07005c8c58bcf243ad39b8b8278a",
-          "ms": 2677
+          "ms": 155
         },
         {
           "status": "pass",
@@ -62,7 +68,7 @@
             "ap-northeast-1"
           ],
           "sha256": "1eb1045a5058aff37b47d130c3972565626d07005c8c58bcf243ad39b8b8278a",
-          "ms": 3443
+          "ms": 34
         }
       ],
       "passed": 1,
@@ -83,7 +89,7 @@
             "eu-central-1"
           ],
           "sha256": "1d16d9a2ea3da3fe9fd7b3abf3b27c06051a6aa8936a1bee7ee5675e37a3d3a5",
-          "ms": 3005
+          "ms": 163
         },
         {
           "status": "pass",
@@ -91,7 +97,7 @@
             "ap-northeast-1"
           ],
           "sha256": "1d16d9a2ea3da3fe9fd7b3abf3b27c06051a6aa8936a1bee7ee5675e37a3d3a5",
-          "ms": 4041
+          "ms": 63
         }
       ],
       "passed": 2,
@@ -112,7 +118,7 @@
             "eu-central-1"
           ],
           "sha256": "85280b263be7186791a08b30e34450c1e93ecd76c3afcafc8bcf9b1a1ad18fbb",
-          "ms": 3576
+          "ms": 565
         },
         {
           "status": "pass",
@@ -120,7 +126,7 @@
             "ap-northeast-1"
           ],
           "sha256": "85280b263be7186791a08b30e34450c1e93ecd76c3afcafc8bcf9b1a1ad18fbb",
-          "ms": 3675
+          "ms": 474
         }
       ],
       "passed": 2,
@@ -140,16 +146,16 @@
           "evidence": [
             "eu-central-1"
           ],
-          "sha256": "79cb6d7d186f72094709b0d09a07097334fe6e7e3e362c7d4d922915b48d5002",
-          "ms": 3155
+          "sha256": "fed3ef369fb10f5fab5b020d422238df43d110a02837db20d16e326db1a0e9f2",
+          "ms": 255
         },
         {
           "status": "pass",
           "evidence": [
             "ap-northeast-1"
           ],
-          "sha256": "79cb6d7d186f72094709b0d09a07097334fe6e7e3e362c7d4d922915b48d5002",
-          "ms": 3449
+          "sha256": "fed3ef369fb10f5fab5b020d422238df43d110a02837db20d16e326db1a0e9f2",
+          "ms": 222
         }
       ],
       "passed": 2,
@@ -170,7 +176,7 @@
             "eu-central-1"
           ],
           "sha256": "1ec83d57da7ff5faf17fed9a8066292c18a21c8091f2cd5a35c3631a8af6f7b3",
-          "ms": 3006
+          "ms": 625
         },
         {
           "status": "pass",
@@ -178,12 +184,12 @@
             "ap-northeast-1"
           ],
           "sha256": "1ec83d57da7ff5faf17fed9a8066292c18a21c8091f2cd5a35c3631a8af6f7b3",
-          "ms": 338
+          "ms": 543
         }
       ],
       "passed": 2,
       "complete": true
     }
   ],
-  "started_at": "2026-12-28T08:09:51.480820+00:00"
+  "started_at": "2026-12-28T12:54:29.592080+00:00"
 }

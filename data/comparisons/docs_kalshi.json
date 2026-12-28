@@ -29,7 +29,7 @@
             "/margin-ws/websockets/connection-keep-alive"
           ],
           "sha256": "2db416d9aeacd24522a4e2e5bbbd2099d6d0847b0838b782ea85336c938cda3b",
-          "ms": 4014
+          "ms": 964
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/getting_started/api_keys"
           ],
           "sha256": "fca7e7e1545a73636652e0ef3bd9ea6a3c4a3eedee3f659dfa7b2c71d22a43a4",
-          "ms": 577
+          "ms": 421
         }
       ],
       "passed": 2,
@@ -58,7 +58,7 @@
             "/welcome/index"
           ],
           "sha256": "ac6b75f6c76b6e59a4ddb1c43b1ac57f32d9cac30efe0ad0c8b7d1668bad4cc3",
-          "ms": 2633
+          "ms": 107
         },
         {
           "status": "pass",
@@ -68,7 +68,7 @@
             "/getting_started/mcp"
           ],
           "sha256": "ac6b75f6c76b6e59a4ddb1c43b1ac57f32d9cac30efe0ad0c8b7d1668bad4cc3",
-          "ms": 4
+          "ms": 3
         }
       ],
       "passed": 2,
@@ -83,7 +83,7 @@
           "status": "miss",
           "evidence": [],
           "sha256": "0d5f9defc321c54028aa57ca1ad8188764d6ec335e21e17efd918cf8ab7bc9ca",
-          "ms": 2675
+          "ms": 103
         },
         {
           "status": "pass",
@@ -91,7 +91,7 @@
             "/sdks/overview"
           ],
           "sha256": "0d5f9defc321c54028aa57ca1ad8188764d6ec335e21e17efd918cf8ab7bc9ca",
-          "ms": 5
+          "ms": 3
         }
       ],
       "passed": 1,
@@ -111,8 +111,8 @@
             "/websockets/websocket-connection",
             "/getting_started/concert_rfqs"
           ],
-          "sha256": "e499a3c9f902261bc9d6c047ceb0aa800e9476067bd191b3f9ef7a06845bb26f",
-          "ms": 2108
+          "sha256": "0a3d1703b55e39c8d73ba2914df658af601df960b899fb7f6ce8c0ff5c040aa9",
+          "ms": 444
         },
         {
           "status": "pass",
@@ -123,13 +123,14 @@
             "/api-reference/market/get-series-list",
             "/cfbenchmarks/rest-passthrough"
           ],
-          "sha256": "b4f148690869f8b1a067ffbeccdcd102306faf2f5297fae42db7d1e0dfad6e64",
-          "ms": 3466
+          "sha256": "17ed765f80005c4ac70d317106b6be325c2f16b6b7c3c7eb80d09ad6ca990d44",
+          "ms": 759
         }
       ],
+      "archive": false,
       "passed": 1,
       "complete": true
     }
   ],
-  "started_at": "2026-12-28T08:02:56.369825+00:00"
+  "started_at": "2026-12-28T12:54:29.592080+00:00"
 }

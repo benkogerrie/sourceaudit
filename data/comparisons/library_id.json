@@ -32,16 +32,16 @@
           "evidence": [
             "react"
           ],
-          "sha256": "49390193d7b4af1a9377ad82e00190e2a46dcda7f6bafc3faa4477a6d66370ca",
-          "ms": 4671
+          "sha256": "deed71e00b961622695d686a7d3fd10a83acdfa2f5dbc9333513877ff3c7c68a",
+          "ms": 197
         },
         {
           "status": "pass",
           "evidence": [
             "django"
           ],
-          "sha256": "91f68d364855befc86a5a6a3c6fe3d41267d33096884ade97c437dcd71e41c9a",
-          "ms": 3372
+          "sha256": "011685dccb23e1e583f216f3638d45b4461abf8b165ea9ac213945128232fe9a",
+          "ms": 215
         }
       ],
       "passed": 2,
@@ -61,16 +61,16 @@
           "evidence": [
             "react"
           ],
-          "sha256": "28f4692b11e46e0213fb9b8269c89ce9437e8f08d5388eb960387e306f2b0adb",
-          "ms": 4565
+          "sha256": "c81fc3abe09aa05a3635867d6f1f238c2f4c85c274d1f3ca6bee7ad432516dc2",
+          "ms": 969
         },
         {
           "status": "pass",
           "evidence": [
             "django"
           ],
-          "sha256": "fb14b8038d8094521f9426c7531c74ac43ff300c5d1d74bb463c0ea75f7ff27b",
-          "ms": 3978
+          "sha256": "2e4c5d0d66ebbb4f90021b3812442cdb56df207bde7e28fe5684bd8640603153",
+          "ms": 590
         }
       ],
       "passed": 2,
@@ -90,21 +90,21 @@
           "evidence": [
             "react"
           ],
-          "sha256": "d85b5edafcee7a6f81ee98138a5a2773e62eb8e7295b04cb88ed845dc0e756b0",
-          "ms": 6998
+          "sha256": "78b4795e5ef997408650c04277bcc8bc16fca8fe39f78489189638aea3ef437d",
+          "ms": 1826
         },
         {
           "status": "pass",
           "evidence": [
             "django"
           ],
-          "sha256": "5bf3d65b3a0ee1c94676eca332362cda3fa8d53d55a9ebe6d21b92dbac186dce",
-          "ms": 1712
+          "sha256": "33c08d302037ddeea4c919e79e3877ccd3723f3f944f265176deab0c69bc5d17",
+          "ms": 1629
         }
       ],
       "passed": 2,
       "complete": true
     }
   ],
-  "started_at": "2026-12-28T08:04:07.025467+00:00"
+  "started_at": "2026-12-28T12:54:29.592080+00:00"
 }

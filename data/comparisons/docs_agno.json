@@ -29,7 +29,7 @@
             "/agent-platform/first-agent"
           ],
           "sha256": "24f908e286dcd72581e5963b16e67902de4094ed73dd3ceabc239e885bd221cd",
-          "ms": 3741
+          "ms": 1150
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/examples/agent-os/factories/basic"
           ],
           "sha256": "95e1b350b4425cf178732bf8b630fd0accf57491ef0587db11be1f956a761eff",
-          "ms": 1077
+          "ms": 791
         }
       ],
       "passed": 2,
@@ -62,7 +62,7 @@
             "/agent-platform/platform-ready"
           ],
           "sha256": "574b753dc82e5f80be62218ae12b0578a6e71747f37b9be915d25e804732b63c",
-          "ms": 5608
+          "ms": 135
         },
         {
           "status": "pass",
@@ -74,7 +74,7 @@
             "/agent-platform/deploy"
           ],
           "sha256": "574b753dc82e5f80be62218ae12b0578a6e71747f37b9be915d25e804732b63c",
-          "ms": 53
+          "ms": 33
         }
       ],
       "passed": 2,
@@ -95,7 +95,7 @@
             "/agent-platform/platform-ready"
           ],
           "sha256": "8f74794c7c6cf4d8ae3362389c0c8dce5a60ecdcc69f6087a9664792dd3b35d5",
-          "ms": 3686
+          "ms": 127
         },
         {
           "status": "pass",
@@ -107,7 +107,7 @@
             "/agent-os/connect-your-os"
           ],
           "sha256": "8f74794c7c6cf4d8ae3362389c0c8dce5a60ecdcc69f6087a9664792dd3b35d5",
-          "ms": 50
+          "ms": 35
         }
       ],
       "passed": 1,
@@ -128,7 +128,7 @@
             "/integrations/discord/usage/agent-with-user-memory"
           ],
           "sha256": "6d4c3e32a5fa90b9453c3b96dfb1aff19c6961e98de1a30f46a7adbf189f4baa",
-          "ms": 2408
+          "ms": 565
         },
         {
           "status": "pass",
@@ -140,46 +140,13 @@
             "/agents/building-agents"
           ],
           "sha256": "5ba73795405da5b60bbc22ac6b70650492a6192cc479155a230c4d06794c52fa",
-          "ms": 2736
+          "ms": 529
         }
       ],
+      "archive": false,
       "passed": 1,
-      "complete": true
-    },
-    {
-      "name": "Common Crawl · July 2026",
-      "operator": "commoncrawl",
-      "url": "https://datasets-server.huggingface.co/search?dataset=commoncrawl%2Fllms.txt&config=CC-MAIN-2026-30&split=train&query=docs.agno.com&length=5",
-      "results": [
-        {
-          "status": "miss",
-          "evidence": [
-            "/agent-platform/evals",
-            "/agent-platform/overview",
-            "/agent-platform/create-agent",
-            "/agent-platform/improve-agent",
-            "/agent-platform/next-steps"
-          ],
-          "sha256": "43438112528609057967762d5a017444536b27b019c8ddcd1dff4a322cdf3f7b",
-          "ms": 10
-        },
-        {
-          "status": "miss",
-          "evidence": [
-            "/agent-os/connect-your-os",
-            "/agent-os/run-your-os",
-            "/agent-os/custom-fastapi/overview",
-            "/agent-os/overview",
-            "/agent-os/usage/rbac/workos-byot"
-          ],
-          "sha256": "43438112528609057967762d5a017444536b27b019c8ddcd1dff4a322cdf3f7b",
-          "ms": 21
-        }
-      ],
-      "archive": true,
-      "passed": 0,
       "complete": true
     }
   ],
-  "started_at": "2026-12-28T08:02:56.369825+00:00"
+  "started_at": "2026-12-28T12:54:29.592080+00:00"
 }

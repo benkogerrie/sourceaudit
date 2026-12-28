@@ -33,7 +33,7 @@
             "Goldman Sachs"
           ],
           "sha256": "41446a55187b8a0469dcb7eb2451974d9f451bec85bcc4ed06dd43143488651d",
-          "ms": 3631
+          "ms": 689
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "JPMorgan Chase"
           ],
           "sha256": "eb88e00734c994b1c0ca6ed1e3f879ca16e53f95bfaed81741b51bd9dcc3cb06",
-          "ms": 4999
+          "ms": 547
         }
       ],
       "passed": 2,
@@ -59,12 +59,12 @@
         {
           "status": "unavailable",
           "error": "HTTP 403",
-          "ms": 3245
+          "ms": 787
         },
         {
           "status": "unavailable",
           "error": "HTTP 403",
-          "ms": 4116
+          "ms": 666
         }
       ],
       "passed": 0,
@@ -84,21 +84,21 @@
           "evidence": [
             "Goldman Sachs"
           ],
-          "sha256": "a44565ad0aaf7be28388893ef5037a3b5769f45901b0906b98d83c762784e597",
-          "ms": 4418
+          "sha256": "94ad9a656bf628c4e15ae57d05d177eada2b2f4014b82e137d372edb31a195a7",
+          "ms": 612
         },
         {
           "status": "pass",
           "evidence": [
             "JPMorgan Chase"
           ],
-          "sha256": "401d92bb3e74a7b95b89e80329cef72186ddbd514bca648fc08fd9519de822dc",
-          "ms": 7569
+          "sha256": "4dceef5aeed1ff069fd574737f94ba2c393cf8f47ca3f8176456227f8243a2f6",
+          "ms": 10582
         }
       ],
       "passed": 2,
       "complete": true
     }
   ],
-  "started_at": "2026-12-28T08:06:36.665128+00:00"
+  "started_at": "2026-12-28T12:54:29.592080+00:00"
 }

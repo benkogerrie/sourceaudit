@@ -29,7 +29,7 @@
             "/docs/simple_proxy"
           ],
           "sha256": "b1388fa27f447d2d4b3d0ce20b8393cc806435afbfce13d7dea7fbf2b9f4e959",
-          "ms": 7804
+          "ms": 3701
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/docs/completion/multiple_deployments"
           ],
           "sha256": "be6cf25ee1db28d0d4d0fc53437e84555b5a2d5267f40d75935eda4f7f8117d9",
-          "ms": 947
+          "ms": 524
         }
       ],
       "passed": 1,
@@ -62,7 +62,7 @@
             "/docs/proxy/guardrails/cato_networks"
           ],
           "sha256": "bf90453a4ffe0d9060cca0372b0714f76889eb01ba38f4cca2d06b09c4da6605",
-          "ms": 3143
+          "ms": 112
         },
         {
           "status": "miss",
@@ -74,7 +74,7 @@
             "/docs/proxy/deploy/autoscaling"
           ],
           "sha256": "bf90453a4ffe0d9060cca0372b0714f76889eb01ba38f4cca2d06b09c4da6605",
-          "ms": 15
+          "ms": 11
         }
       ],
       "passed": 1,
@@ -95,7 +95,7 @@
             "/blog/ai-gateway-identity-and-finops"
           ],
           "sha256": "561e3b6fe3be32212197959a720eae423a4b4dc543bad100a12c997743e5a805",
-          "ms": 2524
+          "ms": 69
         },
         {
           "status": "pass",
@@ -107,7 +107,7 @@
             "/docs/proxy/deploy"
           ],
           "sha256": "561e3b6fe3be32212197959a720eae423a4b4dc543bad100a12c997743e5a805",
-          "ms": 20
+          "ms": 11
         }
       ],
       "passed": 1,
@@ -128,7 +128,7 @@
             "/docs/search/parallel_ai"
           ],
           "sha256": "3b69490e7d2d63266ca1f1a376bd35c8d5891d794f94e066783e88afa1a87f33",
-          "ms": 3628
+          "ms": 539
         },
         {
           "status": "miss",
@@ -139,8 +139,8 @@
             "/docs/providers/replicate",
             "/docs/proxy/deploy/helm"
           ],
-          "sha256": "b288287c7e803050752d9b4b88dca28216915e9d481cc31bef3505e8fa58db4d",
-          "ms": 4131
+          "sha256": "51441cd0b5356d2dbd57a9b0c9c685829698f0e293585637d95f215c797a5310",
+          "ms": 532
         }
       ],
       "archive": false,
@@ -160,7 +160,7 @@
             "/release_notes/tags/fireworks-ai"
           ],
           "sha256": "9647420954a94a4c9bd6e8866b2fb7b034ad1e3c732092ba771f845e02e3e342",
-          "ms": 1
+          "ms": 0
         },
         {
           "status": "miss",
@@ -180,5 +180,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-28T08:01:19.512787+00:00"
+  "started_at": "2026-12-28T12:54:29.592080+00:00"
 }

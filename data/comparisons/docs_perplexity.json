@@ -29,7 +29,7 @@
             "/docs/agent-api/background-mode"
           ],
           "sha256": "4484a74dc38e85eadbb0071afeaa7487532f0c3e21e6c81a7afc201973bcf017",
-          "ms": 3137
+          "ms": 1306
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/docs/resources/aws-marketplace"
           ],
           "sha256": "84dc6616fda347d8768617a5acaa5c78167f1303cebbb1e596ad046d0e7642a3",
-          "ms": 1365
+          "ms": 420
         }
       ],
       "passed": 2,
@@ -62,7 +62,7 @@
             "/docs/agent-api/tools/overview"
           ],
           "sha256": "28bf8405a32a373b22fbde6f25943404dd1ab44ac3a9bedc1909065883659c5b",
-          "ms": 2654
+          "ms": 194
         },
         {
           "status": "pass",
@@ -92,7 +92,7 @@
             "/docs/getting-started/overview"
           ],
           "sha256": "2058b888e47baa34539076f765d2e1e15ae6f11f1f17f3d4c8b5b504028da21b",
-          "ms": 2935
+          "ms": 110
         },
         {
           "status": "pass",
@@ -100,7 +100,7 @@
             "/docs/getting-started/pricing"
           ],
           "sha256": "2058b888e47baa34539076f765d2e1e15ae6f11f1f17f3d4c8b5b504028da21b",
-          "ms": 3
+          "ms": 2
         }
       ],
       "passed": 2,
@@ -121,7 +121,7 @@
             "/docs/agent-api/migrate-from-sonar/overview"
           ],
           "sha256": "a29cbcce48af56615575a72d7768f500c61ebf051085f95ad45ae790a0dad2e6",
-          "ms": 2
+          "ms": 1
         },
         {
           "status": "pass",
@@ -137,5 +137,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-28T08:01:19.512787+00:00"
+  "started_at": "2026-12-28T12:54:29.592080+00:00"
 }

@@ -29,7 +29,7 @@
             "/integrations/community/anam-cartesia"
           ],
           "sha256": "5a87ff6d7eb474b01653e8164022202fcb1e72f90321da033136b0bbdb91b86c",
-          "ms": 4468
+          "ms": 1044
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/2026-03-01/api-reference/stt/turns/websocket"
           ],
           "sha256": "93f4adc3c521c08766eeaa02021bed03f87eba6ac6d8d97be3d7df5cb4570f63",
-          "ms": 716
+          "ms": 544
         }
       ],
       "passed": 2,
@@ -62,7 +62,7 @@
             "/integrations/community/truefoundry"
           ],
           "sha256": "3ce9f4f27d6fbc8f4c7d879f9ef9e6fe16942a4e5534d925126ef5b46defc6d3",
-          "ms": 3288
+          "ms": 1082
         },
         {
           "status": "pass",
@@ -74,7 +74,7 @@
             "/use-the-api/stt/migrate-from-elevenlabs-realtime-speech-to-text/manual"
           ],
           "sha256": "3ce9f4f27d6fbc8f4c7d879f9ef9e6fe16942a4e5534d925126ef5b46defc6d3",
-          "ms": 3
+          "ms": 2
         }
       ],
       "passed": 2,
@@ -95,7 +95,7 @@
             "/integrations/community/bolna-cartesia"
           ],
           "sha256": "e53ca9571a89f196fcf1f8fd6a31ecbd7ece416438a3c5c5e48491f9853e1677",
-          "ms": 2914
+          "ms": 121
         },
         {
           "status": "pass",
@@ -107,7 +107,7 @@
             "/use-the-api/stt/migrate-from-elevenlabs-realtime-speech-to-text/auto"
           ],
           "sha256": "e53ca9571a89f196fcf1f8fd6a31ecbd7ece416438a3c5c5e48491f9853e1677",
-          "ms": 20
+          "ms": 13
         }
       ],
       "passed": 1,
@@ -128,7 +128,7 @@
             "/use-the-api/stt/migrate-from-deepgram-flux"
           ],
           "sha256": "7fe93788398c567704e8ee491ed42754cca93d55eb4b3ab8d5dced6fae80492d",
-          "ms": 3944
+          "ms": 511
         },
         {
           "status": "pass",
@@ -140,7 +140,7 @@
             "/api-reference/stt/turns/websocket"
           ],
           "sha256": "d4fc4c29d4e201ce9bdf97b3d1ce3bba791bcb251c0f35060f4d337078f631a2",
-          "ms": 3561
+          "ms": 523
         }
       ],
       "archive": false,
@@ -148,5 +148,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-28T08:01:19.512787+00:00"
+  "started_at": "2026-12-28T12:54:29.592080+00:00"
 }

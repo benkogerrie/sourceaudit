@@ -29,7 +29,7 @@
             "/integrations/lovable-api"
           ],
           "sha256": "0495299b5d26d7fd3b7f4d8a533e66d22533a328f2eddd4746dc4bdbd30885ff",
-          "ms": 3795
+          "ms": 799
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/integrations/aws"
           ],
           "sha256": "be363c77eec524a98b61d30e108f2760bc7cf35e41dce3f1308f14bf1f6df781",
-          "ms": 968
+          "ms": 483
         }
       ],
       "passed": 2,
@@ -62,7 +62,7 @@
             "/api-reference/versioning"
           ],
           "sha256": "22b4d8489285e535b44e171e63ff8b34fcb090e2472f13094f543dc901bc8a09",
-          "ms": 2262
+          "ms": 94
         },
         {
           "status": "pass",
@@ -74,7 +74,7 @@
             "/api-reference/workspaces/list-workspaces"
           ],
           "sha256": "22b4d8489285e535b44e171e63ff8b34fcb090e2472f13094f543dc901bc8a09",
-          "ms": 1
+          "ms": 0
         }
       ],
       "passed": 2,
@@ -94,8 +94,8 @@
             "/features/api-keys",
             "/integrations/any-api"
           ],
-          "sha256": "51f91de4d038129f44a8de65aa3baef7d6730b3652ace8e594b98438e2231432",
-          "ms": 2598
+          "sha256": "4f4742a065739db71fd9d45850abbe0bc6da99a41ddf8d82c02569f7445d52e7",
+          "ms": 94
         },
         {
           "status": "pass",
@@ -106,8 +106,8 @@
             "/api-reference/introduction",
             "/features/api-keys"
           ],
-          "sha256": "51f91de4d038129f44a8de65aa3baef7d6730b3652ace8e594b98438e2231432",
-          "ms": 5
+          "sha256": "4f4742a065739db71fd9d45850abbe0bc6da99a41ddf8d82c02569f7445d52e7",
+          "ms": 4
         }
       ],
       "passed": 2,
@@ -127,8 +127,8 @@
             "/api-reference/deploy-domains/publish-project",
             "/api-reference/projects/list-projects"
           ],
-          "sha256": "824a1208bccbe56fc7bb4446c0565aa5bf188f994fa392fdb0982d98ad03c994",
-          "ms": 3344
+          "sha256": "b52d3795f0c55a4f7f73f9c61c967b0095d022b91e12b57dd8f25daaab62618e",
+          "ms": 469
         },
         {
           "status": "miss",
@@ -140,7 +140,7 @@
             "/api-reference/deploy-domains/publish-project"
           ],
           "sha256": "503af7abd1e636cad7610eab3669d63222a426e4346c9392f1752729f0c8a9b4",
-          "ms": 4239
+          "ms": 486
         }
       ],
       "archive": false,
@@ -148,5 +148,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-28T08:01:19.512787+00:00"
+  "started_at": "2026-12-28T12:54:29.592080+00:00"
 }

@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-28T07:15:46.769Z",
+  "started_at": "2026-12-28T12:54:20.368Z",
   "sources": [
     {
       "id": "ecb_rate",
@@ -12,7 +12,7 @@
             "per_eur": 1.0695,
             "as_of": "2026-12-24"
           },
-          "retrieved_at": "2026-12-28T07:15:57.050Z",
+          "retrieved_at": "2026-12-28T12:54:22.207Z",
           "ok": true
         },
         {
@@ -23,7 +23,7 @@
             "per_eur": 0.83718,
             "as_of": "2026-12-24"
           },
-          "retrieved_at": "2026-12-28T07:16:01.375Z",
+          "retrieved_at": "2026-12-28T12:54:28.619Z",
           "ok": true
         }
       ]
@@ -38,7 +38,7 @@
             "title": "Commodity and Securities Exchanges",
             "up_to_date_as_of": "2026-12-22"
           },
-          "retrieved_at": "2026-12-28T07:15:50.177Z",
+          "retrieved_at": "2026-12-28T12:54:21.823Z",
           "ok": true
         },
         {
@@ -48,7 +48,7 @@
             "title": "Food and Drugs",
             "up_to_date_as_of": "2026-12-22"
           },
-          "retrieved_at": "2026-12-28T07:15:50.400Z",
+          "retrieved_at": "2026-12-28T12:54:22.023Z",
           "ok": true
         }
       ]
@@ -63,7 +63,7 @@
             "title": "Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data, and repealing Directive 95/46/EC (General Data Protection Regulation) (Text with EEA relevance)",
             "link": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679"
           },
-          "retrieved_at": "2026-12-28T07:15:50.718Z",
+          "retrieved_at": "2026-12-28T12:54:21.905Z",
           "ok": true
         },
         {
@@ -73,7 +73,7 @@
             "title": "Regulation (EU) 2024/1689 of the European Parliament and of the Council of 13 June 2024 laying down harmonised rules on artificial intelligence and amending Regulations (EC) No 300/2008, (EU) No 167/2013, (EU) No 168/2013, (EU) 2018/858, (EU) 2018/1139 and (EU) 2019/2144 and Directives 2014/90/EU, (EU) 2016/797 and (EU) 2020/1828 (Artificial Intelligence Act) (Text with EEA relevance)",
             "link": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689"
           },
-          "retrieved_at": "2026-12-28T07:15:54.282Z",
+          "retrieved_at": "2026-12-28T12:54:22.449Z",
           "ok": true
         }
       ]
@@ -90,7 +90,7 @@
             "population": 17811291,
             "dataset": "demo_pjan"
           },
-          "retrieved_at": "2026-12-28T07:15:50.457Z",
+          "retrieved_at": "2026-12-28T12:54:22.020Z",
           "ok": true
         },
         {
@@ -102,7 +102,7 @@
             "population": 83118501,
             "dataset": "demo_pjan"
           },
-          "retrieved_at": "2026-12-28T07:15:53.143Z",
+          "retrieved_at": "2026-12-28T12:54:22.509Z",
           "ok": true
         }
       ]
@@ -118,7 +118,7 @@
             "cpi": 126.09,
             "base": "2015 = 100"
           },
-          "retrieved_at": "2026-12-28T07:15:50.109Z",
+          "retrieved_at": "2026-12-28T12:54:21.933Z",
           "ok": true
         },
         {
@@ -129,7 +129,7 @@
             "cpi": 130.31,
             "base": "2015 = 100"
           },
-          "retrieved_at": "2026-12-28T07:15:52.695Z",
+          "retrieved_at": "2026-12-28T12:54:22.428Z",
           "ok": true
         }
       ]
@@ -144,7 +144,7 @@
             "title": "Besluit van 20 maart 2023 tot vaststelling van het tijdstip van inwerkingtreding van de Omgevingswet",
             "link": "https://zoek.officielebekendmakingen.nl/stb-2023-89.html"
           },
-          "retrieved_at": "2026-12-28T07:15:50.461Z",
+          "retrieved_at": "2026-12-28T12:54:21.609Z",
           "ok": true
         },
         {
@@ -154,7 +154,7 @@
             "title": "Wet van 23 maart 2016, houdende regels over het beschermen en benutten van de fysieke leefomgeving (Omgevingswet)",
             "link": "https://zoek.officielebekendmakingen.nl/stb-2016-156.html"
           },
-          "retrieved_at": "2026-12-28T07:15:54.038Z",
+          "retrieved_at": "2026-12-28T12:54:22.824Z",
           "ok": true
         }
       ]
@@ -170,7 +170,7 @@
             "decision_date": "2019-12-20",
             "link": "https://uitspraken.rechtspraak.nl/details?id=ECLI:NL:HR:2019:2006"
           },
-          "retrieved_at": "2026-12-28T07:15:50.519Z",
+          "retrieved_at": "2026-12-28T12:54:21.771Z",
           "ok": true
         },
         {
@@ -181,7 +181,7 @@
             "decision_date": "1965-11-05",
             "link": "https://uitspraken.rechtspraak.nl/details?id=ECLI:NL:HR:1965:AB7079"
           },
-          "retrieved_at": "2026-12-28T07:15:53.327Z",
+          "retrieved_at": "2026-12-28T12:54:22.391Z",
           "ok": true
         }
       ]
@@ -195,7 +195,7 @@
           "record": {
             "title": "wetten.nl - Regeling - Grondwet - BWBR0001840"
           },
-          "retrieved_at": "2026-12-28T07:15:53.598Z",
+          "retrieved_at": "2026-12-28T12:54:22.685Z",
           "ok": true
         },
         {
@@ -204,7 +204,7 @@
           "record": {
             "title": "wetten.nl - Regeling - Burgerlijk Wetboek Boek 6 - BWBR0005289"
           },
-          "retrieved_at": "2026-12-28T07:15:54.895Z",
+          "retrieved_at": "2026-12-28T12:54:24.242Z",
           "ok": true
         }
       ]
@@ -220,7 +220,7 @@
             "cik": "0000320193",
             "tickers": "AAPL"
           },
-          "retrieved_at": "2026-12-28T07:15:49.815Z",
+          "retrieved_at": "2026-12-28T12:54:21.595Z",
           "ok": true
         },
         {
@@ -231,7 +231,7 @@
             "cik": "0000789019",
             "tickers": "MSFT"
           },
-          "retrieved_at": "2026-12-28T07:15:49.911Z",
+          "retrieved_at": "2026-12-28T12:54:21.614Z",
           "ok": true
         }
       ]
@@ -247,7 +247,7 @@
             "currency": "USD",
             "total": "40833934536082.87"
           },
-          "retrieved_at": "2026-12-28T07:15:50.121Z",
+          "retrieved_at": "2026-12-28T12:54:21.814Z",
           "ok": true
         },
         {
@@ -258,7 +258,7 @@
             "currency": "USD",
             "total": "33990127522066.83"
           },
-          "retrieved_at": "2026-12-28T07:15:50.391Z",
+          "retrieved_at": "2026-12-28T12:54:21.995Z",
           "ok": true
         }
       ]
@@ -274,7 +274,7 @@
             "publication_date": "2021-01-25",
             "link": "https://www.govinfo.gov/content/pkg/FR-2021-01-25/pdf/2021-01765.pdf"
           },
-          "retrieved_at": "2026-12-28T07:15:51.698Z",
+          "retrieved_at": "2026-12-28T12:54:21.895Z",
           "ok": true
         },
         {
@@ -285,7 +285,7 @@
             "publication_date": "2021-01-25",
             "link": "https://www.govinfo.gov/content/pkg/FR-2021-01-25/pdf/2021-01766.pdf"
           },
-          "retrieved_at": "2026-12-28T07:15:51.950Z",
+          "retrieved_at": "2026-12-28T12:54:22.005Z",
           "ok": true
         }
       ]
@@ -293,7 +293,7 @@
   ],
   "cpi": {
     "url": "https://opendata.cbs.nl/ODataApi/OData/83131NED/TypedDataSet?$filter=Bestedingscategorieen%20eq%20%27T001112%20%20%27&$select=Perioden,CPI_1,Bestedingscategorieen",
-    "retrieved_at": "2026-12-28T07:16:04.342Z",
+    "retrieved_at": "2026-12-28T12:54:29.133Z",
     "values": {
       "1996": 68.94,
       "1997": 70.4,

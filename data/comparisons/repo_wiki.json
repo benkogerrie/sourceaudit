@@ -30,12 +30,12 @@
         {
           "status": "unavailable",
           "error": "HTTP 429",
-          "ms": 5002
+          "ms": 207
         },
         {
           "status": "unavailable",
           "error": "HTTP 429",
-          "ms": 3115
+          "ms": 49
         }
       ],
       "passed": 0,
@@ -55,16 +55,16 @@
           "evidence": [
             "react"
           ],
-          "sha256": "b2adf833a998bad6aa47c8d9840cde9d0b9dce7f1091e1641cdb6a74b4a316be",
-          "ms": 5048
+          "sha256": "0c6a10b2b372323103c386be55487464d8aeadf61b5cab5dcd973523e1dfd5b7",
+          "ms": 616
         },
         {
           "status": "pass",
           "evidence": [
             "vue"
           ],
-          "sha256": "ecdc4a952612bdc17a40be5fbe78f0a8fe20b9825409b9fb05ccf804c9c2d6d7",
-          "ms": 3811
+          "sha256": "90dde5e217e2126605d36c25085ab5541af816c18b8dad7ae0184fb108d7d0e0",
+          "ms": 512
         }
       ],
       "passed": 2,
@@ -85,7 +85,7 @@
             "react"
           ],
           "sha256": "aeb917b8020c70a927ae8b5bfe61a17385eb70daf417b5699c2902583565e3c2",
-          "ms": 3823
+          "ms": 141
         },
         {
           "status": "pass",
@@ -93,12 +93,12 @@
             "vue"
           ],
           "sha256": "c4d3a56c1ca5d11b31ea8e3c6f0524236ac55e8cee41b1177f55a3dfb60caa34",
-          "ms": 221
+          "ms": 133
         }
       ],
       "passed": 2,
       "complete": true
     }
   ],
-  "started_at": "2026-12-28T08:02:49.921736+00:00"
+  "started_at": "2026-12-28T12:54:29.592080+00:00"
 }

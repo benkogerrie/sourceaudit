@@ -29,7 +29,7 @@
             "/quickstart"
           ],
           "sha256": "17677c1dab39d51b32b2003d9b3ccc194350e29d802ac633cf3acd75a7feaa23",
-          "ms": 3371
+          "ms": 753
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/sdk/components/fast-models"
           ],
           "sha256": "66c9ea696955e9a1db6c79ba0d39c81b91e33f4326926e4aab63779932cb9883",
-          "ms": 335
+          "ms": 366
         }
       ],
       "passed": 2,
@@ -59,7 +59,7 @@
             "/sdk/components/dynamic-tool-loading"
           ],
           "sha256": "8494c5239bd7fe76d79e25e0a672f34802a6b80e478819fe1fcd34531231bce6",
-          "ms": 3892
+          "ms": 276
         },
         {
           "status": "pass",
@@ -82,7 +82,7 @@
           "status": "miss",
           "evidence": [],
           "sha256": "ba06d4ca31de6e50bd3cb5b544e3342b409277c1953d1e382e038edd0c2927f5",
-          "ms": 2823
+          "ms": 47
         },
         {
           "status": "pass",
@@ -92,7 +92,7 @@
             "/api-reference/endpoint/org-member-budget-set"
           ],
           "sha256": "ba06d4ca31de6e50bd3cb5b544e3342b409277c1953d1e382e038edd0c2927f5",
-          "ms": 5
+          "ms": 0
         }
       ],
       "passed": 1,
@@ -113,7 +113,7 @@
             "/api-reference/endpoint/org-member-budget-set"
           ],
           "sha256": "5e73262c33a9f03729cc03e64b291fdf3c43cf4ce7b322953a075bd122c155fc",
-          "ms": 3120
+          "ms": 488
         },
         {
           "status": "pass",
@@ -125,9 +125,10 @@
             "/sdk/components/compact"
           ],
           "sha256": "177686547dea381db35f613c123ff5555e4231d814bebaefd25734f8156116a0",
-          "ms": 2847
+          "ms": 389
         }
       ],
+      "archive": false,
       "passed": 2,
       "complete": true
     },
@@ -146,7 +147,7 @@
           "status": "miss",
           "evidence": [],
           "sha256": "ddc1b5e2a0a08f0ea95b3d3582a515d45d2fe868aab343bfd52d46ef6520119c",
-          "ms": 1
+          "ms": 0
         }
       ],
       "archive": true,
@@ -154,5 +155,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-28T08:02:56.369825+00:00"
+  "started_at": "2026-12-28T12:54:29.592080+00:00"
 }

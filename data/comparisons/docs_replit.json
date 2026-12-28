@@ -29,7 +29,7 @@
             "/teams/welcome"
           ],
           "sha256": "e8ffb24f802749eedcb23ed906cf369a277214b0a4f87267fcffc65b177439bb",
-          "ms": 5779
+          "ms": 1060
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/chat/overview"
           ],
           "sha256": "d2ecd6253a189a749477ebe6efd7e57acf61a604ce65bd9dfe1c89a75b092d27",
-          "ms": 621
+          "ms": 439
         }
       ],
       "passed": 2,
@@ -60,7 +60,7 @@
             "/chat/free-mode"
           ],
           "sha256": "23b6d2090810b57bc9f024ce0169f8245936bf045fb4103badf9bf5964df248a",
-          "ms": 4382
+          "ms": 100
         },
         {
           "status": "pass",
@@ -72,7 +72,7 @@
             "/chat/import-a-project"
           ],
           "sha256": "23b6d2090810b57bc9f024ce0169f8245936bf045fb4103badf9bf5964df248a",
-          "ms": 9
+          "ms": 2
         }
       ],
       "passed": 2,
@@ -93,7 +93,7 @@
             "/ko/home/get-started"
           ],
           "sha256": "b779592171126edbb822da255d37d25df670934ff7694f7392bd1cdc1532947f",
-          "ms": 4235
+          "ms": 224
         },
         {
           "status": "pass",
@@ -105,7 +105,7 @@
             "/ja/chat/import-a-project"
           ],
           "sha256": "b779592171126edbb822da255d37d25df670934ff7694f7392bd1cdc1532947f",
-          "ms": 166
+          "ms": 111
         }
       ],
       "passed": 2,
@@ -126,7 +126,7 @@
             "/connectors/warehouses/snowflake"
           ],
           "sha256": "a2fa726dc6999e679d797846b75491659740be839a5f5f2c240014124a893ae2",
-          "ms": 5146
+          "ms": 318
         },
         {
           "status": "miss",
@@ -138,12 +138,13 @@
             "/features/project-setup/configuration"
           ],
           "sha256": "c49221c60df66a248408e59c17251b401143cee45bc25baa43c62e92e8854402",
-          "ms": 3324
+          "ms": 337
         }
       ],
+      "archive": false,
       "passed": 0,
       "complete": true
     }
   ],
-  "started_at": "2026-12-28T08:02:56.369825+00:00"
+  "started_at": "2026-12-28T12:54:29.592080+00:00"
 }

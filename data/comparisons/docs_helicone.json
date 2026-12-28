@@ -29,7 +29,7 @@
             "/gateway/concepts/prompt-caching"
           ],
           "sha256": "5ce4156da20b8b04b7095573cc7467bff66ceb613bc2c76e1533e24c4184cb4e",
-          "ms": 2467
+          "ms": 684
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/gateway/overview"
           ],
           "sha256": "5390a24de6a72922bddace7d3024ffa4961dead282758774341c25890c937953",
-          "ms": 399
+          "ms": 396
         }
       ],
       "passed": 2,
@@ -58,7 +58,7 @@
             "/getting-started/quick-start"
           ],
           "sha256": "6707ddf8aefa9b9f1a319dd8e7010cc79d23edb861bcc98a9f93e2dc7a00ffa4",
-          "ms": 3649
+          "ms": 148
         },
         {
           "status": "pass",
@@ -70,7 +70,7 @@
             "/guides/overview"
           ],
           "sha256": "6707ddf8aefa9b9f1a319dd8e7010cc79d23edb861bcc98a9f93e2dc7a00ffa4",
-          "ms": 4
+          "ms": 2
         }
       ],
       "passed": 2,
@@ -85,7 +85,7 @@
           "status": "miss",
           "evidence": [],
           "sha256": "3abc707c1c9c3e87324ff026d962a458cdb464d8d08201959c4d6ed536e37a7b",
-          "ms": 2093
+          "ms": 52
         },
         {
           "status": "pass",
@@ -97,7 +97,7 @@
             "/gateway/integrations/overview"
           ],
           "sha256": "3abc707c1c9c3e87324ff026d962a458cdb464d8d08201959c4d6ed536e37a7b",
-          "ms": 3
+          "ms": 2
         }
       ],
       "passed": 1,
@@ -118,7 +118,7 @@
             "/features/advanced-usage/prompts/overview"
           ],
           "sha256": "c0d80cf11d5f82c6321a9708b343718669169cf1a4d58b90026661295346275e",
-          "ms": 3658
+          "ms": 651
         },
         {
           "status": "miss",
@@ -130,7 +130,7 @@
             "/guides/cookbooks/ai-agents"
           ],
           "sha256": "2115561d59db33ff597f104feefc648ed128682efe00448a3edda6be098f367f",
-          "ms": 3169
+          "ms": 523
         }
       ],
       "archive": false,
@@ -138,5 +138,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-28T08:01:19.512787+00:00"
+  "started_at": "2026-12-28T12:54:29.592080+00:00"
 }

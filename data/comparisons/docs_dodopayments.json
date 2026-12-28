@@ -24,12 +24,12 @@
           "evidence": [
             "/developer-resources/integration-guide",
             "/api-reference/introduction",
-            "/developer-resources/usage-based-billing-guide",
             "/developer-resources/mobile-integration",
+            "/developer-resources/usage-based-billing-guide",
             "/developer-resources/manual-license-key-fulfillment"
           ],
-          "sha256": "6c79d2b6023738cc35caa599616b53eff447d95e40aa0f580c239d88f7b66425",
-          "ms": 4206
+          "sha256": "80bb6e4db384ef0c0151615b42b8be48fa08325293ba512d3bfb8c1c66c1ecd4",
+          "ms": 893
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/changelog/v0.15.1"
           ],
           "sha256": "536f94fbc8374ea4fae8234fd24eb5d26182ffc1f990fc4de954f9293632bf9c",
-          "ms": 633
+          "ms": 456
         }
       ],
       "passed": 2,
@@ -62,7 +62,7 @@
             "/developer-resources/subscription-upgrade-downgrade"
           ],
           "sha256": "48880798ccbf4b4089ce79e3849dfd99492cd6f2daa869c1e600a5fba7a03d6a",
-          "ms": 2275
+          "ms": 164
         },
         {
           "status": "pass",
@@ -74,7 +74,7 @@
             "/developer-resources/manual-license-key-fulfillment"
           ],
           "sha256": "48880798ccbf4b4089ce79e3849dfd99492cd6f2daa869c1e600a5fba7a03d6a",
-          "ms": 3
+          "ms": 2
         }
       ],
       "passed": 2,
@@ -88,12 +88,12 @@
         {
           "status": "unavailable",
           "error": "ValueError",
-          "ms": 3255
+          "ms": 262
         },
         {
           "status": "unavailable",
           "error": "ValueError",
-          "ms": 3564
+          "ms": 256
         }
       ],
       "passed": 0,
@@ -114,7 +114,7 @@
             "/developer-resources/inline-checkout"
           ],
           "sha256": "99cc75c4f1b4507e207e60603c7dd87dc0b2e9c547e398d44764870624d3aed2",
-          "ms": 1604
+          "ms": 784
         },
         {
           "status": "pass",
@@ -126,12 +126,13 @@
             "/developer-resources/sdks/rust"
           ],
           "sha256": "61b449a633d9e6cf371ea25fd12afda107e0b49977f0901d3ebfdb2d5547fb64",
-          "ms": 3104
+          "ms": 677
         }
       ],
+      "archive": false,
       "passed": 2,
       "complete": true
     }
   ],
-  "started_at": "2026-12-28T08:02:56.369825+00:00"
+  "started_at": "2026-12-28T12:54:29.592080+00:00"
 }

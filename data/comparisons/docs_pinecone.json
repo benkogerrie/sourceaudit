@@ -29,7 +29,7 @@
             "/release-notes/2026"
           ],
           "sha256": "24708558195fdc4cdd178ad3c226746ac51c4da3c2935b7295f2dcbe85d372a9",
-          "ms": 4829
+          "ms": 850
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/discord"
           ],
           "sha256": "e0857dc0df6ac7602a64230f6b381406247297a9e4bd087b15d48cdab3e26340",
-          "ms": 662
+          "ms": 407
         }
       ],
       "passed": 2,
@@ -62,7 +62,7 @@
             "/guides/nexus/quickstart"
           ],
           "sha256": "443f39bef856863178a91c3191708a1c0f87eb8a57895d0f5549cb0e26fff523",
-          "ms": 3105
+          "ms": 88
         },
         {
           "status": "pass",
@@ -95,7 +95,7 @@
             "/guides/nexus/overview"
           ],
           "sha256": "549d599c758a2b19308b0d8243e98f54cd38f434ea509cee2c5336a6ca902a04",
-          "ms": 2068
+          "ms": 108
         },
         {
           "status": "pass",
@@ -107,7 +107,7 @@
             "/guides/nexus/overview"
           ],
           "sha256": "549d599c758a2b19308b0d8243e98f54cd38f434ea509cee2c5336a6ca902a04",
-          "ms": 12
+          "ms": 8
         }
       ],
       "passed": 2,
@@ -128,7 +128,7 @@
             "/guides/nexus/configure-artifact-formats"
           ],
           "sha256": "6fbd77acb444c7cd6a4a6f3048d16822753db5836ce98d727e4f7cd6448d61d0",
-          "ms": 3631
+          "ms": 553
         },
         {
           "status": "miss",
@@ -139,8 +139,8 @@
             "/guides/nexus/byoc/fireworks/use-models",
             "/guides/get-started/quickstart"
           ],
-          "sha256": "22ae413dd9de76247b31d66a35230325b90cd7b238e220c97f8169ec6c202272",
-          "ms": 3468
+          "sha256": "806ead6ab8cdfea22511f686fe0122f72746ab553d220e67046c17bf4897d852",
+          "ms": 621
         }
       ],
       "archive": false,
@@ -162,7 +162,7 @@
             "/troubleshooting/pinecone-attribute-errors-with-langchain"
           ],
           "sha256": "e49c6f3484969adce43ba4bd1117b8a5fd9a8b0f7b7aa66d640170b2f77f7ade",
-          "ms": 3
+          "ms": 2
         },
         {
           "status": "miss",
@@ -174,7 +174,7 @@
             "/guides/get-started/quickstart"
           ],
           "sha256": "e49c6f3484969adce43ba4bd1117b8a5fd9a8b0f7b7aa66d640170b2f77f7ade",
-          "ms": 3
+          "ms": 2
         }
       ],
       "archive": true,
@@ -182,5 +182,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-28T08:01:19.512787+00:00"
+  "started_at": "2026-12-28T12:54:29.592080+00:00"
 }

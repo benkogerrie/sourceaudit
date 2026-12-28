@@ -29,7 +29,7 @@
             "/base-chain/api-reference/rpc-overview"
           ],
           "sha256": "fad254104663a1627a046d63d26437056a10fda5470acc6d393a687666f9fe5a",
-          "ms": 3845
+          "ms": 939
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/build-on-base/deploy-a-smart-contract"
           ],
           "sha256": "4d6ededd1dade5cb691dc0b97ac83ad2f36109322b530b1f6502024a9e5f7913",
-          "ms": 787
+          "ms": 629
         }
       ],
       "passed": 2,
@@ -62,7 +62,7 @@
             "/specifications/base-transactions"
           ],
           "sha256": "b16467d6e429f42e73e8af853dccf22f368f3828753efbd87b6d923f2fb721fb",
-          "ms": 3693
+          "ms": 344
         },
         {
           "status": "pass",
@@ -74,7 +74,7 @@
             "/build-on-base/ledgers/deposit"
           ],
           "sha256": "b16467d6e429f42e73e8af853dccf22f368f3828753efbd87b6d923f2fb721fb",
-          "ms": 4
+          "ms": 2
         }
       ],
       "passed": 2,
@@ -95,7 +95,7 @@
             "/get-started/base-batches"
           ],
           "sha256": "78ef9712595127494764c866483c8d17e74a6866931165ed90e50d07178dc87c",
-          "ms": 2841
+          "ms": 99
         },
         {
           "status": "pass",
@@ -107,7 +107,7 @@
             "/build-on-base/overview"
           ],
           "sha256": "78ef9712595127494764c866483c8d17e74a6866931165ed90e50d07178dc87c",
-          "ms": 6
+          "ms": 3
         }
       ],
       "passed": 1,
@@ -127,8 +127,8 @@
             "/sdks/base-anvil",
             "/specifications/base-protocol/bridging/base-solana-bridge"
           ],
-          "sha256": "daabdfd3092125515683a0b960c2f7a8bb6d02d5078d69b60cc2423445ef4ae4",
-          "ms": 2270
+          "sha256": "f0c091fbdb051d1b6d2635fcd931d24df239521940726ab85cf571406484cc7b",
+          "ms": 692
         },
         {
           "status": "miss",
@@ -140,46 +140,13 @@
             "/sdks/base-anvil"
           ],
           "sha256": "7ee8533a158f8d1e262b24fe2aec6a9d64dc53b0a41d87bdcd1ed0835206eedd",
-          "ms": 3472
+          "ms": 452
         }
       ],
-      "passed": 0,
-      "complete": true
-    },
-    {
-      "name": "Common Crawl · July 2026",
-      "operator": "commoncrawl",
-      "url": "https://datasets-server.huggingface.co/search?dataset=commoncrawl%2Fllms.txt&config=CC-MAIN-2026-30&split=train&query=docs.base.org&length=5",
-      "results": [
-        {
-          "status": "miss",
-          "evidence": [
-            "/get-started/base",
-            "/base-chain/overview",
-            "/mcp",
-            "/base-chain/specs/overview",
-            "/base-account/basenames/basenames-faq"
-          ],
-          "sha256": "a8c6a183e8861e1d7fb5a8cd37d2b625878f64cfab5f03281e1f2637c5823eb5",
-          "ms": 15
-        },
-        {
-          "status": "miss",
-          "evidence": [
-            "/base-chain/quickstart/connecting-to-base",
-            "/base-account/contribute/contribute-to-base-account-docs",
-            "/get-started/base",
-            "/base-chain/overview",
-            "/base-account/reference/core/provider-rpc-methods/wallet_connect"
-          ],
-          "sha256": "a8c6a183e8861e1d7fb5a8cd37d2b625878f64cfab5f03281e1f2637c5823eb5",
-          "ms": 6
-        }
-      ],
-      "archive": true,
+      "archive": false,
       "passed": 0,
       "complete": true
     }
   ],
-  "started_at": "2026-12-28T08:02:56.369825+00:00"
+  "started_at": "2026-12-28T12:54:29.592080+00:00"
 }

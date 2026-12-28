@@ -35,8 +35,8 @@
             "attention is all you need",
             "vaswani"
           ],
-          "sha256": "29e42a996471db9c019f1122825cdac0e6d64c96767d9ee5c0b8891de6204bee",
-          "ms": 2559
+          "sha256": "af8c8702f1c65b70972fefe2118fa8cc09a609999b1d612be5e02986162e6326",
+          "ms": 40
         },
         {
           "status": "pass",
@@ -44,8 +44,8 @@
             "bert",
             "devlin"
           ],
-          "sha256": "dab568b0a86ade336c02d873fa9156dc8da5d7326b1ba04cedf21f96f0f46aac",
-          "ms": 3050
+          "sha256": "00ac10d15f7e4c93a875a3de3a08352e4e05511863be97ebacc7551573a1b337",
+          "ms": 36
         }
       ],
       "passed": 2,
@@ -66,8 +66,8 @@
             "attention is all you need",
             "vaswani"
           ],
-          "sha256": "293597f997d8fee9448b4b09780bb22ebedd92fa722683cd21a2ddb41f483fc7",
-          "ms": 3198
+          "sha256": "b90755bafdd8206fb0c55f630f3bdb3b474a4137036b9d5912cdec2c60642b40",
+          "ms": 206
         },
         {
           "status": "pass",
@@ -75,8 +75,8 @@
             "bert",
             "devlin"
           ],
-          "sha256": "746f78a7114c8e6a8e4023e330d20ac278fd1577183e612cac3719eb7014d90b",
-          "ms": 3210
+          "sha256": "54e3fcc69f570d5f3efcbcf17bc86f79ff83a24e03f039e6b0af96d4e42e3909",
+          "ms": 150
         }
       ],
       "passed": 2,
@@ -92,14 +92,17 @@
       ],
       "results": [
         {
-          "status": "unavailable",
-          "error": "ReadTimeout",
-          "ms": 6009
+          "status": "miss",
+          "evidence": [
+            "attention is all you need"
+          ],
+          "sha256": "f19b9481d7e6b0299ed49cc51c4d70e1415d9414f8eb7d17c5a8171dc7740866",
+          "ms": 116
         },
         {
           "status": "unavailable",
           "error": "HTTP 429",
-          "ms": 1329
+          "ms": 60
         }
       ],
       "passed": 0,
@@ -121,7 +124,7 @@
             "vaswani"
           ],
           "sha256": "5815e85c2a18a3291d39a28e93ffd883ab166a8b5f6b39825f79f282360977c3",
-          "ms": 4159
+          "ms": 1382
         },
         {
           "status": "pass",
@@ -130,12 +133,12 @@
             "devlin"
           ],
           "sha256": "a9b6cfdfeb82799c9410c4cb5000feaf4c7e1c14e618b297d54cb9ad464231ca",
-          "ms": 361
+          "ms": 216
         }
       ],
       "passed": 2,
       "complete": true
     }
   ],
-  "started_at": "2026-12-28T08:02:49.921736+00:00"
+  "started_at": "2026-12-28T12:54:29.592080+00:00"
 }

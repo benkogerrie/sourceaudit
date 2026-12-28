@@ -29,7 +29,7 @@
             "/documentation/best-practices/best-practices-crawl"
           ],
           "sha256": "36d5c6f064faf4710d767eeeb17faf5c461a93f476a8c0f9c000e8f490d06845",
-          "ms": 5025
+          "ms": 846
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/documentation/tavily-cli"
           ],
           "sha256": "65b3163b9ecdab20a4259e787fe901f1de5bf64a3720015be4f8c67511dc62c2",
-          "ms": 1002
+          "ms": 774
         }
       ],
       "passed": 2,
@@ -58,7 +58,7 @@
             "/documentation/rate-limits"
           ],
           "sha256": "574266d694513af93613115e4f3d429bdd789b155bafc10e374c265c7e512e75",
-          "ms": 3407
+          "ms": 363
         },
         {
           "status": "pass",
@@ -87,7 +87,7 @@
             "/documentation/rate-limits"
           ],
           "sha256": "768a329a5d4ecbdc15abbbf0c09e46acfde6a447ddf71c7d076276c425732bc7",
-          "ms": 3579
+          "ms": 104
         },
         {
           "status": "miss",
@@ -99,7 +99,7 @@
             "/documentation/tavily-cli"
           ],
           "sha256": "768a329a5d4ecbdc15abbbf0c09e46acfde6a447ddf71c7d076276c425732bc7",
-          "ms": 2
+          "ms": 1
         }
       ],
       "passed": 1,
@@ -120,7 +120,7 @@
             "/documentation/integrations/openai"
           ],
           "sha256": "98e11d2ad46cd86279dec87dab3d369e3f46c92d493c98760cd0817caa9cf322",
-          "ms": 2596
+          "ms": 693
         },
         {
           "status": "pass",
@@ -131,13 +131,14 @@
             "/documentation/integrations/pydantic-ai",
             "/documentation/api-reference/endpoint/extract"
           ],
-          "sha256": "1816f54e873ea137641810864721c8e7c5eea25dadb906b1fc25f40ca8b4fd66",
-          "ms": 4034
+          "sha256": "35179c492420a468577e01505fdcaa3d797a1ed14fe6771f70ed4d172c8b990c",
+          "ms": 549
         }
       ],
+      "archive": false,
       "passed": 2,
       "complete": true
     }
   ],
-  "started_at": "2026-12-28T08:02:56.369825+00:00"
+  "started_at": "2026-12-28T12:54:29.592080+00:00"
 }

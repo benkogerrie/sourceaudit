@@ -28,24 +28,18 @@
       ],
       "results": [
         {
-          "status": "pass",
-          "evidence": [
-            "320193"
-          ],
-          "sha256": "8c18221870bf9b55a6c2492f01be1dd6213a0f4cd42c94e602ac38daea103879",
-          "ms": 3120
+          "status": "unavailable",
+          "error": "HTTP 403",
+          "ms": 283
         },
         {
-          "status": "pass",
-          "evidence": [
-            "789019"
-          ],
-          "sha256": "8c18221870bf9b55a6c2492f01be1dd6213a0f4cd42c94e602ac38daea103879",
-          "ms": 2900
+          "status": "unavailable",
+          "error": "HTTP 403",
+          "ms": 85
         }
       ],
-      "passed": 2,
-      "complete": true
+      "passed": 0,
+      "complete": false
     },
     {
       "name": "Stock Analysis",
@@ -61,16 +55,16 @@
           "evidence": [
             "320193"
           ],
-          "sha256": "acd7bf0718276dfc9ebcf32fca761d3273b9aa743fcf4f0ab586d8470163fa3e",
-          "ms": 4090
+          "sha256": "d8c72080aa7926b56f4fae8ea7d92052bd162a64acd22c7935a0928916326347",
+          "ms": 119
         },
         {
           "status": "pass",
           "evidence": [
             "789019"
           ],
-          "sha256": "6fba2b8929d201c5192e045e49bed91064d2b51ffaf3719523e501228e8f8f95",
-          "ms": 3568
+          "sha256": "cde5313bc3914dbfcf20cae6c6f6182088c79aa0e0fadebc55ccf597c664c05c",
+          "ms": 112
         }
       ],
       "passed": 2,
@@ -87,13 +81,13 @@
       "results": [
         {
           "status": "unavailable",
-          "error": "HTTP 503",
-          "ms": 3371
+          "error": "SSLError",
+          "ms": 64
         },
         {
           "status": "unavailable",
-          "error": "HTTP 503",
-          "ms": 4583
+          "error": "SSLError",
+          "ms": 64
         }
       ],
       "passed": 0,
@@ -113,21 +107,21 @@
           "evidence": [
             "320193"
           ],
-          "sha256": "de37cf66e476cdf559213b2a51d153c571145a5562de66f56aa50cd82a2d172b",
-          "ms": 3364
+          "sha256": "719cea8995a2f148896d18d8d61590649800938be93eb99c5e40b4016e92cc58",
+          "ms": 671
         },
         {
           "status": "pass",
           "evidence": [
             "789019"
           ],
-          "sha256": "8141563d8f9af060bed75661f9ee970796d58c48c68215a1353100dc489ade71",
-          "ms": 151
+          "sha256": "21b45835d40b53b4118b5ca710bab1606dbf456a724610a6dabe2c98eb0a89f2",
+          "ms": 89
         }
       ],
       "passed": 2,
       "complete": true
     }
   ],
-  "started_at": "2026-12-28T08:02:49.921736+00:00"
+  "started_at": "2026-12-28T12:54:29.592080+00:00"
 }

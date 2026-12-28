@@ -29,7 +29,7 @@
             "/search/best-practices"
           ],
           "sha256": "10be401f68b453b629628bc9f366b36a5a03672edd890e9b49dd582b7d5fcae9",
-          "ms": 4345
+          "ms": 856
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/llms-full.txt"
           ],
           "sha256": "a388de2ef44990605f7cd06debc5df4cdb686824005abf75b4638bf79a5d35df",
-          "ms": 683
+          "ms": 399
         }
       ],
       "passed": 2,
@@ -62,7 +62,7 @@
             "/getting-started/glossary"
           ],
           "sha256": "db1455dc4518c9b90cbf33a518199c76858c6b3cfa29aa3ac5c014bcb179e614",
-          "ms": 2667
+          "ms": 109
         },
         {
           "status": "pass",
@@ -74,7 +74,7 @@
             "/decisions/decisions-quickstart"
           ],
           "sha256": "db1455dc4518c9b90cbf33a518199c76858c6b3cfa29aa3ac5c014bcb179e614",
-          "ms": 2
+          "ms": 1
         }
       ],
       "passed": 2,
@@ -95,7 +95,7 @@
             "/getting-started/overview"
           ],
           "sha256": "2447c20dde3dd9250687ab3dd3a40f768637e3df1115fe51cb0568abdc72eb4a",
-          "ms": 2662
+          "ms": 95
         },
         {
           "status": "pass",
@@ -107,7 +107,7 @@
             "/findall-api/findall-quickstart"
           ],
           "sha256": "2447c20dde3dd9250687ab3dd3a40f768637e3df1115fe51cb0568abdc72eb4a",
-          "ms": 2
+          "ms": 1
         }
       ],
       "passed": 2,
@@ -128,7 +128,7 @@
             "/task-api/group-api"
           ],
           "sha256": "effe69fc9620c6922a603e06a18fca43bac07426d54adaa44cb73e6d8e7cc421",
-          "ms": 5054
+          "ms": 476
         },
         {
           "status": "pass",
@@ -140,7 +140,7 @@
             "/responses-api/examples/direct-requests"
           ],
           "sha256": "848d5209dbd8c4a68b56464b8024d96e875e0ce0ca1d7647e82575519c698215",
-          "ms": 6243
+          "ms": 528
         }
       ],
       "archive": false,
@@ -182,5 +182,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-28T08:01:19.512787+00:00"
+  "started_at": "2026-12-28T12:54:29.592080+00:00"
 }

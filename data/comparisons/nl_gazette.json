@@ -33,7 +33,7 @@
             "omgevingswet"
           ],
           "sha256": "69dff95ce575e4a9016557c0164c018fb14ef8ae38ab4fc8a45fb28b0d80e387",
-          "ms": 3421
+          "ms": 863
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "omgevingswet"
           ],
           "sha256": "a2227a23057cfb4f57c56e02e1c4966ffad254739ff888b7178c2bb18063e77d",
-          "ms": 4269
+          "ms": 1223
         }
       ],
       "passed": 2,
@@ -61,16 +61,16 @@
           "evidence": [
             "omgevingswet"
           ],
-          "sha256": "84aeaa1b284b6d44c17e9f053cdb082f90d15b02314daa125b17ec63f2c462e2",
-          "ms": 3902
+          "sha256": "7a4cee84db5fa61c97d04c3475f4255785ac044b9dc5f60ff82cfc1a673efb94",
+          "ms": 1222
         },
         {
           "status": "pass",
           "evidence": [
             "omgevingswet"
           ],
-          "sha256": "2ee8d00755919dd9128200d2f2cc8f7fde0de8b167e630829995a005c63c88ab",
-          "ms": 4693
+          "sha256": "b337c940f161a966d34ff418a61ac02da7b0c5c8c3a66cfb58fe725e8c585858",
+          "ms": 1331
         }
       ],
       "passed": 2,
@@ -90,21 +90,21 @@
           "evidence": [
             "omgevingswet"
           ],
-          "sha256": "5f51e48dc8a397f2448f9b6c41c5ad7f20df184935f3716b03e89d95500560ae",
-          "ms": 7739
+          "sha256": "b4f89aa71eb57dc4a69346dcbe17e1ab24022328d4f8d18518f72660bbe74647",
+          "ms": 1491
         },
         {
           "status": "pass",
           "evidence": [
             "omgevingswet"
           ],
-          "sha256": "94d78d8069d41a6134a3b71fa9333e90022f81823169f0bb3cc4949ac0c384ad",
-          "ms": 7073
+          "sha256": "025eaf739c28cf7a5b34f6fe159fdf14c8e3e056b4067f65064cd27e50beb036",
+          "ms": 1631
         }
       ],
       "passed": 2,
       "complete": true
     }
   ],
-  "started_at": "2026-12-28T08:06:36.665128+00:00"
+  "started_at": "2026-12-28T12:54:29.592080+00:00"
 }

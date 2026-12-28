@@ -29,12 +29,12 @@
             "/recipes/gas-sponsorship-rate-limits"
           ],
           "sha256": "82c47a2381ab65f719192d2beb298bc33d4408f6909b9cbd953a2cd977e7f9f1",
-          "ms": 3919
+          "ms": 1736
         },
         {
           "status": "unavailable",
           "error": "ValueError",
-          "ms": 485
+          "ms": 464
         }
       ],
       "passed": 1,
@@ -55,7 +55,7 @@
             "/recipes/solana/getting-started-with-privy-and-solana"
           ],
           "sha256": "72a88963bc1a3868db05636fee1a1692dcdbfb54a188cad59bb8d76225e50597",
-          "ms": 3442
+          "ms": 118
         },
         {
           "status": "pass",
@@ -67,7 +67,7 @@
             "/recipes/dashboard/airtable"
           ],
           "sha256": "72a88963bc1a3868db05636fee1a1692dcdbfb54a188cad59bb8d76225e50597",
-          "ms": 5
+          "ms": 4
         }
       ],
       "passed": 2,
@@ -88,7 +88,7 @@
             "/user-management/migrating-users-to-privy/overview"
           ],
           "sha256": "ae9817a09955c7ef606455c5be44b006ae35a8eca4424c2f8f4ede77e65819e1",
-          "ms": 1688
+          "ms": 205
         },
         {
           "status": "miss",
@@ -99,12 +99,12 @@
             "/wallets/global-wallets/launch-your-wallet/solana-provider"
           ],
           "sha256": "ae9817a09955c7ef606455c5be44b006ae35a8eca4424c2f8f4ede77e65819e1",
-          "ms": 10
+          "ms": 13
         }
       ],
       "passed": 1,
       "complete": true
     }
   ],
-  "started_at": "2026-12-28T08:01:19.512787+00:00"
+  "started_at": "2026-12-28T12:54:29.592080+00:00"
 }

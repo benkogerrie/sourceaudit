@@ -29,7 +29,7 @@
             "/sdk/swift/quickstart"
           ],
           "sha256": "9ef9e6115fe63fe319a01b782d1a43fccf08210d3bec1316ca0cec828cedb02b",
-          "ms": 4123
+          "ms": 995
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/connect/python"
           ],
           "sha256": "64717251be9f9ad13045b3d5b8f3a2aefa463ee6559444171af4587c43a945d3",
-          "ms": 771
+          "ms": 453
         }
       ],
       "passed": 2,
@@ -62,7 +62,7 @@
             "/sdk/go/quickstart"
           ],
           "sha256": "fdf39dd951c7ca028f3417174d3d2077f90f5e1ea369690a90320c258e4dc73f",
-          "ms": 2667
+          "ms": 188
         },
         {
           "status": "pass",
@@ -74,7 +74,7 @@
             "/connect/dart"
           ],
           "sha256": "fdf39dd951c7ca028f3417174d3d2077f90f5e1ea369690a90320c258e4dc73f",
-          "ms": 4
+          "ms": 2
         }
       ],
       "passed": 2,
@@ -95,7 +95,7 @@
             "/sdk/c/quickstart"
           ],
           "sha256": "189a4f11fccfa216cd732810f743182a9dd978ea569a69b2b96bb9164b1a7008",
-          "ms": 2717
+          "ms": 96
         },
         {
           "status": "pass",
@@ -107,7 +107,7 @@
             "/connect/java"
           ],
           "sha256": "189a4f11fccfa216cd732810f743182a9dd978ea569a69b2b96bb9164b1a7008",
-          "ms": 5
+          "ms": 3
         }
       ],
       "passed": 2,
@@ -127,8 +127,8 @@
             "/sdk/swift/quickstart",
             "/quickstart"
           ],
-          "sha256": "21382c598fa4e27925193b81cd6eaa52e669318ff9b9e6358b817245749a150b",
-          "ms": 4341
+          "sha256": "638f890ec58510d2b96a6e021838ed3c7893392fa5cb7fd653c253abb0ba012d",
+          "ms": 841
         },
         {
           "status": "pass",
@@ -139,8 +139,8 @@
             "/connect/python",
             "/sdk/authorization"
           ],
-          "sha256": "73546f4a28a424ad13f709fb22e79370dad99d08f93d04a5508e2d6ae48460c0",
-          "ms": 3767
+          "sha256": "4d5d268e18fbb06bf34c9c504e2d816d85e38074e014f842c527628b6a500fb5",
+          "ms": 524
         }
       ],
       "archive": false,
@@ -172,5 +172,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-28T08:01:19.512787+00:00"
+  "started_at": "2026-12-28T12:54:29.592080+00:00"
 }
