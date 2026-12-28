@@ -108,3 +108,34 @@ Use `list_tasks` with a region query, then `recommend_source` with the exact ID 
 Run `npm run probe:official` to collect two records per publisher in data/official by UTC date. The daily workflow runs this before publishing. Failed checks are recorded, and a provider needs both checks to qualify. The two latest-series probes reject observations eight days old or older. Compact records, links and errors are served in /api/v1/official.json and /api/v1/official/{task}.json. These checks cover identifiers and retrieval structure. They do not measure a publisher's independent factual accuracy or contribute to the MCP composite.
 
 For Dutch legislation the WTI citation title from the government repository is a second official route when the Wettenbank page is unavailable. The CBS adapter can also fetch the entire historical 1996–2025 all-items series. Its dated archive uses the same explicit snapshot warning and 48-hour limit.
+
+## Legal research (v0.7)
+
+Use [the legal panel](https://sourceaudit.org/#legal) or POST MCP tools/call to
+https://sourceaudit.org/mcp. Start with `list_legal_coverage`. The
+[static index](https://sourceaudit.org/api/v1/legal.json) lists all article IDs,
+publisher URLs, input hashes, selected decisions and questions.
+
+- `get_legal_article` accepts e.g. `{"code":"awb","article":"6:7"}`. Static equivalent
+  `/api/v1/law/awb/6_7.json` (replace the colon with an underscore only for filenames).
+  Use bw3, bw6, awb or aw for Dutch texts, gdpr or aia for English EU texts,
+  usc05 or usc17 for US sections. Preserve letter case.
+- `analyze_case` accepts e.g. `{"case_id":"C-300/21"}`. These are editorial
+  readings of nine decisions. Related provisions can be modern analogues.
+- `assess_applicability` accepts e.g. `{"issue":"eu_privacy","facts":{"harm":false}}`.
+  Omit facts to obtain the questions. Use only booleans. Missing facts remain open.
+  Supported issues cover Dutch hazard liability and objection timing, GDPR damages
+  and US fair use. No personal details required. No weighing by vote or automatic ruling.
+
+These fixed, reformatted texts are separate from daily MCP measurements. Verify the
+official version at the event date, amendments, transitional rules, jurisdiction,
+special statutes and subsequent authority before relying on any result. No annexes,
+complete editorial apparatus or comprehensive citator. Ambiguous 5 USC 3598 and
+5757 are excluded. EU legislation © European Union via Publications Office, adapted
+to plain text. US sources are House USLM releases, Dutch statutes from wetten.overheid.nl.
+
+To refresh, review pinned URLs in scripts/import-law.py, download each original
+to a directory using its code as filename (keep US ZIPs intact), install beautifulsoup4
+and lxml and run `python scripts/import-law.py DIRECTORY`. Review the manifest,
+edition labels, case links, screens and expected counts before publishing.
+Build and verification are offline. No LLM is used.

@@ -5,7 +5,7 @@ import { onRequest } from "../functions/mcp.ts";
 
 const env = { ASSETS: { async fetch(req) {
   const path = new URL(req.url).pathname;
-  assert.match(path, /^\/api\/v1\/(scores|tasks|official|server\/[a-z0-9_-]+)\.json$/);
+  assert.match(path, /^\/api\/v1\/(scores|tasks|official|legal|law\/[a-z0-9]+\/[a-zA-Z0-9_-]+|server\/[a-z0-9_-]+)\.json$/);
   return new Response(await readFile("dist" + path));
 }}};
 const scores = JSON.parse(await readFile("dist/api/v1/scores.json"));
@@ -38,7 +38,7 @@ test("initialize, notification, tools and transport guards",async () => {
   assert.deepEqual(result.capabilities,{tools:{}});
   assert.equal((await post({method:"notifications/initialized"})).status,202);
   const tools = (await rpc("tools/list")).result.tools;
-  assert.equal(tools.length,7);
+  assert.equal(tools.length,11);
   assert.ok(tools.every(t => t.annotations.readOnlyHint && !t.inputSchema.additionalProperties));
   assert.equal((await onRequest({request:new Request(endpoint),env})).status,405);
   assert.equal((await post({}, {Origin:"https://example.org"})).status,403);
@@ -121,4 +121,44 @@ test("official lookups reject URLs and never silently substitute a different rec
   assert.ok(bad.result.isError);
   const wrong=await invoke("recommend_source",{task:"nl_law",jurisdiction:"US"});
   assert.equal(wrong.status,"no_match");
+});
+
+test("legal texts preserve closing provisions and selected case links",async()=>{
+  const coverage=await invoke("list_legal_coverage",{});
+  assert.equal(coverage.cases.length,9);
+  for(const [code,article,tail] of [
+    ["bw6","162",/rekening komt\.$/],["awb","6:7",/zes weken\.$/],
+    ["gdpr","82",/Article 79\(2\)\.$/],["usc17","107",/above factors\.$/]
+  ]){
+    const row=await invoke("get_legal_article",{code,article});
+    assert.match(row.text,tail);
+    assert.ok(row.edition);
+    for(const case_id of row.cases){
+      const c=await invoke("analyze_case",{case_id});
+      assert.ok(c.related.includes(code+"/"+article));
+      assert.ok(c.holding&&c.limit&&c.pinpoint&&c.url.startsWith("https://"));
+    }
+  }
+});
+
+test("unspecified facts remain unknown and screens never decide liability",async()=>{
+  for(const {id:issue} of (await invoke("list_legal_coverage",{})).issues){
+    const empty=await invoke("assess_applicability",{issue});
+    assert.equal(empty.status,"incomplete");
+    const facts=Object.fromEntries(empty.missing.map(q=>[q.key,false]));
+    const all=await invoke("assess_applicability",{issue,facts});
+    assert.equal(all.status,"requires_legal_review");
+    assert.equal(all.analysis.length,empty.missing.length);
+  }
+  const check=await invoke("assess_applicability",{issue:"eu_privacy",facts:{harm:false}});
+  assert.match(check.analysis[0].implication,/insufficient/);
+  assert.ok(check.missing.some(x=>x.key==="cause"));
+  for(const [name,args] of [
+    ["get_legal_article",{code:"usc05",article:"3598"}],
+    ["get_legal_article",{code:"gdpr",article:"../82"}],
+    ["get_legal_article",{code:"awb",article:"6_7"}],
+    ["analyze_case",{case_id:"unknown"}],
+    ["assess_applicability",{issue:"us_fair_use",facts:{harm:true}}],
+    ["assess_applicability",{issue:"eu_privacy",facts:{cause:"false"}}]
+  ])assert.equal((await rpc("tools/call",{name,arguments:args})).result.isError,true);
 });

@@ -1,3 +1,4 @@
+import {editions, cases, issues, assess, notice} from "../src/legal";
 import { providers,lookup,type Snapshot } from "../src/official";
 import { filters, select, tasks, valid } from "../src/select";
 import type { Catalog } from "../src/catalog";
@@ -18,6 +19,14 @@ function tool(name: string, description: string, properties: Args, required: str
     inputSchema: { type: "object", properties, required, additionalProperties: false } };
 }
 const tools = [
+  tool("list_legal_coverage","Available codes, case IDs and legal issue screens. Article numbers are strings.",{}),
+  tool("get_legal_article","Full statutory text from one fixed edition. Examples bw6 162, awb 6:7, gdpr 82, usc17 107.",{
+    code:{type:"string",enum:Object.keys(editions)},article:{type:"string",maxLength:24}
+  },["code","article"]),
+  tool("analyze_case","Selected decision by exact ID. Holding, pinpoint, limits and related provisions.",{case_id:{type:"string"}},["case_id"]),
+  tool("assess_applicability","Call with issue alone for questions. Pass known boolean facts for conditional analysis. No verdict.",{
+    issue:{type:"string",enum:issues.map(i=>i.id)},facts:{type:"object",additionalProperties:{type:"boolean"}}
+  },["issue"]),
   tool("lookup_official","Read one official NL/EU/US record. Use a task ID and public key from recommend_source. Check retrieval mode and date.",{
     task:{type:"string",enum:providers.map(p=>p.id)},key:{type:"string",minLength:1,maxLength:64}
   },["task","key"]),
@@ -65,6 +74,24 @@ async function call(ctx: Context, name: string, args: Args) {
     const response = await ctx.env.ASSETS.fetch(new Request(new URL("/api/v1/" + path, ctx.request.url)));
     if (!response.ok) throw Error("Asset unavailable");
     return response.json() as Promise<T>;
+  }
+  if (name === "list_legal_coverage")
+    return result({editions,cases:cases.map(({id,title})=>({id,title})),issues:issues.map(({id,title})=>({id,title})),notice});
+  if (name === "get_legal_article") {
+    const {code,article}=args;
+    if(typeof code!=="string"||!Object.hasOwn(editions,code)||typeof article!=="string"||!/^[a-zA-Z0-9:-]{1,24}$/.test(article))
+      return invalid("Invalid code or article");
+    const index=await asset<{collections:{code:string,articles:string[]}[]}>("legal.json");
+    if(!index.collections.some(c=>c.code===code&&c.articles.includes(article))) return invalid("Article not found in selected edition");
+    return result(await asset("law/"+code+"/"+article.replace(":","_")+".json"));
+  }
+  if(name==="analyze_case"){
+    const hit=cases.find(c=>c.id===args.case_id);
+    return hit?result({...hit,notice}):invalid("Case not found");
+  }
+  if(name==="assess_applicability"){
+    const screen=assess(args.issue,args.facts);
+    return screen?result(screen):invalid("Unknown issue or invalid facts. Omit unknown answers.");
   }
   if (name === "lookup_official") {
     const p = providers.find(p=>p.id===args.task);
@@ -173,7 +200,7 @@ export async function onRequest(ctx: Context): Promise<Response> {
       return error(-32602,"Invalid initialize params");
     }
     return ok({ protocolVersion: versions.includes(requested) ? requested : versions[0],
-      capabilities: {tools:{}}, serverInfo: {name:"sourceaudit", version:"0.6.0"} });
+      capabilities: {tools:{}}, serverInfo: {name:"sourceaudit", version:"0.7.0"} });
   }
   if (method === "ping") return ok({});
   if (method === "tools/list") return ok({tools});

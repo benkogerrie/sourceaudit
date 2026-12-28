@@ -173,3 +173,19 @@ for (const s of catalog.sources) {
 }
 assert.ok(llms.includes("recommend_source") && html.includes('id="pick"'));
 console.log("verify-dist: ok — baseline, history, task catalog and receipts valid");
+
+const law=json("api/v1/legal.json");
+const counts={bw3:307,bw6:339,aw:157,awb:551,gdpr:99,aia:113,usc05:1125,usc17:150};
+assert.equal(law.collections.length,Object.keys(counts).length);
+for(const {code,articles,url,edition} of law.collections){
+  assert.equal(new Set(articles).size,counts[code]);
+  for(const article of articles){
+    const row=json("api/v1/law/"+code+"/"+article.replace(":","_")+".json");
+    assert.equal(row.code,code);
+    assert.equal(row.article,article);
+    assert.equal(row.edition,edition);
+    assert.equal(row.source.split("#")[0],url);
+    assert.ok(row.text.trim());
+  }
+}
+console.log("Verified legal texts and edition references");

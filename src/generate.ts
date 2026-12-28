@@ -1,3 +1,4 @@
+import {buildLaw} from "./law-build"
 import { loadOfficial } from "./official-catalog";
 import { catalog } from "./catalog";
 import { loadHistory, trend } from "./history";
@@ -57,6 +58,7 @@ function main() {
   const {data, audit, servers, dataset, recent} = loadHistory(root);
   const publicDirRoot = join(root, "public");
   for (const dir of ["api/v1/server", "badge", "data/history"]) rmSync(join(publicDirRoot, dir), {recursive:true, force:true});
+  buildLaw(root);
   write(join(publicDirRoot, "api/v1/history.json"), JSON.stringify({servers}) + "\n");
   cpSync(join(root, dataset), join(publicDirRoot, dataset));
   const liveCalls = data.servers.reduce((n, s) => n + (s.calls?.length ?? 0), 0);
