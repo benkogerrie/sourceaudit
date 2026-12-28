@@ -1,0 +1,106 @@
+{
+  "task": "eurostat_population",
+  "method": "fields",
+  "cases": [
+    {
+      "query": "NL 2023",
+      "target": [
+        "17811291"
+      ],
+      "reference": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjan?geo=NL&age=TOTAL&sex=T&time=2023"
+    },
+    {
+      "query": "DE 2023",
+      "target": [
+        "83118501"
+      ],
+      "reference": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjan?geo=DE&age=TOTAL&sex=T&time=2023"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Eurostat",
+      "operator": "eu",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjan?geo=NL&age=TOTAL&sex=T&time=2023",
+      "urls": [
+        "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjan?geo=NL&age=TOTAL&sex=T&time=2023",
+        "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjan?geo=DE&age=TOTAL&sex=T&time=2023"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "17811291"
+          ],
+          "sha256": "837b90ae4b973c9f35400e552347316761b939bbcdb31bd7cbcb09b41d0de93a",
+          "ms": 3771
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "83118501"
+          ],
+          "sha256": "8ed69718abf0af8f570ee7aceb470c6dc333670b1097e8849ac7b471119c23b5",
+          "ms": 3464
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "DBnomics",
+      "operator": "dbnomics",
+      "url": "https://api.db.nomics.world/v22/series/Eurostat/demo_pjan/A.NR.TOTAL.T.NL?observations=1",
+      "urls": [
+        "https://api.db.nomics.world/v22/series/Eurostat/demo_pjan/A.NR.TOTAL.T.NL?observations=1",
+        "https://api.db.nomics.world/v22/series/Eurostat/demo_pjan/A.NR.TOTAL.T.DE?observations=1"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "17811291"
+          ],
+          "sha256": "7d5fa85d77f2e24ad26efaafbd8c4a6f685651411a53ddbbd0a45ca2093a7976",
+          "ms": 4036
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "83118501"
+          ],
+          "sha256": "7676ac4b3dd9cf4fc37e2a7b8b4f2da07c9394f5b69fc3856dc3d05a304b8f5f",
+          "ms": 2590
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Eurostat SDMX",
+      "operator": "eu",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/demo_pjan/A.NR.TOTAL.T.NL?startPeriod=2023&endPeriod=2023",
+      "urls": [
+        "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/demo_pjan/A.NR.TOTAL.T.NL?startPeriod=2023&endPeriod=2023",
+        "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/demo_pjan/A.NR.TOTAL.T.DE?startPeriod=2023&endPeriod=2023"
+      ],
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [],
+          "sha256": "156200904dc919b6a8cf2bf402d549753fd14673a83f62ee483259a8f101196d",
+          "ms": 3122
+        },
+        {
+          "status": "miss",
+          "evidence": [],
+          "sha256": "ea2936558e6ee60fd716e566692d77bcaa03a70688c5f6b91dfeae99d42c5ca5",
+          "ms": 4076
+        }
+      ],
+      "passed": 0,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:04:07.025467+00:00"
+}

@@ -1,0 +1,139 @@
+{
+  "task": "pln_rate",
+  "method": "fields",
+  "cases": [
+    {
+      "query": "EUR",
+      "target": [
+        "4.4388"
+      ],
+      "reference": "https://api.nbp.pl/api/exchangerates/rates/a/eur/?format=json"
+    },
+    {
+      "query": "USD",
+      "target": [
+        "4.1542"
+      ],
+      "reference": "https://api.nbp.pl/api/exchangerates/rates/a/usd/?format=json"
+    }
+  ],
+  "sources": [
+    {
+      "name": "NBP",
+      "operator": "nbp",
+      "url": "https://api.nbp.pl/api/exchangerates/rates/a/eur/?format=json",
+      "urls": [
+        "https://api.nbp.pl/api/exchangerates/rates/a/eur/?format=json",
+        "https://api.nbp.pl/api/exchangerates/rates/a/usd/?format=json"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "4.4388"
+          ],
+          "sha256": "cc03b6849e155c04c763fe539ade39f78742b5c41c2cad4554db4aae724abc20",
+          "ms": 4222
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "4.1542"
+          ],
+          "sha256": "780261c0e2ff8ab690e091a2bd6d506ce9913f528916b8e59798314d4f6a2958",
+          "ms": 3753
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "NBP table A",
+      "operator": "nbp",
+      "url": "https://api.nbp.pl/api/exchangerates/tables/a/?format=json",
+      "urls": [
+        "https://api.nbp.pl/api/exchangerates/tables/a/?format=json",
+        "https://api.nbp.pl/api/exchangerates/tables/a/?format=json"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "4.4388"
+          ],
+          "sha256": "b1b13c4c42e99dd4173ffeeae5fdb9c51b34b4a0893807e1c2b5c79caa462b15",
+          "ms": 3359
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "4.1542"
+          ],
+          "sha256": "b1b13c4c42e99dd4173ffeeae5fdb9c51b34b4a0893807e1c2b5c79caa462b15",
+          "ms": 3604
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Frankfurter NBP",
+      "operator": "frankfurter",
+      "url": "https://api.frankfurter.dev/v2/rate/EUR/PLN?providers=NBP",
+      "urls": [
+        "https://api.frankfurter.dev/v2/rate/EUR/PLN?providers=NBP",
+        "https://api.frankfurter.dev/v2/rate/USD/PLN?providers=NBP"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "4.4388"
+          ],
+          "sha256": "9585e39f30ebcc6a867704a0539f713e76903907f507590e43bae2725c89919e",
+          "ms": 2736
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "4.1542"
+          ],
+          "sha256": "18d7e493495949ee3a4da8a952cebc09ba25394e04ba4b2f3098774f2fbd63eb",
+          "ms": 5910
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "NBP MCP (Wondel)",
+      "operator": "mcp.wondel.ai",
+      "url": "https://mcp.wondel.ai/nbp/mcp",
+      "urls": [
+        "https://mcp.wondel.ai/nbp/mcp",
+        "https://mcp.wondel.ai/nbp/mcp"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "4.4388"
+          ],
+          "sha256": "89ea55a3b0d65e7296b871757d04547a7b87159000275d77ef3f70f2b0dadb02",
+          "ms": 5297
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "4.1542"
+          ],
+          "sha256": "b4469e603e7d1f07abadaa38dc88346a5570cbb8d8e0b15bcc21918b8567352c",
+          "ms": 228
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:09:51.480820+00:00"
+}

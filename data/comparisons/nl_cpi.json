@@ -1,0 +1,110 @@
+{
+  "task": "nl_cpi",
+  "method": "fields",
+  "cases": [
+    {
+      "query": "2023",
+      "target": [
+        "126.09"
+      ],
+      "reference": "https://opendata.cbs.nl/ODataApi/OData/83131NED/TypedDataSet?$filter=Perioden%20eq%20%272023JJ00%27&$top=1"
+    },
+    {
+      "query": "2024",
+      "target": [
+        "130.31"
+      ],
+      "reference": "https://opendata.cbs.nl/ODataApi/OData/83131NED/TypedDataSet?$filter=Perioden%20eq%20%272024JJ00%27&$top=1"
+    }
+  ],
+  "sources": [
+    {
+      "name": "CBS ODataApi",
+      "operator": "cbs",
+      "url": "https://opendata.cbs.nl/ODataApi/OData/83131NED/TypedDataSet?$filter=Perioden%20eq%20%272023JJ00%27&$top=1",
+      "urls": [
+        "https://opendata.cbs.nl/ODataApi/OData/83131NED/TypedDataSet?$filter=Perioden%20eq%20%272023JJ00%27&$top=1",
+        "https://opendata.cbs.nl/ODataApi/OData/83131NED/TypedDataSet?$filter=Perioden%20eq%20%272024JJ00%27&$top=1"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "126.09"
+          ],
+          "sha256": "db3ac34e49dc6a42536d279691375f0c312c407be297367c1b9973f8d01781e6",
+          "ms": 4293
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "130.31"
+          ],
+          "sha256": "72c8084ecad23cc2098969d8c9c95160d07e3c48ce15040d8d7067dd25c34446",
+          "ms": 3071
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "CBS ODataFeed",
+      "operator": "cbs",
+      "url": "https://opendata.cbs.nl/ODataFeed/OData/83131NED/TypedDataSet?$filter=Perioden%20eq%20%272023JJ00%27&$top=1",
+      "urls": [
+        "https://opendata.cbs.nl/ODataFeed/OData/83131NED/TypedDataSet?$filter=Perioden%20eq%20%272023JJ00%27&$top=1",
+        "https://opendata.cbs.nl/ODataFeed/OData/83131NED/TypedDataSet?$filter=Perioden%20eq%20%272024JJ00%27&$top=1"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "126.09"
+          ],
+          "sha256": "962146082201d8696a6b76d6e7cad8d5af17c05f0849647614ffcd0829b9f6d6",
+          "ms": 2838
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "130.31"
+          ],
+          "sha256": "1045dab4e860379b1d5dd34b41b9749bf9e877bad69a6ddad9fbfe0ffa267463",
+          "ms": 2589
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "CBS StatLine",
+      "operator": "cbs",
+      "url": "https://opendata.cbs.nl/ODataApi/OData/83131NED/TypedDataSet?$filter=Bestedingscategorieen%20eq%20%27T001112%20%20%27&$select=Perioden,CPI_1,Bestedingscategorieen",
+      "urls": [
+        "https://opendata.cbs.nl/ODataApi/OData/83131NED/TypedDataSet?$filter=Bestedingscategorieen%20eq%20%27T001112%20%20%27&$select=Perioden,CPI_1,Bestedingscategorieen",
+        "https://opendata.cbs.nl/ODataApi/OData/83131NED/TypedDataSet?$filter=Bestedingscategorieen%20eq%20%27T001112%20%20%27&$select=Perioden,CPI_1,Bestedingscategorieen"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "126.09"
+          ],
+          "sha256": "43278943c20c6767ea229a85a2ead6d02b54ee3641d83cca008555be9e6774fb",
+          "ms": 2754
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "130.31"
+          ],
+          "sha256": "43278943c20c6767ea229a85a2ead6d02b54ee3641d83cca008555be9e6774fb",
+          "ms": 2338
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:04:07.025467+00:00"
+}

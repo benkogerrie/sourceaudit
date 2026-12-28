@@ -5,7 +5,7 @@ import { onRequest } from "../functions/mcp.ts";
 
 const env = { ASSETS: { async fetch(req) {
   const path = new URL(req.url).pathname;
-  assert.match(path, /^\/api\/v1\/(scores|ratings|tasks|official|legal|law\/[a-z0-9]+\/[a-zA-Z0-9_-]+|server\/[a-z0-9_-]+)\.json$/);
+  assert.match(path, /^\/api\/v1\/(scores|comparisons|comparisons\/[a-z0-9_-]+|ratings|tasks|official|legal|law\/[a-z0-9]+\/[a-zA-Z0-9_-]+|server\/[a-z0-9_-]+)\.json$/);
   return new Response(await readFile("dist" + path));
 }}};
 const scores = JSON.parse(await readFile("dist/api/v1/scores.json"));
@@ -38,7 +38,7 @@ test("initialize, notification, tools and transport guards",async () => {
   assert.deepEqual(result.capabilities,{tools:{}});
   assert.equal((await post({method:"notifications/initialized"})).status,202);
   const tools = (await rpc("tools/list")).result.tools;
-  assert.equal(tools.length,12);
+  assert.equal(tools.length,13);
   assert.ok(tools.every(t => t.annotations.readOnlyHint && !t.inputSchema.additionalProperties));
   assert.equal((await onRequest({request:new Request(endpoint),env})).status,405);
   assert.equal((await post({}, {Origin:"https://example.org"})).status,403);
@@ -176,5 +176,21 @@ test("task ratings keep all candidates and separate publisher checks",async()=>{
   }
   for(const task of ["","unknown_task","../tasks",null]){
     assert.equal((await rpc("tools/call",{name:"get_task_ratings",arguments:{task}})).result.isError,true);
+  }
+});
+
+test("every comparison is bound to an exact task and excludes duplicate operators",async()=>{
+  const index=JSON.parse(await readFile("dist/api/v1/comparisons.json"));
+  for(const item of index){
+    const row=await invoke("compare_task_sources",{task:item.task});
+    assert.equal(row.task,item.task);
+    assert.equal(row.cases.length,2);
+    assert.ok(row.sources.length>=3);
+    const operators=new Set(row.sources.filter(s=>s.complete&&s.operator!=="specialist").map(s=>s.operator));
+    assert.equal(operators.size,item.completed_operators);
+    assert.equal(row.coverage,operators.size>=3?"three_or_more":"limited");
+  }
+  for(const task of ["../tasks","__proto__","unknown",null]){
+    assert.equal((await rpc("tools/call",{name:"compare_task_sources",arguments:{task}})).result.isError,true);
   }
 });

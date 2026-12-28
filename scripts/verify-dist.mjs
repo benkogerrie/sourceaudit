@@ -212,3 +212,14 @@ for(const r of ratings){
   } else assert.ok(["not_qualified","unrated"].includes(r.outcome));
 }
 console.log("Verified",ratings.length,"task reports");
+
+const paired=json("api/v1/comparisons.json");
+assert.deepEqual(paired.map(p=>p.task),[...new Set(ratings.map(r=>r.task))].sort());
+for(const item of paired){
+  const pair=json(item.path.slice(1));
+  assert.equal(pair.task,item.task);
+  assert.equal(pair.sources.length,item.channels);
+  assert.equal(pair.completed_operators,item.completed_operators);
+  assert.ok(homepage.includes('id="pair-'+item.task+'"'));
+}
+console.log("Verified paired tests for",paired.length,"tasks");

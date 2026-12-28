@@ -1,3 +1,4 @@
+import {comparison} from "./comparisons";
 import {reports} from "./ratings";
 import {buildLaw} from "./law-build"
 import { loadOfficial } from "./official-catalog";
@@ -76,6 +77,10 @@ function main() {
   const official = loadOfficial(join(root, "data/official"));
   const tasks = catalog(audit, data, recent, official.sources);
   const ratings=reports(tasks);
+  const pairs=[...new Set(ratings.map(r=>r.task))].sort().map(task=>comparison(root,task));
+  const coverage=pairs.map(({task,method,started_at,completed_operators,coverage,sources})=>({task,method,started_at,completed_operators,coverage,channels:sources.length,path:"/api/v1/comparisons/"+task+".json"}));
+  for (const pair of pairs) write(join(root,"public/api/v1/comparisons",pair.task+".json"),JSON.stringify(pair));
+  write(join(root,"public/api/v1/comparisons.json"),JSON.stringify(coverage));
   write(join(root,"public/api/v1/ratings.json"),JSON.stringify({method:"https://sourceaudit.org/methodology#selection",window_days:30,ratings})+"\n");
   write(join(root, "public/api/v1/tasks.json"), JSON.stringify(tasks) + "\n");
   write(join(root, "public/api/v1/official.json"), JSON.stringify(official.latest) + "\n");
@@ -182,7 +187,7 @@ function main() {
   write(join(root, "src/generated/audit.json"), JSON.stringify(compact, null, 2) + "\n");
 
   const auditJson = JSON.stringify(compact).replaceAll("<", "\\u003c");
-  write(join(root, "index.html"), renderIndex(audit, auditJson,ratings));
+  write(join(root, "index.html"), renderIndex(audit, auditJson,ratings,pairs));
   write(join(root, "methodology.html"), renderMethodology(audit));
   cpSync(dataPath, join(publicDir, "data/pilot-2026-12-27.json"));
 

@@ -1,0 +1,118 @@
+{
+  "task": "docs_pinecone",
+  "method": "page_top5",
+  "cases": [
+    {
+      "query": "Pinecone Nexus",
+      "reference": "https://docs.pinecone.io/guides/nexus/overview.md",
+      "target": "/guides/nexus/overview"
+    },
+    {
+      "query": "Nexus quickstart",
+      "reference": "https://docs.pinecone.io/guides/nexus/quickstart.md",
+      "target": "/guides/nexus/quickstart"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Publisher MCP",
+      "operator": "docs.pinecone.io",
+      "url": "https://docs.pinecone.io/mcp",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/guides/nexus/overview",
+            "/reference/api/nexus/introduction",
+            "/reference/api/nexus/authentication",
+            "/guides/nexus/mcp-server",
+            "/release-notes/2026"
+          ],
+          "sha256": "24708558195fdc4cdd178ad3c226746ac51c4da3c2935b7295f2dcbe85d372a9",
+          "ms": 4829
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/guides/nexus/quickstart",
+            "/guides/nexus/byoc/deploy",
+            "/release-notes/2026",
+            "/guides/nexus/overview",
+            "/discord"
+          ],
+          "sha256": "e0857dc0df6ac7602a64230f6b381406247297a9e4bd087b15d48cdab3e26340",
+          "ms": 662
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher documentation index",
+      "operator": "docs.pinecone.io",
+      "url": "https://docs.pinecone.io/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/guides/nexus/overview",
+            "/reference/api/nexus/introduction",
+            "/reference/api/nexus/authentication",
+            "/guides/nexus/mcp-server",
+            "/guides/nexus/quickstart"
+          ],
+          "sha256": "443f39bef856863178a91c3191708a1c0f87eb8a57895d0f5549cb0e26fff523",
+          "ms": 3105
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/guides/nexus/quickstart",
+            "/guides/nexus/architecture",
+            "/guides/nexus/models",
+            "/guides/nexus/queries",
+            "/guides/get-started/quickstart"
+          ],
+          "sha256": "443f39bef856863178a91c3191708a1c0f87eb8a57895d0f5549cb0e26fff523",
+          "ms": 2
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher sitemap",
+      "operator": "docs.pinecone.io",
+      "url": "https://docs.pinecone.io/sitemap.xml",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/examples/pg-pinecone",
+            "/guides/nexus/architecture",
+            "/guides/nexus/concepts",
+            "/guides/nexus/models",
+            "/guides/nexus/overview"
+          ],
+          "sha256": "549d599c758a2b19308b0d8243e98f54cd38f434ea509cee2c5336a6ca902a04",
+          "ms": 2068
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/guides/nexus/quickstart",
+            "/guides/nexus/architecture",
+            "/guides/nexus/concepts",
+            "/guides/nexus/models",
+            "/guides/nexus/overview"
+          ],
+          "sha256": "549d599c758a2b19308b0d8243e98f54cd38f434ea509cee2c5336a6ca902a04",
+          "ms": 12
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:01:19.512787+00:00"
+}

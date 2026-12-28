@@ -1,0 +1,110 @@
+{
+  "task": "nl_law",
+  "method": "fields",
+  "cases": [
+    {
+      "query": "BWBR0001840",
+      "target": [
+        "grondwet"
+      ],
+      "reference": "https://wetten.overheid.nl/BWBR0001840/"
+    },
+    {
+      "query": "BWBR0005289",
+      "target": [
+        "burgerlijk wetboek boek 6"
+      ],
+      "reference": "https://wetten.overheid.nl/BWBR0005289/"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wettenbank",
+      "operator": "koop",
+      "url": "https://wetten.overheid.nl/BWBR0001840/",
+      "urls": [
+        "https://wetten.overheid.nl/BWBR0001840/",
+        "https://wetten.overheid.nl/BWBR0005289/"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "grondwet"
+          ],
+          "sha256": "0930b4ff08ac2b9c760d26d4051d4af4d2a74e3515c9e87ed64cfc0be933ce57",
+          "ms": 4489
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "burgerlijk wetboek boek 6"
+          ],
+          "sha256": "2cb909336e7d84284f7c6c2d16ef62f44547421648c38073c34173054be4c3b4",
+          "ms": 4996
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "KOOP WTI",
+      "operator": "koop",
+      "url": "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0001840/BWBR0001840.WTI",
+      "urls": [
+        "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0001840/BWBR0001840.WTI",
+        "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0005289/BWBR0005289.WTI"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "grondwet"
+          ],
+          "sha256": "805e9410b2a063abdd6f26bf6e1bd4b34d97506f120883c0a8adda7978e85a71",
+          "ms": 5329
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "burgerlijk wetboek boek 6"
+          ],
+          "sha256": "3b19313ae1fc29fc8baa616e7af8a04db8d8835402aa717082ae4190269450a7",
+          "ms": 4512
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Lawreader",
+      "operator": "lawreader",
+      "url": "https://wetten.lawreader.nl/bwb/BWBR0001840",
+      "urls": [
+        "https://wetten.lawreader.nl/bwb/BWBR0001840",
+        "https://wetten.lawreader.nl/bwb/BWBR0005289"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "grondwet"
+          ],
+          "sha256": "1e8d85141c7a27fd2e6d830d8e70ef53f149c51b430b41dc0a542360412a807d",
+          "ms": 3286
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "burgerlijk wetboek boek 6"
+          ],
+          "sha256": "dcccad947af23f87b036f1da00de151717a10a2cf2b72aa87edd419e2f4e3684",
+          "ms": 4396
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:06:36.665128+00:00"
+}

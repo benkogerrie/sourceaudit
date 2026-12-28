@@ -1,0 +1,149 @@
+{
+  "task": "us_code",
+  "method": "fields",
+  "cases": [
+    {
+      "query": "17 U.S.C. 107",
+      "target": [
+        "fair use",
+        "notwithstanding"
+      ],
+      "reference": "https://www.govinfo.gov/content/pkg/USCODE-2024-title17/html/USCODE-2024-title17-chap1-sec107.htm"
+    },
+    {
+      "query": "17 U.S.C. 106",
+      "target": [
+        "exclusive rights",
+        "copyright"
+      ],
+      "reference": "https://www.govinfo.gov/content/pkg/USCODE-2024-title17/html/USCODE-2024-title17-chap1-sec106.htm"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GovInfo 2024 edition",
+      "operator": "govinfo",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title17/html/USCODE-2024-title17-chap1-sec107.htm",
+      "urls": [
+        "https://www.govinfo.gov/content/pkg/USCODE-2024-title17/html/USCODE-2024-title17-chap1-sec107.htm",
+        "https://www.govinfo.gov/content/pkg/USCODE-2024-title17/html/USCODE-2024-title17-chap1-sec106.htm"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "fair use",
+            "notwithstanding"
+          ],
+          "sha256": "5e8ab99889bfbdbec8afc745765f401dd5cbaa5637d0119243c41a5d7a1fe3f3",
+          "ms": 4464
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "exclusive rights",
+            "copyright"
+          ],
+          "sha256": "58c804208348406a5092f16dbdb572f5287bf8430749380a4e3045724ffc7922",
+          "ms": 2997
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Cornell LII",
+      "operator": "cornell",
+      "url": "https://www.law.cornell.edu/uscode/text/17/107",
+      "urls": [
+        "https://www.law.cornell.edu/uscode/text/17/107",
+        "https://www.law.cornell.edu/uscode/text/17/106"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "fair use",
+            "notwithstanding"
+          ],
+          "sha256": "dbc63d850d1f35cb8171f4431c5b8fe04a4235f9ae1e6308a43b682f102a8736",
+          "ms": 4135
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "exclusive rights",
+            "copyright"
+          ],
+          "sha256": "674a0792b2b85ad6e8c1f144d486f1b9d704808c5f1c4810597712043a14baa3",
+          "ms": 4052
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Justia",
+      "operator": "justia",
+      "url": "https://law.justia.com/codes/us/title-17/chapter-1/sec-107/",
+      "urls": [
+        "https://law.justia.com/codes/us/title-17/chapter-1/sec-107/",
+        "https://law.justia.com/codes/us/title-17/chapter-1/sec-106/"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "fair use",
+            "notwithstanding"
+          ],
+          "sha256": "b9b570af434880f4fc208430ef0f7a95d7905c932bae049f36356773381e35e1",
+          "ms": 4389
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "exclusive rights",
+            "copyright"
+          ],
+          "sha256": "acfc4613d69aa33b842695c1a4b2e94f7ec40d29231c16e7cb0c3c47325a8ffc",
+          "ms": 3535
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "GroundRules (agentlookups)",
+      "operator": "law.agentlookups.ai",
+      "url": "https://law.agentlookups.ai/mcp",
+      "urls": [
+        "https://law.agentlookups.ai/mcp",
+        "https://law.agentlookups.ai/mcp"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "fair use",
+            "notwithstanding"
+          ],
+          "sha256": "2035c6cda392c824daedb7d7aa04517537d0ce81ef1d739d55ffddf51eb9a4bb",
+          "ms": 5562
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "exclusive rights",
+            "copyright"
+          ],
+          "sha256": "2ff2b0bcc7b96671de853e865bc0ac0c563d46724d749f63f1f2654170392dca",
+          "ms": 231
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:06:36.665128+00:00"
+}

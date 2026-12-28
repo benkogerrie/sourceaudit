@@ -1,0 +1,118 @@
+{
+  "task": "docs_runpod",
+  "method": "page_top5",
+  "cases": [
+    {
+      "query": "Choose a workflow",
+      "reference": "https://docs.runpod.io/get-started/connect-to-runpod.md",
+      "target": "/get-started/connect-to-runpod"
+    },
+    {
+      "query": "Manage credentials",
+      "reference": "https://docs.runpod.io/get-started/credentials.md",
+      "target": "/get-started/credentials"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Publisher MCP",
+      "operator": "docs.runpod.io",
+      "url": "https://docs.runpod.io/mcp",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/get-started/connect-to-runpod",
+            "/pods/choose-a-pod",
+            "/tutorials/pods/comfyui",
+            "/community-solutions/comfyui-to-api/overview",
+            "/integrations/n8n-integration"
+          ],
+          "sha256": "1ef025a00a2da836fc4e7689b47a45299a64648e36dbc768864abea295a3d915",
+          "ms": 4411
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/get-started/credentials",
+            "/get-started",
+            "/overview",
+            "/pods/templates/secrets",
+            "/get-started/mcp-servers"
+          ],
+          "sha256": "df966725f1cb27bc84cede949ec0fdea835d01af245c76033e38958864a014c2",
+          "ms": 600
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher documentation index",
+      "operator": "docs.runpod.io",
+      "url": "https://docs.runpod.io/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/pods/choose-a-pod",
+            "/get-started/connect-to-runpod",
+            "/fine-tune",
+            "/serverless/workers/create-dockerfile",
+            "/serverless/workers/concurrent-handler"
+          ],
+          "sha256": "f65ab43332a72a9a8959147a0bdd5714ae96315ea22166601636b8703fa658a8",
+          "ms": 6230
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/get-started/credentials",
+            "/pods/manage-pods",
+            "/accounts-billing/manage-accounts",
+            "/pods/templates/manage-templates",
+            "/pods/templates/secrets"
+          ],
+          "sha256": "f65ab43332a72a9a8959147a0bdd5714ae96315ea22166601636b8703fa658a8",
+          "ms": 7
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher sitemap",
+      "operator": "docs.runpod.io",
+      "url": "https://docs.runpod.io/sitemap.xml",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [
+            "/pods/choose-a-pod",
+            "/pods/connect-to-a-pod",
+            "/serverless/load-balancing/build-a-worker",
+            "/api-reference-v2/account/create-a-secret",
+            "/api-reference-v2/account/delete-a-secret"
+          ],
+          "sha256": "8769701a0f9c3b519560f1ae3b984d4492b99fb5c1f20961a44a78a5bbde48f0",
+          "ms": 2752
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/pods/manage-pods",
+            "/accounts-billing/manage-accounts",
+            "/get-started/credentials",
+            "/pods/templates/manage-templates",
+            "/sdks/graphql/manage-endpoints"
+          ],
+          "sha256": "8769701a0f9c3b519560f1ae3b984d4492b99fb5c1f20961a44a78a5bbde48f0",
+          "ms": 9
+        }
+      ],
+      "passed": 1,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:01:19.512787+00:00"
+}

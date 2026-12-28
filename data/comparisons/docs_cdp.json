@@ -1,0 +1,118 @@
+{
+  "task": "docs_cdp",
+  "method": "page_top5",
+  "cases": [
+    {
+      "query": "Let Your Agent Pay",
+      "reference": "https://docs.cdp.coinbase.com/ai-agents/coinbase-for-agents/let-your-agent-pay.md",
+      "target": "/ai-agents/coinbase-for-agents/let-your-agent-pay"
+    },
+    {
+      "query": "Fund Your Agent",
+      "reference": "https://docs.cdp.coinbase.com/ai-agents/coinbase-for-agents/fund-your-agent.md",
+      "target": "/ai-agents/coinbase-for-agents/fund-your-agent"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Publisher MCP",
+      "operator": "docs.cdp.coinbase.com",
+      "url": "https://docs.cdp.coinbase.com/mcp",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/ai-agents/coinbase-for-agents/let-your-agent-pay",
+            "/ai-agents/coinbase-for-agents/fund-your-agent",
+            "/x402/agentic-accounts/coinbase-for-agents",
+            "/ai-agents/coinbase-for-agents/wallet-mcp",
+            "/coinbase-for-agents/skill"
+          ],
+          "sha256": "b5be8ee1fd0f284b65915935399f90b1f4bc177e1db6f4e50810c9b2ada2b56d",
+          "ms": 3956
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/ai-agents/coinbase-for-agents/fund-your-agent",
+            "/ai-agents/coinbase-for-agents/let-your-agent-pay",
+            "/ai-agents/overview",
+            "/ai-agents/coinbase-for-agents/wallet-mcp",
+            "/x402/seller/get-discovered"
+          ],
+          "sha256": "7eafd02a7f178a9d3926d47f8dcd779141c84228e4106301e9f68c0ae2feb01c",
+          "ms": 670
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher documentation index",
+      "operator": "docs.cdp.coinbase.com",
+      "url": "https://docs.cdp.coinbase.com/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/ai-agents/coinbase-for-agents/let-your-agent-pay",
+            "/ai-agents/coinbase-for-agents/fund-your-agent",
+            "/ai-agents/overview/support",
+            "/recipes/pay-out-usdc-from-usd",
+            "/coinbase-for-agents/wallet-mcp/references/agent-key-mode"
+          ],
+          "sha256": "01372e6339c4aa2c3c20d1f12660491696fe783fa74782dc3f6c2abf2b52fbe8",
+          "ms": 3378
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/ai-agents/coinbase-for-agents/fund-your-agent",
+            "/ai-agents/coinbase-for-agents/let-your-agent-pay",
+            "/ai-agents/overview/support",
+            "/coinbase-for-agents/wallet-mcp/references/agent-key-mode",
+            "/staking/staking-delegation-guides/solana/phantom/set-up-and-fund-phantom-wallet"
+          ],
+          "sha256": "01372e6339c4aa2c3c20d1f12660491696fe783fa74782dc3f6c2abf2b52fbe8",
+          "ms": 6
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher sitemap",
+      "operator": "docs.cdp.coinbase.com",
+      "url": "https://docs.cdp.coinbase.com/sitemap.xml",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/ai-agents/coinbase-for-agents/let-your-agent-pay",
+            "/ai-agents/coinbase-for-agents/fund-your-agent",
+            "/coinbase-wallet/reference/base-pay/pay",
+            "/wallets/using-wallets/onramp/apple-pay",
+            "/coinbase-wallet/reference/base-pay/charge"
+          ],
+          "sha256": "a764c136da46009c364cdd9c71e19b44473687c7a199ebd3bb2bec701dd43182",
+          "ms": 2155
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/ai-agents/coinbase-for-agents/fund-your-agent",
+            "/ai-agents/coinbase-for-agents/let-your-agent-pay",
+            "/sdks/cdp-sdks-v2/frontend/@coinbase/cdp-react/Components/Fund",
+            "/coinbase-for-agents/wallet-mcp/references/agent-key-mode",
+            "/sdks/cdp-sdks-v2/frontend/@coinbase/cdp-react/Components/Fund.README"
+          ],
+          "sha256": "a764c136da46009c364cdd9c71e19b44473687c7a199ebd3bb2bec701dd43182",
+          "ms": 46
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:01:19.512787+00:00"
+}

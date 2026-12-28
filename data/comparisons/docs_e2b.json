@@ -1,0 +1,118 @@
+{
+  "task": "docs_e2b",
+  "method": "page_top5",
+  "cases": [
+    {
+      "query": "Connect LLMs to E2B",
+      "reference": "https://docs.e2b.dev/quickstart/connect-llms.md",
+      "target": "/quickstart/connect-llms"
+    },
+    {
+      "query": "Install custom packages",
+      "reference": "https://docs.e2b.dev/quickstart/install-custom-packages.md",
+      "target": "/quickstart/install-custom-packages"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Publisher MCP",
+      "operator": "docs.e2b.dev",
+      "url": "https://docs.e2b.dev/mcp",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/quickstart/connect-llms",
+            "/use-cases/computer-use",
+            "/agents/dspy",
+            "/sso/okta",
+            "/index"
+          ],
+          "sha256": "d8bdd4ce2f59211d37d1c9badc2d85fe74e0115697879a1e16d5f25b5bf7ee2a",
+          "ms": 3054
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/quickstart/install-custom-packages",
+            "/code-interpreting/customize-template",
+            "/template/quickstart",
+            "/mcp-gateway/custom-servers",
+            "/sdk-reference/python-sdk/v2.68.0/template"
+          ],
+          "sha256": "34225b98f754ee11b708e2466bef8b1450631fcb7aa8d2e7335e3a043f9fb773",
+          "ms": 417
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher documentation index",
+      "operator": "docs.e2b.dev",
+      "url": "https://docs.e2b.dev/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/quickstart/connect-llms",
+            "/sandbox/connect",
+            "/cli/connect-to-sandbox",
+            "/api-reference/sandboxes/connect-to-sandbox",
+            "/cli"
+          ],
+          "sha256": "6596de7ffd7575cefd262d8e41495caf28295605f1d16712b5ed907b95f1c9c1",
+          "ms": 1858
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/quickstart/install-custom-packages",
+            "/network/custom-domain",
+            "/mcp-gateway/custom-templates",
+            "/mcp-gateway/custom-servers",
+            "/filesystem/metadata"
+          ],
+          "sha256": "6596de7ffd7575cefd262d8e41495caf28295605f1d16712b5ed907b95f1c9c1",
+          "ms": 3
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher sitemap",
+      "operator": "docs.e2b.dev",
+      "url": "https://docs.e2b.dev/sitemap.xml",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/quickstart/connect-llms",
+            "/cli/connect-to-sandbox",
+            "/api-reference/sandboxes/connect-to-sandbox",
+            "/sandbox/connect",
+            "/api-reference/process/connect"
+          ],
+          "sha256": "694fb93bafeb7d531314e34165fe8820f2536c40bd19f43974e9ba2ba64c4ac6",
+          "ms": 2448
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/quickstart/install-custom-packages",
+            "/network/custom-domain",
+            "/faq/pip-install-error",
+            "/mcp-gateway/custom-servers",
+            "/mcp-gateway/custom-templates"
+          ],
+          "sha256": "694fb93bafeb7d531314e34165fe8820f2536c40bd19f43974e9ba2ba64c4ac6",
+          "ms": 3
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:01:19.512787+00:00"
+}

@@ -1,0 +1,118 @@
+{
+  "task": "docs_lovable",
+  "method": "page_top5",
+  "cases": [
+    {
+      "query": "API basics",
+      "reference": "https://docs.lovable.dev/api-reference/introduction.md",
+      "target": "/api-reference/introduction"
+    },
+    {
+      "query": "API versioning and policies",
+      "reference": "https://docs.lovable.dev/api-reference/versioning.md",
+      "target": "/api-reference/versioning"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Publisher MCP",
+      "operator": "docs.lovable.dev",
+      "url": "https://docs.lovable.dev/mcp",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/api-reference/introduction",
+            "/api-reference/changelog",
+            "/integrations/create-connector",
+            "/features/security",
+            "/integrations/lovable-api"
+          ],
+          "sha256": "0495299b5d26d7fd3b7f4d8a533e66d22533a328f2eddd4746dc4bdbd30885ff",
+          "ms": 3795
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/api-reference/versioning",
+            "/api-reference/introduction",
+            "/api-reference/changelog",
+            "/integrations/lovable-api",
+            "/integrations/aws"
+          ],
+          "sha256": "be363c77eec524a98b61d30e108f2760bc7cf35e41dce3f1308f14bf1f6df781",
+          "ms": 968
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher documentation index",
+      "operator": "docs.lovable.dev",
+      "url": "https://docs.lovable.dev/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/api-reference/introduction",
+            "/api-reference/changelog",
+            "/api-reference/workspaces/list-workspaces",
+            "/api-reference/projects/list-projects",
+            "/api-reference/versioning"
+          ],
+          "sha256": "22b4d8489285e535b44e171e63ff8b34fcb090e2472f13094f543dc901bc8a09",
+          "ms": 2262
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/api-reference/versioning",
+            "/api-reference/events-and-hooks",
+            "/api-reference/changelog",
+            "/api-reference/introduction",
+            "/api-reference/workspaces/list-workspaces"
+          ],
+          "sha256": "22b4d8489285e535b44e171e63ff8b34fcb090e2472f13094f543dc901bc8a09",
+          "ms": 1
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher sitemap",
+      "operator": "docs.lovable.dev",
+      "url": "https://docs.lovable.dev/sitemap.xml",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/api-reference/changelog",
+            "/api-reference/introduction",
+            "/api-reference/versioning",
+            "/features/api-keys",
+            "/integrations/any-api"
+          ],
+          "sha256": "51f91de4d038129f44a8de65aa3baef7d6730b3652ace8e594b98438e2231432",
+          "ms": 2598
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/api-reference/versioning",
+            "/api-reference/events-and-hooks",
+            "/api-reference/changelog",
+            "/api-reference/introduction",
+            "/features/api-keys"
+          ],
+          "sha256": "51f91de4d038129f44a8de65aa3baef7d6730b3652ace8e594b98438e2231432",
+          "ms": 5
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:01:19.512787+00:00"
+}

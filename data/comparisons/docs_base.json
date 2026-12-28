@@ -1,0 +1,151 @@
+{
+  "task": "docs_base",
+  "method": "page_top5",
+  "cases": [
+    {
+      "query": "Base Intent Router",
+      "reference": "https://docs.base.org/get-started/resources-for-ai-agents#base-intent-router",
+      "target": "/get-started/resources-for-ai-agents"
+    },
+    {
+      "query": "Connect to Base",
+      "reference": "https://docs.base.org/get-started/connect-to-base",
+      "target": "/get-started/connect-to-base"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Publisher MCP",
+      "operator": "docs.base.org",
+      "url": "https://docs.base.org/mcp",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/get-started/resources-for-ai-agents",
+            "/get-started/base-chain",
+            "/specifications/base-protocol/overview",
+            "/specifications/base-protocol/bridging/base-solana-bridge",
+            "/base-chain/api-reference/rpc-overview"
+          ],
+          "sha256": "fad254104663a1627a046d63d26437056a10fda5470acc6d393a687666f9fe5a",
+          "ms": 3845
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/get-started/connect-to-base",
+            "/get-started/base-chain",
+            "/base-chain/api-reference/rpc-overview",
+            "/build-on-base/test-on-vibenet",
+            "/build-on-base/deploy-a-smart-contract"
+          ],
+          "sha256": "4d6ededd1dade5cb691dc0b97ac83ad2f36109322b530b1f6502024a9e5f7913",
+          "ms": 787
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher documentation index",
+      "operator": "docs.base.org",
+      "url": "https://docs.base.org/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/get-started/resources-for-ai-agents",
+            "/index",
+            "/get-started/base",
+            "/specifications/overview",
+            "/specifications/base-transactions"
+          ],
+          "sha256": "b16467d6e429f42e73e8af853dccf22f368f3828753efbd87b6d923f2fb721fb",
+          "ms": 3693
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/get-started/connect-to-base",
+            "/index",
+            "/base-chain/network-information/ecosystem-bridges",
+            "/build-on-base/issue-rwa/issue-units",
+            "/build-on-base/ledgers/deposit"
+          ],
+          "sha256": "b16467d6e429f42e73e8af853dccf22f368f3828753efbd87b6d923f2fb721fb",
+          "ms": 4
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher sitemap",
+      "operator": "docs.base.org",
+      "url": "https://docs.base.org/sitemap.xml",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [
+            "/get-started/base",
+            "/sdks/base-anvil",
+            "/specifications/base-transactions",
+            "/build-on-base/overview",
+            "/get-started/base-batches"
+          ],
+          "sha256": "78ef9712595127494764c866483c8d17e74a6866931165ed90e50d07178dc87c",
+          "ms": 2841
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/get-started/connect-to-base",
+            "/get-started/base",
+            "/sdks/base-anvil",
+            "/specifications/base-transactions",
+            "/build-on-base/overview"
+          ],
+          "sha256": "78ef9712595127494764c866483c8d17e74a6866931165ed90e50d07178dc87c",
+          "ms": 6
+        }
+      ],
+      "passed": 1,
+      "complete": true
+    },
+    {
+      "name": "Context7",
+      "operator": "context7.com",
+      "url": "https://context7.com/websites/base/llms.txt",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [
+            "/specifications/reference/smart-contracts",
+            "/base-chain/api-reference/ethereum-json-rpc-api/net_version",
+            "/sdks/base-verify/verify-social-accounts",
+            "/sdks/base-anvil",
+            "/specifications/base-protocol/bridging/base-solana-bridge"
+          ],
+          "sha256": "daabdfd3092125515683a0b960c2f7a8bb6d02d5078d69b60cc2423445ef4ae4",
+          "ms": 2270
+        },
+        {
+          "status": "miss",
+          "evidence": [
+            "/get-started/resources-for-ai-agents",
+            "/mcp",
+            "/get-started/docs-mcp",
+            "/mcp.",
+            "/sdks/base-anvil"
+          ],
+          "sha256": "7ee8533a158f8d1e262b24fe2aec6a9d64dc53b0a41d87bdcd1ed0835206eedd",
+          "ms": 3472
+        }
+      ],
+      "passed": 0,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:02:56.369825+00:00"
+}

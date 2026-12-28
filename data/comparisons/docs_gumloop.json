@@ -1,0 +1,143 @@
+{
+  "task": "docs_gumloop",
+  "method": "page_top5",
+  "cases": [
+    {
+      "query": "Gumball",
+      "reference": "https://docs.gumloop.com/core-concepts/gumball.md",
+      "target": "/core-concepts/gumball"
+    },
+    {
+      "query": "Text Gumball",
+      "reference": "https://docs.gumloop.com/core-concepts/text_gumball.md",
+      "target": "/core-concepts/text_gumball"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Publisher MCP",
+      "operator": "docs.gumloop.com",
+      "url": "https://docs.gumloop.com/mcp",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/core-concepts/gumball",
+            "/core-concepts/text_gumball",
+            "/help/using-agents/unsubscribe-from-gumball-emails",
+            "/api-reference/agents/retrieve-agent",
+            "/core-concepts/skills"
+          ],
+          "sha256": "4c530a04ec49dc7100e5232af6219bd43d766b29ee35561833711429972ad295",
+          "ms": 3373
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/core-concepts/text_gumball",
+            "/core-concepts/gumball",
+            "/core-concepts/talk_mode",
+            "/help/using-agents/unsubscribe-from-gumball-emails",
+            "/core-concepts/agents"
+          ],
+          "sha256": "ad4ca2c61d518f54a133d1abc0615042a36a190ce8d45c57cc5f8b7fa39f3289",
+          "ms": 379
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher documentation index",
+      "operator": "docs.gumloop.com",
+      "url": "https://docs.gumloop.com/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/core-concepts/gumball",
+            "/core-concepts/text_gumball",
+            "/help/using-agents/unsubscribe-from-gumball-emails"
+          ],
+          "sha256": "89aab2139ee493bc8f2ed68420c702182d185c79e3090754805ec8f6006afed8",
+          "ms": 3447
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/core-concepts/text_gumball",
+            "/core-concepts/gumball",
+            "/help/using-agents/unsubscribe-from-gumball-emails"
+          ],
+          "sha256": "89aab2139ee493bc8f2ed68420c702182d185c79e3090754805ec8f6006afed8",
+          "ms": 3
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher sitemap",
+      "operator": "docs.gumloop.com",
+      "url": "https://docs.gumloop.com/sitemap.xml",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/core-concepts/gumball",
+            "/core-concepts/text_gumball",
+            "/help/using-agents/unsubscribe-from-gumball-emails"
+          ],
+          "sha256": "9889516c97e54fa0ae3ec6defd96cb88e42bc0cb48e6c10248bc33e11b922436",
+          "ms": 2399
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/core-concepts/text_gumball",
+            "/core-concepts/gumball",
+            "/help/using-agents/unsubscribe-from-gumball-emails"
+          ],
+          "sha256": "9889516c97e54fa0ae3ec6defd96cb88e42bc0cb48e6c10248bc33e11b922436",
+          "ms": 5
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Context7",
+      "operator": "context7.com",
+      "url": "https://context7.com/websites/gumloop/llms.txt",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [
+            "/api-reference/teams/list-teams",
+            "/api-reference/agents/delete-agent",
+            "/cli/skills",
+            "/api-reference/agents/update-agent",
+            "/api-reference/file-operations/upload-files"
+          ],
+          "sha256": "7511ddc22cfaa0f70aac52234d5451585113eed3419ac7efed89f8fb209a7919",
+          "ms": 2673
+        },
+        {
+          "status": "miss",
+          "evidence": [
+            "/nodes/integrations/snowflake-keypair-config",
+            "/api-reference/skills/update-skill-access",
+            "/core-concepts/agents_slack",
+            "/core-concepts/custom_slack_app",
+            "/cli/mcp"
+          ],
+          "sha256": "15f78bf39012a3dfa8f2daa6aa70489f0b3055d085f4cd68476585eec41706c3",
+          "ms": 3181
+        }
+      ],
+      "passed": 0,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:02:56.369825+00:00"
+}

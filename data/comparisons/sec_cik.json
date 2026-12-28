@@ -1,0 +1,110 @@
+{
+  "task": "sec_cik",
+  "method": "fields",
+  "cases": [
+    {
+      "query": "0000320193",
+      "target": [
+        "apple",
+        "aapl"
+      ],
+      "reference": "https://data.sec.gov/submissions/CIK0000320193.json"
+    },
+    {
+      "query": "0000789019",
+      "target": [
+        "microsoft",
+        "msft"
+      ],
+      "reference": "https://data.sec.gov/submissions/CIK0000789019.json"
+    }
+  ],
+  "sources": [
+    {
+      "name": "SEC",
+      "operator": "sec",
+      "url": "https://data.sec.gov/submissions/CIK0000320193.json",
+      "urls": [
+        "https://data.sec.gov/submissions/CIK0000320193.json",
+        "https://data.sec.gov/submissions/CIK0000789019.json"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "apple",
+            "aapl"
+          ],
+          "sha256": "221a81c10669d7a810d5ced67d05a99b87751a0ea497564b2c52ac51786ee0b6",
+          "ms": 3542
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "microsoft",
+            "msft"
+          ],
+          "sha256": "79ffac766dceefdf0106ec4152e1b7d401cb804c791cf99c05abe3f59dbf1ff4",
+          "ms": 3168
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "SEC.report",
+      "operator": "sec.report",
+      "url": "https://sec.report/CIK/0000320193",
+      "urls": [
+        "https://sec.report/CIK/0000320193",
+        "https://sec.report/CIK/0000789019"
+      ],
+      "results": [
+        {
+          "status": "unavailable",
+          "error": "HTTP 503",
+          "ms": 3902
+        },
+        {
+          "status": "unavailable",
+          "error": "HTTP 503",
+          "ms": 3737
+        }
+      ],
+      "passed": 0,
+      "complete": false
+    },
+    {
+      "name": "SEC exchange directory",
+      "operator": "sec",
+      "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+      "urls": [
+        "https://www.sec.gov/files/company_tickers_exchange.json",
+        "https://www.sec.gov/files/company_tickers_exchange.json"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "apple",
+            "aapl"
+          ],
+          "sha256": "960da091e7c4ef77afc0362d6a89b084e399d1bde7104faf5cf9a9973dc11fcd",
+          "ms": 3616
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "microsoft",
+            "msft"
+          ],
+          "sha256": "960da091e7c4ef77afc0362d6a89b084e399d1bde7104faf5cf9a9973dc11fcd",
+          "ms": 3140
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:06:36.665128+00:00"
+}

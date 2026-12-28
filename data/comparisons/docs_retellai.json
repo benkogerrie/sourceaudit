@@ -1,0 +1,149 @@
+{
+  "task": "docs_retellai",
+  "method": "page_top5",
+  "cases": [
+    {
+      "query": "Introduction to Retell",
+      "reference": "https://docs.retellai.com/general/introduction.md",
+      "target": "/general/introduction"
+    },
+    {
+      "query": "Global search",
+      "reference": "https://docs.retellai.com/get-started/global-search.md",
+      "target": "/get-started/global-search"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Publisher MCP",
+      "operator": "docs.retellai.com",
+      "url": "https://docs.retellai.com/mcp",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/general/introduction",
+            "/get-started/cli",
+            "/features/webhook-overview",
+            "/get-started/sdk",
+            "/api-references/create-retell-llm"
+          ],
+          "sha256": "52fef354b8826c9db79d7b568d5340b526f5c7e983b69e7ac6a38814e39ff9a8",
+          "ms": 5126
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/get-started/global-search",
+            "/features/session-history",
+            "/conductor/overview",
+            "/build/overview",
+            "/build/conversation-flow/overview"
+          ],
+          "sha256": "a6a5bb3976ec3cdbcd127e3af5312dbd0ad1078a8a798582e7e601c1d3c5bbe5",
+          "ms": 636
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher documentation index",
+      "operator": "docs.retellai.com",
+      "url": "https://docs.retellai.com/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/general/introduction",
+            "/deploy/five9",
+            "/deploy/genesys",
+            "/deploy/nice-cxone",
+            "/deploy/custom-telephony"
+          ],
+          "sha256": "ac14d3bb81f5c68c268ec344fce1042d872866b11d6f86843bd68c3e913a1e08",
+          "ms": 4042
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/get-started/global-search",
+            "/api-references/search-voice",
+            "/build/conversation-flow/global-node",
+            "/build/conversation-flow/global-setting"
+          ],
+          "sha256": "ac14d3bb81f5c68c268ec344fce1042d872866b11d6f86843bd68c3e913a1e08",
+          "ms": 5
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher sitemap",
+      "operator": "docs.retellai.com",
+      "url": "https://docs.retellai.com/sitemap.xml",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/general/introduction",
+            "/api-references/create-retell-llm",
+            "/api-references/delete-retell-llm",
+            "/api-references/get-retell-llm",
+            "/api-references/list-retell-llms"
+          ],
+          "sha256": "44a75c48549eecedce999c301974dc9d1e530fb282d10654ab05326b707548d5",
+          "ms": 3964
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/get-started/global-search",
+            "/api-references/search-voice",
+            "/build/conversation-flow/global-node",
+            "/build/conversation-flow/global-setting"
+          ],
+          "sha256": "44a75c48549eecedce999c301974dc9d1e530fb282d10654ab05326b707548d5",
+          "ms": 6
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Context7",
+      "operator": "context7.com",
+      "url": "https://context7.com/websites/retellai/llms.txt",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [
+            "/get-started/sdk",
+            "/api-references/create-retell-llm",
+            "/features/register-webhook",
+            "/api-references/llm-websocket",
+            "/get-started/cli"
+          ],
+          "sha256": "525b80a0aa69dcce1c8f66def3b3f27b36fa35080199d14bdd0c28d42dab7c14",
+          "ms": 2801
+        },
+        {
+          "status": "miss",
+          "evidence": [
+            "/integrations/activecampaign-functions",
+            "/integrations/pipedrive-functions",
+            "/api-references/search-voice",
+            "/api-references/create-conversation-flow",
+            "/api-references/list-campaign"
+          ],
+          "sha256": "02ce2fb0da4552ef552b9f169d2cdedfedff7138acfaeab0d9a11f0c0772e2e8",
+          "ms": 3530
+        }
+      ],
+      "passed": 0,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:02:56.369825+00:00"
+}

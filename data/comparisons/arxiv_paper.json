@@ -1,0 +1,141 @@
+{
+  "task": "arxiv_paper",
+  "method": "fields",
+  "cases": [
+    {
+      "query": "1706.03762",
+      "target": [
+        "attention is all you need",
+        "vaswani"
+      ],
+      "reference": "https://arxiv.org/abs/1706.03762"
+    },
+    {
+      "query": "1810.04805",
+      "target": [
+        "bert",
+        "devlin"
+      ],
+      "reference": "https://arxiv.org/abs/1810.04805"
+    }
+  ],
+  "sources": [
+    {
+      "name": "arXiv",
+      "operator": "arxiv",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "urls": [
+        "https://arxiv.org/abs/1706.03762",
+        "https://arxiv.org/abs/1810.04805"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "attention is all you need",
+            "vaswani"
+          ],
+          "sha256": "29e42a996471db9c019f1122825cdac0e6d64c96767d9ee5c0b8891de6204bee",
+          "ms": 2559
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "bert",
+            "devlin"
+          ],
+          "sha256": "dab568b0a86ade336c02d873fa9156dc8da5d7326b1ba04cedf21f96f0f46aac",
+          "ms": 3050
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Hugging Face Papers",
+      "operator": "huggingface",
+      "url": "https://huggingface.co/papers/1706.03762",
+      "urls": [
+        "https://huggingface.co/papers/1706.03762",
+        "https://huggingface.co/papers/1810.04805"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "attention is all you need",
+            "vaswani"
+          ],
+          "sha256": "293597f997d8fee9448b4b09780bb22ebedd92fa722683cd21a2ddb41f483fc7",
+          "ms": 3198
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "bert",
+            "devlin"
+          ],
+          "sha256": "746f78a7114c8e6a8e4023e330d20ac278fd1577183e612cac3719eb7014d90b",
+          "ms": 3210
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Semantic Scholar",
+      "operator": "allenai",
+      "url": "https://api.semanticscholar.org/graph/v1/paper/ARXIV:1706.03762?fields=title,authors",
+      "urls": [
+        "https://api.semanticscholar.org/graph/v1/paper/ARXIV:1706.03762?fields=title,authors",
+        "https://api.semanticscholar.org/graph/v1/paper/ARXIV:1810.04805?fields=title,authors"
+      ],
+      "results": [
+        {
+          "status": "unavailable",
+          "error": "ReadTimeout",
+          "ms": 6009
+        },
+        {
+          "status": "unavailable",
+          "error": "HTTP 429",
+          "ms": 1329
+        }
+      ],
+      "passed": 0,
+      "complete": false
+    },
+    {
+      "name": "OpenKrill Paper Finder",
+      "operator": "papers.openkrill.app",
+      "url": "https://papers.openkrill.app/mcp",
+      "urls": [
+        "https://papers.openkrill.app/mcp",
+        "https://papers.openkrill.app/mcp"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "attention is all you need",
+            "vaswani"
+          ],
+          "sha256": "5815e85c2a18a3291d39a28e93ffd883ab166a8b5f6b39825f79f282360977c3",
+          "ms": 4159
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "bert",
+            "devlin"
+          ],
+          "sha256": "a9b6cfdfeb82799c9410c4cb5000feaf4c7e1c14e618b297d54cb9ad464231ca",
+          "ms": 361
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:02:49.921736+00:00"
+}

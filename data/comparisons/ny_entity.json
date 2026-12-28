@@ -1,0 +1,104 @@
+{
+  "task": "ny_entity",
+  "method": "fields",
+  "cases": [
+    {
+      "query": "Goldman Sachs",
+      "target": [
+        "Goldman Sachs"
+      ],
+      "reference": "https://data.ny.gov/resource/n9v6-gdp6.json?$where=starts_with(current_entity_name,'GOLDMAN%20SACHS')&$limit=10"
+    },
+    {
+      "query": "JPMorgan Chase",
+      "target": [
+        "JPMorgan Chase"
+      ],
+      "reference": "https://data.ny.gov/resource/n9v6-gdp6.json?$where=starts_with(current_entity_name,'JPMORGAN%20CHASE')&$limit=10"
+    }
+  ],
+  "sources": [
+    {
+      "name": "NY Department of State",
+      "operator": "ny",
+      "url": "https://data.ny.gov/resource/n9v6-gdp6.json?$where=starts_with(current_entity_name,'GOLDMAN%20SACHS')&$limit=10",
+      "urls": [
+        "https://data.ny.gov/resource/n9v6-gdp6.json?$where=starts_with(current_entity_name,'GOLDMAN%20SACHS')&$limit=10",
+        "https://data.ny.gov/resource/n9v6-gdp6.json?$where=starts_with(current_entity_name,'JPMORGAN%20CHASE')&$limit=10"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "Goldman Sachs"
+          ],
+          "sha256": "41446a55187b8a0469dcb7eb2451974d9f451bec85bcc4ed06dd43143488651d",
+          "ms": 3631
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "JPMorgan Chase"
+          ],
+          "sha256": "eb88e00734c994b1c0ca6ed1e3f879ca16e53f95bfaed81741b51bd9dcc3cb06",
+          "ms": 4999
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "OpenCorporates",
+      "operator": "opencorporates",
+      "url": "https://opencorporates.com/companies/us_ny?q=Goldman%20Sachs",
+      "urls": [
+        "https://opencorporates.com/companies/us_ny?q=Goldman%20Sachs",
+        "https://opencorporates.com/companies/us_ny?q=JPMorgan%20Chase"
+      ],
+      "results": [
+        {
+          "status": "unavailable",
+          "error": "HTTP 403",
+          "ms": 3245
+        },
+        {
+          "status": "unavailable",
+          "error": "HTTP 403",
+          "ms": 4116
+        }
+      ],
+      "passed": 0,
+      "complete": false
+    },
+    {
+      "name": "Greyridge Business Verification",
+      "operator": "business-verification-mcp.sigrunner.workers.dev",
+      "url": "https://business-verification-mcp.sigrunner.workers.dev/mcp",
+      "urls": [
+        "https://business-verification-mcp.sigrunner.workers.dev/mcp",
+        "https://business-verification-mcp.sigrunner.workers.dev/mcp"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "Goldman Sachs"
+          ],
+          "sha256": "a44565ad0aaf7be28388893ef5037a3b5769f45901b0906b98d83c762784e597",
+          "ms": 4418
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "JPMorgan Chase"
+          ],
+          "sha256": "401d92bb3e74a7b95b89e80329cef72186ddbd514bca648fc08fd9519de822dc",
+          "ms": 7569
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:06:36.665128+00:00"
+}

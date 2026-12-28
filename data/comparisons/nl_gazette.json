@@ -1,0 +1,110 @@
+{
+  "task": "nl_gazette",
+  "method": "fields",
+  "cases": [
+    {
+      "query": "stb-2023-89",
+      "target": [
+        "omgevingswet"
+      ],
+      "reference": "https://zoek.officielebekendmakingen.nl/stb-2023-89.xml"
+    },
+    {
+      "query": "stb-2016-156",
+      "target": [
+        "omgevingswet"
+      ],
+      "reference": "https://zoek.officielebekendmakingen.nl/stb-2016-156.xml"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Staatsblad xml",
+      "operator": "koop",
+      "url": "https://zoek.officielebekendmakingen.nl/stb-2023-89.xml",
+      "urls": [
+        "https://zoek.officielebekendmakingen.nl/stb-2023-89.xml",
+        "https://zoek.officielebekendmakingen.nl/stb-2016-156.xml"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "omgevingswet"
+          ],
+          "sha256": "69dff95ce575e4a9016557c0164c018fb14ef8ae38ab4fc8a45fb28b0d80e387",
+          "ms": 3421
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "omgevingswet"
+          ],
+          "sha256": "a2227a23057cfb4f57c56e02e1c4966ffad254739ff888b7178c2bb18063e77d",
+          "ms": 4269
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Staatsblad html",
+      "operator": "koop",
+      "url": "https://zoek.officielebekendmakingen.nl/stb-2023-89.html",
+      "urls": [
+        "https://zoek.officielebekendmakingen.nl/stb-2023-89.html",
+        "https://zoek.officielebekendmakingen.nl/stb-2016-156.html"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "omgevingswet"
+          ],
+          "sha256": "84aeaa1b284b6d44c17e9f053cdb082f90d15b02314daa125b17ec63f2c462e2",
+          "ms": 3902
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "omgevingswet"
+          ],
+          "sha256": "2ee8d00755919dd9128200d2f2cc8f7fde0de8b167e630829995a005c63c88ab",
+          "ms": 4693
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Official publications",
+      "operator": "koop",
+      "url": "https://www.officielebekendmakingen.nl/stb-2023-89.html",
+      "urls": [
+        "https://www.officielebekendmakingen.nl/stb-2023-89.html",
+        "https://www.officielebekendmakingen.nl/stb-2016-156.html"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "omgevingswet"
+          ],
+          "sha256": "5f51e48dc8a397f2448f9b6c41c5ad7f20df184935f3716b03e89d95500560ae",
+          "ms": 7739
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "omgevingswet"
+          ],
+          "sha256": "94d78d8069d41a6134a3b71fa9333e90022f81823169f0bb3cc4949ac0c384ad",
+          "ms": 7073
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:06:36.665128+00:00"
+}

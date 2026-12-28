@@ -1,0 +1,117 @@
+{
+  "task": "docs_unstructured",
+  "method": "page_top5",
+  "cases": [
+    {
+      "query": "Parse your first document",
+      "reference": "https://docs.unstructured.io/transform/first-request",
+      "target": "/transform/first-request"
+    },
+    {
+      "query": "Parse a document",
+      "reference": "https://docs.unstructured.io/transform/parse",
+      "target": "/transform/parse"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Publisher MCP",
+      "operator": "docs.unstructured.io",
+      "url": "https://docs.unstructured.io/mcp",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/transform/first-request",
+            "/transform/api/parseRun",
+            "/transform/api/extractRun",
+            "/transform/api/jobsList",
+            "/transform/api/uploadGet"
+          ],
+          "sha256": "3da5c5d8ca4fb75d63a4d6ad3e9bbc7e69aaf2393394ff843aec092ff2132b7d",
+          "ms": 4373
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/transform/parse",
+            "/transform/api/parseRun",
+            "/transform/first-request",
+            "/transform/chaining",
+            "/transform/sdk-typescript"
+          ],
+          "sha256": "c65e5a3668578b0936ac5e3c62e0bb5a34e52418aee527608633193d78fa388e",
+          "ms": 665
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher documentation index",
+      "operator": "docs.unstructured.io",
+      "url": "https://docs.unstructured.io/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/transform/first-request",
+            "/transform/parse",
+            "/transform/api/extractRun",
+            "/transform/parse-response",
+            "/transform/retention"
+          ],
+          "sha256": "1316bd54b02227966b5474e77923344e57c38ac62641e0e0cea5186f9add3ca7",
+          "ms": 2812
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/transform/parse",
+            "/transform/api/extractRun",
+            "/transform/first-request",
+            "/transform/upload",
+            "/transform/parse-response"
+          ],
+          "sha256": "1316bd54b02227966b5474e77923344e57c38ac62641e0e0cea5186f9add3ca7",
+          "ms": 1
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher sitemap",
+      "operator": "docs.unstructured.io",
+      "url": "https://docs.unstructured.io/sitemap.xml",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/transform/parse",
+            "/concepts/document-elements",
+            "/transform/first-request",
+            "/transform/parse-response",
+            "/support/issues/document-processing"
+          ],
+          "sha256": "ee413f4be712a740f81edb34ac60260367e7e2acf381f600abd2f1612360d00d",
+          "ms": 3382
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/transform/parse",
+            "/concepts/document-elements",
+            "/transform/parse-response",
+            "/support/issues/document-processing"
+          ],
+          "sha256": "ee413f4be712a740f81edb34ac60260367e7e2acf381f600abd2f1612360d00d",
+          "ms": 7
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:01:19.512787+00:00"
+}

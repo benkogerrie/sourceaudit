@@ -1,0 +1,118 @@
+{
+  "task": "docs_immutable",
+  "method": "page_top5",
+  "cases": [
+    {
+      "query": "Immutable Audience",
+      "reference": "https://docs.immutable.com/audience/index.md",
+      "target": "/audience/index"
+    },
+    {
+      "query": "How Audience works",
+      "reference": "https://docs.immutable.com/audience/how-audience-works.md",
+      "target": "/audience/how-audience-works"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Publisher MCP",
+      "operator": "docs.immutable.com",
+      "url": "https://docs.immutable.com/mcp",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/audience/index",
+            "/docs/guides/build-a-game",
+            "/audience/whats-new",
+            "/audience/reference/sdks",
+            "/docs/products/play/questing"
+          ],
+          "sha256": "84da4015a6aa3f111870adaa4a72dbc8ef0a4921f402a3e651b4af5c9438eb8d",
+          "ms": 3770
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/audience/how-audience-works",
+            "/audience/acquire/growth-plan",
+            "/audience/index",
+            "/audience/track/overview",
+            "/audience/connect/x"
+          ],
+          "sha256": "13ced50260b0afa7c90e69a73db1908e0e484a9f96449053ca43800a46090881",
+          "ms": 871
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher documentation index",
+      "operator": "docs.immutable.com",
+      "url": "https://docs.immutable.com/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/audience/index",
+            "/audience/quickstart",
+            "/audience/glossary",
+            "/docs/immutable",
+            "/audience/how-audience-works"
+          ],
+          "sha256": "0a5ce081cfed4f74fdfacf946b64defd017ae69c318bd8c524c6ce4bd4adc4ad",
+          "ms": 3094
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/audience/how-audience-works",
+            "/audience/acquire/growth-plan",
+            "/audience/measure/attribution/how-it-works",
+            "/audience/quickstart",
+            "/audience/glossary"
+          ],
+          "sha256": "0a5ce081cfed4f74fdfacf946b64defd017ae69c318bd8c524c6ce4bd4adc4ad",
+          "ms": 2
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher sitemap",
+      "operator": "docs.immutable.com",
+      "url": "https://docs.immutable.com/sitemap.xml",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [
+            "/audience",
+            "/audience/glossary",
+            "/audience/quickstart",
+            "/docs/immutable",
+            "/audience/account/webhooks"
+          ],
+          "sha256": "0dc89bd97dcf61f4f5413a1f4d65f4c4e466ce2f809b541a4a313c36c04687a7",
+          "ms": 2648
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/audience/how-audience-works",
+            "/audience/measure/attribution/how-it-works",
+            "/audience",
+            "/audience/glossary",
+            "/audience/quickstart"
+          ],
+          "sha256": "0dc89bd97dcf61f4f5413a1f4d65f4c4e466ce2f809b541a4a313c36c04687a7",
+          "ms": 2
+        }
+      ],
+      "passed": 1,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:01:19.512787+00:00"
+}

@@ -1,0 +1,118 @@
+{
+  "task": "docs_parallel",
+  "method": "page_top5",
+  "cases": [
+    {
+      "query": "Parallel API Overview",
+      "reference": "https://docs.parallel.ai/getting-started/overview.md",
+      "target": "/getting-started/overview"
+    },
+    {
+      "query": "Choose an API",
+      "reference": "https://docs.parallel.ai/getting-started/choose-an-api.md",
+      "target": "/getting-started/choose-an-api"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Publisher MCP",
+      "operator": "docs.parallel.ai",
+      "url": "https://docs.parallel.ai/mcp",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/getting-started/overview",
+            "/llms.txt",
+            "/llms-full.txt",
+            "/search/modes",
+            "/search/best-practices"
+          ],
+          "sha256": "10be401f68b453b629628bc9f366b36a5a03672edd890e9b49dd582b7d5fcae9",
+          "ms": 4345
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/getting-started/choose-an-api",
+            "/search/evaluating-search",
+            "/getting-started/overview",
+            "/llms.txt",
+            "/llms-full.txt"
+          ],
+          "sha256": "a388de2ef44990605f7cd06debc5df4cdb686824005abf75b4638bf79a5d35df",
+          "ms": 683
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher documentation index",
+      "operator": "docs.parallel.ai",
+      "url": "https://docs.parallel.ai/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/getting-started/overview",
+            "/resources/faqs",
+            "/resources/changelog",
+            "/getting-started/pricing",
+            "/getting-started/glossary"
+          ],
+          "sha256": "db1455dc4518c9b90cbf33a518199c76858c6b3cfa29aa3ac5c014bcb179e614",
+          "ms": 2667
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/getting-started/choose-an-api",
+            "/task-api/guides/choose-a-processor",
+            "/search/search-quickstart",
+            "/extract/extract-quickstart",
+            "/decisions/decisions-quickstart"
+          ],
+          "sha256": "db1455dc4518c9b90cbf33a518199c76858c6b3cfa29aa3ac5c014bcb179e614",
+          "ms": 2
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher sitemap",
+      "operator": "docs.parallel.ai",
+      "url": "https://docs.parallel.ai/sitemap.xml",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/api-reference/decisions/decisions",
+            "/api-reference/extract/extract",
+            "/data-integrations/overview",
+            "/findall-api/findall-quickstart",
+            "/getting-started/overview"
+          ],
+          "sha256": "2447c20dde3dd9250687ab3dd3a40f768637e3df1115fe51cb0568abdc72eb4a",
+          "ms": 2662
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/getting-started/choose-an-api",
+            "/task-api/guides/choose-a-processor",
+            "/api-reference/decisions/decisions",
+            "/api-reference/extract/extract",
+            "/findall-api/findall-quickstart"
+          ],
+          "sha256": "2447c20dde3dd9250687ab3dd3a40f768637e3df1115fe51cb0568abdc72eb4a",
+          "ms": 2
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:01:19.512787+00:00"
+}

@@ -1,0 +1,137 @@
+{
+  "task": "docs_trychroma",
+  "method": "page_top5",
+  "cases": [
+    {
+      "query": "Introduction",
+      "reference": "https://docs.trychroma.com/docs/overview/introduction.md",
+      "target": "/docs/overview/introduction"
+    },
+    {
+      "query": "Getting Started",
+      "reference": "https://docs.trychroma.com/docs/overview/getting-started.md",
+      "target": "/docs/overview/getting-started"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Publisher MCP",
+      "operator": "docs.trychroma.com",
+      "url": "https://docs.trychroma.com/mcp",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/docs/overview/introduction",
+            "/docs/overview/getting-started",
+            "/reference/architecture/overview",
+            "/cloud/search-api/hybrid-search",
+            "/guides/build/agentic-search"
+          ],
+          "sha256": "76023a06462a505d6b8e52a77271b4d18156bcf91179d07a3518a1eb0e7716ec",
+          "ms": 4544
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/docs/overview/getting-started",
+            "/cloud/package-search/mcp",
+            "/docs/overview/oss",
+            "/docs/overview/introduction",
+            "/docs/run-chroma/clients"
+          ],
+          "sha256": "c672ca8802c3099273d4b3b49f29a465db0e3cc16dc12f300132c7bb3180797c",
+          "ms": 761
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher documentation index",
+      "operator": "docs.trychroma.com",
+      "url": "https://docs.trychroma.com/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/docs/overview/introduction"
+          ],
+          "sha256": "dad68958d19a5119230b7dabbfb3ac87e76a70b90a5ce3f48195832aa081a84a",
+          "ms": 3097
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/docs/overview/getting-started",
+            "/cloud/getting-started"
+          ],
+          "sha256": "dad68958d19a5119230b7dabbfb3ac87e76a70b90a5ce3f48195832aa081a84a",
+          "ms": 2
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher sitemap",
+      "operator": "docs.trychroma.com",
+      "url": "https://docs.trychroma.com/sitemap.xml",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/docs/overview/introduction"
+          ],
+          "sha256": "813c318a03a34b4362b344512448cfc923b4a9fc0daeb1aa20e44da96d24d545",
+          "ms": 3279
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/cloud/getting-started",
+            "/docs/overview/getting-started"
+          ],
+          "sha256": "813c318a03a34b4362b344512448cfc923b4a9fc0daeb1aa20e44da96d24d545",
+          "ms": 4
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Context7",
+      "operator": "context7.com",
+      "url": "https://context7.com/websites/trychroma/llms.txt",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [
+            "/docs/overview/getting-started",
+            "/docs/embeddings/multimodal",
+            "/docs/collections/manage-collections",
+            "/docs/cli/sample-apps",
+            "/docs/run-chroma/clients"
+          ],
+          "sha256": "4b8fec581401eecca6759b2e7a0ffb35f9cbd58f7d009b498e1eb3235373e33f",
+          "ms": 3652
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/docs/overview/getting-started",
+            "/docs/collections/manage-collections",
+            "/docs/querying-collections/query-and-get",
+            "/docs/overview/migration",
+            "/docs/cli/run"
+          ],
+          "sha256": "70e37542dcff049936c6e6cebde390b6d4fb24f0aadcd1810db4d457b69d9009",
+          "ms": 3944
+        }
+      ],
+      "passed": 1,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:02:56.369825+00:00"
+}

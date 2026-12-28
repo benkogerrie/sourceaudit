@@ -1,0 +1,189 @@
+{
+  "task": "aws_regions",
+  "method": "fields",
+  "cases": [
+    {
+      "query": "AWS Frankfurt",
+      "target": [
+        "eu-central-1"
+      ],
+      "reference": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html"
+    },
+    {
+      "query": "AWS Tokyo",
+      "target": [
+        "ap-northeast-1"
+      ],
+      "reference": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html"
+    }
+  ],
+  "sources": [
+    {
+      "name": "AWS",
+      "operator": "aws",
+      "url": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
+      "urls": [
+        "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
+        "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html"
+      ],
+      "results": [
+        {
+          "status": "unavailable",
+          "error": "HTTP 403",
+          "ms": 2891
+        },
+        {
+          "status": "unavailable",
+          "error": "HTTP 403",
+          "ms": 2718
+        }
+      ],
+      "passed": 0,
+      "complete": false
+    },
+    {
+      "name": "AWS SDK for JavaScript",
+      "operator": "aws",
+      "url": "https://raw.githubusercontent.com/aws/aws-sdk-js/master/lib/region_config_data.json",
+      "urls": [
+        "https://raw.githubusercontent.com/aws/aws-sdk-js/master/lib/region_config_data.json",
+        "https://raw.githubusercontent.com/aws/aws-sdk-js/master/lib/region_config_data.json"
+      ],
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [],
+          "sha256": "1eb1045a5058aff37b47d130c3972565626d07005c8c58bcf243ad39b8b8278a",
+          "ms": 2677
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "ap-northeast-1"
+          ],
+          "sha256": "1eb1045a5058aff37b47d130c3972565626d07005c8c58bcf243ad39b8b8278a",
+          "ms": 3443
+        }
+      ],
+      "passed": 1,
+      "complete": true
+    },
+    {
+      "name": "Botocore",
+      "operator": "aws",
+      "url": "https://raw.githubusercontent.com/boto/botocore/develop/botocore/data/endpoints.json",
+      "urls": [
+        "https://raw.githubusercontent.com/boto/botocore/develop/botocore/data/endpoints.json",
+        "https://raw.githubusercontent.com/boto/botocore/develop/botocore/data/endpoints.json"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "eu-central-1"
+          ],
+          "sha256": "1d16d9a2ea3da3fe9fd7b3abf3b27c06051a6aa8936a1bee7ee5675e37a3d3a5",
+          "ms": 3005
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "ap-northeast-1"
+          ],
+          "sha256": "1d16d9a2ea3da3fe9fd7b3abf3b27c06051a6aa8936a1bee7ee5675e37a3d3a5",
+          "ms": 4041
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "CloudPing.info",
+      "operator": "cloudping.info",
+      "url": "https://www.cloudping.info/",
+      "urls": [
+        "https://www.cloudping.info/",
+        "https://www.cloudping.info/"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "eu-central-1"
+          ],
+          "sha256": "85280b263be7186791a08b30e34450c1e93ecd76c3afcafc8bcf9b1a1ad18fbb",
+          "ms": 3576
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "ap-northeast-1"
+          ],
+          "sha256": "85280b263be7186791a08b30e34450c1e93ecd76c3afcafc8bcf9b1a1ad18fbb",
+          "ms": 3675
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "CloudPing.co",
+      "operator": "cloudping.co",
+      "url": "https://www.cloudping.co/",
+      "urls": [
+        "https://www.cloudping.co/",
+        "https://www.cloudping.co/"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "eu-central-1"
+          ],
+          "sha256": "79cb6d7d186f72094709b0d09a07097334fe6e7e3e362c7d4d922915b48d5002",
+          "ms": 3155
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "ap-northeast-1"
+          ],
+          "sha256": "79cb6d7d186f72094709b0d09a07097334fe6e7e3e362c7d4d922915b48d5002",
+          "ms": 3449
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "AWS Knowledge MCP",
+      "operator": "knowledge-mcp.global.api.aws",
+      "url": "https://knowledge-mcp.global.api.aws",
+      "urls": [
+        "https://knowledge-mcp.global.api.aws",
+        "https://knowledge-mcp.global.api.aws"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "eu-central-1"
+          ],
+          "sha256": "1ec83d57da7ff5faf17fed9a8066292c18a21c8091f2cd5a35c3631a8af6f7b3",
+          "ms": 3006
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "ap-northeast-1"
+          ],
+          "sha256": "1ec83d57da7ff5faf17fed9a8066292c18a21c8091f2cd5a35c3631a8af6f7b3",
+          "ms": 338
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:09:51.480820+00:00"
+}

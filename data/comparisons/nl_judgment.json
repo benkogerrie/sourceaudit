@@ -1,0 +1,102 @@
+{
+  "task": "nl_judgment",
+  "method": "fields",
+  "cases": [
+    {
+      "query": "ECLI:NL:HR:2019:2006",
+      "target": [
+        "ECLI:NL:HR:2019:2006",
+        "hoge raad"
+      ],
+      "reference": "https://data.rechtspraak.nl/uitspraken/content?id=ECLI:NL:HR:2019:2006"
+    },
+    {
+      "query": "ECLI:NL:HR:1965:AB7079",
+      "target": [
+        "ECLI:NL:HR:1965:AB7079",
+        "hoge raad"
+      ],
+      "reference": "https://data.rechtspraak.nl/uitspraken/content?id=ECLI:NL:HR:1965:AB7079"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Rechtspraak",
+      "operator": "rechtspraak",
+      "url": "https://data.rechtspraak.nl/uitspraken/content?id=ECLI:NL:HR:2019:2006",
+      "urls": [
+        "https://data.rechtspraak.nl/uitspraken/content?id=ECLI:NL:HR:2019:2006",
+        "https://data.rechtspraak.nl/uitspraken/content?id=ECLI:NL:HR:1965:AB7079"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "ECLI:NL:HR:2019:2006",
+            "hoge raad"
+          ],
+          "sha256": "3ba5ee01add758b3680270ac8a72bac3e9ac350cf350783c003d33ccba960d2f",
+          "ms": 3685
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "ECLI:NL:HR:1965:AB7079",
+            "hoge raad"
+          ],
+          "sha256": "01e12846d849205e1c1cb0956b1f71419141192e6c46b09d30d0969af38e6847",
+          "ms": 3041
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Lexboost",
+      "operator": "lexboost",
+      "url": "https://www.lexboost.com/rechtspraak/ECLI:NL:HR:2019:2006",
+      "urls": [
+        "https://www.lexboost.com/rechtspraak/ECLI:NL:HR:2019:2006",
+        "https://www.lexboost.com/rechtspraak/ECLI:NL:HR:1965:AB7079"
+      ],
+      "results": [
+        {
+          "status": "unavailable",
+          "error": "HTTP 429",
+          "ms": 3830
+        },
+        {
+          "status": "unavailable",
+          "error": "HTTP 429",
+          "ms": 2830
+        }
+      ],
+      "passed": 0,
+      "complete": false
+    },
+    {
+      "name": "Uitspraken.nl",
+      "operator": "uitspraken",
+      "url": "https://www.uitspraken.nl/uitspraak/hoge-raad/civiel-recht/civiel-recht-overig/cassatie/ecli-nl-hr-2019-2006",
+      "urls": [
+        "https://www.uitspraken.nl/uitspraak/hoge-raad/civiel-recht/civiel-recht-overig/cassatie/ecli-nl-hr-2019-2006",
+        "https://www.uitspraken.nl/uitspraak/hoge-raad/civiel-recht/civiel-recht-overig/cassatie/ecli-nl-hr-1965-ab7079"
+      ],
+      "results": [
+        {
+          "status": "unavailable",
+          "error": "ValueError",
+          "ms": 3398
+        },
+        {
+          "status": "unavailable",
+          "error": "ValueError",
+          "ms": 3589
+        }
+      ],
+      "passed": 0,
+      "complete": false
+    }
+  ],
+  "started_at": "2026-12-28T08:06:36.665128+00:00"
+}

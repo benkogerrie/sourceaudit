@@ -559,3 +559,9 @@ code {
   .rating-list summary { grid-template-columns:auto 1fr; }
   .rating-list summary span:last-child { grid-column:2; }
 }
+
+#paired-task { display:block; font:inherit; width:100%; min-height:44px; margin-top:.4rem; padding:.45rem; }
+#comparisons table { width:100%; table-layout:fixed; border-collapse:collapse; }
+#comparisons :is(td,th) { text-align:left; border-bottom:1px solid var(--rule); padding:.6rem .25rem; overflow-wrap:anywhere; }
+#comparisons { overflow-wrap:anywhere; }
+#comparisons small { margin:0; }

@@ -1,0 +1,129 @@
+{
+  "task": "company_search",
+  "method": "fields",
+  "cases": [
+    {
+      "query": "Volkswagen AG",
+      "target": [
+        "wolfsburg"
+      ],
+      "reference": "https://en.wikipedia.org/wiki/Volkswagen_Group"
+    },
+    {
+      "query": "SAP SE",
+      "target": [
+        "walldorf"
+      ],
+      "reference": "https://en.wikipedia.org/wiki/SAP"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "operator": "wikimedia",
+      "url": "https://en.wikipedia.org/wiki/Volkswagen_Group",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Volkswagen_Group",
+        "https://en.wikipedia.org/wiki/SAP"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "wolfsburg"
+          ],
+          "sha256": "19075c2b46efdeb6675df5b65af2d05dbd45a55b679cbece0980fb73057c2075",
+          "ms": 3058
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "walldorf"
+          ],
+          "sha256": "f477be47d130ba1451c3d8fcd6bd523904c1ed541974d00d8d93a58d0180e5e9",
+          "ms": 2857
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "GLEIF",
+      "operator": "gleif",
+      "url": "https://api.gleif.org/api/v1/lei-records?filter[entity.legalName]=Volkswagen%20AG&filter[entity.headquartersAddress.country]=DE&page[size]=100",
+      "urls": [
+        "https://api.gleif.org/api/v1/lei-records?filter[entity.legalName]=Volkswagen%20AG&filter[entity.headquartersAddress.country]=DE&page[size]=100",
+        "https://api.gleif.org/api/v1/lei-records?filter[entity.legalName]=SAP%20SE&filter[entity.headquartersAddress.country]=DE&page[size]=100"
+      ],
+      "results": [
+        {
+          "status": "unavailable",
+          "error": "HTTP 400",
+          "ms": 3779
+        },
+        {
+          "status": "unavailable",
+          "error": "HTTP 400",
+          "ms": 3176
+        }
+      ],
+      "passed": 0,
+      "complete": false
+    },
+    {
+      "name": "DBpedia",
+      "operator": "dbpedia",
+      "url": "https://dbpedia.org/data/Volkswagen_Group.json",
+      "urls": [
+        "https://dbpedia.org/data/Volkswagen_Group.json",
+        "https://dbpedia.org/data/SAP_SE.json"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "wolfsburg"
+          ],
+          "sha256": "b9f979da36bdea0b85b7ec528422f46c72f59b378731bc0f731cedf8efb56f2c",
+          "ms": 5206
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "walldorf"
+          ],
+          "sha256": "7210c2aeb112846560bebd2f1e45042b283ff358a509161a0b331b845735111e",
+          "ms": 3403
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Open Company Atlas",
+      "operator": "opencompanyatlas.com",
+      "url": "https://opencompanyatlas.com/mcp",
+      "urls": [
+        "https://opencompanyatlas.com/mcp",
+        "https://opencompanyatlas.com/mcp"
+      ],
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [],
+          "sha256": "946ddb3f685c23ac12f65f03d76bdb47b2a40c60bcd0ec623ce2e4d3b7c9ed45",
+          "ms": 6133
+        },
+        {
+          "status": "miss",
+          "evidence": [],
+          "sha256": "498141763c924e27265047b89204fa04b367479a2a2c0e447aaae6aa1f229421",
+          "ms": 223
+        }
+      ],
+      "passed": 0,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:09:51.480820+00:00"
+}

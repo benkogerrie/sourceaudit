@@ -1,0 +1,149 @@
+{
+  "task": "docs_replit",
+  "method": "page_top5",
+  "cases": [
+    {
+      "query": "Get started",
+      "reference": "https://docs.replit.com/home/get-started.md",
+      "target": "/home/get-started"
+    },
+    {
+      "query": "Start a chat",
+      "reference": "https://docs.replit.com/home/start-a-conversation.md",
+      "target": "/home/start-a-conversation"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Publisher MCP",
+      "operator": "docs.replit.com",
+      "url": "https://docs.replit.com/mcp",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/home/get-started",
+            "/build/code/code-with-replit",
+            "/features/monetization/stripe-payments",
+            "/features/monetization/whop-payments",
+            "/teams/welcome"
+          ],
+          "sha256": "e8ffb24f802749eedcb23ed906cf369a277214b0a4f87267fcffc65b177439bb",
+          "ms": 5779
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/home/start-a-conversation",
+            "/home/understand-your-workspace",
+            "/welcome",
+            "/chat/chats",
+            "/chat/overview"
+          ],
+          "sha256": "d2ecd6253a189a749477ebe6efd7e57acf61a604ce65bd9dfe1c89a75b092d27",
+          "ms": 621
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher documentation index",
+      "operator": "docs.replit.com",
+      "url": "https://docs.replit.com/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/home/get-started",
+            "/teams/welcome",
+            "/chat/free-mode"
+          ],
+          "sha256": "23b6d2090810b57bc9f024ce0169f8245936bf045fb4103badf9bf5964df248a",
+          "ms": 4382
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/home/start-a-conversation",
+            "/chat/use-a-design-system",
+            "/chat/model-selector",
+            "/design/start-from-a-template",
+            "/chat/import-a-project"
+          ],
+          "sha256": "23b6d2090810b57bc9f024ce0169f8245936bf045fb4103badf9bf5964df248a",
+          "ms": 9
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher sitemap",
+      "operator": "docs.replit.com",
+      "url": "https://docs.replit.com/sitemap.xml",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/home/get-started",
+            "/fr/home/get-started",
+            "/pt/home/get-started",
+            "/ja/home/get-started",
+            "/ko/home/get-started"
+          ],
+          "sha256": "b779592171126edbb822da255d37d25df670934ff7694f7392bd1cdc1532947f",
+          "ms": 4235
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/chat/import-a-project",
+            "/home/start-a-conversation",
+            "/fr/chat/import-a-project",
+            "/pt/chat/import-a-project",
+            "/ja/chat/import-a-project"
+          ],
+          "sha256": "b779592171126edbb822da255d37d25df670934ff7694f7392bd1cdc1532947f",
+          "ms": 166
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Context7",
+      "operator": "context7.com",
+      "url": "https://context7.com/websites/replit/llms.txt",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [
+            "/learn/security-checklist",
+            "/features/workspace-tools/ssh",
+            "/features/platforms/slack",
+            "/features/troubleshooting/mobile-app",
+            "/connectors/warehouses/snowflake"
+          ],
+          "sha256": "a2fa726dc6999e679d797846b75491659740be839a5f5f2c240014124a893ae2",
+          "ms": 5146
+        },
+        {
+          "status": "miss",
+          "evidence": [
+            "/features/platforms/slack",
+            "/chat/create-charts",
+            "/build/code/create-reusable-environment",
+            "/features/troubleshooting/mobile-app",
+            "/features/project-setup/configuration"
+          ],
+          "sha256": "c49221c60df66a248408e59c17251b401143cee45bc25baa43c62e92e8854402",
+          "ms": 3324
+        }
+      ],
+      "passed": 0,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:02:56.369825+00:00"
+}
