@@ -57,6 +57,23 @@ export function valid(args: Record<string, unknown>): args is Options {
 }
 
 const aliases: Record<string, RegExp> = {
+  nl_law:
+    /\b(bwbr\d*|wettenbank|grondwet|nederlandse wetgeving|dutch legislation|burgerlijk wetboek)\b/,
+  nl_judgment:
+    /\b(rechtspraak|hoge raad|dutch court|ecli:nl|nederlandse uitspraak)\b/,
+  nl_gazette: /\b(staatsblad|stb-\d{4})\b/,
+  nl_cpi:
+    /\b(cbs|dutch|nederlandse?)\b.*\b(cpi|consumentenprijsindex|consumer price index)\b/,
+  eu_celex: /\b(celex|eur-lex|3\d{4}[rdl]\d{4})\b/,
+  ecb_rate:
+    /\becb\b.*\b(exchange rate|rate|wisselkoers|referentiekoers|koers)\b/,
+  eurostat_population: /\beurostat\b.*\b(population|bevolking|inwonertal)\b/,
+  sec_cik: /\bcik\s*\d+\b|\bsec\b.*\bby cik\b/,
+  us_debt:
+    /\b(us public debt|us national debt|amerikaanse staatsschuld|debt to the penny)\b/,
+  us_register: /\bfederal register\b/,
+  ecfr_title: /\b(ecfr|cfr)\s+(title|titel)\b/,
+
   geocode_place:
     /\b(geocode|geocoding|coordinates|coördinaten|latitude|lengtegraad)\b/,
   country_profile: /\b(capital city|capital of|hoofdstad|country profile)\b/,
@@ -101,7 +118,18 @@ function resolve(data: Catalog, input: string) {
     )
   )
     return [];
-  const matches = Object.keys(aliases).filter((id) => aliases[id].test(q));
+  const matches = Object.keys(aliases).filter(
+    (id) => aliases[id].test(q) && data.sources.some((s) => s.id === id),
+  );
+  for (const [specific, generic] of [
+    ["eu_celex", "eu_regulation"],
+    ["eurostat_population", "population"],
+    ["sec_cik", "sec_company"],
+    ["ecfr_title", "us_cfr"],
+  ]) {
+    if (matches.includes(specific) && matches.includes(generic))
+      matches.splice(matches.indexOf(generic), 1);
+  }
   if (/\b(docs|documentation|documentatie)\b/.test(q)) {
     const words = q.split(/[^a-z0-9]+/);
     for (const s of data.sources) {
@@ -121,7 +149,8 @@ function resolve(data: Catalog, input: string) {
 
 export function select(data: Catalog, args: Options, now = Date.now()) {
   const ids = resolve(data, args.task);
-  const as_of = data.as_of;
+  const as_of =
+    data.sources.find((s) => s.id === ids[0])?.checked_at ?? data.as_of;
   const age = (now - Date.parse(as_of)) / 3600000;
   const base = { as_of, audit_age_hours: Math.ceil(age), window_days: 30 };
   if (ids.length !== 1)
@@ -153,7 +182,11 @@ export function select(data: Catalog, args: Options, now = Date.now()) {
         reasons.push("Audit outside freshness window");
       if (s.observations < (args.min_observations ?? 1))
         reasons.push("Insufficient observed days");
-      if (s.score === null || !s.example_arguments || reasons.length) {
+      if (
+        (s.kind === "mcp" && s.score === null) ||
+        !s.example_arguments ||
+        reasons.length
+      ) {
         rejected.push({ slug: s.slug, reasons });
         return false;
       }
@@ -181,9 +214,13 @@ export function select(data: Catalog, args: Options, now = Date.now()) {
     alternatives,
     rejected,
     basis:
-      "Two passing tool checks required. Ranked by successful days / observed days, first-party status, honesty, unknown-input handling and overall score.",
+      best.kind === "official"
+        ? "Direct publisher. Both identifier and response checks passed. No MCP quality grade."
+        : "Two passing tool checks required. Ranked by successful days / observed days, first-party status, honesty, unknown-input handling and overall score.",
     caution:
       (best.observations < 7 ? "Limited sample. " : "") +
-      "Examples are measured inputs. Verify the downstream response and its date before relying on it.",
+      (best.kind === "official"
+        ? "Replace the example key. Verify the publication date and scope."
+        : "Examples are measured inputs. Verify the downstream response and its date before relying on it."),
   } as const;
 }

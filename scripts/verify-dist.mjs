@@ -150,9 +150,19 @@ if (!llms.includes("sourceaudit.org")) fail("llms.txt missing domain");
 
 const catalog = json("api/v1/tasks.json");
 assert.equal(catalog.as_of,current.audit.started_at);
-assert.equal(catalog.sources.length,JSON.parse(readFileSync("probes/registry.json","utf8")).servers.length);
+const official=json("api/v1/official.json");
+assert.equal(official.started_at,catalog.official_as_of);
+assert.equal(catalog.sources.length,official.sources.length+JSON.parse(readFileSync("probes/registry.json","utf8")).servers.length);
 for (const s of catalog.sources) {
   assert.ok(s.passed <= s.checks && s.successful_days <= s.observations && s.observations <= 30);
+  if (s.kind==="official") {
+    const receipt=json(s.receipt.slice(1));
+    assert.equal(s.score,null);
+    assert.equal(receipt.source.id,s.id);
+    assert.equal(receipt.probes.length,2);
+    assert.equal(s.reasons.length===0,receipt.probes.every(c=>c.ok));
+    continue;
+  }
   if (!s.reasons.length) {
     const receipt = json(s.receipt.slice(1));
     assert.equal(receipt.url,s.endpoint);

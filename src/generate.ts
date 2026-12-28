@@ -1,3 +1,4 @@
+import { loadOfficial } from "./official-catalog";
 import { catalog } from "./catalog";
 import { loadHistory, trend } from "./history";
 import { mkdirSync, rmSync, writeFileSync, cpSync } from "node:fs";
@@ -69,7 +70,15 @@ function main() {
     throw new Error("Call count drifted from dataset");
   }
 
-  write(join(root, "public/api/v1/tasks.json"), JSON.stringify(catalog(audit, data, recent)) + "\n");
+  const official = loadOfficial(join(root, "data/official"));
+  const tasks = catalog(audit, data, recent, official.sources);
+  write(join(root, "public/api/v1/tasks.json"), JSON.stringify(tasks) + "\n");
+  write(join(root, "public/api/v1/official.json"), JSON.stringify(official.latest) + "\n");
+  for (const row of official.latest.sources) {
+    const source = official.sources.find(s=>s.id===row.id);
+    if (!source) throw Error("Unknown official source");
+    write(join(root,"public",source.receipt), JSON.stringify({source,probes:row.checks},null,2)+"\n");
+  }
   const scoresDoc = {
     audit: audit.audit,
     summary: audit.summary,

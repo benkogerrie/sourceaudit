@@ -5,7 +5,7 @@ import { onRequest } from "../functions/mcp.ts";
 
 const env = { ASSETS: { async fetch(req) {
   const path = new URL(req.url).pathname;
-  assert.match(path, /^\/api\/v1\/(scores|tasks|server\/[a-z0-9_-]+)\.json$/);
+  assert.match(path, /^\/api\/v1\/(scores|tasks|official|server\/[a-z0-9_-]+)\.json$/);
   return new Response(await readFile("dist" + path));
 }}};
 const scores = JSON.parse(await readFile("dist/api/v1/scores.json"));
@@ -38,7 +38,7 @@ test("initialize, notification, tools and transport guards",async () => {
   assert.deepEqual(result.capabilities,{tools:{}});
   assert.equal((await post({method:"notifications/initialized"})).status,202);
   const tools = (await rpc("tools/list")).result.tools;
-  assert.equal(tools.length,6);
+  assert.equal(tools.length,7);
   assert.ok(tools.every(t => t.annotations.readOnlyHint && !t.inputSchema.additionalProperties));
   assert.equal((await onRequest({request:new Request(endpoint),env})).status,405);
   assert.equal((await post({}, {Origin:"https://example.org"})).status,403);
@@ -94,4 +94,31 @@ test("task discovery, unsupported scope and malformed filters", async () => {
   assert.equal(mismatch.status,"no_match");
   const invalid = await rpc("tools/call",{name:"recommend_source",arguments:{task:"population",require_current_data:"yes"}});
   assert.equal(invalid.result.isError,true);
+});
+
+test("official lookups reject URLs and never silently substitute a different record",async t=>{
+  const data = JSON.parse(await readFile("dist/api/v1/official.json"));
+  const catalog = JSON.parse(await readFile("dist/api/v1/tasks.json"));
+  t.mock.method(Date,"now",()=>Date.parse(data.started_at)+3600000);
+  const network=t.mock.method(globalThis,"fetch",async()=>{throw Error("offline")});
+  for (const row of data.sources) {
+    const task=row.id;
+    const s=catalog.sources.find(x=>x.id===task);
+    const selection=await invoke("recommend_source",{task,jurisdiction:s.jurisdiction,require_primary_source:true});
+    assert.equal(selection.status,row.checks.every(c=>c.ok)?"matched":"no_match");
+    if (selection.status==="matched"){
+      assert.equal(selection.recommendation.score,null);
+      assert.equal(selection.recommendation.tool,"lookup_official");
+      const hit=await invoke("lookup_official",s.example_arguments);
+      assert.equal(hit.mode,"snapshot");
+      assert.deepEqual(hit.record,row.checks[0].record);
+    }
+    const before=network.mock.callCount();
+    assert.ok((await rpc("tools/call",{name:"lookup_official",arguments:{task,key:"https://example.org"}})).result.isError);
+    assert.equal(network.mock.callCount(),before);
+  }
+  const bad=await rpc("tools/call",{name:"lookup_official",arguments:{task:"nl_law",key:"BWBR9999999"}});
+  assert.ok(bad.result.isError);
+  const wrong=await invoke("recommend_source",{task:"nl_law",jurisdiction:"US"});
+  assert.equal(wrong.status,"no_match");
 });

@@ -526,3 +526,12 @@ code {
 #selection code { display: block; margin-top: .5rem; }
 #selection p { margin: .4rem 0; }
 @media (max-width: 680px) { #pick { grid-template-columns: minmax(0,1fr); } .constraints { grid-row: 3; } }
+
+.record-query { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.75rem; margin-top:1rem; }
+.record-query input, .record-query button { font:inherit; border:1px solid var(--ink); padding:.55rem .8rem; min-width:0; }
+.record-query button { background:var(--a); color:white; cursor:pointer; }
+.record-query div { grid-column:1/-1; font-size:.9rem; }
+.record-query dl { display:grid; grid-template-columns:auto minmax(0,1fr); gap:.5rem 1rem; color:var(--ink); }
+.record-query dt { font-weight:600; }
+.record-query dd { margin:0; }
+@media(max-width:580px){ .record-query,.record-query dl { grid-template-columns:minmax(0,1fr); } }
