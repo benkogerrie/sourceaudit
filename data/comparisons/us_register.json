@@ -33,7 +33,7 @@
             "protecting public health"
           ],
           "sha256": "0e5ed3a670964ddadfa349250acfc7107f534baee21577940ca60d78b2af3a52",
-          "ms": 2748
+          "ms": 4081
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "protecting the federal workforce"
           ],
           "sha256": "f3018448722f358f707f8d69adc0c8e65f8417dfca440d0c96510fcee4136e33",
-          "ms": 1813
+          "ms": 3282
         }
       ],
       "passed": 2,
@@ -62,7 +62,7 @@
             "protecting public health"
           ],
           "sha256": "dd37f4ac69192da14c0e7501cb34acb70ea128fa580b51491d30bdeb47e98cf4",
-          "ms": 2249
+          "ms": 3569
         },
         {
           "status": "pass",
@@ -70,7 +70,36 @@
             "protecting the federal workforce"
           ],
           "sha256": "b3de52e07093d9dcc09f958a11c25196c2b4a2e64ccdc97102d63effb7ab5f7e",
-          "ms": 2577
+          "ms": 2669
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "American Presidency Project",
+      "operator": "ucsb",
+      "url": "https://www.presidency.ucsb.edu/documents/executive-order-13990-protecting-public-health-and-the-environment-and-restoring-science",
+      "urls": [
+        "https://www.presidency.ucsb.edu/documents/executive-order-13990-protecting-public-health-and-the-environment-and-restoring-science",
+        "https://www.presidency.ucsb.edu/documents/executive-order-13991-protecting-the-federal-workforce-and-requiring-mask-wearing"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "protecting public health"
+          ],
+          "sha256": "7eeeec70126c05ce8f0a1ac3130ccfafd2e93a54d2fbd8be90d1fd2324901856",
+          "ms": 2842
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "protecting the federal workforce"
+          ],
+          "sha256": "c0dc7fce2d393159d7cf868385ea39c75c4623b5d639b7969250867ef3ae6b4a",
+          "ms": 2475
         }
       ],
       "passed": 2,
@@ -90,21 +119,21 @@
           "evidence": [
             "protecting public health"
           ],
-          "sha256": "b86f659a7788e5870d0c0d20417a34f9ff42b5eb8becdefa2adffa4ddf10c585",
-          "ms": 4572
+          "sha256": "d359d6cb1115b32d1a375b01d71436a0b66c2a1c94b43d78859414a31d7e3cea",
+          "ms": 4196
         },
         {
           "status": "pass",
           "evidence": [
             "protecting the federal workforce"
           ],
-          "sha256": "232ca782290bb14dc412adf55e94234fafe0fc79de4047d19bd653dce5726799",
-          "ms": 3826
+          "sha256": "10a22d642c78ba5ffe4ca5799f64e78327fff3d0b1b862251b27f893fa9c6744",
+          "ms": 2939
         }
       ],
       "passed": 2,
       "complete": true
     }
   ],
-  "started_at": "2026-12-28T08:02:49.921736+00:00"
+  "started_at": "2026-12-28T08:16:13.759634+00:00"
 }

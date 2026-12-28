@@ -7,7 +7,8 @@ import json
 import re
 import time
 from pathlib import Path
-from urllib.parse import urlsplit, unquote, quote
+from urllib.parse import urlsplit, unquote
+from indexes import extra, archive_links, SEM
 from html import unescape
 import requests
 from mcpclient import MCP, result_text
@@ -114,7 +115,7 @@ def measure(fn, check):
     return row
 
 
-def docs(task, context):
+def docs(task, context, archives):
     server = SERVERS[task]
     calls = server["calls"][:2]
     host = urlsplit(server["url"]).hostname
@@ -132,8 +133,6 @@ def docs(task, context):
         ("Publisher documentation index", host, home + "/llms.txt", "index"),
         ("Publisher sitemap", host, home + "/sitemap.xml", "sitemap"),
     ]
-    if task in context:
-        options.append(("Context7", "context7.com", context[task], "service"))
     rows = []
     client = MCP(server["url"], timeout=18)
     for name, operator, url, mode in options:
@@ -144,8 +143,6 @@ def docs(task, context):
             def retrieve():
                 if name == "Publisher MCP":
                     return mcp_text(client, call["tool"], call["args"])
-                if mode == "service":
-                    return fetch(url + "?topic=" + quote(case["query"]))
                 if url not in cache:
                     cache[url] = fetch(url)
                 return cache[url]
@@ -158,7 +155,15 @@ def docs(task, context):
 
             results.append(measure(retrieve, check))
         rows.append(dict(name=name, operator=operator, url=url, results=results))
-    return dict(task=task, method="page_top5", cases=cases, sources=rows)
+    return extra(
+        dict(task=task, method="page_top5", cases=cases, sources=rows),
+        host,
+        context,
+        archives,
+        fetch,
+        measure,
+        links,
+    )
 
 
 def batch(tasks, run, workers=4):
@@ -179,7 +184,14 @@ def batch(tasks, run, workers=4):
 
 
 def run_docs(context):
-    batch([k for k in SERVERS if k.startswith("docs_")], lambda k: docs(k, context))
+    try:
+        archives = archive_links(fetch(SEM))
+    except (requests.RequestException, ValueError, TypeError, KeyError):
+        archives = {}
+    batch(
+        [k for k in SERVERS if k.startswith("docs_")],
+        lambda k: docs(k, context, archives),
+    )
 
 
 def static_check(text, expected):

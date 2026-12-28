@@ -112,6 +112,72 @@
       ],
       "passed": 1,
       "complete": true
+    },
+    {
+      "name": "Context7",
+      "operator": "context7.com",
+      "url": "https://context7.com/websites/litellm_ai/llms.txt",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [
+            "/docs/simple_proxy",
+            "/docs/providers/clf_ai_gateway",
+            "/docs/providers/vercel_ai_gateway",
+            "/blog/fireworks-getting-started",
+            "/docs/search/parallel_ai"
+          ],
+          "sha256": "3b69490e7d2d63266ca1f1a376bd35c8d5891d794f94e066783e88afa1a87f33",
+          "ms": 3628
+        },
+        {
+          "status": "miss",
+          "evidence": [
+            "/docs/learn/enterprise_quickstart",
+            "/docs/proxy/deploy/terraform",
+            "/docs/routing",
+            "/docs/providers/replicate",
+            "/docs/proxy/deploy/helm"
+          ],
+          "sha256": "b288287c7e803050752d9b4b88dca28216915e9d481cc31bef3505e8fa58db4d",
+          "ms": 4131
+        }
+      ],
+      "archive": false,
+      "passed": 0,
+      "complete": true
+    },
+    {
+      "name": "Common Crawl · July 2026",
+      "operator": "commoncrawl",
+      "url": "https://datasets-server.huggingface.co/search?dataset=commoncrawl%2Fllms.txt&config=CC-MAIN-2026-30&split=train&query=docs.litellm.ai&length=5",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [
+            "/docs/learn/enterprise_quickstart",
+            "/completion/supported",
+            "/release_notes/tags/fireworks-ai"
+          ],
+          "sha256": "9647420954a94a4c9bd6e8866b2fb7b034ad1e3c732092ba771f845e02e3e342",
+          "ms": 1
+        },
+        {
+          "status": "miss",
+          "evidence": [
+            "/contact",
+            "/docs/enterprise",
+            "/release_notes",
+            "/completion/output",
+            "/release_notes/archive"
+          ],
+          "sha256": "9647420954a94a4c9bd6e8866b2fb7b034ad1e3c732092ba771f845e02e3e342",
+          "ms": 0
+        }
+      ],
+      "archive": true,
+      "passed": 0,
+      "complete": true
     }
   ],
   "started_at": "2026-12-28T08:01:19.512787+00:00"

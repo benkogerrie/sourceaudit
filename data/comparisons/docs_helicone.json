@@ -102,6 +102,40 @@
       ],
       "passed": 1,
       "complete": true
+    },
+    {
+      "name": "Context7",
+      "operator": "context7.com",
+      "url": "https://context7.com/websites/helicone_ai/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/getting-started/quick-start",
+            "/guides/cookbooks/openai-structured-outputs",
+            "/guides/cookbooks/ai-agents",
+            "/getting-started/self-host/manual",
+            "/features/advanced-usage/prompts/overview"
+          ],
+          "sha256": "c0d80cf11d5f82c6321a9708b343718669169cf1a4d58b90026661295346275e",
+          "ms": 3658
+        },
+        {
+          "status": "miss",
+          "evidence": [
+            "/rest/user/post-v1usermetrics-overviewquery",
+            "/features/advanced-usage/prompts/overview",
+            "/integrations/overview",
+            "/features/webhooks",
+            "/guides/cookbooks/ai-agents"
+          ],
+          "sha256": "2115561d59db33ff597f104feefc648ed128682efe00448a3edda6be098f367f",
+          "ms": 3169
+        }
+      ],
+      "archive": false,
+      "passed": 1,
+      "complete": true
     }
   ],
   "started_at": "2026-12-28T08:01:19.512787+00:00"

@@ -112,6 +112,74 @@
       ],
       "passed": 2,
       "complete": true
+    },
+    {
+      "name": "Context7",
+      "operator": "context7.com",
+      "url": "https://context7.com/websites/parallel_ai/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/getting-started/overview",
+            "/responses-api/responses-quickstart.",
+            "/task-api/webhooks.",
+            "/task-api/guides/choose-a-processor.",
+            "/task-api/group-api"
+          ],
+          "sha256": "effe69fc9620c6922a603e06a18fca43bac07426d54adaa44cb73e6d8e7cc421",
+          "ms": 5054
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/getting-started/choose-an-api",
+            "/integrations/aws-marketplace",
+            "/resources/changelog",
+            "/place-search/place-search-quickstart",
+            "/responses-api/examples/direct-requests"
+          ],
+          "sha256": "848d5209dbd8c4a68b56464b8024d96e875e0ce0ca1d7647e82575519c698215",
+          "ms": 6243
+        }
+      ],
+      "archive": false,
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Sempite sample · Aug 2026",
+      "operator": "sempite",
+      "url": "https://huggingface.co/datasets/sempite/llmstxt-corpus/resolve/dbb5ec94fbae04256ecacfea29988ab27dd3f5ec/data/llmstxt_links.csv",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [
+            "/task-api/task-sse",
+            "/findall-api/features/findall-preview",
+            "/task-api/examples/task-enrichment",
+            "/service-api/apps/delete-app",
+            "/task-api/examples/task-deep-research"
+          ],
+          "sha256": "65bc59caeb0e77825bbb6302ca55e04f8aab1bf9788d77d9655dffeac6e428b5",
+          "ms": 0
+        },
+        {
+          "status": "miss",
+          "evidence": [
+            "/task-api/task-sse",
+            "/findall-api/features/findall-preview",
+            "/task-api/examples/task-enrichment",
+            "/service-api/apps/delete-app",
+            "/task-api/examples/task-deep-research"
+          ],
+          "sha256": "65bc59caeb0e77825bbb6302ca55e04f8aab1bf9788d77d9655dffeac6e428b5",
+          "ms": 0
+        }
+      ],
+      "archive": true,
+      "passed": 0,
+      "complete": true
     }
   ],
   "started_at": "2026-12-28T08:01:19.512787+00:00"

@@ -112,6 +112,40 @@
       ],
       "passed": 2,
       "complete": true
+    },
+    {
+      "name": "Context7",
+      "operator": "context7.com",
+      "url": "https://context7.com/websites/e2b_dev/llms.txt",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [
+            "/volumes/manage",
+            "/sdk-reference/cli/v2.26.2/sandbox",
+            "/sdk-reference/python-sdk/v2.68.0/sandbox_sync",
+            "/sdk-reference/js-sdk/v2.68.0/client",
+            "/sdk-reference/python-sdk/v2.68.0/sandbox_async"
+          ],
+          "sha256": "4f5fd3c2586230b152319a7ffeaba07f4ec6190255fac0bf25b0f907a13be713",
+          "ms": 4641
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/quickstart/install-custom-packages",
+            "/sdk-reference/python-sdk/v2.68.0/template",
+            "/template/defining-template",
+            "/agents/claude-managed-agents",
+            "/sdk-reference/js-sdk/v2.68.0/template"
+          ],
+          "sha256": "eebb62dc183374c985c9470b25f08838bb14465d6b01c0c72e72564473fad315",
+          "ms": 3998
+        }
+      ],
+      "archive": false,
+      "passed": 1,
+      "complete": true
     }
   ],
   "started_at": "2026-12-28T08:01:19.512787+00:00"

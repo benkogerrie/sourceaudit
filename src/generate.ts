@@ -78,7 +78,7 @@ function main() {
   const tasks = catalog(audit, data, recent, official.sources);
   const ratings=reports(tasks);
   const pairs=[...new Set(ratings.map(r=>r.task))].sort().map(task=>comparison(root,task));
-  const coverage=pairs.map(({task,method,started_at,completed_operators,coverage,sources})=>({task,method,started_at,completed_operators,coverage,channels:sources.length,path:"/api/v1/comparisons/"+task+".json"}));
+  const coverage=pairs.map(({task,method,started_at,completed_operators,matched_operators,coverage,sources})=>({task,method,started_at,completed_operators,matched_operators,coverage,channels:sources.length,path:"/api/v1/comparisons/"+task+".json"}));
   for (const pair of pairs) write(join(root,"public/api/v1/comparisons",pair.task+".json"),JSON.stringify(pair));
   write(join(root,"public/api/v1/comparisons.json"),JSON.stringify(coverage));
   write(join(root,"public/api/v1/ratings.json"),JSON.stringify({method:"https://sourceaudit.org/methodology#selection",window_days:30,ratings})+"\n");

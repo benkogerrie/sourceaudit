@@ -48,3 +48,30 @@ class Comparisons(unittest.TestCase):
         self.assertEqual(failed["status"], "unavailable")
         self.assertNotIn("sha256", failed)
         self.assertFalse(static_check("React", ["react", "license"])[0])
+
+    def test_archive_origin(self):
+        from indexes import archive_links, crawl_index
+
+        self.assertEqual(
+            archive_links(
+                "src_llmstxt,link_url\nhttps://docs.agno.com/llms.txt,https://docs.agno.com/agent-platform/setup.md\n"
+            ),
+            {"docs.agno.com": "https://docs.agno.com/agent-platform/setup.md"},
+        )
+        with self.assertRaises(ValueError):
+            crawl_index('{"rows":[]}', "docs.agno.com")
+
+    def test_confirmed_indexes(self):
+        indexes = json.loads((ROOT / "probes/context-indexes.json").read_text())
+        for task, url in indexes.items():
+            report = json.loads(
+                (ROOT / "data/comparisons" / (task + ".json")).read_text()
+            )
+            self.assertEqual(
+                [
+                    x["url"]
+                    for x in report["sources"]
+                    if x["operator"] == "context7.com"
+                ],
+                [url],
+            )

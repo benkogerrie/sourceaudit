@@ -112,6 +112,74 @@
       ],
       "passed": 2,
       "complete": true
+    },
+    {
+      "name": "Context7",
+      "operator": "context7.com",
+      "url": "https://context7.com/websites/pinecone_io/llms.txt",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [
+            "/reference/api/nexus/authentication",
+            "/guides/nexus/byoc/fireworks/use-models",
+            "/guides/nexus/byoc/deploy",
+            "/guides/nexus/mcp-server",
+            "/guides/nexus/configure-artifact-formats"
+          ],
+          "sha256": "6fbd77acb444c7cd6a4a6f3048d16822753db5836ce98d727e4f7cd6448d61d0",
+          "ms": 3631
+        },
+        {
+          "status": "miss",
+          "evidence": [
+            "/guides/nexus/byoc/deploy",
+            "/home",
+            "/reference/api/nexus/authentication",
+            "/guides/nexus/byoc/fireworks/use-models",
+            "/guides/get-started/quickstart"
+          ],
+          "sha256": "22ae413dd9de76247b31d66a35230325b90cd7b238e220c97f8169ec6c202272",
+          "ms": 3468
+        }
+      ],
+      "archive": false,
+      "passed": 0,
+      "complete": true
+    },
+    {
+      "name": "Sempite sample · Aug 2026",
+      "operator": "sempite",
+      "url": "https://huggingface.co/datasets/sempite/llmstxt-corpus/resolve/dbb5ec94fbae04256ecacfea29988ab27dd3f5ec/data/llmstxt_links.csv",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [
+            "/reference/pinecone-sdks",
+            "/troubleshooting/pinecone-support-slas",
+            "/reference/tools/pinecone-spark-connector",
+            "/troubleshooting/error-cannot-import-name-pinecone",
+            "/troubleshooting/pinecone-attribute-errors-with-langchain"
+          ],
+          "sha256": "e49c6f3484969adce43ba4bd1117b8a5fd9a8b0f7b7aa66d640170b2f77f7ade",
+          "ms": 3
+        },
+        {
+          "status": "miss",
+          "evidence": [
+            "/guides/marketplace/quickstart",
+            "/reference/cli/quickstart",
+            "/guides/assistant/quickstart/n8n-quickstart",
+            "/guides/assistant/quickstart/sdk-quickstart",
+            "/guides/get-started/quickstart"
+          ],
+          "sha256": "e49c6f3484969adce43ba4bd1117b8a5fd9a8b0f7b7aa66d640170b2f77f7ade",
+          "ms": 3
+        }
+      ],
+      "archive": true,
+      "passed": 0,
+      "complete": true
     }
   ],
   "started_at": "2026-12-28T08:01:19.512787+00:00"

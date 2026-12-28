@@ -98,6 +98,39 @@
       ],
       "passed": 0,
       "complete": false
+    },
+    {
+      "name": "Context7",
+      "operator": "context7.com",
+      "url": "https://context7.com/websites/developers_openai/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/api/docs/quickstart",
+            "/api/docs/guides/agents-api/quickstart",
+            "/api/docs/guides/agents/quickstart",
+            "/mcp"
+          ],
+          "sha256": "a4bb3a6614b2081e4789c59c9076eec44022b7ed825f04a7c8579f64ce0ca092",
+          "ms": 3872
+        },
+        {
+          "status": "miss",
+          "evidence": [
+            "/api/docs/assistants/migration",
+            "/api/docs/guides/migrate-to-responses",
+            "/zh-Hans/api/docs/guides/migrate-to-responses",
+            "/ads/reference/resources/api_keys/methods/create_api_key",
+            "/api/reference/resources/live/fork-websocket"
+          ],
+          "sha256": "a098595d1277579960b80b33e95c06351ddcb3f87690f219ad5df92f0a4deac6",
+          "ms": 3567
+        }
+      ],
+      "archive": false,
+      "passed": 1,
+      "complete": true
     }
   ],
   "started_at": "2026-12-28T08:01:19.512787+00:00"

@@ -112,6 +112,40 @@
       ],
       "passed": 1,
       "complete": true
+    },
+    {
+      "name": "Context7",
+      "operator": "context7.com",
+      "url": "https://context7.com/websites/cartesia_ai/llms.txt",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [
+            "/integrations/community/truefoundry",
+            "/tools/ai/agent-skills",
+            "/integrations/live-kit",
+            "/tools/ai/mcp",
+            "/use-the-api/stt/migrate-from-deepgram-flux"
+          ],
+          "sha256": "7fe93788398c567704e8ee491ed42754cca93d55eb4b3ab8d5dced6fae80492d",
+          "ms": 3944
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/get-started/realtime-speech-to-text-quickstart",
+            "/use-the-api/stt/turns",
+            "/get-started/realtime-text-to-speech-quickstart",
+            "/api-reference/stt/websocket",
+            "/api-reference/stt/turns/websocket"
+          ],
+          "sha256": "d4fc4c29d4e201ce9bdf97b3d1ce3bba791bcb251c0f35060f4d337078f631a2",
+          "ms": 3561
+        }
+      ],
+      "archive": false,
+      "passed": 1,
+      "complete": true
     }
   ],
   "started_at": "2026-12-28T08:01:19.512787+00:00"

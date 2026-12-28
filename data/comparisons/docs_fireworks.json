@@ -112,6 +112,74 @@
       ],
       "passed": 0,
       "complete": true
+    },
+    {
+      "name": "Context7",
+      "operator": "context7.com",
+      "url": "https://context7.com/websites/fireworks_ai/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/getting-started/quickstart",
+            "/accounts/model-access-policy",
+            "/fine-tuning/training-api/free-training",
+            "/accounts/exporting-usage-and-costs",
+            "/api-reference/specialized-model-inference/load"
+          ],
+          "sha256": "f28a1638524c773c6d988b64241f3a40ee1a9a5d1fbd8f2957e87736995eb69b",
+          "ms": 3835
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/getting-started/ondemand-quickstart",
+            "/models/uploading-custom-models",
+            "/guides/ondemand-deployments",
+            "/deployments/publishing-deployments",
+            "/guides/video-audio-inputs"
+          ],
+          "sha256": "44594aa528dec1cfa0354792bcd33f075aedcb11b4179cc2dcdc64f27f8721ba",
+          "ms": 3356
+        }
+      ],
+      "archive": false,
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Sempite sample · Aug 2026",
+      "operator": "sempite",
+      "url": "https://huggingface.co/datasets/sempite/llmstxt-corpus/resolve/dbb5ec94fbae04256ecacfea29988ab27dd3f5ec/data/llmstxt_links.csv",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/serverless/overview",
+            "/serverless/pricing",
+            "/ecosystem/firerouter/quickstart",
+            "/getting-started/quickstart",
+            "/guides/batch-inference"
+          ],
+          "sha256": "c33d6a6f4cc324122b7d8ac68e60c047b577a54a8111e8abc0b8651a2dffe2c4",
+          "ms": 4
+        },
+        {
+          "status": "miss",
+          "evidence": [
+            "/deployments/autoscaling",
+            "/deployments/benchmarking",
+            "/deployments/regions",
+            "/deployments/reservations",
+            "/deployments/routers"
+          ],
+          "sha256": "c33d6a6f4cc324122b7d8ac68e60c047b577a54a8111e8abc0b8651a2dffe2c4",
+          "ms": 5
+        }
+      ],
+      "archive": true,
+      "passed": 1,
+      "complete": true
     }
   ],
   "started_at": "2026-12-28T08:01:19.512787+00:00"

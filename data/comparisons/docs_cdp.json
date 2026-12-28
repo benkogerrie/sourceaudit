@@ -112,6 +112,62 @@
       ],
       "passed": 2,
       "complete": true
+    },
+    {
+      "name": "Context7",
+      "operator": "context7.com",
+      "url": "https://context7.com/websites/cdp_coinbase/llms.txt",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [
+            "/payments/payment-acceptance/pay-with-x402",
+            "/ai-agents/coinbase-for-agents/wallet-mcp",
+            "/coinbase-for-agents/wallet-mcp/plugins/virtuals",
+            "/sdks/cdp-sdks-v2/typescript/x402",
+            "/coinbase-wallet/overview"
+          ],
+          "sha256": "f77e3042c9195a3ad9c4747ac5ee12396dfa0e7c3e44417a398c5c288de95fba",
+          "ms": 5091
+        },
+        {
+          "status": "miss",
+          "evidence": [
+            "/coinbase-for-agents/skill",
+            "/coinbase-for-agents/wallet-mcp/plugins/virtuals",
+            "/coinbase-business/checkout-apis/x402-api-integration",
+            "/get-started/demo-apps/app-examples/aave-lending",
+            "/payments/payment-acceptance/top-up-links"
+          ],
+          "sha256": "5e8b7328d7ca43bfe779740e33464ccb2d3a13abf4a7e068e98a87930b349008",
+          "ms": 3799
+        }
+      ],
+      "archive": false,
+      "passed": 0,
+      "complete": true
+    },
+    {
+      "name": "Sempite sample · Aug 2026",
+      "operator": "sempite",
+      "url": "https://huggingface.co/datasets/sempite/llmstxt-corpus/resolve/dbb5ec94fbae04256ecacfea29988ab27dd3f5ec/data/llmstxt_links.csv",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [],
+          "sha256": "702491100c22716a898fac31837a97907d42937d0528b87a749a9e51cd376885",
+          "ms": 0
+        },
+        {
+          "status": "miss",
+          "evidence": [],
+          "sha256": "702491100c22716a898fac31837a97907d42937d0528b87a749a9e51cd376885",
+          "ms": 0
+        }
+      ],
+      "archive": true,
+      "passed": 0,
+      "complete": true
     }
   ],
   "started_at": "2026-12-28T08:01:19.512787+00:00"

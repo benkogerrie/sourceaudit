@@ -110,6 +110,40 @@
       ],
       "passed": 1,
       "complete": true
+    },
+    {
+      "name": "Context7",
+      "operator": "context7.com",
+      "url": "https://context7.com/websites/openclaw_ai/llms.txt",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [
+            "/concepts/markdown-formatting",
+            "/cli/transcripts",
+            "/plugins/knowledge/control-ui",
+            "/tools/trajectory",
+            "/cli/docs"
+          ],
+          "sha256": "09878e1a2a4e66640debfed7bae24b9dc2da4f47326f4816022f0942ad142c51",
+          "ms": 5174
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/announcements/bluebubbles-imessage",
+            "/channels/imessage-from-bluebubbles",
+            "/channels/imessage/setup",
+            "/channels/imessage/rich-messages",
+            "/channels/imessage/media"
+          ],
+          "sha256": "caf35deaea229aa91619e2bba6d76df02a4463cb5374c24b203eefc63cea9611",
+          "ms": 6295
+        }
+      ],
+      "archive": false,
+      "passed": 1,
+      "complete": true
     }
   ],
   "started_at": "2026-12-28T08:01:19.512787+00:00"
