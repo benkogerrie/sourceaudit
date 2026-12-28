@@ -1,0 +1,110 @@
+{
+  "task": "docs_privy",
+  "method": "page_top5",
+  "cases": [
+    {
+      "query": "About Privy",
+      "reference": "https://docs.privy.io/basics/get-started/about.md",
+      "target": "/basics/get-started/about"
+    },
+    {
+      "query": "Choose your platform",
+      "reference": "https://docs.privy.io/basics/get-started/platforms.md",
+      "target": "/basics/get-started/platforms"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Publisher MCP",
+      "operator": "docs.privy.io",
+      "url": "https://docs.privy.io/mcp",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/basics/get-started/about",
+            "/recipes/tempo/send-transactions",
+            "/recipes/agent-integrations/auto-exchange-privy-agent",
+            "/authentication/user-authentication/access-tokens",
+            "/recipes/gas-sponsorship-rate-limits"
+          ],
+          "sha256": "82c47a2381ab65f719192d2beb298bc33d4408f6909b9cbd953a2cd977e7f9f1",
+          "ms": 3919
+        },
+        {
+          "status": "unavailable",
+          "error": "ValueError",
+          "ms": 485
+        }
+      ],
+      "passed": 1,
+      "complete": false
+    },
+    {
+      "name": "Publisher documentation index",
+      "operator": "docs.privy.io",
+      "url": "https://docs.privy.io/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/basics/get-started/about",
+            "/recipes/using-stateful-policies",
+            "/recipes/evm/flashblocks",
+            "/recipes/data/stripe",
+            "/recipes/solana/getting-started-with-privy-and-solana"
+          ],
+          "sha256": "72a88963bc1a3868db05636fee1a1692dcdbfb54a188cad59bb8d76225e50597",
+          "ms": 3442
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/basics/get-started/platforms",
+            "/user-management/users/managing-users/supporting-your-users",
+            "/recipes/dashboard/customization",
+            "/recipes/dashboard/optimizing",
+            "/recipes/dashboard/airtable"
+          ],
+          "sha256": "72a88963bc1a3868db05636fee1a1692dcdbfb54a188cad59bb8d76225e50597",
+          "ms": 5
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher sitemap",
+      "operator": "docs.privy.io",
+      "url": "https://docs.privy.io/sitemap.xml",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/authentication/user-authentication/privy-auth",
+            "/basics/get-started/about",
+            "/recipes/agent-integrations/auto-exchange-privy-agent",
+            "/recipes/solana/getting-started-with-privy-and-solana",
+            "/user-management/migrating-users-to-privy/overview"
+          ],
+          "sha256": "ae9817a09955c7ef606455c5be44b006ae35a8eca4424c2f8f4ede77e65819e1",
+          "ms": 1688
+        },
+        {
+          "status": "miss",
+          "evidence": [
+            "/user-management/users/managing-users/supporting-your-users",
+            "/wallets/global-wallets/launch-your-wallet/overview",
+            "/wallets/global-wallets/launch-your-wallet/custom-experience",
+            "/wallets/global-wallets/launch-your-wallet/solana-provider"
+          ],
+          "sha256": "ae9817a09955c7ef606455c5be44b006ae35a8eca4424c2f8f4ede77e65819e1",
+          "ms": 10
+        }
+      ],
+      "passed": 1,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:01:19.512787+00:00"
+}

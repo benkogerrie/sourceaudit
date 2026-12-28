@@ -1,0 +1,16 @@
+{
+  "docs_agno": "https://context7.com/websites/agno/llms.txt",
+  "docs_base": "https://context7.com/websites/base/llms.txt",
+  "docs_browserbase": "https://context7.com/websites/browserbase/llms.txt",
+  "docs_cohere": "https://context7.com/websites/cohere/llms.txt",
+  "docs_dodopayments": "https://context7.com/websites/dodopayments/llms.txt",
+  "docs_coingecko": "https://context7.com/websites/coingecko/llms.txt",
+  "docs_gumloop": "https://context7.com/websites/gumloop/llms.txt",
+  "docs_kalshi": "https://context7.com/websites/kalshi/llms.txt",
+  "docs_morphllm": "https://context7.com/websites/morphllm/llms.txt",
+  "docs_polymarket": "https://context7.com/websites/polymarket/llms.txt",
+  "docs_replit": "https://context7.com/websites/replit/llms.txt",
+  "docs_retellai": "https://context7.com/websites/retellai/llms.txt",
+  "docs_tavily": "https://context7.com/websites/tavily/llms.txt",
+  "docs_trychroma": "https://context7.com/websites/trychroma/llms.txt"
+}

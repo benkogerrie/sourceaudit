@@ -1,0 +1,135 @@
+{
+  "task": "docs_kalshi",
+  "method": "page_top5",
+  "cases": [
+    {
+      "query": "Introduction",
+      "reference": "https://docs.kalshi.com/welcome/index.md",
+      "target": "/welcome/index"
+    },
+    {
+      "query": "Kalshi SDKs",
+      "reference": "https://docs.kalshi.com/sdks/overview.md",
+      "target": "/sdks/overview"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Publisher MCP",
+      "operator": "docs.kalshi.com",
+      "url": "https://docs.kalshi.com/mcp",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/welcome/index",
+            "/getting_started/demo_env",
+            "/getting_started/quick_start_websockets",
+            "/getting_started/rfqs",
+            "/margin-ws/websockets/connection-keep-alive"
+          ],
+          "sha256": "2db416d9aeacd24522a4e2e5bbbd2099d6d0847b0838b782ea85336c938cda3b",
+          "ms": 4014
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/sdks/overview",
+            "/openapi.yaml",
+            "/getting_started/terms",
+            "/changelog/index",
+            "/getting_started/api_keys"
+          ],
+          "sha256": "fca7e7e1545a73636652e0ef3bd9ea6a3c4a3eedee3f659dfa7b2c71d22a43a4",
+          "ms": 577
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher documentation index",
+      "operator": "docs.kalshi.com",
+      "url": "https://docs.kalshi.com/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/welcome/index"
+          ],
+          "sha256": "ac6b75f6c76b6e59a4ddb1c43b1ac57f32d9cac30efe0ad0c8b7d1668bad4cc3",
+          "ms": 2633
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/sdks/overview",
+            "/getting_started/terms",
+            "/getting_started/mcp"
+          ],
+          "sha256": "ac6b75f6c76b6e59a4ddb1c43b1ac57f32d9cac30efe0ad0c8b7d1668bad4cc3",
+          "ms": 4
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher sitemap",
+      "operator": "docs.kalshi.com",
+      "url": "https://docs.kalshi.com/sitemap.xml",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [],
+          "sha256": "0d5f9defc321c54028aa57ca1ad8188764d6ec335e21e17efd918cf8ab7bc9ca",
+          "ms": 2675
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/sdks/overview"
+          ],
+          "sha256": "0d5f9defc321c54028aa57ca1ad8188764d6ec335e21e17efd918cf8ab7bc9ca",
+          "ms": 5
+        }
+      ],
+      "passed": 1,
+      "complete": true
+    },
+    {
+      "name": "Context7",
+      "operator": "context7.com",
+      "url": "https://context7.com/websites/kalshi/llms.txt",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [
+            "/getting_started/quick_start_websockets",
+            "/websockets/pyth-value",
+            "/getting_started/quick_start_create_order",
+            "/websockets/websocket-connection",
+            "/getting_started/concert_rfqs"
+          ],
+          "sha256": "e499a3c9f902261bc9d6c047ceb0aa800e9476067bd191b3f9ef7a06845bb26f",
+          "ms": 2108
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/sdks/overview",
+            "/getting_started/api_keys",
+            "/websockets/connection-keep-alive",
+            "/api-reference/market/get-series-list",
+            "/cfbenchmarks/rest-passthrough"
+          ],
+          "sha256": "b4f148690869f8b1a067ffbeccdcd102306faf2f5297fae42db7d1e0dfad6e64",
+          "ms": 3466
+        }
+      ],
+      "passed": 1,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:02:56.369825+00:00"
+}

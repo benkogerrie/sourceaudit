@@ -1,0 +1,147 @@
+{
+  "task": "docs_browserbase",
+  "method": "page_top5",
+  "cases": [
+    {
+      "query": "Introducing Browserbase",
+      "reference": "https://docs.browserbase.com/welcome/introduction.md",
+      "target": "/welcome/introduction"
+    },
+    {
+      "query": "Overview",
+      "reference": "https://docs.browserbase.com/welcome/getting-started.md",
+      "target": "/welcome/getting-started"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Publisher MCP",
+      "operator": "docs.browserbase.com",
+      "url": "https://docs.browserbase.com/mcp",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/welcome/introduction",
+            "/welcome/what-is-browserbase",
+            "/welcome/quickstarts/agents",
+            "/integrations/mcp/introduction",
+            "/integrations/vercel/eve/quickstart"
+          ],
+          "sha256": "b2f2aafb27ce0b90fbeace28544e8b522776fb174448c9fff87cfdc70c625466",
+          "ms": 4955
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/welcome/getting-started",
+            "/reference/api/overview",
+            "/platform/fetch/overview",
+            "/reference/sdk/overview",
+            "/platform/webhooks/overview"
+          ],
+          "sha256": "1badfc9a3ffdb836e8010eae6db9d6602f0bad02f0f60db5260ad2c009114498",
+          "ms": 621
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher documentation index",
+      "operator": "docs.browserbase.com",
+      "url": "https://docs.browserbase.com/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/welcome/introduction",
+            "/welcome/what-is-browserbase",
+            "/welcome/quickstarts/agents",
+            "/integrations/mcp/introduction",
+            "/integrations/mcp/setup"
+          ],
+          "sha256": "8929ac230bc66fbcacf2c8249e517176daa2ee4af9db806f2fdfb52875dcda7d",
+          "ms": 3187
+        },
+        {
+          "status": "miss",
+          "evidence": [
+            "/platform/agents/overview",
+            "/platform/functions/overview",
+            "/platform/secrets/overview",
+            "/platform/fetch/overview",
+            "/platform/search/overview"
+          ],
+          "sha256": "8929ac230bc66fbcacf2c8249e517176daa2ee4af9db806f2fdfb52875dcda7d",
+          "ms": 2
+        }
+      ],
+      "passed": 1,
+      "complete": true
+    },
+    {
+      "name": "Publisher sitemap",
+      "operator": "docs.browserbase.com",
+      "url": "https://docs.browserbase.com/sitemap.xml",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [
+            "/welcome/what-is-browserbase"
+          ],
+          "sha256": "93370406165e5efa98da181c83cf7e3462edb43d7065f83eb2c2e7c779effe7a",
+          "ms": 2757
+        },
+        {
+          "status": "miss",
+          "evidence": [
+            "/optimizations/concurrency/overview",
+            "/platform/agents/overview",
+            "/platform/fetch/overview",
+            "/platform/functions/overview",
+            "/platform/identity/overview"
+          ],
+          "sha256": "93370406165e5efa98da181c83cf7e3462edb43d7065f83eb2c2e7c779effe7a",
+          "ms": 4
+        }
+      ],
+      "passed": 0,
+      "complete": true
+    },
+    {
+      "name": "Context7",
+      "operator": "context7.com",
+      "url": "https://context7.com/websites/browserbase/llms.txt",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [
+            "/platform/agents/integrate-api-sdk",
+            "/integrations/vercel/browsegpt",
+            "/platform/functions/quickstart",
+            "/integrations/vercel/puppeteer",
+            "/integrations/val-town/slack-scout"
+          ],
+          "sha256": "c4cacb703a11a4750a9376b4d8d3b95c0c0564eb0871ecfed0e6927648a547e2",
+          "ms": 3237
+        },
+        {
+          "status": "miss",
+          "evidence": [
+            "/platform/fetch/overview",
+            "/reference/api/overview",
+            "/platform/model-gateway/overview",
+            "/account/enterprise/byos-setup-guide",
+            "/platform/browser/long-sessions/overview"
+          ],
+          "sha256": "5d457cb7c4db4bebce6cff5673432a5799ef5da3e8943eac3bf9622b2f1a0cfb",
+          "ms": 2899
+        }
+      ],
+      "passed": 0,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:02:56.369825+00:00"
+}

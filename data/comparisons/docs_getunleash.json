@@ -1,0 +1,114 @@
+{
+  "task": "docs_getunleash",
+  "method": "page_top5",
+  "cases": [
+    {
+      "query": "Get started",
+      "reference": "https://docs.getunleash.io/get-started/llms.txt",
+      "target": "/get-started/llms.txt"
+    },
+    {
+      "query": "Integrate and deploy",
+      "reference": "https://docs.getunleash.io/deploy/llms.txt",
+      "target": "/deploy/llms.txt"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Publisher MCP",
+      "operator": "docs.getunleash.io",
+      "url": "https://docs.getunleash.io/mcp",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [
+            "/get-started/unleash-overview",
+            "/sdks/openfeature",
+            "/deploy/getting-started",
+            "/integrate/mcp",
+            "/guides/getting-started-release-management"
+          ],
+          "sha256": "86d116d6848dd2715cce9e5b3c52f5d563fb24685dec36d0965e5e3767ebf8e7",
+          "ms": 3783
+        },
+        {
+          "status": "miss",
+          "evidence": [
+            "/api/edge-api-overview",
+            "/support/oss-comparison",
+            "/integrate/claude-code",
+            "/integrate/devin",
+            "/integrate/opencode"
+          ],
+          "sha256": "e5014a7e2f2991f06c2c593a12246a6e1de578788046b2d91e383a6da24fecab",
+          "ms": 1626
+        }
+      ],
+      "passed": 0,
+      "complete": true
+    },
+    {
+      "name": "Publisher documentation index",
+      "operator": "docs.getunleash.io",
+      "url": "https://docs.getunleash.io/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/get-started/llms.txt"
+          ],
+          "sha256": "9f4ef9dc10784c97669d9d5b82673070482f897538b5588396722ada2f603ac3",
+          "ms": 1915
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/deploy/llms.txt",
+            "/deploy/integrate/llms.txt",
+            "/support/billing",
+            "/deploy/provisioning/llms.txt",
+            "/support/availability"
+          ],
+          "sha256": "9f4ef9dc10784c97669d9d5b82673070482f897538b5588396722ada2f603ac3",
+          "ms": 0
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher sitemap",
+      "operator": "docs.getunleash.io",
+      "url": "https://docs.getunleash.io/sitemap.xml",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [
+            "/get-started/quickstart",
+            "/get-started/unleash-overview",
+            "/get-started/what-is-a-feature-flag",
+            "/deploy/getting-started",
+            "/api/get-addons"
+          ],
+          "sha256": "2e6adb1f50ef5e320adf1dad4ae86a24596bb69139af1eadf332e57d8aefa601",
+          "ms": 2888
+        },
+        {
+          "status": "miss",
+          "evidence": [
+            "/integrate",
+            "/deploy/https",
+            "/integrate/datadog",
+            "/integrate/n8n",
+            "/integrate/servicenow"
+          ],
+          "sha256": "2e6adb1f50ef5e320adf1dad4ae86a24596bb69139af1eadf332e57d8aefa601",
+          "ms": 7
+        }
+      ],
+      "passed": 0,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:01:19.512787+00:00"
+}

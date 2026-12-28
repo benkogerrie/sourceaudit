@@ -1,0 +1,110 @@
+{
+  "task": "library_id",
+  "method": "fields",
+  "cases": [
+    {
+      "query": "react",
+      "target": [
+        "react"
+      ],
+      "reference": "https://context7.com/api/v1/search?query=react"
+    },
+    {
+      "query": "django",
+      "target": [
+        "django"
+      ],
+      "reference": "https://context7.com/api/v1/search?query=django"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Context7 search",
+      "operator": "context7",
+      "url": "https://context7.com/api/v1/search?query=react",
+      "urls": [
+        "https://context7.com/api/v1/search?query=react",
+        "https://context7.com/api/v1/search?query=django"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "react"
+          ],
+          "sha256": "49390193d7b4af1a9377ad82e00190e2a46dcda7f6bafc3faa4477a6d66370ca",
+          "ms": 4671
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "django"
+          ],
+          "sha256": "91f68d364855befc86a5a6a3c6fe3d41267d33096884ade97c437dcd71e41c9a",
+          "ms": 3372
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Context7 library pages",
+      "operator": "context7",
+      "url": "https://context7.com/facebook/react",
+      "urls": [
+        "https://context7.com/facebook/react",
+        "https://context7.com/django/django"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "react"
+          ],
+          "sha256": "28f4692b11e46e0213fb9b8269c89ce9437e8f08d5388eb960387e306f2b0adb",
+          "ms": 4565
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "django"
+          ],
+          "sha256": "fb14b8038d8094521f9426c7531c74ac43ff300c5d1d74bb463c0ea75f7ff27b",
+          "ms": 3978
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Context7",
+      "operator": "mcp.context7.com",
+      "url": "https://mcp.context7.com/mcp",
+      "urls": [
+        "https://mcp.context7.com/mcp",
+        "https://mcp.context7.com/mcp"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "react"
+          ],
+          "sha256": "d85b5edafcee7a6f81ee98138a5a2773e62eb8e7295b04cb88ed845dc0e756b0",
+          "ms": 6998
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "django"
+          ],
+          "sha256": "5bf3d65b3a0ee1c94676eca332362cda3fa8d53d55a9ebe6d21b92dbac186dce",
+          "ms": 1712
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:04:07.025467+00:00"
+}

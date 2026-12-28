@@ -1,0 +1,140 @@
+{
+  "task": "docs_cohere",
+  "method": "page_top5",
+  "cases": [
+    {
+      "query": "Get Started",
+      "reference": "https://docs.cohere.com/v2/docs/get-started/llms.txt",
+      "target": "/v2/docs/get-started/llms.txt"
+    },
+    {
+      "query": "Quickstart",
+      "reference": "https://docs.cohere.com/v2/docs/cohere-platform/quickstart/llms.txt",
+      "target": "/v2/docs/cohere-platform/quickstart/llms.txt"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Publisher MCP",
+      "operator": "docs.cohere.com",
+      "url": "https://docs.cohere.com/mcp",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [
+            "/docs/rerank-overview",
+            "/docs/model-vault",
+            "/docs/parse",
+            "/page/summarization-evals",
+            "/page/chunking-strategies"
+          ],
+          "sha256": "a7713b344f57a350c405d8f41ca0a6ed03fec08cd6d937acf002e8cfc5b6cf30",
+          "ms": 2984
+        },
+        {
+          "status": "miss",
+          "evidence": [
+            "/docs/model-vault/quickstart",
+            "/docs/tool-use-quickstart",
+            "/docs/text-gen-quickstart",
+            "/docs/rag-quickstart",
+            "/docs/sem-search-quickstart"
+          ],
+          "sha256": "7fddf48addbfcb54fa645f54e1d13ffee0461d115141b50dbfa7cda9fd8b7c9e",
+          "ms": 543
+        }
+      ],
+      "passed": 0,
+      "complete": true
+    },
+    {
+      "name": "Publisher documentation index",
+      "operator": "docs.cohere.com",
+      "url": "https://docs.cohere.com/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/v2/docs/get-started/llms.txt"
+          ],
+          "sha256": "706f1006766b219ccc5ee49051438b256ecbeb2a48d058c53b682cbdee878813",
+          "ms": 3040
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/v2/docs/cohere-platform/quickstart/llms.txt",
+            "/v2/docs/parse-quickstart/llms.txt"
+          ],
+          "sha256": "706f1006766b219ccc5ee49051438b256ecbeb2a48d058c53b682cbdee878813",
+          "ms": 0
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher sitemap",
+      "operator": "docs.cohere.com",
+      "url": "https://docs.cohere.com/sitemap.xml",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [
+            "/docs/get-started-installation",
+            "/reference/get-batch",
+            "/reference/get-dataset",
+            "/reference/get-model",
+            "/reference/get-connector"
+          ],
+          "sha256": "c86ca9444b3f248fe2ea4a694661f87bc33c907e8f5783819958a201ee3fe12a",
+          "ms": 2309
+        },
+        {
+          "status": "miss",
+          "evidence": [
+            "/docs/rag-quickstart",
+            "/docs/reranking-quickstart",
+            "/docs/parse-quickstart",
+            "/docs/sem-search-quickstart",
+            "/docs/text-gen-quickstart"
+          ],
+          "sha256": "c86ca9444b3f248fe2ea4a694661f87bc33c907e8f5783819958a201ee3fe12a",
+          "ms": 3
+        }
+      ],
+      "passed": 0,
+      "complete": true
+    },
+    {
+      "name": "Context7",
+      "operator": "context7.com",
+      "url": "https://context7.com/websites/cohere/llms.txt",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [
+            "/changelog.rss",
+            "/bpe-tokens-wiki",
+            "/changelog"
+          ],
+          "sha256": "893a3e07765ce1327cd3b3c5fe09b9dd59dc1e00eb63f6bd0581b63ca212e87a",
+          "ms": 3286
+        },
+        {
+          "status": "miss",
+          "evidence": [
+            "/changelog.rss",
+            "/bpe-tokens-wiki",
+            "/changelog"
+          ],
+          "sha256": "aab105437801776910d5bcb54d778d77d9839f1b1e6f2150d77e1ad1fb65fd4f",
+          "ms": 2776
+        }
+      ],
+      "passed": 0,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:02:56.369825+00:00"
+}

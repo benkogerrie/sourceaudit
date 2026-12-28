@@ -1,0 +1,110 @@
+{
+  "task": "hf_model",
+  "method": "fields",
+  "cases": [
+    {
+      "query": "google-bert/bert-base-uncased",
+      "target": [
+        "fill-mask"
+      ],
+      "reference": "https://huggingface.co/api/models/google-bert/bert-base-uncased"
+    },
+    {
+      "query": "openai-community/gpt2",
+      "target": [
+        "text-generation"
+      ],
+      "reference": "https://huggingface.co/api/models/openai-community/gpt2"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hugging Face",
+      "operator": "huggingface",
+      "url": "https://huggingface.co/api/models/google-bert/bert-base-uncased",
+      "urls": [
+        "https://huggingface.co/api/models/google-bert/bert-base-uncased",
+        "https://huggingface.co/api/models/openai-community/gpt2"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "fill-mask"
+          ],
+          "sha256": "418d1ba8c1d5b0a0f3c4280a3ff0373c3179981d1d8be067c085897ac45ce552",
+          "ms": 2959
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "text-generation"
+          ],
+          "sha256": "f1bed041941d013c8b415a5d2cd5867adce7eb1b742c2993e987aa12b657397c",
+          "ms": 2824
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Hugging Face model card",
+      "operator": "huggingface",
+      "url": "https://huggingface.co/google-bert/bert-base-uncased",
+      "urls": [
+        "https://huggingface.co/google-bert/bert-base-uncased",
+        "https://huggingface.co/openai-community/gpt2"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "fill-mask"
+          ],
+          "sha256": "2f2aff32b09ab3d96839f863e8ea5c3f59844b32f9e5cca45855188374194beb",
+          "ms": 2357
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "text-generation"
+          ],
+          "sha256": "efa044b20b686222f2abc0ea825f9ee4691c9f733a75c1222a480ab5350c84d2",
+          "ms": 2997
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Hugging Face MCP",
+      "operator": "huggingface.co",
+      "url": "https://huggingface.co/mcp",
+      "urls": [
+        "https://huggingface.co/mcp",
+        "https://huggingface.co/mcp"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "fill-mask"
+          ],
+          "sha256": "bcd4bb6e8fa83e69819ea207f558a8ddcfff89b32ac61c31dce1979db3ee2157",
+          "ms": 2483
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "text-generation"
+          ],
+          "sha256": "7c0652694d2f531ea1fa1265a8113f3336218496a525b1a98198f89699d90d81",
+          "ms": 74
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:02:49.921736+00:00"
+}

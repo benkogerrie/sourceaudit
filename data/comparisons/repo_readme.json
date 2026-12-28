@@ -1,0 +1,146 @@
+{
+  "task": "repo_readme",
+  "method": "fields",
+  "cases": [
+    {
+      "query": "facebook/react",
+      "target": [
+        "react",
+        "license"
+      ],
+      "reference": "https://raw.githubusercontent.com/facebook/react/HEAD/README.md"
+    },
+    {
+      "query": "vuejs/core",
+      "target": [
+        "vue",
+        "license"
+      ],
+      "reference": "https://raw.githubusercontent.com/vuejs/core/HEAD/README.md"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GitHub",
+      "operator": "github",
+      "url": "https://raw.githubusercontent.com/facebook/react/HEAD/README.md",
+      "urls": [
+        "https://raw.githubusercontent.com/facebook/react/HEAD/README.md",
+        "https://raw.githubusercontent.com/vuejs/core/HEAD/README.md"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "react",
+            "license"
+          ],
+          "sha256": "9b6ac13cb03c06ae5643376cebd8d0e6cbae7ec0dd30a5cdc443a93160c348eb",
+          "ms": 4222
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "vue",
+            "license"
+          ],
+          "sha256": "ee86575a4126eb9e9e40f94679f85b9b2f090230924cf984153e1a15563e7ffd",
+          "ms": 3539
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "jsDelivr",
+      "operator": "jsdelivr",
+      "url": "https://cdn.jsdelivr.net/gh/facebook/react@main/README.md",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/facebook/react@main/README.md",
+        "https://cdn.jsdelivr.net/gh/vuejs/core@main/README.md"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "react",
+            "license"
+          ],
+          "sha256": "9b6ac13cb03c06ae5643376cebd8d0e6cbae7ec0dd30a5cdc443a93160c348eb",
+          "ms": 4089
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "vue",
+            "license"
+          ],
+          "sha256": "ee86575a4126eb9e9e40f94679f85b9b2f090230924cf984153e1a15563e7ffd",
+          "ms": 3557
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "GitHub API",
+      "operator": "github",
+      "url": "https://api.github.com/repos/facebook/react/readme",
+      "urls": [
+        "https://api.github.com/repos/facebook/react/readme",
+        "https://api.github.com/repos/vuejs/core/readme"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "react",
+            "license"
+          ],
+          "sha256": "348d72cec632043859848987e47776bcaad920150bd28afa829a09ddf4493567",
+          "ms": 4450
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "vue",
+            "license"
+          ],
+          "sha256": "e2797a7e69fb5427529cbc571abeda601cca3f3992257c77a8438920e285f606",
+          "ms": 3878
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "GitMCP",
+      "operator": "gitmcp.io",
+      "url": "https://gitmcp.io/docs",
+      "urls": [
+        "https://gitmcp.io/docs",
+        "https://gitmcp.io/docs"
+      ],
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [],
+          "sha256": "c12efb897dc502663104a011a724fb9f0c443dc3ca61c0741fe3bbe0872d86ab",
+          "ms": 29257
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "vue",
+            "license"
+          ],
+          "sha256": "ee86575a4126eb9e9e40f94679f85b9b2f090230924cf984153e1a15563e7ffd",
+          "ms": 15143
+        }
+      ],
+      "passed": 1,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:02:49.921736+00:00"
+}

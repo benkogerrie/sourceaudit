@@ -1,0 +1,104 @@
+{
+  "task": "docs_z",
+  "method": "page_top5",
+  "cases": [
+    {
+      "query": "Quick Start",
+      "reference": "https://docs.z.ai/guides/overview/quick-start.md",
+      "target": "/guides/overview/quick-start"
+    },
+    {
+      "query": "Pricing",
+      "reference": "https://docs.z.ai/guides/overview/pricing.md",
+      "target": "/guides/overview/pricing"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Publisher MCP",
+      "operator": "docs.z.ai",
+      "url": "https://docs.z.ai/mcp",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/guides/overview/quick-start",
+            "/devpack/quick-start",
+            "/devpack/tool/others",
+            "/guides/llm/glm-5.2",
+            "/guides/llm/glm-5.3"
+          ],
+          "sha256": "57300e4482b1047d69244087176bcf8874bf8a21a42add988c7313c256917baf",
+          "ms": 4085
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/guides/overview/pricing",
+            "/devpack/overview",
+            "/legal-agreement/subscription-terms",
+            "/devpack/teamplan",
+            "/devpack/transition"
+          ],
+          "sha256": "e8be1fbf9334c24f30d8cc968edb4f54415b221c0ec97dbc0356e786e8f75b99",
+          "ms": 1052
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher documentation index",
+      "operator": "docs.z.ai",
+      "url": "https://docs.z.ai/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/devpack/quick-start",
+            "/guides/overview/quick-start"
+          ],
+          "sha256": "9b349a711fc89c028c3de9b4d9ceb941a769451226acf3e1a116e8b6239837e5",
+          "ms": 2816
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/guides/overview/pricing"
+          ],
+          "sha256": "9b349a711fc89c028c3de9b4d9ceb941a769451226acf3e1a116e8b6239837e5",
+          "ms": 0
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher sitemap",
+      "operator": "docs.z.ai",
+      "url": "https://docs.z.ai/sitemap.xml",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/devpack/quick-start",
+            "/guides/overview/quick-start"
+          ],
+          "sha256": "f705787469dbaa7738c42bb95796388a6295da6644c095b799c96cd46e3d04af",
+          "ms": 3344
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/guides/overview/pricing"
+          ],
+          "sha256": "f705787469dbaa7738c42bb95796388a6295da6644c095b799c96cd46e3d04af",
+          "ms": 1
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:01:19.512787+00:00"
+}

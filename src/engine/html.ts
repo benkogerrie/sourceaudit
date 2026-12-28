@@ -1,3 +1,4 @@
+import type {Paired} from "../comparisons";
 import {labels,type Report} from "../ratings";
 import { GRADE_BANDS, SITE_URL } from "./score";
 import { PILLAR_LABELS, WEIGHTS, type AuditIndex, type GatedEndpoint, type PillarId, type ScoredServer } from "./types";
@@ -170,6 +171,24 @@ function gatedRow(g: GatedEndpoint): string {
   </tr>`;
 }
 
+function paired(rows:Paired[],ratings:Report[]){
+ const e=escapeHtml
+ const available=rows.filter(r=>r.completed_operators>=3).length
+ const state={pass:"Match",miss:"No match",unavailable:"Unavailable"}
+ return `<section class="picker" id="comparisons">
+ <h2>Same tests, side by side</h2>
+ <p>${available} of ${rows.length} tasks have results from at least three distinct operators on both checks. Other tasks show gaps. Operators can share underlying data.</p>
+ <label>Compare a task<select id="paired-task"><option value="">Choose a task…</option>${rows.map(r=>`<option value="${e(r.task)}">${e(ratings.find(s=>s.task===r.task)!.title)} · ${r.completed_operators} operators</option>`).join("")}</select></label>
+ ${rows.map(r=>`<article id="pair-${e(r.task)}" hidden>
+ <h3>${e(r.task)} · ${r.started_at.slice(0,10)} · ${r.coverage==="limited"?"Limited comparison":"Three or more operators"}</h3>
+ <p>${r.method==="page_top5"?"Expected documentation page among the first five results":"Expected fields in returned content or preselected record"}</p>
+ <ol>${r.cases.map(c=>`<li>${e(c.query)} → ${e(Array.isArray(c.target)?c.target.join(" + ")||"Reference unavailable":c.target)}</li>`).join("")}</ol>
+ <table><thead><tr><th>Channel / operator</th><th>Test 1</th><th>Test 2</th></tr></thead>
+ <tbody>${r.sources.map(s=>`<tr><td>${e(s.name)}<small>${e(s.operator)}</small></td>${s.results.map(t=>`<td>${state[t.status]}<small>${t.ms} ms</small></td>`).join("")}</tr>`).join("")}</tbody></table>
+ <p><a href="/api/v1/comparisons/${e(r.task)}.json">Inputs and evidence</a> · <a href="#pair-${e(r.task)}">Permalink</a></p></article>`).join("")}
+ <p><a href="/methodology#paired">How comparisons work</a> · <a href="/api/v1/comparisons.json">Coverage by task</a></p></section>`
+}
+
 function directory(rows:Report[]) {
   const e=escapeHtml;
   const items=[...rows].sort((a,b)=>a.title.localeCompare(b.title)||a.source.localeCompare(b.source));
@@ -192,14 +211,14 @@ function directory(rows:Report[]) {
       <p>${e([...r.reasons,...r.flags].join(" · ").replaceAll("_"," "))}</p>
       <p>Checked ${e(r.checked_at)}. Default selection expires ${e(r.default_expires_at)}.</p>
       <p>${r.days.map(d=>d.date+" · "+(d.checks?d.passed+"/"+d.checks:"No checks")).join(" / ")}</p>
-      <a href="${e(r.evidence_url)}">Audit evidence</a> · <a href="${e(r.reference)}">Reference example</a> · <a href="#rating-${e(r.slug)}">Permalink</a>
+      <a href="${e(r.evidence_url)}">Audit evidence</a> · <a href="#pair-${e(r.task)}">Compare channels</a> · <a href="${e(r.reference)}">Reference example</a> · <a href="#rating-${e(r.slug)}">Permalink</a>
       </div></details>`).join("")}
     </div>
     <p><a href="/methodology#selection">Rating rules and independence</a> · <a href="/api/v1/ratings.json">Download ratings</a></p>
   </section>`;
 }
 
-export function renderIndex(audit: AuditIndex, auditJson: string,ratings:Report[]): string {
+export function renderIndex(audit: AuditIndex, auditJson: string,ratings:Report[],pairs:Paired[]): string {
   const { summary } = audit;
   const categories = [...new Set(audit.servers.map((s) => s.category))].sort();
   const findings = audit.findings
@@ -234,7 +253,7 @@ ${chrome("home")}
       <li><strong>${ratings.length}</strong> source assessments</li>
       <li><strong>${ratings.filter(r=>r.evidence==="limited").length}</strong> with fewer than 7 observed days</li>
     </ul>
-    <p><a href="#ratings">Browse ratings</a> · <a href="/methodology#selection">Independence and limits</a> · <a href="#board-h">MCP benchmark</a></p>
+    <p><a href="#ratings">Browse ratings</a> · <a href="#comparisons">Compare sources</a> · <a href="/methodology#selection">Independence and limits</a> · <a href="#board-h">MCP benchmark</a></p>
   </section>
 
   <section id="tools" class="picker" aria-labelledby="pick-title">
@@ -254,6 +273,7 @@ ${chrome("home")}
     <small>For agents, call <code>recommend_source</code> on <code>https://sourceaudit.org/mcp</code>. <a href="/methodology#selection">Selection rules</a> · <a href="/api/v1/tasks.json">Task data</a></small>
   </section>
 
+  ${paired(pairs,ratings)}
   ${directory(ratings)}
 
   <details class="picker" id="legal">
@@ -360,7 +380,7 @@ ${chrome("methodology")}
 <main id="main" class="prose">
   <p class="kicker">Open methodology · v${escapeHtml(audit.audit.version)}</p>
   <h1>How SourceAudit selects and scores sources</h1>
-  <p class="lede">SourceAudit is an independent live audit. v0.8 scores <strong>public, auth-free MCP servers</strong> from the latest snapshot. The scoring engine is deterministic and runs at <code>npm run build</code> from <code>${escapeHtml(audit.audit.dataset)}</code>. It does not re-probe the network and it does not invent servers, metrics, or evidence.</p>
+  <p class="lede">SourceAudit is an independent live audit. v0.9 scores <strong>public, auth-free MCP servers</strong> from the latest snapshot. The scoring engine is deterministic and runs at <code>npm run build</code> from <code>${escapeHtml(audit.audit.dataset)}</code>. It does not re-probe the network and it does not invent servers, metrics, or evidence.</p>
 
   <h2>What was tested</h2>
   <ul>
@@ -380,6 +400,10 @@ ${chrome("methodology")}
     <li>The runner writes the evidence file. This website only reads that file.</li>
   </ol>
 
+  <h2 id="paired">Paired daily checks</h2>
+  <p>Two public fixtures per task share the same target across channels. Documentation searches use a fixed query and a weekly query. We compare exact page paths within the first five unique same-host links, ignoring fragments and Markdown extensions. Publisher indexes and sitemaps use local word overlap (intersection divided by union), with file order breaking ties. Context7 uses topic search where an index was confirmed.</p>
+  <p>Other checks use fixed records and expected fragments, with live reference values for npm, ECB and NBP. A preselected page can test retrieval but cannot establish search quality. Matching a name or number alone cannot verify an entity, edition or effective date. Timing includes adapter work and can include initialization or cached indexes. Do not rank speed from this sample.</p>
+  <p>Only channels returning both results count toward completed operators. Different interfaces to one operator count once. Mixed publisher collections are excluded from that count. Upstream data can overlap. Unavailable includes timeouts, missing references and access restrictions. A miss means the target was absent from returned results. These observations remain separate from recommendations and server scores.</p>
   <h2 id="selection">Task ratings and independence</h2>
   <p>Each report identifies a source, operation, scope and observation date. Ratings are generated from published tests. Payments, sponsorship and vendor claims have no input to the calculation. SourceAudit maintains the lookup adapters and legal library. The library receives no rating. Official retrieval tests measure our access path to the publisher. They do not independently establish the truth of its records.</p>
   <p>Tool checks passed means both task probes passed and the selection safeguards below cleared. Retrieval passed means both official checks passed. Did not qualify indicates a failed check or blocking condition. Unrated means incomplete evidence or no scoreable MCP response. Fewer than seven observed days carry a limited evidence label. Repeated observations may reuse inputs. No result certifies the publisher, legal authority, completeness or absence of conflicts.</p>
@@ -453,7 +477,9 @@ export function renderLlmsTxt(audit: AuditIndex): string {
 > Maintained by Robbie Höll — AI Architect
 > https://github.com/benkogerrie/sourceaudit
 
-SourceAudit publishes independent task-specific source ratings. Start with list_tasks, then get_task_ratings({"task":"geocode_place"}) for all outcomes including failures. See https://sourceaudit.org/api/v1/ratings.json. Retrieval checks measure access only. Limited evidence means fewer than seven observed days. Check expiry via recommend_source. v0.8 scores public MCP servers. The design is protocol-agnostic; MCP is the first adapter.
+Use compare_task_sources with an exact list_tasks ID for paired checks, unavailable routes and operator counts. Coverage at https://sourceaudit.org/api/v1/comparisons.json.
+
+SourceAudit publishes independent task-specific source ratings. Start with list_tasks, then get_task_ratings({"task":"geocode_place"}) for all outcomes including failures. See https://sourceaudit.org/api/v1/ratings.json. Retrieval checks measure access only. Limited evidence means fewer than seven observed days. Check expiry via recommend_source. v0.9 scores public MCP servers. The design is protocol-agnostic; MCP is the first adapter.
 
 This file is for agents. Prefer the JSON endpoints over scraping HTML.
 

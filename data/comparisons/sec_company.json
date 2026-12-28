@@ -1,0 +1,133 @@
+{
+  "task": "sec_company",
+  "method": "fields",
+  "cases": [
+    {
+      "query": "AAPL",
+      "target": [
+        "320193"
+      ],
+      "reference": "https://www.sec.gov/files/company_tickers.json"
+    },
+    {
+      "query": "MSFT",
+      "target": [
+        "789019"
+      ],
+      "reference": "https://www.sec.gov/files/company_tickers.json"
+    }
+  ],
+  "sources": [
+    {
+      "name": "SEC",
+      "operator": "sec",
+      "url": "https://www.sec.gov/files/company_tickers.json",
+      "urls": [
+        "https://www.sec.gov/files/company_tickers.json",
+        "https://www.sec.gov/files/company_tickers.json"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "320193"
+          ],
+          "sha256": "8c18221870bf9b55a6c2492f01be1dd6213a0f4cd42c94e602ac38daea103879",
+          "ms": 3120
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "789019"
+          ],
+          "sha256": "8c18221870bf9b55a6c2492f01be1dd6213a0f4cd42c94e602ac38daea103879",
+          "ms": 2900
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Stock Analysis",
+      "operator": "stockanalysis",
+      "url": "https://stockanalysis.com/stocks/aapl/company/",
+      "urls": [
+        "https://stockanalysis.com/stocks/aapl/company/",
+        "https://stockanalysis.com/stocks/msft/company/"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "320193"
+          ],
+          "sha256": "acd7bf0718276dfc9ebcf32fca761d3273b9aa743fcf4f0ab586d8470163fa3e",
+          "ms": 4090
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "789019"
+          ],
+          "sha256": "6fba2b8929d201c5192e045e49bed91064d2b51ffaf3719523e501228e8f8f95",
+          "ms": 3568
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "SEC.report",
+      "operator": "sec.report",
+      "url": "https://sec.report/Ticker/AAPL",
+      "urls": [
+        "https://sec.report/Ticker/AAPL",
+        "https://sec.report/Ticker/MSFT"
+      ],
+      "results": [
+        {
+          "status": "unavailable",
+          "error": "HTTP 503",
+          "ms": 3371
+        },
+        {
+          "status": "unavailable",
+          "error": "HTTP 503",
+          "ms": 4583
+        }
+      ],
+      "passed": 0,
+      "complete": false
+    },
+    {
+      "name": "US Government Public Data",
+      "operator": "mcp.us-public-data.org",
+      "url": "https://mcp.us-public-data.org/mcp",
+      "urls": [
+        "https://mcp.us-public-data.org/mcp",
+        "https://mcp.us-public-data.org/mcp"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "320193"
+          ],
+          "sha256": "de37cf66e476cdf559213b2a51d153c571145a5562de66f56aa50cd82a2d172b",
+          "ms": 3364
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "789019"
+          ],
+          "sha256": "8141563d8f9af060bed75661f9ee970796d58c48c68215a1353100dc489ade71",
+          "ms": 151
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:02:49.921736+00:00"
+}

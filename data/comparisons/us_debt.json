@@ -1,0 +1,110 @@
+{
+  "task": "us_debt",
+  "method": "fields",
+  "cases": [
+    {
+      "query": "2024-01-02",
+      "target": [
+        "33990127522066.83"
+      ],
+      "reference": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?filter=record_date:eq:2024-01-02"
+    },
+    {
+      "query": "2024-01-03",
+      "target": [
+        "33994219872567.85"
+      ],
+      "reference": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?filter=record_date:eq:2024-01-03"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Fiscal Data",
+      "operator": "treasury",
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?filter=record_date:eq:2024-01-02",
+      "urls": [
+        "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?filter=record_date:eq:2024-01-02",
+        "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?filter=record_date:eq:2024-01-03"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "33990127522066.83"
+          ],
+          "sha256": "e0035874c6c99c1efa0091b6c973ee83eb4722c8df9e83504e0712d9bf97c3ef",
+          "ms": 3625
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "33994219872567.85"
+          ],
+          "sha256": "677fd1c24b54c2beea03bdef2337f09b516d9ca09f17a7c421a389cdd089d9a7",
+          "ms": 3516
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Treasury CSV",
+      "operator": "treasury",
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?filter=record_date:eq:2024-01-02&format=csv",
+      "urls": [
+        "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?filter=record_date:eq:2024-01-02&format=csv",
+        "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?filter=record_date:eq:2024-01-03&format=csv"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "33990127522066.83"
+          ],
+          "sha256": "add61a9920734a0e96685635c026e3d1387803144fa35ad41ba029fe393c4d6c",
+          "ms": 4263
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "33994219872567.85"
+          ],
+          "sha256": "909650204d2e07371eb8dbb338972a914c63ba89bb1f769348a61307a5909edb",
+          "ms": 3292
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Treasury XML",
+      "operator": "treasury",
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?filter=record_date:eq:2024-01-02&format=xml",
+      "urls": [
+        "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?filter=record_date:eq:2024-01-02&format=xml",
+        "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?filter=record_date:eq:2024-01-03&format=xml"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "33990127522066.83"
+          ],
+          "sha256": "54215b77d9a0451f347f18640c8dad05be7b506efeff9381eed494dabc6f6c55",
+          "ms": 4187
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "33994219872567.85"
+          ],
+          "sha256": "92485e883d332749401e5aa7cf746eaaf79216098fb99cd16a5bce31207fadb1",
+          "ms": 3271
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:06:36.665128+00:00"
+}

@@ -1,0 +1,110 @@
+{
+  "task": "us_register",
+  "method": "fields",
+  "cases": [
+    {
+      "query": "2021-01765",
+      "target": [
+        "protecting public health"
+      ],
+      "reference": "https://www.federalregister.gov/api/v1/documents/2021-01765.json"
+    },
+    {
+      "query": "2021-01766",
+      "target": [
+        "protecting the federal workforce"
+      ],
+      "reference": "https://www.federalregister.gov/api/v1/documents/2021-01766.json"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Federal Register",
+      "operator": "nara",
+      "url": "https://www.federalregister.gov/api/v1/documents/2021-01765.json",
+      "urls": [
+        "https://www.federalregister.gov/api/v1/documents/2021-01765.json",
+        "https://www.federalregister.gov/api/v1/documents/2021-01766.json"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "protecting public health"
+          ],
+          "sha256": "0e5ed3a670964ddadfa349250acfc7107f534baee21577940ca60d78b2af3a52",
+          "ms": 2748
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "protecting the federal workforce"
+          ],
+          "sha256": "f3018448722f358f707f8d69adc0c8e65f8417dfca440d0c96510fcee4136e33",
+          "ms": 1813
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "GovInfo",
+      "operator": "gpo",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2021-01-25/html/2021-01765.htm",
+      "urls": [
+        "https://www.govinfo.gov/content/pkg/FR-2021-01-25/html/2021-01765.htm",
+        "https://www.govinfo.gov/content/pkg/FR-2021-01-25/html/2021-01766.htm"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "protecting public health"
+          ],
+          "sha256": "dd37f4ac69192da14c0e7501cb34acb70ea128fa580b51491d30bdeb47e98cf4",
+          "ms": 2249
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "protecting the federal workforce"
+          ],
+          "sha256": "b3de52e07093d9dcc09f958a11c25196c2b4a2e64ccdc97102d63effb7ab5f7e",
+          "ms": 2577
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Federal Register web",
+      "operator": "nara",
+      "url": "https://www.federalregister.gov/d/2021-01765",
+      "urls": [
+        "https://www.federalregister.gov/d/2021-01765",
+        "https://www.federalregister.gov/d/2021-01766"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "protecting public health"
+          ],
+          "sha256": "b86f659a7788e5870d0c0d20417a34f9ff42b5eb8becdefa2adffa4ddf10c585",
+          "ms": 4572
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "protecting the federal workforce"
+          ],
+          "sha256": "232ca782290bb14dc412adf55e94234fafe0fc79de4047d19bd653dce5726799",
+          "ms": 3826
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:02:49.921736+00:00"
+}

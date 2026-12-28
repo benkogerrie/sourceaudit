@@ -1,0 +1,113 @@
+{
+  "task": "docs_bland",
+  "method": "page_top5",
+  "cases": [
+    {
+      "query": "Personal AI Agents",
+      "reference": "https://docs.bland.ai/integrations/mcp/personal-agents.md",
+      "target": "/integrations/mcp/personal-agents"
+    },
+    {
+      "query": "Norm plugin",
+      "reference": "https://docs.bland.ai/integrations/mcp/norm.md",
+      "target": "/integrations/mcp/norm"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Publisher MCP",
+      "operator": "docs.bland.ai",
+      "url": "https://docs.bland.ai/mcp",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/integrations/mcp/personal-agents",
+            "/integrations/mcp/overview",
+            "/integrations/mcp/openclaw",
+            "/integrations/mcp/clients",
+            "/integrations/mcp/grok-bot"
+          ],
+          "sha256": "00cf7e67d3d2b7b9b31caa928e911dc1cfc6cc661babb489e8c2a88f4437fd34",
+          "ms": 3963
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/integrations/mcp/norm",
+            "/tutorials/norm",
+            "/platform/migrate-to-agents",
+            "/integrations/mcp/clients/claude-code",
+            "/integrations/mcp/clients/codex"
+          ],
+          "sha256": "e3898c9736fd9717b78c7a28ca8ad66181940418915a447ce779af558b601239",
+          "ms": 647
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher documentation index",
+      "operator": "docs.bland.ai",
+      "url": "https://docs.bland.ai/llms.txt",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [
+            "/agents/tools",
+            "/agents/knowledge",
+            "/agents/conversations",
+            "/agents/testbed",
+            "/agents/dispatch"
+          ],
+          "sha256": "bf5b04682a6a6da4b023dd92354c7deec340eae132a766bc1b9f300ae83f819d",
+          "ms": 4107
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/tutorials/norm",
+            "/integrations/mcp/norm",
+            "/api-v1/post/triage-issues-id-agent-sessions-session-id-prompts"
+          ],
+          "sha256": "bf5b04682a6a6da4b023dd92354c7deec340eae132a766bc1b9f300ae83f819d",
+          "ms": 6
+        }
+      ],
+      "passed": 1,
+      "complete": true
+    },
+    {
+      "name": "Publisher sitemap",
+      "operator": "docs.bland.ai",
+      "url": "https://docs.bland.ai/sitemap.xml",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/integrations/mcp/personal-agents",
+            "/agents/conversations",
+            "/agents/dispatch",
+            "/agents/dispositions",
+            "/agents/environments"
+          ],
+          "sha256": "4f35ecd53ebbadb8e601132c4cfcba3f66c7c09c1b27ac512e4522bd3975707c",
+          "ms": 3122
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/tutorials/norm",
+            "/integrations/mcp/norm"
+          ],
+          "sha256": "4f35ecd53ebbadb8e601132c4cfcba3f66c7c09c1b27ac512e4522bd3975707c",
+          "ms": 8
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:01:19.512787+00:00"
+}

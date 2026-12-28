@@ -1,0 +1,137 @@
+{
+  "task": "docs_dodopayments",
+  "method": "page_top5",
+  "cases": [
+    {
+      "query": "Integration Guide",
+      "reference": "https://docs.dodopayments.com/developer-resources/integration-guide.md",
+      "target": "/developer-resources/integration-guide"
+    },
+    {
+      "query": "Subscription Integration Guide",
+      "reference": "https://docs.dodopayments.com/developer-resources/subscription-integration-guide.md",
+      "target": "/developer-resources/subscription-integration-guide"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Publisher MCP",
+      "operator": "docs.dodopayments.com",
+      "url": "https://docs.dodopayments.com/mcp",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/developer-resources/integration-guide",
+            "/api-reference/introduction",
+            "/developer-resources/usage-based-billing-guide",
+            "/developer-resources/mobile-integration",
+            "/developer-resources/manual-license-key-fulfillment"
+          ],
+          "sha256": "6c79d2b6023738cc35caa599616b53eff447d95e40aa0f580c239d88f7b66425",
+          "ms": 4206
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/developer-resources/subscription-integration-guide",
+            "/developer-resources/mobile-integration",
+            "/developer-resources/ondemand-subscriptions",
+            "/developer-resources/handle-payment-failures",
+            "/changelog/v0.15.1"
+          ],
+          "sha256": "536f94fbc8374ea4fae8234fd24eb5d26182ffc1f990fc4de954f9293632bf9c",
+          "ms": 633
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher documentation index",
+      "operator": "docs.dodopayments.com",
+      "url": "https://docs.dodopayments.com/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/developer-resources/integration-guide",
+            "/developer-resources/subscription-integration-guide",
+            "/developer-resources/usage-based-billing-guide",
+            "/developer-resources/manual-license-key-fulfillment",
+            "/developer-resources/subscription-upgrade-downgrade"
+          ],
+          "sha256": "48880798ccbf4b4089ce79e3849dfd99492cd6f2daa869c1e600a5fba7a03d6a",
+          "ms": 2275
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/developer-resources/subscription-integration-guide",
+            "/developer-resources/integration-guide",
+            "/developer-resources/subscription-upgrade-downgrade",
+            "/developer-resources/usage-based-billing-guide",
+            "/developer-resources/manual-license-key-fulfillment"
+          ],
+          "sha256": "48880798ccbf4b4089ce79e3849dfd99492cd6f2daa869c1e600a5fba7a03d6a",
+          "ms": 3
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher sitemap",
+      "operator": "docs.dodopayments.com",
+      "url": "https://docs.dodopayments.com/sitemap.xml",
+      "results": [
+        {
+          "status": "unavailable",
+          "error": "ValueError",
+          "ms": 3255
+        },
+        {
+          "status": "unavailable",
+          "error": "ValueError",
+          "ms": 3564
+        }
+      ],
+      "passed": 0,
+      "complete": false
+    },
+    {
+      "name": "Context7",
+      "operator": "context7.com",
+      "url": "https://context7.com/websites/dodopayments/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/developer-resources/subscription-integration-guide",
+            "/developer-resources/integration-guide",
+            "/developer-resources/better-auth-adaptor",
+            "/developer-resources/dodo-sync",
+            "/developer-resources/inline-checkout"
+          ],
+          "sha256": "99cc75c4f1b4507e207e60603c7dd87dc0b2e9c547e398d44764870624d3aed2",
+          "ms": 1604
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/developer-resources/subscription-integration-guide",
+            "/integrations/segment",
+            "/developer-resources/sdks/java",
+            "/developer-resources/sdks/go",
+            "/developer-resources/sdks/rust"
+          ],
+          "sha256": "61b449a633d9e6cf371ea25fd12afda107e0b49977f0901d3ebfdb2d5547fb64",
+          "ms": 3104
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:02:56.369825+00:00"
+}

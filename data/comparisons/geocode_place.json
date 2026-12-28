@@ -1,0 +1,118 @@
+{
+  "task": "geocode_place",
+  "method": "fields",
+  "cases": [
+    {
+      "query": "Prague",
+      "target": [
+        "50.08",
+        "14.4"
+      ],
+      "reference": "https://geocoding-api.open-meteo.com/v1/search?name=Prague&count=1"
+    },
+    {
+      "query": "Berlin",
+      "target": [
+        "52.5",
+        "13.4"
+      ],
+      "reference": "https://geocoding-api.open-meteo.com/v1/search?name=Berlin&count=1"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Open-Meteo",
+      "operator": "open-meteo",
+      "url": "https://geocoding-api.open-meteo.com/v1/search?name=Prague&count=1",
+      "urls": [
+        "https://geocoding-api.open-meteo.com/v1/search?name=Prague&count=1",
+        "https://geocoding-api.open-meteo.com/v1/search?name=Berlin&count=1"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "50.08",
+            "14.4"
+          ],
+          "sha256": "531487c04c449fe33a2175b1cbf2d2f846430f2d0b58f2e339a625f83e7fadb2",
+          "ms": 2999
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "52.5",
+            "13.4"
+          ],
+          "sha256": "4f03f6f6c913bfcc603428389632c582688175e19d5088e91f7646d3e83439d8",
+          "ms": 3262
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Dogoda Weather",
+      "operator": "dogoda.app",
+      "url": "https://dogoda.app/mcp",
+      "urls": [
+        "https://dogoda.app/mcp",
+        "https://dogoda.app/mcp"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "50.08",
+            "14.4"
+          ],
+          "sha256": "932e1c7168119a583ddcb343636007d3dd7eb24d4d26e5fa0f241d54a83d108d",
+          "ms": 4731
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "52.5",
+            "13.4"
+          ],
+          "sha256": "84e0cc38ee077e717b44e90891afca2a59955e0ec89082d78f22317ecfeeb675",
+          "ms": 201
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Sidetrip Weather demo",
+      "operator": "demo-weather.sidetrip.ai",
+      "url": "https://demo-weather.sidetrip.ai/mcp",
+      "urls": [
+        "https://demo-weather.sidetrip.ai/mcp",
+        "https://demo-weather.sidetrip.ai/mcp"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "50.08",
+            "14.4"
+          ],
+          "sha256": "76671329822e5bac898be7689e95d5bee0e54d1aee1c6bfe11832dcf6575ab45",
+          "ms": 4451
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "52.5",
+            "13.4"
+          ],
+          "sha256": "22f8c50ba34c3ba87733a432da6beb8154b8093238c2a01a4fb294560ecde4a6",
+          "ms": 409
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:02:49.921736+00:00"
+}

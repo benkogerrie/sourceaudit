@@ -1,0 +1,104 @@
+{
+  "task": "docs_openai",
+  "method": "page_top5",
+  "cases": [
+    {
+      "query": "OpenAI API quickstart",
+      "reference": "https://developers.openai.com/api/docs/quickstart.md",
+      "target": "/api/docs/quickstart"
+    },
+    {
+      "query": "Create a response API reference",
+      "reference": "https://developers.openai.com/api/reference/resources/responses/methods/create.md",
+      "target": "/api/reference/resources/responses/methods/create"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Publisher MCP",
+      "operator": "developers.openai.com",
+      "url": "https://developers.openai.com/mcp",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/api/docs/guides/agents-api/quickstart",
+            "/api/docs/quickstart",
+            "/api/docs/guides/agents/quickstart",
+            "/siwc/quickstart",
+            "/api/docs"
+          ],
+          "sha256": "adc80bf270cb569b6f8bf0db7a98afc8885a4ef8ccc77105bb0c769fe1a08369",
+          "ms": 4176
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/api/reference/resources/responses/methods/create",
+            "/api/reference/resources/beta/subresources/responses/methods/create",
+            "/api/reference/resources/realtime/subresources/sessions/methods/create",
+            "/api/docs/guides/migrate-to-responses",
+            "/api/reference/resources/images/methods/generate"
+          ],
+          "sha256": "fc521ab1a0259a9335135fe3e25ecea0949b461fe73381cf039f1ad34bbdf6f3",
+          "ms": 448
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher documentation index",
+      "operator": "developers.openai.com",
+      "url": "https://developers.openai.com/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/api/docs/quickstart",
+            "/ads/api-quickstart",
+            "/api/docs/guides/agents-api/quickstart",
+            "/api/llms.txt",
+            "/api/docs/libraries/openai-cli"
+          ],
+          "sha256": "92cf20e24c58d979bb12b51c8fb5ada0d4b4be60c510409f7499964c96c68e83",
+          "ms": 3858
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/api/reference/resources/responses/methods/create",
+            "/api/llms.txt",
+            "/api/docs/libraries/openai-cli",
+            "/ads/api-quickstart",
+            "/api/docs/quickstart"
+          ],
+          "sha256": "92cf20e24c58d979bb12b51c8fb5ada0d4b4be60c510409f7499964c96c68e83",
+          "ms": 1
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher sitemap",
+      "operator": "developers.openai.com",
+      "url": "https://developers.openai.com/sitemap.xml",
+      "results": [
+        {
+          "status": "unavailable",
+          "error": "HTTP 404",
+          "ms": 3347
+        },
+        {
+          "status": "unavailable",
+          "error": "HTTP 404",
+          "ms": 2583
+        }
+      ],
+      "passed": 0,
+      "complete": false
+    }
+  ],
+  "started_at": "2026-12-28T08:01:19.512787+00:00"
+}

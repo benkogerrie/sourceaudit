@@ -1,0 +1,137 @@
+{
+  "task": "astro_docs",
+  "method": "fields",
+  "cases": [
+    {
+      "query": "content collections",
+      "target": [
+        "content collections"
+      ],
+      "reference": "https://docs.astro.build/en/guides/content-collections/"
+    },
+    {
+      "query": "Astro islands hydration",
+      "target": [
+        "client:load"
+      ],
+      "reference": "https://docs.astro.build/en/guides/framework-components/"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Publisher pages",
+      "operator": "astro",
+      "url": "https://docs.astro.build/en/guides/content-collections/",
+      "urls": [
+        "https://docs.astro.build/en/guides/content-collections/",
+        "https://docs.astro.build/en/guides/framework-components/"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "content collections"
+          ],
+          "sha256": "b551bd25a23f2b2b1cda2e10a92923afdf5076072941065d0b75236805e693c0",
+          "ms": 4438
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "client:load"
+          ],
+          "sha256": "74a973a05d78a4f406634e8e89c35b14179c302a3a14439261c7160e9c37696d",
+          "ms": 4179
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Cloudflare Markdown",
+      "operator": "cloudflare",
+      "url": "https://markdown.new/https://docs.astro.build/en/guides/content-collections/",
+      "urls": [
+        "https://markdown.new/https://docs.astro.build/en/guides/content-collections/",
+        "https://markdown.new/https://docs.astro.build/en/guides/framework-components/"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "content collections"
+          ],
+          "sha256": "bcf02eecf55c06f6579dc5a25aa3a3cf9f95f363570addd4cda183b30aac87bf",
+          "ms": 5756
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "client:load"
+          ],
+          "sha256": "5524dd05a4d773e38f3f6fa53712bc5d6c3ae8956bd34431f14805c8d6768517",
+          "ms": 3326
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Defuddle",
+      "operator": "defuddle",
+      "url": "https://defuddle.md/https://docs.astro.build/en/guides/content-collections/",
+      "urls": [
+        "https://defuddle.md/https://docs.astro.build/en/guides/content-collections/",
+        "https://defuddle.md/https://docs.astro.build/en/guides/framework-components/"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "content collections"
+          ],
+          "sha256": "cd1ba24eea3427f32ea810c3709338fc7f5990a890cc3a0c90580060c5a8d1a7",
+          "ms": 4846
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "client:load"
+          ],
+          "sha256": "23253fba6c7f0b19697eb69e07a91f5ec49d00f1b976c776d9c85e413045e158",
+          "ms": 3815
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Astro Docs server",
+      "operator": "mcp.docs.astro.build",
+      "url": "https://mcp.docs.astro.build/mcp",
+      "urls": [
+        "https://mcp.docs.astro.build/mcp",
+        "https://mcp.docs.astro.build/mcp"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "content collections"
+          ],
+          "sha256": "cabf4f7b8b9c7560b2d4d927197c38dc36fdcc77ee1e44cfc52fa5a286eeb6a2",
+          "ms": 4140
+        },
+        {
+          "status": "miss",
+          "evidence": [],
+          "sha256": "73bb3775c178d6076c25a7fffbb10b612d0bb779adf0a601136042ef67bf2fdc",
+          "ms": 324
+        }
+      ],
+      "passed": 1,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:04:07.025467+00:00"
+}

@@ -1,0 +1,110 @@
+{
+  "task": "docs_vapi",
+  "method": "page_top5",
+  "cases": [
+    {
+      "query": "Get started",
+      "reference": "https://docs.vapi.ai/documentation/get-started/llms.txt",
+      "target": "/documentation/get-started/llms.txt"
+    },
+    {
+      "query": "Configuration methods",
+      "reference": "https://docs.vapi.ai/documentation/assistants/configuration-methods/llms.txt",
+      "target": "/documentation/assistants/configuration-methods/llms.txt"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Publisher MCP",
+      "operator": "docs.vapi.ai",
+      "url": "https://docs.vapi.ai/mcp",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [
+            "/providers/chat-dash",
+            "/composer",
+            "/providers/vapify",
+            "/providers/voiceaiwrapper",
+            "/phone-numbers/import-twilio"
+          ],
+          "sha256": "b625eda10510cada484bcfba66a4de901dc7b3a19e3b774e33d098cf648fee72",
+          "ms": 3411
+        },
+        {
+          "status": "miss",
+          "evidence": [
+            "/cli/auth",
+            "/customization/voice-pipeline-configuration",
+            "/openai-realtime",
+            "/assistants/idle-messages",
+            "/chat/web-widget"
+          ],
+          "sha256": "38c0a0bf85b8e979439aa23b62f63bbaca5c8d8fdd74319a05a5d6d9a055f421",
+          "ms": 619
+        }
+      ],
+      "passed": 0,
+      "complete": true
+    },
+    {
+      "name": "Publisher documentation index",
+      "operator": "docs.vapi.ai",
+      "url": "https://docs.vapi.ai/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/documentation/get-started/llms.txt"
+          ],
+          "sha256": "b71b4f85fd235951714504301c849196cc96695ddc49e3856fa3902703509e5d",
+          "ms": 2190
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/documentation/assistants/configuration-methods/llms.txt"
+          ],
+          "sha256": "b71b4f85fd235951714504301c849196cc96695ddc49e3856fa3902703509e5d",
+          "ms": 1
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher sitemap",
+      "operator": "docs.vapi.ai",
+      "url": "https://docs.vapi.ai/sitemap.xml",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [
+            "/api-reference/assistants/get",
+            "/api-reference/squads/get",
+            "/api-reference/calls/get",
+            "/api-reference/chats/get",
+            "/api-reference/sessions/get"
+          ],
+          "sha256": "138010043bf84f9af3ae3fb88502bfb673b50c706fe7b921a42eaf0ba6975181",
+          "ms": 3867
+        },
+        {
+          "status": "miss",
+          "evidence": [
+            "/customization/speech-configuration",
+            "/gpt-live/configuration",
+            "/customization/voice-pipeline-configuration",
+            "/tools/api-request/configuration",
+            "/tools/hang-up/configuration"
+          ],
+          "sha256": "138010043bf84f9af3ae3fb88502bfb673b50c706fe7b921a42eaf0ba6975181",
+          "ms": 8
+        }
+      ],
+      "passed": 0,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:01:19.512787+00:00"
+}

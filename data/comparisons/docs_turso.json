@@ -1,0 +1,118 @@
+{
+  "task": "docs_turso",
+  "method": "page_top5",
+  "cases": [
+    {
+      "query": "Quickstart",
+      "reference": "https://docs.turso.tech/tursodb/quickstart.md",
+      "target": "/tursodb/quickstart"
+    },
+    {
+      "query": "Connect to Turso using JavaScript",
+      "reference": "https://docs.turso.tech/connect/javascript.md",
+      "target": "/connect/javascript"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Publisher MCP",
+      "operator": "docs.turso.tech",
+      "url": "https://docs.turso.tech/mcp",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/quickstart",
+            "/api-reference/quickstart",
+            "/tursodb/quickstart",
+            "/sdk/go/quickstart",
+            "/sdk/swift/quickstart"
+          ],
+          "sha256": "9ef9e6115fe63fe319a01b782d1a43fccf08210d3bec1316ca0cec828cedb02b",
+          "ms": 4123
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/connect/javascript",
+            "/connect/java",
+            "/connect/rust",
+            "/connect/go",
+            "/connect/python"
+          ],
+          "sha256": "64717251be9f9ad13045b3d5b8f3a2aefa463ee6559444171af4587c43a945d3",
+          "ms": 771
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher documentation index",
+      "operator": "docs.turso.tech",
+      "url": "https://docs.turso.tech/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/quickstart",
+            "/tursodb/quickstart",
+            "/api-reference/quickstart",
+            "/sdk/rust/quickstart",
+            "/sdk/go/quickstart"
+          ],
+          "sha256": "fdf39dd951c7ca028f3417174d3d2077f90f5e1ea369690a90320c258e4dc73f",
+          "ms": 2667
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/connect/javascript",
+            "/connect/python",
+            "/connect/go",
+            "/connect/rust",
+            "/connect/dart"
+          ],
+          "sha256": "fdf39dd951c7ca028f3417174d3d2077f90f5e1ea369690a90320c258e4dc73f",
+          "ms": 4
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher sitemap",
+      "operator": "docs.turso.tech",
+      "url": "https://docs.turso.tech/sitemap.xml",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/quickstart",
+            "/tursodb/quickstart",
+            "/api-reference/quickstart",
+            "/sdk/activerecord/quickstart",
+            "/sdk/c/quickstart"
+          ],
+          "sha256": "189a4f11fccfa216cd732810f743182a9dd978ea569a69b2b96bb9164b1a7008",
+          "ms": 2717
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/connect/javascript",
+            "/cloud/migrate-to-turso",
+            "/connect/dart",
+            "/connect/go",
+            "/connect/java"
+          ],
+          "sha256": "189a4f11fccfa216cd732810f743182a9dd978ea569a69b2b96bb9164b1a7008",
+          "ms": 5
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:01:19.512787+00:00"
+}

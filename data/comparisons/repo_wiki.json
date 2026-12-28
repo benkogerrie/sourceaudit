@@ -1,0 +1,104 @@
+{
+  "task": "repo_wiki",
+  "method": "fields",
+  "cases": [
+    {
+      "query": "facebook/react",
+      "target": [
+        "react"
+      ],
+      "reference": "https://deepwiki.com/facebook/react"
+    },
+    {
+      "query": "vuejs/core",
+      "target": [
+        "vue"
+      ],
+      "reference": "https://deepwiki.com/vuejs/core"
+    }
+  ],
+  "sources": [
+    {
+      "name": "DeepWiki web",
+      "operator": "deepwiki",
+      "url": "https://deepwiki.com/facebook/react",
+      "urls": [
+        "https://deepwiki.com/facebook/react",
+        "https://deepwiki.com/vuejs/core"
+      ],
+      "results": [
+        {
+          "status": "unavailable",
+          "error": "HTTP 429",
+          "ms": 5002
+        },
+        {
+          "status": "unavailable",
+          "error": "HTTP 429",
+          "ms": 3115
+        }
+      ],
+      "passed": 0,
+      "complete": false
+    },
+    {
+      "name": "GitHub Wiki",
+      "operator": "github",
+      "url": "https://github.com/facebook/react/wiki",
+      "urls": [
+        "https://github.com/facebook/react/wiki",
+        "https://github.com/vuejs/core/wiki"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "react"
+          ],
+          "sha256": "b2adf833a998bad6aa47c8d9840cde9d0b9dce7f1091e1641cdb6a74b4a316be",
+          "ms": 5048
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "vue"
+          ],
+          "sha256": "ecdc4a952612bdc17a40be5fbe78f0a8fe20b9825409b9fb05ccf804c9c2d6d7",
+          "ms": 3811
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "DeepWiki",
+      "operator": "mcp.deepwiki.com",
+      "url": "https://mcp.deepwiki.com/mcp",
+      "urls": [
+        "https://mcp.deepwiki.com/mcp",
+        "https://mcp.deepwiki.com/mcp"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "react"
+          ],
+          "sha256": "aeb917b8020c70a927ae8b5bfe61a17385eb70daf417b5699c2902583565e3c2",
+          "ms": 3823
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "vue"
+          ],
+          "sha256": "c4d3a56c1ca5d11b31ea8e3c6f0524236ac55e8cee41b1177f55a3dfb60caa34",
+          "ms": 221
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:02:49.921736+00:00"
+}

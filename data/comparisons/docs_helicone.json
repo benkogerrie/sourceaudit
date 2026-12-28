@@ -1,0 +1,108 @@
+{
+  "task": "docs_helicone",
+  "method": "page_top5",
+  "cases": [
+    {
+      "query": "Quickstart",
+      "reference": "https://docs.helicone.ai/getting-started/quick-start.md",
+      "target": "/getting-started/quick-start"
+    },
+    {
+      "query": "Platform Overview",
+      "reference": "https://docs.helicone.ai/getting-started/platform-overview.md",
+      "target": "/getting-started/platform-overview"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Publisher MCP",
+      "operator": "docs.helicone.ai",
+      "url": "https://docs.helicone.ai/mcp",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/getting-started/quick-start",
+            "/features/advanced-usage/prompts/overview",
+            "/features/advanced-usage/caching",
+            "/features/sessions",
+            "/gateway/concepts/prompt-caching"
+          ],
+          "sha256": "5ce4156da20b8b04b7095573cc7467bff66ceb613bc2c76e1533e24c4184cb4e",
+          "ms": 2467
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/getting-started/platform-overview",
+            "/guides/prompt-engineering/overview",
+            "/gateway/integrations/overview",
+            "/features/advanced-usage/prompts/overview",
+            "/gateway/overview"
+          ],
+          "sha256": "5390a24de6a72922bddace7d3024ffa4961dead282758774341c25890c937953",
+          "ms": 399
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher documentation index",
+      "operator": "docs.helicone.ai",
+      "url": "https://docs.helicone.ai/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/getting-started/quick-start"
+          ],
+          "sha256": "6707ddf8aefa9b9f1a319dd8e7010cc79d23edb861bcc98a9f93e2dc7a00ffa4",
+          "ms": 3649
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/getting-started/platform-overview",
+            "/gateway/overview",
+            "/gateway/integrations/overview",
+            "/integrations/overview",
+            "/guides/overview"
+          ],
+          "sha256": "6707ddf8aefa9b9f1a319dd8e7010cc79d23edb861bcc98a9f93e2dc7a00ffa4",
+          "ms": 4
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher sitemap",
+      "operator": "docs.helicone.ai",
+      "url": "https://docs.helicone.ai/sitemap.xml",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [],
+          "sha256": "3abc707c1c9c3e87324ff026d962a458cdb464d8d08201959c4d6ed536e37a7b",
+          "ms": 2093
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/getting-started/platform-overview",
+            "/gateway/overview",
+            "/guides/overview",
+            "/integrations/overview",
+            "/gateway/integrations/overview"
+          ],
+          "sha256": "3abc707c1c9c3e87324ff026d962a458cdb464d8d08201959c4d6ed536e37a7b",
+          "ms": 3
+        }
+      ],
+      "passed": 1,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:01:19.512787+00:00"
+}

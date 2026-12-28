@@ -1,0 +1,118 @@
+{
+  "task": "docs_together",
+  "method": "page_top5",
+  "cases": [
+    {
+      "query": "Quickstart",
+      "reference": "https://docs.together.ai/docs/quickstart.md",
+      "target": "/docs/quickstart"
+    },
+    {
+      "query": "Power your coding agents with open models",
+      "reference": "https://docs.together.ai/docs/togetherlink.md",
+      "target": "/docs/togetherlink"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Publisher MCP",
+      "operator": "docs.together.ai",
+      "url": "https://docs.together.ai/mcp",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/docs/quickstart",
+            "/docs/dedicated-endpoints/quickstart",
+            "/docs/using-together-with-mastra",
+            "/docs/glm-5.3-quickstart",
+            "/docs/nextjs-chat-quickstart"
+          ],
+          "sha256": "f978da9d30a348d90dc4b590e133374ee2f182c9efa5b7f212f891bd7a483ebe",
+          "ms": 4390
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/docs/togetherlink",
+            "/docs/how-to-use-opencode",
+            "/docs/using-together-with-litellm",
+            "/docs/how-to-build-coding-agents",
+            "/docs/how-to-use-openclaw"
+          ],
+          "sha256": "8fdae4ef32dfc6d964a7ca88579ac8d15507be8d7f886ae833cb62fba48d51d5",
+          "ms": 1288
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher documentation index",
+      "operator": "docs.together.ai",
+      "url": "https://docs.together.ai/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/docs/quickstart",
+            "/docs/dedicated-endpoints/quickstart",
+            "/docs/fine-tuning/quickstart",
+            "/docs/gpu-clusters-quickstart",
+            "/docs/kimi-k3-quickstart"
+          ],
+          "sha256": "de43c289771aa5c2f7c9687f3b3f056784a2117a7065cd1c928f93ac4a55402b",
+          "ms": 2018
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/docs/togetherlink",
+            "/docs/how-to-build-coding-agents",
+            "/docs/using-together-with-litellm",
+            "/docs/how-to-use-cline",
+            "/docs/how-to-use-opencode"
+          ],
+          "sha256": "de43c289771aa5c2f7c9687f3b3f056784a2117a7065cd1c928f93ac4a55402b",
+          "ms": 12
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher sitemap",
+      "operator": "docs.together.ai",
+      "url": "https://docs.together.ai/sitemap.xml",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/docs/quickstart",
+            "/docs/dedicated-containers/quickstart",
+            "/docs/dedicated-endpoints/quickstart",
+            "/docs/fine-tuning/quickstart",
+            "/docs/gpu-clusters-quickstart"
+          ],
+          "sha256": "60629cdcf70886432475bdcaa3f7ceef31b7bfd7a1d2d42cbdc411964c09c3e0",
+          "ms": 1844
+        },
+        {
+          "status": "miss",
+          "evidence": [
+            "/docs/how-to-build-coding-agents",
+            "/docs/serverless/models",
+            "/reference/cli/models",
+            "/docs/dedicated-endpoints/models",
+            "/docs/inference/recommended-models"
+          ],
+          "sha256": "60629cdcf70886432475bdcaa3f7ceef31b7bfd7a1d2d42cbdc411964c09c3e0",
+          "ms": 7
+        }
+      ],
+      "passed": 1,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:01:19.512787+00:00"
+}

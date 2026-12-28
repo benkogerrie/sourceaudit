@@ -1,0 +1,151 @@
+{
+  "task": "docs_polymarket",
+  "method": "page_top5",
+  "cases": [
+    {
+      "query": "TypeScript SDK",
+      "reference": "https://docs.polymarket.com/getting-started/typescript.md",
+      "target": "/getting-started/typescript"
+    },
+    {
+      "query": "Negative Risk Markets",
+      "reference": "https://docs.polymarket.com/concepts/negative-risk.md",
+      "target": "/concepts/negative-risk"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Publisher MCP",
+      "operator": "docs.polymarket.com",
+      "url": "https://docs.polymarket.com/mcp",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/getting-started/typescript",
+            "/changelog/sdks",
+            "/getting-started/sdks-apis",
+            "/trading/combos/requesters",
+            "/trading/combos/market-makers"
+          ],
+          "sha256": "f7941aa79784412c324ec378b2af8a6842d7f0786b77a8977eab5c8b44a7dfb2",
+          "ms": 4299
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/concepts/negative-risk",
+            "/concepts/markets-events",
+            "/trading/positions/how-positions-work",
+            "/resources/contracts",
+            "/resources/error-codes"
+          ],
+          "sha256": "26d19d8c781c33b8e526f3fa82487fa0fd7dfc81dd212953d04523c9a2c0ec56",
+          "ms": 668
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher documentation index",
+      "operator": "docs.polymarket.com",
+      "url": "https://docs.polymarket.com/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/getting-started/typescript",
+            "/changelog/sdks",
+            "/getting-started/python",
+            "/migrate/polymarket-v2/sdk-integrations",
+            "/migrate/clob-sdk-to-unified-sdk"
+          ],
+          "sha256": "36ba2d4a59002ae227d2613d6a0a394e14277709e6b1f08a7123b3b282464aa7",
+          "ms": 3109
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/concepts/negative-risk",
+            "/concepts/markets-events",
+            "/concepts/directional-markets",
+            "/market-data/discover-markets",
+            "/perps/learn-about-trading/markets"
+          ],
+          "sha256": "36ba2d4a59002ae227d2613d6a0a394e14277709e6b1f08a7123b3b282464aa7",
+          "ms": 1
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher sitemap",
+      "operator": "docs.polymarket.com",
+      "url": "https://docs.polymarket.com/sitemap.xml",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/getting-started/typescript",
+            "/cn/getting-started/typescript",
+            "/migrate/clob-sdk-to-unified-sdk",
+            "/migrate/polymarket-v2/sdk-integrations",
+            "/cn/migrate/clob-sdk-to-unified-sdk"
+          ],
+          "sha256": "0d1ad926d6db79da0a934fb1a1c4fef8925dcdd6a370ab10da556ed1a058409e",
+          "ms": 2548
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/concepts/negative-risk",
+            "/cn/concepts/negative-risk",
+            "/concepts/directional-markets",
+            "/concepts/markets-events",
+            "/api-reference/markets/list-markets"
+          ],
+          "sha256": "0d1ad926d6db79da0a934fb1a1c4fef8925dcdd6a370ab10da556ed1a058409e",
+          "ms": 17
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Context7",
+      "operator": "context7.com",
+      "url": "https://context7.com/websites/polymarket/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/getting-started/typescript",
+            "/trading/combos/market-makers",
+            "/perps/place-your-first-trade",
+            "/perps/market-data",
+            "/market-data/realtime-data"
+          ],
+          "sha256": "d88435cf8a09927f2c3d8e1cb226c92d5cc1c448a0005cac9b94fc424ebc085a",
+          "ms": 2795
+        },
+        {
+          "status": "miss",
+          "evidence": [
+            "/market-data/market-details",
+            "/trading/combos/market-makers",
+            "/trading/realtime-order-updates",
+            "/perps/trading",
+            "/market-data/discover-markets"
+          ],
+          "sha256": "86847bdae287449542d93771476fdd1985c7cc2d7173cb602de748921148af84",
+          "ms": 3559
+        }
+      ],
+      "passed": 1,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:02:56.369825+00:00"
+}

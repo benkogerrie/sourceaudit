@@ -1,0 +1,116 @@
+{
+  "task": "docs_openclaw",
+  "method": "page_top5",
+  "cases": [
+    {
+      "query": "Markdown page export",
+      "reference": "https://docs.openclaw.ai/start/getting-started.md",
+      "target": "/start/getting-started"
+    },
+    {
+      "query": "BlueBubbles removal and the imsg iMessage path",
+      "reference": "https://docs.openclaw.ai/announcements/bluebubbles-imessage",
+      "target": "/announcements/bluebubbles-imessage"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Publisher MCP",
+      "operator": "docs.openclaw.ai",
+      "url": "https://docs.openclaw.ai/mcp",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [
+            "/cli/transcripts",
+            "/cli/wiki",
+            "/reference/database-schemas/layout",
+            "/plugins/knowledge/corrections",
+            "/tools/slash-commands"
+          ],
+          "sha256": "a22b98cfda51152a288874176aecb46c0644f7b2e67f9568002f308d5f3bf4a9",
+          "ms": 2371
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/announcements/bluebubbles-imessage",
+            "/channels/imessage-from-bluebubbles",
+            "/docs_map"
+          ],
+          "sha256": "e856648899c93ddd3fe4ec281b3848c7936b0b2e33a6c5c06a80239d0451964d",
+          "ms": 90
+        }
+      ],
+      "passed": 1,
+      "complete": true
+    },
+    {
+      "name": "Publisher documentation index",
+      "operator": "docs.openclaw.ai",
+      "url": "https://docs.openclaw.ai/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/start/getting-started",
+            "/concepts/markdown-formatting",
+            "/gateway/diagnostics",
+            "/gateway/opentelemetry",
+            "/gateway/opentelemetry/setup"
+          ],
+          "sha256": "0c5abb8c853de6130bb759ad2d59ae8890fd499afffeaa1889966d4fe13d2c26",
+          "ms": 1955
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/announcements/bluebubbles-imessage",
+            "/channels/imessage/private-api",
+            "/channels/imessage-from-bluebubbles",
+            "/channels/imessage/media",
+            "/plugins/facetime-recovery"
+          ],
+          "sha256": "0c5abb8c853de6130bb759ad2d59ae8890fd499afffeaa1889966d4fe13d2c26",
+          "ms": 13
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher sitemap",
+      "operator": "docs.openclaw.ai",
+      "url": "https://docs.openclaw.ai/sitemap.xml",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [
+            "/concepts/markdown-formatting",
+            "/ar/concepts/markdown-formatting",
+            "/de/concepts/markdown-formatting",
+            "/es/concepts/markdown-formatting",
+            "/fa/concepts/markdown-formatting"
+          ],
+          "sha256": "627c28c9ae05032758fcb42ffd809b83c7cd3d6e68044803f9e876c6a0980be3",
+          "ms": 2549
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/announcements/bluebubbles-imessage",
+            "/ar/announcements/bluebubbles-imessage",
+            "/channels/imessage-from-bluebubbles",
+            "/de/announcements/bluebubbles-imessage",
+            "/es/announcements/bluebubbles-imessage"
+          ],
+          "sha256": "627c28c9ae05032758fcb42ffd809b83c7cd3d6e68044803f9e876c6a0980be3",
+          "ms": 114
+        }
+      ],
+      "passed": 1,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:01:19.512787+00:00"
+}

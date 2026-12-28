@@ -1,0 +1,107 @@
+{
+  "task": "docs_stagehand",
+  "method": "page_top5",
+  "cases": [
+    {
+      "query": "Introducing Stagehand",
+      "reference": "https://docs.stagehand.dev/v4/first-steps/introduction.md",
+      "target": "/v4/first-steps/introduction"
+    },
+    {
+      "query": "Choosing your path",
+      "reference": "https://docs.stagehand.dev/v4/first-steps/choosing-your-path.md",
+      "target": "/v4/first-steps/choosing-your-path"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Publisher MCP",
+      "operator": "docs.stagehand.dev",
+      "url": "https://docs.stagehand.dev/mcp",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/v4/first-steps/introduction",
+            "/v3/first-steps/introduction",
+            "/v4/best-practices/deployments",
+            "/v3/best-practices/deployments",
+            "/v3/integrations/convex/configuration"
+          ],
+          "sha256": "f4597e5d31ecb62aba111ca677651efc30c96be2612a49ecb90dc4728483892a",
+          "ms": 4074
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/v4/first-steps/choosing-your-path",
+            "/v4/integrations/cli-agents/overview",
+            "/v3/first-steps/installation",
+            "/v3/basics/act",
+            "/v4/basics/act"
+          ],
+          "sha256": "5de8325ff0a7b253e6459a342a644993bb1243685d862ec35bc32fe863ce6137",
+          "ms": 624
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher documentation index",
+      "operator": "docs.stagehand.dev",
+      "url": "https://docs.stagehand.dev/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/v4/first-steps/introduction",
+            "/v3/first-steps/introduction",
+            "/v4/reference/stagehand",
+            "/v3/references/stagehand",
+            "/v4/cookbooks/overview"
+          ],
+          "sha256": "30ee4be9b82a0e4470d5185a75744f9ebeb73f2265063dd90f8ae173c2b40116",
+          "ms": 2575
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/v4/first-steps/choosing-your-path"
+          ],
+          "sha256": "30ee4be9b82a0e4470d5185a75744f9ebeb73f2265063dd90f8ae173c2b40116",
+          "ms": 4
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher sitemap",
+      "operator": "docs.stagehand.dev",
+      "url": "https://docs.stagehand.dev/sitemap.xml",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [
+            "/v3/references/stagehand",
+            "/v4/reference/stagehand"
+          ],
+          "sha256": "0adf69888cfbbad5f368eb75319e815c403e33ece4f634d6a3950510a47b4fed",
+          "ms": 2312
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/v4/first-steps/choosing-your-path"
+          ],
+          "sha256": "0adf69888cfbbad5f368eb75319e815c403e33ece4f634d6a3950510a47b4fed",
+          "ms": 2
+        }
+      ],
+      "passed": 1,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:01:19.512787+00:00"
+}

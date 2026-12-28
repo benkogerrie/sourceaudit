@@ -110,3 +110,21 @@ if (search && outcome) {
   window.addEventListener("hashchange", reveal);
   reveal();
 }
+
+const pairedTask=document.querySelector<HTMLSelectElement>("#paired-task");
+if(pairedTask){
+ const panels=[...document.querySelectorAll<HTMLElement>("#comparisons article")];
+ const showPair=()=>{
+   const active=panels.find(p=>"#"+p.id===location.hash);
+   if(!active)return;
+   for(const p of panels)p.hidden=p!==active;
+   pairedTask.value=active.id.slice(5);
+   document.getElementById("comparisons")!.scrollIntoView();
+ };
+ pairedTask.onchange=()=>{
+   if(pairedTask.value)location.hash="pair-"+pairedTask.value;
+   else {panels.forEach(p=>p.hidden=true);location.hash="comparisons"}
+ };
+ window.addEventListener("hashchange",showPair);
+ showPair();
+}

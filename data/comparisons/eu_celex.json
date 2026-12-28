@@ -1,0 +1,133 @@
+{
+  "task": "eu_celex",
+  "method": "fields",
+  "cases": [
+    {
+      "query": "32016R0679",
+      "target": [
+        "2016/679"
+      ],
+      "reference": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679"
+    },
+    {
+      "query": "32024R1689",
+      "target": [
+        "2024/1689"
+      ],
+      "reference": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689"
+    }
+  ],
+  "sources": [
+    {
+      "name": "EUR-Lex",
+      "operator": "eu",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679",
+      "urls": [
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679",
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689"
+      ],
+      "results": [
+        {
+          "status": "unavailable",
+          "error": "ValueError",
+          "ms": 3926
+        },
+        {
+          "status": "unavailable",
+          "error": "ValueError",
+          "ms": 3534
+        }
+      ],
+      "passed": 0,
+      "complete": false
+    },
+    {
+      "name": "EU Publications Office",
+      "operator": "eu",
+      "url": "https://publications.europa.eu/resource/cellar/5f2552c2-cc45-11e6-ad7c-01aa75ed71a1.0022.03/DOC_1",
+      "urls": [
+        "https://publications.europa.eu/resource/cellar/5f2552c2-cc45-11e6-ad7c-01aa75ed71a1.0022.03/DOC_1",
+        "https://publications.europa.eu/resource/cellar/dc8116a1-3fe6-11ef-865a-01aa75ed71a1.0006.03/DOC_1"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "2016/679"
+          ],
+          "sha256": "a681ff22f32f125749af6e96947224369efc132edb8a95b12637e357df1056de",
+          "ms": 3346
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "2024/1689"
+          ],
+          "sha256": "8f0b656302f9864cc87e040c371f209a9d65ae1a6cecc25ca5eb737e872d721a",
+          "ms": 3651
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Specialist references (different publishers)",
+      "operator": "specialist",
+      "url": "https://gdpr-info.eu/",
+      "urls": [
+        "https://gdpr-info.eu/",
+        "https://artificialintelligenceact.eu/the-act/"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "2016/679"
+          ],
+          "sha256": "81e78f2883d5401ae2c84ae5e25a635a51221feb873b34ac40a6f3e180344511",
+          "ms": 3569
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "2024/1689"
+          ],
+          "sha256": "a5d2a7a6509fc439b5de476afe97c24bacfc0dd2c555bc4e04b665faf98399ca",
+          "ms": 1858
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Wikipedia",
+      "operator": "wikimedia",
+      "url": "https://en.wikipedia.org/wiki/General_Data_Protection_Regulation",
+      "urls": [
+        "https://en.wikipedia.org/wiki/General_Data_Protection_Regulation",
+        "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "2016/679"
+          ],
+          "sha256": "a9a90da9714a34e7decd9d19ec0e71194fca682e09699da171fd4aa1d5c3a90a",
+          "ms": 2888
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "2024/1689"
+          ],
+          "sha256": "d24f29baabca13094aa1fbf6990bd168bacc6ce906730f3b6d353879969738e7",
+          "ms": 3191
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:09:51.480820+00:00"
+}

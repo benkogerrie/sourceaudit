@@ -1,0 +1,139 @@
+{
+  "task": "microsoft_docs",
+  "method": "fields",
+  "cases": [
+    {
+      "query": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/built-in-types",
+      "target": [
+        "system.int32"
+      ],
+      "reference": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/built-in-types"
+    },
+    {
+      "query": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/integral-numeric-types",
+      "target": [
+        "system.int64"
+      ],
+      "reference": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/integral-numeric-types"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Publisher pages",
+      "operator": "mslearn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/built-in-types",
+      "urls": [
+        "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/built-in-types",
+        "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/integral-numeric-types"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "system.int32"
+          ],
+          "sha256": "0b28bc4a582f28b47901a2b0c79a1b229879bf69c2546663dfcf9eb8df703d1a",
+          "ms": 5031
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "system.int64"
+          ],
+          "sha256": "d7638619b73407175954adc19ae0fbb2d6d24c91f282758317c02106687c5f09",
+          "ms": 3580
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Cloudflare Markdown",
+      "operator": "cloudflare",
+      "url": "https://markdown.new/https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/built-in-types",
+      "urls": [
+        "https://markdown.new/https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/built-in-types",
+        "https://markdown.new/https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/integral-numeric-types"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "system.int32"
+          ],
+          "sha256": "6ce267940ba30a13820d8f9d272fe4a43e0061c816cc40805b00c3d1fe453748",
+          "ms": 2917
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "system.int64"
+          ],
+          "sha256": "97c3faed89c319fc4859640590eb1da759d60c84043601bbf762439c0e052e5b",
+          "ms": 4614
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Defuddle",
+      "operator": "defuddle",
+      "url": "https://defuddle.md/https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/built-in-types",
+      "urls": [
+        "https://defuddle.md/https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/built-in-types",
+        "https://defuddle.md/https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/integral-numeric-types"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "system.int32"
+          ],
+          "sha256": "31d89c311f5b6401145ecd09601dff7e9fc7d9840426fb6d7978b09d2783eee2",
+          "ms": 3425
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "system.int64"
+          ],
+          "sha256": "2923e31eaded3b41e13a57219f6173a03d9e0c721f220af5bf69baacf263d663",
+          "ms": 2803
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Microsoft Learn MCP Server",
+      "operator": "learn.microsoft.com",
+      "url": "https://learn.microsoft.com/api/mcp",
+      "urls": [
+        "https://learn.microsoft.com/api/mcp",
+        "https://learn.microsoft.com/api/mcp"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "system.int32"
+          ],
+          "sha256": "80a8a85ea4550609535d61dde2d30fd5e96165af358b6cba939b058f146146bb",
+          "ms": 3422
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "system.int64"
+          ],
+          "sha256": "cafca8f5b7dd1262abf2f41fc05609d10cf5bb84895bbc4b4075a4c4f039ca37",
+          "ms": 386
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:04:07.025467+00:00"
+}

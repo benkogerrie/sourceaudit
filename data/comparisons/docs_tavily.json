@@ -1,0 +1,143 @@
+{
+  "task": "docs_tavily",
+  "method": "page_top5",
+  "cases": [
+    {
+      "query": "Rate Limits",
+      "reference": "https://docs.tavily.com/documentation/rate-limits.md",
+      "target": "/documentation/rate-limits"
+    },
+    {
+      "query": "Try Tavily Without an API Key",
+      "reference": "https://docs.tavily.com/documentation/keyless.md",
+      "target": "/documentation/keyless"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Publisher MCP",
+      "operator": "docs.tavily.com",
+      "url": "https://docs.tavily.com/mcp",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/documentation/rate-limits",
+            "/documentation/keyless",
+            "/documentation/integrations/agentforce",
+            "/documentation/snapshot-api",
+            "/documentation/best-practices/best-practices-crawl"
+          ],
+          "sha256": "36d5c6f064faf4710d767eeeb17faf5c461a93f476a8c0f9c000e8f490d06845",
+          "ms": 5025
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/documentation/keyless",
+            "/documentation/integrations/composio",
+            "/documentation/integrations/dify",
+            "/documentation/integrations/claude",
+            "/documentation/tavily-cli"
+          ],
+          "sha256": "65b3163b9ecdab20a4259e787fe901f1de5bf64a3720015be4f8c67511dc62c2",
+          "ms": 1002
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher documentation index",
+      "operator": "docs.tavily.com",
+      "url": "https://docs.tavily.com/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/documentation/rate-limits"
+          ],
+          "sha256": "574266d694513af93613115e4f3d429bdd789b155bafc10e374c265c7e512e75",
+          "ms": 3407
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/documentation/keyless",
+            "/documentation/best-practices/api-key-management",
+            "/documentation/tavily-cli",
+            "/documentation/api-credits",
+            "/documentation/api-headers"
+          ],
+          "sha256": "574266d694513af93613115e4f3d429bdd789b155bafc10e374c265c7e512e75",
+          "ms": 1
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher sitemap",
+      "operator": "docs.tavily.com",
+      "url": "https://docs.tavily.com/sitemap.xml",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/documentation/rate-limits"
+          ],
+          "sha256": "768a329a5d4ecbdc15abbbf0c09e46acfde6a447ddf71c7d076276c425732bc7",
+          "ms": 3579
+        },
+        {
+          "status": "miss",
+          "evidence": [
+            "/documentation/best-practices/api-key-management",
+            "/documentation/api-credits",
+            "/documentation/api-headers",
+            "/documentation/snapshot-api",
+            "/documentation/tavily-cli"
+          ],
+          "sha256": "768a329a5d4ecbdc15abbbf0c09e46acfde6a447ddf71c7d076276c425732bc7",
+          "ms": 2
+        }
+      ],
+      "passed": 1,
+      "complete": true
+    },
+    {
+      "name": "Context7",
+      "operator": "context7.com",
+      "url": "https://context7.com/websites/tavily/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/documentation/rate-limits",
+            "/documentation/best-practices/best-practices-search",
+            "/documentation/keyless",
+            "/documentation/best-practices/best-practices-crawl",
+            "/documentation/integrations/openai"
+          ],
+          "sha256": "98e11d2ad46cd86279dec87dab3d369e3f46c92d493c98760cd0817caa9cf322",
+          "ms": 2596
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/documentation/keyless",
+            "/sdk/javascript/reference",
+            "/documentation/integrations/cartesia",
+            "/documentation/integrations/pydantic-ai",
+            "/documentation/api-reference/endpoint/extract"
+          ],
+          "sha256": "1816f54e873ea137641810864721c8e7c5eea25dadb906b1fc25f40ca8b4fd66",
+          "ms": 4034
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:02:56.369825+00:00"
+}

@@ -1,0 +1,139 @@
+{
+  "task": "us_cfr",
+  "method": "fields",
+  "cases": [
+    {
+      "query": "21 CFR 101.9",
+      "target": [
+        "nutrition labeling of food"
+      ],
+      "reference": "https://www.ecfr.gov/current/title-21/section-101.9"
+    },
+    {
+      "query": "21 CFR 101.4",
+      "target": [
+        "designation of ingredients"
+      ],
+      "reference": "https://www.ecfr.gov/current/title-21/section-101.4"
+    }
+  ],
+  "sources": [
+    {
+      "name": "eCFR",
+      "operator": "ecfr",
+      "url": "https://www.ecfr.gov/current/title-21/section-101.9",
+      "urls": [
+        "https://www.ecfr.gov/current/title-21/section-101.9",
+        "https://www.ecfr.gov/current/title-21/section-101.4"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "nutrition labeling of food"
+          ],
+          "sha256": "060db30ed2e7e4702c1cf5c813e7f7ff80a69f602d8b34e55acd2dd4d1b238f4",
+          "ms": 3705
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "designation of ingredients"
+          ],
+          "sha256": "533257824db0ed034c98cf3c383beee4c428f2857ba6564689fdea4f7de15ca3",
+          "ms": 4047
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Cornell LII",
+      "operator": "cornell",
+      "url": "https://www.law.cornell.edu/cfr/text/21/101.9",
+      "urls": [
+        "https://www.law.cornell.edu/cfr/text/21/101.9",
+        "https://www.law.cornell.edu/cfr/text/21/101.4"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "nutrition labeling of food"
+          ],
+          "sha256": "1031a9ac25d0244e8cc366b730d7fbcec31cd52e8eb243d8c16b4ac2375cbce0",
+          "ms": 3444
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "designation of ingredients"
+          ],
+          "sha256": "d07b6ee2e94daccd5e999ac800a247bbe1dfb7bc959932aee94d3e0101cc2682",
+          "ms": 3127
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "GovInfo",
+      "operator": "govinfo",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title21-vol2/xml/CFR-2025-title21-vol2-sec101-9.xml",
+      "urls": [
+        "https://www.govinfo.gov/content/pkg/CFR-2025-title21-vol2/xml/CFR-2025-title21-vol2-sec101-9.xml",
+        "https://www.govinfo.gov/content/pkg/CFR-2025-title21-vol2/xml/CFR-2025-title21-vol2-sec101-4.xml"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "nutrition labeling of food"
+          ],
+          "sha256": "038903fa3ee20c892275d46cc17baec5d5b2c5f0786044bd20e55c543615895a",
+          "ms": 3093
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "designation of ingredients"
+          ],
+          "sha256": "38b763f30f606ce19ad98f2727462e5495784d258e0ebe3f5766c9373bfec885",
+          "ms": 2738
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "OpenKrill Regulation Reader",
+      "operator": "rules.openkrill.app",
+      "url": "https://rules.openkrill.app/mcp",
+      "urls": [
+        "https://rules.openkrill.app/mcp",
+        "https://rules.openkrill.app/mcp"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "nutrition labeling of food"
+          ],
+          "sha256": "5552ecc1e675385a3129daf0db4f7413739e80958e5160ec6a433844429b16dc",
+          "ms": 3384
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "designation of ingredients"
+          ],
+          "sha256": "92b329120387772a08f94ae3f988895c125da9a0d2319af7aeade0efc7db22d5",
+          "ms": 5532
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:02:49.921736+00:00"
+}

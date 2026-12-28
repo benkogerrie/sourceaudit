@@ -1,0 +1,118 @@
+{
+  "task": "docs_cartesia",
+  "method": "page_top5",
+  "cases": [
+    {
+      "query": "Welcome to Cartesia",
+      "reference": "https://docs.cartesia.ai/get-started/overview.md",
+      "target": "/get-started/overview"
+    },
+    {
+      "query": "Realtime Speech-to-Text Quickstart",
+      "reference": "https://docs.cartesia.ai/get-started/realtime-speech-to-text-quickstart.md",
+      "target": "/get-started/realtime-speech-to-text-quickstart"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Publisher MCP",
+      "operator": "docs.cartesia.ai",
+      "url": "https://docs.cartesia.ai/mcp",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/get-started/overview",
+            "/integrations/community/truefoundry",
+            "/get-started/realtime-text-to-speech-quickstart",
+            "/integrations/community/bandwidth-cartesia",
+            "/integrations/community/anam-cartesia"
+          ],
+          "sha256": "5a87ff6d7eb474b01653e8164022202fcb1e72f90321da033136b0bbdb91b86c",
+          "ms": 4468
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/get-started/realtime-speech-to-text-quickstart",
+            "/get-started/realtime-text-to-speech-quickstart",
+            "/api-reference/stt/websocket",
+            "/2026-03-01/api-reference/stt/websocket",
+            "/2026-03-01/api-reference/stt/turns/websocket"
+          ],
+          "sha256": "93f4adc3c521c08766eeaa02021bed03f87eba6ac6d8d97be3d7df5cb4570f63",
+          "ms": 716
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher documentation index",
+      "operator": "docs.cartesia.ai",
+      "url": "https://docs.cartesia.ai/llms.txt",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/get-started/overview",
+            "/integrations/community/anam-cartesia",
+            "/integrations/community/bolna-cartesia",
+            "/integrations/community/liveavatar-cartesia",
+            "/integrations/community/truefoundry"
+          ],
+          "sha256": "3ce9f4f27d6fbc8f4c7d879f9ef9e6fe16942a4e5534d925126ef5b46defc6d3",
+          "ms": 3288
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/get-started/realtime-text-to-speech-quickstart",
+            "/get-started/realtime-speech-to-text-quickstart",
+            "/ja-jp/use-the-api/stt/migrate-from-elevenlabs-realtime-speech-to-text/auto",
+            "/ja-jp/use-the-api/stt/migrate-from-elevenlabs-realtime-speech-to-text/manual",
+            "/use-the-api/stt/migrate-from-elevenlabs-realtime-speech-to-text/manual"
+          ],
+          "sha256": "3ce9f4f27d6fbc8f4c7d879f9ef9e6fe16942a4e5534d925126ef5b46defc6d3",
+          "ms": 3
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Publisher sitemap",
+      "operator": "docs.cartesia.ai",
+      "url": "https://docs.cartesia.ai/sitemap.xml",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [
+            "/build-with-cartesia/tts-models/sonic-3-to-sonic-3-5",
+            "/ja-jp/build-with-cartesia/tts-models/sonic-3-to-sonic-3-5",
+            "/integrations/community/anam-cartesia",
+            "/integrations/community/bandwidth-cartesia",
+            "/integrations/community/bolna-cartesia"
+          ],
+          "sha256": "e53ca9571a89f196fcf1f8fd6a31ecbd7ece416438a3c5c5e48491f9853e1677",
+          "ms": 2914
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/get-started/realtime-speech-to-text-quickstart",
+            "/get-started/realtime-text-to-speech-quickstart",
+            "/ja-jp/get-started/realtime-speech-to-text-quickstart",
+            "/ja-jp/get-started/realtime-text-to-speech-quickstart",
+            "/use-the-api/stt/migrate-from-elevenlabs-realtime-speech-to-text/auto"
+          ],
+          "sha256": "e53ca9571a89f196fcf1f8fd6a31ecbd7ece416438a3c5c5e48491f9853e1677",
+          "ms": 20
+        }
+      ],
+      "passed": 1,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:01:19.512787+00:00"
+}

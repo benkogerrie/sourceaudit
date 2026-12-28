@@ -1,0 +1,110 @@
+{
+  "task": "ecfr_title",
+  "method": "fields",
+  "cases": [
+    {
+      "query": "17",
+      "target": [
+        "commodity and securities exchanges"
+      ],
+      "reference": "https://www.ecfr.gov/current/title-17"
+    },
+    {
+      "query": "21",
+      "target": [
+        "food and drugs"
+      ],
+      "reference": "https://www.ecfr.gov/current/title-21"
+    }
+  ],
+  "sources": [
+    {
+      "name": "eCFR",
+      "operator": "ecfr",
+      "url": "https://www.ecfr.gov/current/title-17",
+      "urls": [
+        "https://www.ecfr.gov/current/title-17",
+        "https://www.ecfr.gov/current/title-21"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "commodity and securities exchanges"
+          ],
+          "sha256": "5eb36faf19964dc88e50d38cd4c929452b8e42ca94e9f1e64506949bbc2f7e20",
+          "ms": 2631
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "food and drugs"
+          ],
+          "sha256": "bcb57166b00ded99201e76fe67dc825570cedcc099f9be4a15ca216c04026c53",
+          "ms": 4378
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Cornell LII",
+      "operator": "cornell",
+      "url": "https://www.law.cornell.edu/cfr/text/17",
+      "urls": [
+        "https://www.law.cornell.edu/cfr/text/17",
+        "https://www.law.cornell.edu/cfr/text/21"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "commodity and securities exchanges"
+          ],
+          "sha256": "dfeb6122357d396fd4b8d249187751aab2d3d9502332b033b2359a1609d5beea",
+          "ms": 3614
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "food and drugs"
+          ],
+          "sha256": "483e712d57a1e02cde7b23d497b4e34f17c875bc97ed8f234ad6d223607f364e",
+          "ms": 2818
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "CustomsMobile",
+      "operator": "customsmobile",
+      "url": "https://www.customsmobile.com/regulations/title17",
+      "urls": [
+        "https://www.customsmobile.com/regulations/title17",
+        "https://www.customsmobile.com/regulations/title21"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "commodity and securities exchanges"
+          ],
+          "sha256": "6c068b5a7102312add0c5315e876ef7a2bbefc14e06ded05975feb5e443030b1",
+          "ms": 3042
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "food and drugs"
+          ],
+          "sha256": "3162aed3aefd44de4b239bef16c709eace77984d40515c1c52ca4df6f965ab36",
+          "ms": 2784
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:02:49.921736+00:00"
+}

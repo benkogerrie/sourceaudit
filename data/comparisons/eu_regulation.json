@@ -1,0 +1,162 @@
+{
+  "task": "eu_regulation",
+  "method": "fields",
+  "cases": [
+    {
+      "query": "Artificial Intelligence Act",
+      "target": [
+        "2024/1689"
+      ],
+      "reference": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689"
+    },
+    {
+      "query": "General Data Protection Regulation",
+      "target": [
+        "2016/679"
+      ],
+      "reference": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679"
+    }
+  ],
+  "sources": [
+    {
+      "name": "EUR-Lex",
+      "operator": "eu",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689",
+      "urls": [
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689",
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679"
+      ],
+      "results": [
+        {
+          "status": "unavailable",
+          "error": "ValueError",
+          "ms": 3923
+        },
+        {
+          "status": "unavailable",
+          "error": "ValueError",
+          "ms": 3283
+        }
+      ],
+      "passed": 0,
+      "complete": false
+    },
+    {
+      "name": "EU Publications Office",
+      "operator": "eu",
+      "url": "https://publications.europa.eu/resource/cellar/dc8116a1-3fe6-11ef-865a-01aa75ed71a1.0006.03/DOC_1",
+      "urls": [
+        "https://publications.europa.eu/resource/cellar/dc8116a1-3fe6-11ef-865a-01aa75ed71a1.0006.03/DOC_1",
+        "https://publications.europa.eu/resource/cellar/5f2552c2-cc45-11e6-ad7c-01aa75ed71a1.0022.03/DOC_1"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "2024/1689"
+          ],
+          "sha256": "8f0b656302f9864cc87e040c371f209a9d65ae1a6cecc25ca5eb737e872d721a",
+          "ms": 3727
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "2016/679"
+          ],
+          "sha256": "a681ff22f32f125749af6e96947224369efc132edb8a95b12637e357df1056de",
+          "ms": 3228
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Specialist references (different publishers)",
+      "operator": "specialist",
+      "url": "https://artificialintelligenceact.eu/the-act/",
+      "urls": [
+        "https://artificialintelligenceact.eu/the-act/",
+        "https://gdpr-info.eu/"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "2024/1689"
+          ],
+          "sha256": "4512fcbc9165fe76f62ef339af47d31fc930c66aef821aeb512dbcb118df5616",
+          "ms": 5697
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "2016/679"
+          ],
+          "sha256": "81e78f2883d5401ae2c84ae5e25a635a51221feb873b34ac40a6f3e180344511",
+          "ms": 3539
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "Wikipedia",
+      "operator": "wikimedia",
+      "url": "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+        "https://en.wikipedia.org/wiki/General_Data_Protection_Regulation"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "2024/1689"
+          ],
+          "sha256": "0b1aceb1d9d1d13c8a65644305d33d05effa79373d52123c0cef9134abf8274a",
+          "ms": 2578
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "2016/679"
+          ],
+          "sha256": "a9a90da9714a34e7decd9d19ec0e71194fca682e09699da171fd4aa1d5c3a90a",
+          "ms": 3346
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    },
+    {
+      "name": "regulations.ai",
+      "operator": "regulations.ai",
+      "url": "https://regulations.ai/api/mcp/v1",
+      "urls": [
+        "https://regulations.ai/api/mcp/v1",
+        "https://regulations.ai/api/mcp/v1"
+      ],
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "2024/1689"
+          ],
+          "sha256": "9732bb2f4986a708b6905ac5f96b9bcaa1dea07807f8dbd52f1fb5c9c837d54b",
+          "ms": 4424
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "2016/679"
+          ],
+          "sha256": "7d75eab635fb6a50c9a250689e7922b801c61726cf823301fd89e43e7336605c",
+          "ms": 126
+        }
+      ],
+      "passed": 2,
+      "complete": true
+    }
+  ],
+  "started_at": "2026-12-28T08:09:51.480820+00:00"
+}

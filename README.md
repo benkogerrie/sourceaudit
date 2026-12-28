@@ -143,3 +143,26 @@ to a directory using its code as filename (keep US ZIPs intact), install beautif
 and lxml and run `python scripts/import-law.py DIRECTORY`. Review the manifest,
 edition labels, case links, screens and expected counts before publishing.
 Build and verification are offline. No LLM is used.
+
+## Daily paired comparisons (v0.9)
+
+[Compare channels](https://sourceaudit.org/#comparisons) or request
+`compare_task_sources` with `{"task":"geocode_place"}` via MCP. The
+[coverage index](https://sourceaudit.org/api/v1/comparisons.json) links to each
+latest report. Git history retains earlier runs. The 04:00 UTC workflow runs
+`python scripts/compare.py`, followed by offline build and validation.
+
+Each channel is checked against the same two targets per task. The page search
+fixtures use the existing anchor and ISO-week rotation. The publisher index and
+sitemap use local token overlap to rank links. Other tasks check fixed record
+fragments or published values. See scripts/pairs.py for adapters and probes.
+Reports retain query, targets, response hashes, matched fields or page paths,
+status and elapsed milliseconds. Some adapters start with a known record URL.
+A match does not establish search quality, legal applicability or full accuracy.
+
+Multiple access methods can share one operator and multiple operators can
+share upstream records. Count each operator once only after two responses.
+Mixed publisher references are excluded from operator counts. Coverage below
+three remains explicitly limited. A missing target is different from a timeout
+or an unavailable reference. No aggregate rank is inferred from two probes.
+The existing five-pillar scores and recommendations remain separate.
