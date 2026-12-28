@@ -31,7 +31,16 @@ export function loadOfficial(dir: string) {
       if (
         c.key !== p.samples[i] ||
         typeof c.ok !== "boolean" ||
-        new URL(c.url).origin !== new URL(p.url(c.key)).origin ||
+        (new URL(c.url).origin !== new URL(p.url(c.key)).origin &&
+          !(
+            p.id === "nl_law" &&
+            c.url ===
+              "https://repository.officiele-overheidspublicaties.nl/bwb/" +
+                c.key +
+                "/" +
+                c.key +
+                ".WTI"
+          )) ||
         (c.ok
           ? !Number.isFinite(Date.parse(c.retrieved_at)) ||
             !JSON.stringify(c.record).includes(p.expected[i])

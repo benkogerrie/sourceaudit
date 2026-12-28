@@ -315,7 +315,83 @@ export const providers: Provider[] = [
   },
 ];
 
+export const cpiUrl =
+  "https://opendata.cbs.nl/ODataApi/OData/83131NED/TypedDataSet?$filter=Bestedingscategorieen%20eq%20%27T001112%20%20%27&$select=Perioden,CPI_1,Bestedingscategorieen";
+
+export function annualCpi(raw: string) {
+  const values: Record<string, number> = {};
+  for (const row of JSON.parse(raw).value) {
+    if (!/^\d{4}JJ00$/.test(row.Perioden)) continue;
+    const year = row.Perioden.slice(0, 4);
+    need(
+      row.Bestedingscategorieen.trim() === "T001112" &&
+        Number.isFinite(row.CPI_1) &&
+        !(year in values),
+    );
+    values[year] = row.CPI_1;
+  }
+  for (let y = 1996; y <= 2025; y++) need(y in values);
+  return values;
+}
+
+async function alternateDutchRecord(p: Provider, key: string) {
+  const url =
+    p.id === "nl_law"
+      ? "https://repository.officiele-overheidspublicaties.nl/bwb/" +
+        key +
+        "/" +
+        key +
+        ".WTI"
+      : cpiUrl;
+  const r = await fetch(url, {
+    signal: AbortSignal.timeout(12000),
+    redirect: "error",
+  });
+  need(r.status === 200 && r.body);
+  const retrieved_at = new Date().toISOString();
+  if (p.id === "nl_cpi") {
+    const values = annualCpi(await r.text());
+    return {
+      key,
+      url,
+      retrieved_at,
+      record: { year: key, cpi: values[key], base: "2015 = 100" },
+    };
+  }
+  // The citation title precedes the potentially very large amendment history.
+  const reader = r.body.getReader(),
+    decoder = new TextDecoder();
+  let raw = "";
+  try {
+    while (raw.length < 65536 && !raw.includes("</citeertitel>")) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      raw += decoder.decode(value, { stream: true });
+    }
+  } finally {
+    await reader.cancel();
+  }
+  need(raw.includes('bwb-id="' + key + '"'));
+  const title = field(
+    raw,
+    /<citeertitel status="officieel">([^<]+)<\/citeertitel>/,
+  );
+  return { key, url, retrieved_at, record: { title, link: p.url(key) } };
+}
+
 export async function lookup(p: Provider, input: string) {
+  const key = input.trim().toUpperCase();
+  if (!p.pattern.test(key)) throw Error("Invalid key. " + p.help);
+  try {
+    return await direct(p, key);
+  } catch (error) {
+    if (p.id === "nl_law" || p.id === "nl_cpi")
+      return alternateDutchRecord(p, key);
+    throw error;
+  }
+}
+
+async function direct(p: Provider, input: string) {
   const key = input.trim().toUpperCase();
   if (!p.pattern.test(key)) throw Error("Invalid key. " + p.help);
   let url = p.url(key);
@@ -362,6 +438,7 @@ export async function check(p: Provider, key: string, index: number) {
   }
 }
 export type Snapshot = {
+  cpi?: { url: string; retrieved_at: string; values: Record<string, number> };
   started_at: string;
   sources: { id: string; checks: Awaited<ReturnType<typeof check>>[] }[];
 };

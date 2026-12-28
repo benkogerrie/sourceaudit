@@ -77,6 +77,10 @@ async function call(ctx: Context, name: string, args: Args) {
       return result({publisher:p.name,mode:"live",...hit,scope:p.help});
     } catch {
       const snapshot=await asset<Snapshot>("official.json");
+      const archive=snapshot.cpi;
+      if(p.id==="nl_cpi" && archive && Number.isFinite(archive.values[key]) && Date.now()-Date.parse(archive.retrieved_at)<48*3600000)
+        return result({publisher:p.name,mode:"snapshot",key,url:archive.url,retrieved_at:archive.retrieved_at,
+          record:{year:key,cpi:archive.values[key],base:"2015 = 100"},scope:p.help,warning:"Live lookup failed. Stored CBS series."});
       const saved=snapshot.sources.find(s=>s.id===p.id)?.checks.find(c=>c.key===key);
       if (saved?.ok && Date.now()-Date.parse(saved.retrieved_at)<48*3600000)
         return result({publisher:p.name,mode:"snapshot",...saved,scope:p.help,warning:"Live lookup failed. This is a stored observation."});
