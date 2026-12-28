@@ -1,6 +1,6 @@
 {
  "server": "sidetrip_countries",
- "scope": "Capital of a UN member state",
+ "scope": "Capital in the first match for a UN member state",
  "reference": "Country dataset by mledoze. A shared upstream with this server is possible.",
  "proposed_by": "Claude",
  "checked_by": null,

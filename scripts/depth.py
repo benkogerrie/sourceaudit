@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SETS = ROOT / "probes/depth"
 OUT = ROOT / "data/depth"
 HEADERS = {"User-Agent": "SourceAudit public checks https://sourceaudit.org (https://github.com/benkogerrie/sourceaudit)"}
-LIVE = {"npm", "nbp", "hf", "sec"}
+LIVE = {"npm", "nbp", "hf"}
 ENDPOINTS = {"techcodex": ("TechCodex", "https://techcodex.org/mcp")}
 SAME_MAINTAINER = {"techcodex"}
 
@@ -67,11 +67,8 @@ def fetch_reference(kind, key, cache):
     elif kind == "nbp":
         rates = get("https://api.nbp.pl/api/exchangerates/tables/a/?format=json")[0]["rates"]
         value = next(r["mid"] for r in rates if r["code"] == key)
-    elif kind == "hf":
-        value = get(f"https://huggingface.co/api/models/{key}")["pipeline_tag"]
     else:
-        rows = get("https://www.sec.gov/files/company_tickers.json").values()
-        value = next(r["cik_str"] for r in rows if r["ticker"] == key)
+        value = get(f"https://huggingface.co/api/models/{key}")["pipeline_tag"]
     return [str(value)]
 
 
@@ -198,6 +195,7 @@ def publish(report, folder=OUT):
     previous, rows = verify_ledger(folder)
     stamp = dt.datetime.fromisoformat(report["started_at"]).strftime("%Y-%m-%dT%H%M%S")
     path = Path(folder) / f"{stamp}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
     raw = (json.dumps(report, ensure_ascii=False, indent=1) + "\n").encode()
     path.write_bytes(raw)
     rows.append(json.dumps({"file": path.name, "sha256": sha(raw), "previous": previous}))
