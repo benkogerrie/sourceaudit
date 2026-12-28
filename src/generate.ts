@@ -1,3 +1,4 @@
+import {reports} from "./ratings";
 import {buildLaw} from "./law-build"
 import { loadOfficial } from "./official-catalog";
 import { catalog } from "./catalog";
@@ -74,6 +75,8 @@ function main() {
 
   const official = loadOfficial(join(root, "data/official"));
   const tasks = catalog(audit, data, recent, official.sources);
+  const ratings=reports(tasks);
+  write(join(root,"public/api/v1/ratings.json"),JSON.stringify({method:"https://sourceaudit.org/methodology#selection",window_days:30,ratings})+"\n");
   write(join(root, "public/api/v1/tasks.json"), JSON.stringify(tasks) + "\n");
   write(join(root, "public/api/v1/official.json"), JSON.stringify(official.latest) + "\n");
   for (const row of official.latest.sources) {
@@ -179,7 +182,7 @@ function main() {
   write(join(root, "src/generated/audit.json"), JSON.stringify(compact, null, 2) + "\n");
 
   const auditJson = JSON.stringify(compact).replaceAll("<", "\\u003c");
-  write(join(root, "index.html"), renderIndex(audit, auditJson));
+  write(join(root, "index.html"), renderIndex(audit, auditJson,ratings));
   write(join(root, "methodology.html"), renderMethodology(audit));
   cpSync(dataPath, join(publicDir, "data/pilot-2026-12-27.json"));
 

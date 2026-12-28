@@ -1,3 +1,4 @@
+import { labels, rating } from "./ratings";
 import { select, tasks } from "./select";
 import type { Catalog } from "./catalog";
 
@@ -58,10 +59,15 @@ async function start(form: HTMLFormElement, output: HTMLElement) {
     ].entries()) {
       const row = document.createElement("article");
       const heading = document.createElement("strong");
-      heading.textContent = (i ? "Alternative · " : "Best match · ") + s.name;
+      heading.textContent =
+        (i
+          ? "Alternative · "
+          : choice.alternatives.length
+            ? "First match · "
+            : "Only qualifying source · ") + s.name;
       const link = document.createElement("a");
-      link.href = s.receipt;
-      link.textContent = "Audit evidence ↗";
+      link.href = "#rating-" + s.slug;
+      link.textContent = "View task rating";
       const code = document.createElement("code");
       code.textContent =
         s.kind === "official"
@@ -69,6 +75,8 @@ async function start(form: HTMLFormElement, output: HTMLElement) {
           : s.tool + "  " + s.endpoint;
       const note = document.createElement("p");
       note.textContent = [
+        labels[rating(s).outcome],
+        rating(s).evidence + " evidence",
         s.primary ? "First-party" : "Third-party",
         s.passed +
           "/" +
@@ -77,7 +85,7 @@ async function start(form: HTMLFormElement, output: HTMLElement) {
         s.successful_days + "/" + s.observations + " successful days",
         s.kind === "official"
           ? "Checked " + s.checked_at.slice(0, 10)
-          : "Overall score " + s.score + "/100",
+          : "Separate MCP score " + s.score + "/100",
       ].join(" · ");
       const limits = document.createElement("p");
       limits.textContent =

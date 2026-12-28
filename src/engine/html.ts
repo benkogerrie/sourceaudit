@@ -1,3 +1,4 @@
+import {labels,type Report} from "../ratings";
 import { GRADE_BANDS, SITE_URL } from "./score";
 import { PILLAR_LABELS, WEIGHTS, type AuditIndex, type GatedEndpoint, type PillarId, type ScoredServer } from "./types";
 
@@ -47,13 +48,13 @@ function chrome(active: "home" | "methodology"): string {
   <header class="site-header">
     <div class="brand">
       <a class="wordmark" href="/">SourceAudit</a>
-      <p class="tagline">Independent Live Audit for AI Sources &amp; Agent Tools</p>
+      <p class="tagline">Independent Source Ratings for AI</p>
     </div>
     <nav aria-label="Primary">
-      <a href="/"${active === "home" ? ' aria-current="page"' : ""}>Leaderboard</a>
+      <a href="/"${active === "home" ? ' aria-current="page"' : ""}>Ratings</a>
       <a href="/methodology"${active === "methodology" ? ' aria-current="page"' : ""}>Methodology</a>
       <a href="/llms.txt">llms.txt</a>
-      <a href="/api/v1/scores.json">scores.json</a>
+      <a href="/api/v1/ratings.json">ratings.json</a>
       <a href="https://github.com/benkogerrie/sourceaudit">GitHub</a>
     </nav>
   </header>
@@ -63,7 +64,7 @@ function chrome(active: "home" | "methodology"): string {
 function footer(): string {
   return `
   <footer class="site-footer">
-    <p><strong>SourceAudit</strong> · sourceaudit.org · Independent Live Audit for AI Sources &amp; Agent Tools</p>
+    <p><strong>SourceAudit</strong> · sourceaudit.org · Independent Source Ratings for AI</p>
     <p>Maintained by Robbie Höll — AI Architect · <a href="https://github.com/benkogerrie/sourceaudit">github.com/benkogerrie/sourceaudit</a></p>
     <p class="foot-meta">Pilot dataset frozen at <code>data/pilot-2026-12-27.json</code>. Scores are computed at build time. Nothing on this page is estimated or invented.</p>
   </footer>
@@ -169,7 +170,36 @@ function gatedRow(g: GatedEndpoint): string {
   </tr>`;
 }
 
-export function renderIndex(audit: AuditIndex, auditJson: string): string {
+function directory(rows:Report[]) {
+  const e=escapeHtml;
+  const items=[...rows].sort((a,b)=>a.title.localeCompare(b.title)||a.source.localeCompare(b.source));
+  return `<section id="ratings" aria-labelledby="ratings-title">
+    <h2 id="ratings-title">Source ratings by task</h2>
+    <p>Each finding covers one operation. Publisher retrieval checks confirm access and expected fields. Tool checks compare responses with specific reference expectations.</p>
+    <div class="rating-filters">
+      <label>Search ratings<input id="rating-search" type="search" placeholder="Task, source or tool"></label>
+      <label>Outcome<select id="rating-outcome"><option value="">All outcomes</option>${Object.entries(labels).map(([id,title])=>`<option value="${id}">${title}</option>`).join("")}</select></label>
+      <span id="rating-count" role="status">${rows.length} ratings</span>
+    </div>
+    <div class="rating-list" tabindex="0" role="region" aria-label="Task reports">
+    ${items.map(r=>`<details id="rating-${e(r.slug)}" data-outcome="${r.outcome}">
+      <summary><span>${e(r.title)}<small>${e(r.source)} · ${e(r.jurisdiction)}</small></span>
+      <span>${labels[r.outcome]}<small>${r.checked_at.slice(0,10)} · ${r.observations} day${r.observations===1?"":"s"} · ${r.evidence} evidence</small></span></summary>
+      <div class="rating-body">
+      <strong>${e(r.task)} · ${e(r.tool)}</strong>
+      <p>${e(r.scope)}</p>
+      <p>${r.passed}/${r.checks} checks passed · ${r.successful_days}/${r.observations} observed days with both checks passing · ${r.primary?"First-party":"Third-party"} · ${r.current_verified?"Latest value checked":"Latest value unverified"}</p>
+      <p>${e([...r.reasons,...r.flags].join(" · ").replaceAll("_"," "))}</p>
+      <p>Checked ${e(r.checked_at)}. Default selection expires ${e(r.default_expires_at)}.</p>
+      <p>${r.days.map(d=>d.date+" · "+(d.checks?d.passed+"/"+d.checks:"No checks")).join(" / ")}</p>
+      <a href="${e(r.evidence_url)}">Audit evidence</a> · <a href="${e(r.reference)}">Reference example</a> · <a href="#rating-${e(r.slug)}">Permalink</a>
+      </div></details>`).join("")}
+    </div>
+    <p><a href="/methodology#selection">Rating rules and independence</a> · <a href="/api/v1/ratings.json">Download ratings</a></p>
+  </section>`;
+}
+
+export function renderIndex(audit: AuditIndex, auditJson: string,ratings:Report[]): string {
   const { summary } = audit;
   const categories = [...new Set(audit.servers.map((s) => s.category))].sort();
   const findings = audit.findings
@@ -187,7 +217,7 @@ export function renderIndex(audit: AuditIndex, auditJson: string): string {
     .join("");
 
   return `${head(
-    "SourceAudit — Independent Live Audit for AI Sources & Agent Tools",
+    "SourceAudit — Independent Source Ratings for AI",
     `Audit ${audit.audit.started_at.slice(0,10)}: ${summary.tested} public MCP endpoints, ${summary.live} live, ${summary.failed_or_gated} unscored, ${summary.live_calls} live tool calls.`,
     `<script type="application/json" id="audit-data">${auditJson}</script>
   <script type="module" src="/src/main.ts"></script>`,
@@ -197,24 +227,23 @@ ${chrome("home")}
 <main id="main">
   <section class="hero">
     <p class="kicker">Audit · ${audit.audit.started_at.slice(0,10)} · v${escapeHtml(audit.audit.version)} · scoring ${escapeHtml(audit.audit.scoring_version)}</p>
-    <h1>A live factual &amp; quality benchmark for public AI sources.</h1>
-    <p class="lede">Pick a task to find a tested MCP tool, inspect its evidence and see when to use a fallback.</p>
-    <ul class="stats" aria-label="Headline statistics">
-      <li><strong>${summary.tested}</strong> tested</li>
-      <li><strong>${summary.live}</strong> live without login</li>
-      <li><strong>${summary.failed_or_gated}</strong> unscored</li>
-      <li><strong>${summary.live_calls}</strong> live tool calls</li>
+    <h1>Which source can you trust for this task?</h1>
+    <p class="lede">Independent checks of public sources and AI tools. See what passed, what failed and how much evidence supports each finding.</p>
+    <ul class="stats" aria-label="Coverage">
+      <li><strong>${new Set(ratings.map(r=>r.task)).size}</strong> tasks</li>
+      <li><strong>${ratings.length}</strong> source assessments</li>
+      <li><strong>${ratings.filter(r=>r.evidence==="limited").length}</strong> with fewer than 7 observed days</li>
     </ul>
-    <p class="when">Probed ${escapeHtml(audit.audit.started_at)} → ${escapeHtml(audit.audit.finished_at)}. Dataset <code>${escapeHtml(audit.audit.dataset)}</code>.</p>
+    <p><a href="#ratings">Browse ratings</a> · <a href="/methodology#selection">Independence and limits</a> · <a href="#board-h">MCP benchmark</a></p>
   </section>
 
   <section id="tools" class="picker" aria-labelledby="pick-title">
-    <h2 id="pick-title">Which tool fits your task?</h2>
-    <p>Look up official records for the Netherlands, the EU and the US, or find an audited MCP tool. <a href="/api/v1/official.json">Official source checks</a></p>
+    <h2 id="pick-title">Check a task</h2>
+    <p>Apply your requirements to the measured sources. Coverage varies by task. <a href="/api/v1/official.json">Official source checks</a></p>
     <form id="pick">
       <label>Task<select name="task" required><option value="">Choose a task…</option></select></label>
       <label>Jurisdiction<select name="jurisdiction"><option value="">Any</option></select></label>
-      <button disabled>Find a tool</button>
+      <button disabled>Check sources</button>
       <div class="constraints">
         <label><input type="checkbox" name="primary"> First-party sources only</label>
         <label><input type="checkbox" name="current"> Latest value checked</label>
@@ -225,8 +254,10 @@ ${chrome("home")}
     <small>For agents, call <code>recommend_source</code> on <code>https://sourceaudit.org/mcp</code>. <a href="/methodology#selection">Selection rules</a> · <a href="/api/v1/tasks.json">Task data</a></small>
   </section>
 
+  ${directory(ratings)}
+
   <details class="picker" id="legal">
-    <summary>Legal research · Netherlands, EU &amp; US</summary>
+    <summary>Reference library · Legal research · Netherlands, EU &amp; US</summary>
     <p>Read provisions, review selected decisions or check which facts matter. Fixed editions omit annexes and editorial notes. EU texts © European Union, reformatted.</p>
     <p id="legal-status" role="status">Loading editions…</p>
     <div hidden id="law-controls">
@@ -251,7 +282,7 @@ ${chrome("home")}
 
   <section class="board" aria-labelledby="board-h">
     <div class="board-head">
-      <h2 id="board-h">Leaderboard — ${summary.live} reachable servers</h2>
+      <h2 id="board-h">MCP benchmark — ${summary.live} reachable servers</h2>
       <div class="controls">
         <label>Category
           <select id="filter-category">
@@ -329,7 +360,7 @@ ${chrome("methodology")}
 <main id="main" class="prose">
   <p class="kicker">Open methodology · v${escapeHtml(audit.audit.version)}</p>
   <h1>How SourceAudit selects and scores sources</h1>
-  <p class="lede">SourceAudit is an independent live audit. v0.7 scores <strong>public, auth-free MCP servers</strong> from the latest snapshot. The scoring engine is deterministic and runs at <code>npm run build</code> from <code>${escapeHtml(audit.audit.dataset)}</code>. It does not re-probe the network and it does not invent servers, metrics, or evidence.</p>
+  <p class="lede">SourceAudit is an independent live audit. v0.8 scores <strong>public, auth-free MCP servers</strong> from the latest snapshot. The scoring engine is deterministic and runs at <code>npm run build</code> from <code>${escapeHtml(audit.audit.dataset)}</code>. It does not re-probe the network and it does not invent servers, metrics, or evidence.</p>
 
   <h2>What was tested</h2>
   <ul>
@@ -349,7 +380,10 @@ ${chrome("methodology")}
     <li>The runner writes the evidence file. This website only reads that file.</li>
   </ol>
 
-  <h2 id="selection">How task selection works</h2>
+  <h2 id="selection">Task ratings and independence</h2>
+  <p>Each report identifies a source, operation, scope and observation date. Ratings are generated from published tests. Payments, sponsorship and vendor claims have no input to the calculation. SourceAudit maintains the lookup adapters and legal library. The library receives no rating. Official retrieval tests measure our access path to the publisher. They do not independently establish the truth of its records.</p>
+  <p>Tool checks passed means both task probes passed and the selection safeguards below cleared. Retrieval passed means both official checks passed. Did not qualify indicates a failed check or blocking condition. Unrated means incomplete evidence or no scoreable MCP response. Fewer than seven observed days carry a limited evidence label. Repeated observations may reuse inputs. No result certifies the publisher, legal authority, completeness or absence of conflicts.</p>
+  <p>Compare sources only within the same task and test type. A sole candidate has no measured competitor. Reports remain visible after expiry. For corrections, <a href="https://github.com/benkogerrie/sourceaudit/issues">submit public evidence</a> with the task, source, check date and reproducible discrepancy. Do not include private data.</p>
   <h3>Official records</h3>
   <p>SourceAudit queries the publisher directly using <code>lookup_official</code>. Each source has two daily checks for identifiers, format and expected fields. These measure retrieval, not independent factual accuracy. They carry no MCP score. The source must pass both checks to qualify for selection. ECB and Treasury latest observations must be less than eight days old at the check. Publication and retrieval dates can differ.</p>
   <p>When a live lookup fails, only an exact stored example less than 48 hours old can appear, explicitly marked as a snapshot. Other inputs return an error. Verify the linked record and amendments before relying on legal metadata.</p>
@@ -414,12 +448,12 @@ export function renderLlmsTxt(audit: AuditIndex): string {
     .join("\n");
   return `# SourceAudit
 
-> Independent Live Audit for AI Sources & Agent Tools
+> Independent Source Ratings for AI
 > ${SITE_URL}
 > Maintained by Robbie Höll — AI Architect
 > https://github.com/benkogerrie/sourceaudit
 
-SourceAudit is a live factual and quality benchmark for public AI sources and agent tools. v0.7 scores public MCP servers. The design is protocol-agnostic; MCP is the first adapter.
+SourceAudit publishes independent task-specific source ratings. Start with list_tasks, then get_task_ratings({"task":"geocode_place"}) for all outcomes including failures. See https://sourceaudit.org/api/v1/ratings.json. Retrieval checks measure access only. Limited evidence means fewer than seven observed days. Check expiry via recommend_source. v0.8 scores public MCP servers. The design is protocol-agnostic; MCP is the first adapter.
 
 This file is for agents. Prefer the JSON endpoints over scraping HTML.
 

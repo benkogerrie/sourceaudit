@@ -189,3 +189,26 @@ for(const {code,articles,url,edition} of law.collections){
   }
 }
 console.log("Verified legal texts and edition references");
+
+const {ratings}=json("api/v1/ratings.json");
+assert.equal(ratings.length,catalog.sources.length);
+assert.equal(new Set(ratings.map(r=>r.slug)).size,ratings.length);
+const homepage=readFileSync(join(dist,"index.html"),"utf8");
+for(const r of ratings){
+  const s=catalog.sources.find(x=>x.slug===r.slug);
+  assert.equal(s.id,r.task);
+  assert.ok(homepage.includes('id="rating-'+r.slug+'"'));
+  mustExist(new URL(r.evidence_url).pathname.slice(1));
+  assert.equal(r.observations,new Set(r.days.map(d=>d.date)).size);
+  assert.equal(r.successful_days,r.days.filter(d=>d.ok).length);
+  assert.equal(r.passed,r.days.reduce((n,d)=>n+d.passed,0));
+  assert.equal(r.checks,r.days.reduce((n,d)=>n+d.checks,0));
+  assert.equal(r.evidence,r.observations<7?"limited":"repeated");
+  assert.equal(Date.parse(r.default_expires_at)-Date.parse(s.checked_at),48*3600000);
+  if(!s.reasons.length){
+    assert.equal(r.outcome,s.kind==="official"?"retrieval_pass":"probe_pass");
+    assert.ok(r.days.at(-1).ok);
+    assert.equal(r.days.at(-1).date,s.checked_at.slice(0,10));
+  } else assert.ok(["not_qualified","unrated"].includes(r.outcome));
+}
+console.log("Verified",ratings.length,"task reports");
