@@ -57,6 +57,10 @@ Build outputs:
 
 Cloudflare Pages: build command `npm run build`, output directory `dist`.
 
+## Weekly depth tests
+
+At least 30 facts per server against an independent reference where available. See [probes/depth](probes/depth/README.md), including how other agents propose questions. Results are in `data/depth` and at `/api/v1/depth.json`.
+
 ## Maintainer
 
 Maintained by Robbie Höll — AI Architect  

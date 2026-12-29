@@ -1,0 +1,372 @@
+{
+ "server": "groundrules",
+ "scope": "Heading of a section in US Code title 17 or 5",
+ "reference": "US House release stored in data/law",
+ "proposed_by": "Claude",
+ "checked_by": null,
+ "get": "result.heading",
+ "questions": [
+  {
+   "tool": "law_get_section",
+   "args": {
+    "citation": "17 U.S.C. 510"
+   },
+   "want": [
+    "Remedies for alteration of programming by cable systems"
+   ],
+   "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section510",
+   "id": "q01"
+  },
+  {
+   "tool": "law_get_section",
+   "args": {
+    "citation": "17 U.S.C. 1304"
+   },
+   "want": [
+    "Commencement of protection"
+   ],
+   "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section1304",
+   "id": "q02"
+  },
+  {
+   "tool": "law_get_section",
+   "args": {
+    "citation": "17 U.S.C. 1323"
+   },
+   "want": [
+    "Recovery for infringement"
+   ],
+   "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section1323",
+   "id": "q03"
+  },
+  {
+   "tool": "law_get_section",
+   "args": {
+    "citation": "17 U.S.C. 1507"
+   },
+   "want": [
+    "Effect of proceeding"
+   ],
+   "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section1507",
+   "id": "q04"
+  },
+  {
+   "tool": "law_get_section",
+   "args": {
+    "citation": "17 U.S.C. 911"
+   },
+   "want": [
+    "Civil actions"
+   ],
+   "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section911",
+   "id": "q05"
+  },
+  {
+   "tool": "law_get_section",
+   "args": {
+    "citation": "17 U.S.C. 407"
+   },
+   "want": [
+    "Deposit of copies or phonorecords for Library of Congress"
+   ],
+   "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section407",
+   "id": "q06"
+  },
+  {
+   "tool": "law_get_section",
+   "args": {
+    "citation": "17 U.S.C. 406"
+   },
+   "want": [
+    "Notice of copyright: Error in name or date on certain copies and phonorecords"
+   ],
+   "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section406",
+   "id": "q07"
+  },
+  {
+   "tool": "law_get_section",
+   "args": {
+    "citation": "17 U.S.C. 1306"
+   },
+   "want": [
+    "Design notice"
+   ],
+   "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section1306",
+   "id": "q08"
+  },
+  {
+   "tool": "law_get_section",
+   "args": {
+    "citation": "17 U.S.C. 1313"
+   },
+   "want": [
+    "Examination of application and issue or refusal of registration"
+   ],
+   "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section1313",
+   "id": "q09"
+  },
+  {
+   "tool": "law_get_section",
+   "args": {
+    "citation": "17 U.S.C. 709"
+   },
+   "want": [
+    "Delay in delivery caused by disruption of postal or other services"
+   ],
+   "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section709",
+   "id": "q10"
+  },
+  {
+   "tool": "law_get_section",
+   "args": {
+    "citation": "17 U.S.C. 205"
+   },
+   "want": [
+    "Recordation of transfers and other documents"
+   ],
+   "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section205",
+   "id": "q11"
+  },
+  {
+   "tool": "law_get_section",
+   "args": {
+    "citation": "17 U.S.C. 1327"
+   },
+   "want": [
+    "Penalty for false representation"
+   ],
+   "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section1327",
+   "id": "q12"
+  },
+  {
+   "tool": "law_get_section",
+   "args": {
+    "citation": "17 U.S.C. 906"
+   },
+   "want": [
+    "Limitation on exclusive rights: reverse engineering; first sale"
+   ],
+   "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section906",
+   "id": "q13"
+  },
+  {
+   "tool": "law_get_section",
+   "args": {
+    "citation": "17 U.S.C. 113"
+   },
+   "want": [
+    "Scope of exclusive rights in pictorial, graphic, and sculptural works"
+   ],
+   "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section113",
+   "id": "q14"
+  },
+  {
+   "tool": "law_get_section",
+   "args": {
+    "citation": "17 U.S.C. 1501"
+   },
+   "want": [
+    "Definitions"
+   ],
+   "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section1501",
+   "id": "q15"
+  },
+  {
+   "tool": "law_get_section",
+   "args": {
+    "citation": "17 U.S.C. 504"
+   },
+   "want": [
+    "Remedies for infringement: Damages and profits"
+   ],
+   "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section504",
+   "id": "q16"
+  },
+  {
+   "tool": "law_get_section",
+   "args": {
+    "citation": "17 U.S.C. 1506"
+   },
+   "want": [
+    "Conduct of proceedings"
+   ],
+   "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section1506",
+   "id": "q17"
+  },
+  {
+   "tool": "law_get_section",
+   "args": {
+    "citation": "17 U.S.C. 603"
+   },
+   "want": [
+    "Importation prohibitions: Enforcement and disposition of excluded articles"
+   ],
+   "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section603",
+   "id": "q18"
+  },
+  {
+   "tool": "law_get_section",
+   "args": {
+    "citation": "17 U.S.C. 905"
+   },
+   "want": [
+    "Exclusive rights in mask works"
+   ],
+   "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section905",
+   "id": "q19"
+  },
+  {
+   "tool": "law_get_section",
+   "args": {
+    "citation": "17 U.S.C. 1318"
+   },
+   "want": [
+    "Copies of records"
+   ],
+   "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section1318",
+   "id": "q20"
+  },
+  {
+   "tool": "law_get_section",
+   "args": {
+    "citation": "5 U.S.C. 8318"
+   },
+   "want": [
+    "Restoration of annuity or retired pay"
+   ],
+   "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title5-section8318",
+   "id": "q21"
+  },
+  {
+   "tool": "law_get_section",
+   "args": {
+    "citation": "5 U.S.C. 13101"
+   },
+   "want": [
+    "Definitions"
+   ],
+   "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title5-section13101",
+   "id": "q22"
+  },
+  {
+   "tool": "law_get_section",
+   "args": {
+    "citation": "5 U.S.C. 311"
+   },
+   "want": [
+    "Definitions"
+   ],
+   "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title5-section311",
+   "id": "q23"
+  },
+  {
+   "tool": "law_get_section",
+   "args": {
+    "citation": "5 U.S.C. 8473"
+   },
+   "want": [
+    "Employee Thrift Advisory Council"
+   ],
+   "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title5-section8473",
+   "id": "q24"
+  },
+  {
+   "tool": "law_get_section",
+   "args": {
+    "citation": "5 U.S.C. 3349"
+   },
+   "want": [
+    "Reporting of vacancies"
+   ],
+   "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title5-section3349",
+   "id": "q25"
+  },
+  {
+   "tool": "law_get_section",
+   "args": {
+    "citation": "5 U.S.C. 8913"
+   },
+   "want": [
+    "Regulations"
+   ],
+   "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title5-section8913",
+   "id": "q26"
+  },
+  {
+   "tool": "law_get_section",
+   "args": {
+    "citation": "5 U.S.C. 5581"
+   },
+   "want": [
+    "Definitions"
+   ],
+   "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title5-section5581",
+   "id": "q27"
+  },
+  {
+   "tool": "law_get_section",
+   "args": {
+    "citation": "5 U.S.C. 3376"
+   },
+   "want": [
+    "Regulations"
+   ],
+   "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title5-section3376",
+   "id": "q28"
+  },
+  {
+   "tool": "law_get_section",
+   "args": {
+    "citation": "5 U.S.C. 5584"
+   },
+   "want": [
+    "Claims for overpayment of pay and allowances, and of travel, transportation and relocation expenses and allowances"
+   ],
+   "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title5-section5584",
+   "id": "q29"
+  },
+  {
+   "tool": "law_get_section",
+   "args": {
+    "citation": "5 U.S.C. 3372"
+   },
+   "want": [
+    "General provisions"
+   ],
+   "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title5-section3372",
+   "id": "q30"
+  },
+  {
+   "tool": "law_get_section",
+   "args": {
+    "citation": "99 U.S.C. 40417"
+   },
+   "unknown": true,
+   "id": "u31"
+  },
+  {
+   "tool": "law_get_section",
+   "args": {
+    "citation": "17 U.S.C. 98765"
+   },
+   "unknown": true,
+   "id": "u32"
+  },
+  {
+   "tool": "law_get_section",
+   "args": {
+    "citation": "5 U.S.C. 987654"
+   },
+   "unknown": true,
+   "id": "u33"
+  },
+  {
+   "tool": "law_get_section",
+   "args": {
+    "citation": "88 U.S.C. 1"
+   },
+   "unknown": true,
+   "id": "u34"
+  }
+ ]
+}

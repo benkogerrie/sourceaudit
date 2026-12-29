@@ -1,0 +1,482 @@
+{
+ "server": "sidetrip_weather",
+ "scope": "First match for a capital city, checked by its time zone",
+ "reference": "IANA time zone table. Identifiers that IANA links to each other count as equal.",
+ "proposed_by": "Claude",
+ "checked_by": null,
+ "get": "results.0.timezone",
+ "questions": [
+  {
+   "tool": "geocode_place",
+   "args": {
+    "name": "Banjul"
+   },
+   "want": [
+    "Africa/Banjul",
+    "Africa/Abidjan",
+    "Africa/Accra",
+    "Africa/Bamako",
+    "Africa/Conakry",
+    "Africa/Dakar",
+    "Africa/Freetown",
+    "Africa/Lome",
+    "Africa/Nouakchott",
+    "Africa/Ouagadougou",
+    "Africa/Timbuktu",
+    "Atlantic/Reykjavik",
+    "Atlantic/St_Helena",
+    "Iceland"
+   ],
+   "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+   "id": "q01"
+  },
+  {
+   "tool": "geocode_place",
+   "args": {
+    "name": "Caracas"
+   },
+   "want": [
+    "America/Caracas"
+   ],
+   "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+   "id": "q02"
+  },
+  {
+   "tool": "geocode_place",
+   "args": {
+    "name": "Podgorica"
+   },
+   "want": [
+    "Europe/Podgorica",
+    "Europe/Belgrade",
+    "Europe/Ljubljana",
+    "Europe/Sarajevo",
+    "Europe/Skopje",
+    "Europe/Zagreb"
+   ],
+   "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+   "id": "q03"
+  },
+  {
+   "tool": "geocode_place",
+   "args": {
+    "name": "Dakar"
+   },
+   "want": [
+    "Africa/Dakar",
+    "Africa/Abidjan",
+    "Africa/Accra",
+    "Africa/Bamako",
+    "Africa/Banjul",
+    "Africa/Conakry",
+    "Africa/Freetown",
+    "Africa/Lome",
+    "Africa/Nouakchott",
+    "Africa/Ouagadougou",
+    "Africa/Timbuktu",
+    "Atlantic/Reykjavik",
+    "Atlantic/St_Helena",
+    "Iceland"
+   ],
+   "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+   "id": "q04"
+  },
+  {
+   "tool": "geocode_place",
+   "args": {
+    "name": "Bangkok"
+   },
+   "want": [
+    "Asia/Bangkok",
+    "Asia/Phnom_Penh",
+    "Asia/Vientiane",
+    "Indian/Christmas"
+   ],
+   "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+   "id": "q05"
+  },
+  {
+   "tool": "geocode_place",
+   "args": {
+    "name": "Harare"
+   },
+   "want": [
+    "Africa/Harare",
+    "Africa/Blantyre",
+    "Africa/Bujumbura",
+    "Africa/Gaborone",
+    "Africa/Kigali",
+    "Africa/Lubumbashi",
+    "Africa/Lusaka",
+    "Africa/Maputo"
+   ],
+   "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+   "id": "q06"
+  },
+  {
+   "tool": "geocode_place",
+   "args": {
+    "name": "Riga"
+   },
+   "want": [
+    "Europe/Riga"
+   ],
+   "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+   "id": "q07"
+  },
+  {
+   "tool": "geocode_place",
+   "args": {
+    "name": "Port of Spain"
+   },
+   "want": [
+    "America/Port_of_Spain",
+    "America/Anguilla",
+    "America/Antigua",
+    "America/Aruba",
+    "America/Blanc-Sablon",
+    "America/Curacao",
+    "America/Dominica",
+    "America/Grenada",
+    "America/Guadeloupe",
+    "America/Kralendijk",
+    "America/Lower_Princes",
+    "America/Marigot",
+    "America/Montserrat",
+    "America/Puerto_Rico",
+    "America/St_Barthelemy",
+    "America/St_Kitts",
+    "America/St_Lucia",
+    "America/St_Thomas",
+    "America/St_Vincent",
+    "America/Tortola",
+    "America/Virgin"
+   ],
+   "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+   "id": "q08"
+  },
+  {
+   "tool": "geocode_place",
+   "args": {
+    "name": "Kabul"
+   },
+   "want": [
+    "Asia/Kabul"
+   ],
+   "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+   "id": "q09"
+  },
+  {
+   "tool": "geocode_place",
+   "args": {
+    "name": "Havana"
+   },
+   "want": [
+    "America/Havana",
+    "Cuba"
+   ],
+   "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+   "id": "q10"
+  },
+  {
+   "tool": "geocode_place",
+   "args": {
+    "name": "Beirut"
+   },
+   "want": [
+    "Asia/Beirut"
+   ],
+   "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+   "id": "q11"
+  },
+  {
+   "tool": "geocode_place",
+   "args": {
+    "name": "Athens"
+   },
+   "want": [
+    "Europe/Athens",
+    "EET"
+   ],
+   "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+   "id": "q12"
+  },
+  {
+   "tool": "geocode_place",
+   "args": {
+    "name": "Kigali"
+   },
+   "want": [
+    "Africa/Kigali",
+    "Africa/Blantyre",
+    "Africa/Bujumbura",
+    "Africa/Gaborone",
+    "Africa/Harare",
+    "Africa/Lubumbashi",
+    "Africa/Lusaka",
+    "Africa/Maputo"
+   ],
+   "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+   "id": "q13"
+  },
+  {
+   "tool": "geocode_place",
+   "args": {
+    "name": "Luxembourg"
+   },
+   "want": [
+    "Europe/Luxembourg",
+    "CET",
+    "Europe/Amsterdam",
+    "Europe/Brussels",
+    "MET"
+   ],
+   "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+   "id": "q14"
+  },
+  {
+   "tool": "geocode_place",
+   "args": {
+    "name": "Maseru"
+   },
+   "want": [
+    "Africa/Maseru",
+    "Africa/Johannesburg",
+    "Africa/Mbabane"
+   ],
+   "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+   "id": "q15"
+  },
+  {
+   "tool": "geocode_place",
+   "args": {
+    "name": "Baghdad"
+   },
+   "want": [
+    "Asia/Baghdad"
+   ],
+   "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+   "id": "q16"
+  },
+  {
+   "tool": "geocode_place",
+   "args": {
+    "name": "Montevideo"
+   },
+   "want": [
+    "America/Montevideo"
+   ],
+   "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+   "id": "q17"
+  },
+  {
+   "tool": "geocode_place",
+   "args": {
+    "name": "Bissau"
+   },
+   "want": [
+    "Africa/Bissau"
+   ],
+   "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+   "id": "q18"
+  },
+  {
+   "tool": "geocode_place",
+   "args": {
+    "name": "Budapest"
+   },
+   "want": [
+    "Europe/Budapest"
+   ],
+   "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+   "id": "q19"
+  },
+  {
+   "tool": "geocode_place",
+   "args": {
+    "name": "Warsaw"
+   },
+   "want": [
+    "Europe/Warsaw",
+    "Poland"
+   ],
+   "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+   "id": "q20"
+  },
+  {
+   "tool": "geocode_place",
+   "args": {
+    "name": "Brazzaville"
+   },
+   "want": [
+    "Africa/Brazzaville",
+    "Africa/Bangui",
+    "Africa/Douala",
+    "Africa/Kinshasa",
+    "Africa/Lagos",
+    "Africa/Libreville",
+    "Africa/Luanda",
+    "Africa/Malabo",
+    "Africa/Niamey",
+    "Africa/Porto-Novo"
+   ],
+   "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+   "id": "q21"
+  },
+  {
+   "tool": "geocode_place",
+   "args": {
+    "name": "London"
+   },
+   "want": [
+    "Europe/London",
+    "Europe/Belfast",
+    "Europe/Guernsey",
+    "Europe/Isle_of_Man",
+    "Europe/Jersey",
+    "GB",
+    "GB-Eire"
+   ],
+   "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+   "id": "q22"
+  },
+  {
+   "tool": "geocode_place",
+   "args": {
+    "name": "Damascus"
+   },
+   "want": [
+    "Asia/Damascus"
+   ],
+   "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+   "id": "q23"
+  },
+  {
+   "tool": "geocode_place",
+   "args": {
+    "name": "Copenhagen"
+   },
+   "want": [
+    "Europe/Copenhagen",
+    "Arctic/Longyearbyen",
+    "Atlantic/Jan_Mayen",
+    "Europe/Berlin",
+    "Europe/Oslo",
+    "Europe/Stockholm"
+   ],
+   "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+   "id": "q24"
+  },
+  {
+   "tool": "geocode_place",
+   "args": {
+    "name": "Seoul"
+   },
+   "want": [
+    "Asia/Seoul",
+    "ROK"
+   ],
+   "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+   "id": "q25"
+  },
+  {
+   "tool": "geocode_place",
+   "args": {
+    "name": "Ashgabat"
+   },
+   "want": [
+    "Asia/Ashgabat",
+    "Asia/Ashkhabad"
+   ],
+   "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+   "id": "q26"
+  },
+  {
+   "tool": "geocode_place",
+   "args": {
+    "name": "Porto-Novo"
+   },
+   "want": [
+    "Africa/Porto-Novo",
+    "Africa/Bangui",
+    "Africa/Brazzaville",
+    "Africa/Douala",
+    "Africa/Kinshasa",
+    "Africa/Lagos",
+    "Africa/Libreville",
+    "Africa/Luanda",
+    "Africa/Malabo",
+    "Africa/Niamey"
+   ],
+   "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+   "id": "q27"
+  },
+  {
+   "tool": "geocode_place",
+   "args": {
+    "name": "Yerevan"
+   },
+   "want": [
+    "Asia/Yerevan"
+   ],
+   "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+   "id": "q28"
+  },
+  {
+   "tool": "geocode_place",
+   "args": {
+    "name": "Juba"
+   },
+   "want": [
+    "Africa/Juba"
+   ],
+   "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+   "id": "q29"
+  },
+  {
+   "tool": "geocode_place",
+   "args": {
+    "name": "Jerusalem"
+   },
+   "want": [
+    "Asia/Jerusalem",
+    "Asia/Tel_Aviv",
+    "Israel"
+   ],
+   "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+   "id": "q30"
+  },
+  {
+   "tool": "geocode_place",
+   "args": {
+    "name": "Zzqxvville Nonexistent 40417"
+   },
+   "unknown": true,
+   "id": "u31"
+  },
+  {
+   "tool": "geocode_place",
+   "args": {
+    "name": "Qwxzburg Nonexistent 77103"
+   },
+   "unknown": true,
+   "id": "u32"
+  },
+  {
+   "tool": "geocode_place",
+   "args": {
+    "name": "Xqzvtown Nonexistent 55120"
+   },
+   "unknown": true,
+   "id": "u33"
+  },
+  {
+   "tool": "geocode_place",
+   "args": {
+    "name": "Vzzkqstad Nonexistent 90311"
+   },
+   "unknown": true,
+   "id": "u34"
+  }
+ ]
+}

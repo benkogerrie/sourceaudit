@@ -1,0 +1,373 @@
+{
+ "server": "us_public_data",
+ "scope": "SEC issuer number for a ticker",
+ "reference": "SEC ticker file as retrieved on 2026-12-28. The SEC refuses automated requests from the test runner. Recheck after mergers and reorganisations.",
+ "proposed_by": "Claude",
+ "checked_by": null,
+ "get": "record.company.cik",
+ "questions": [
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "AAPL"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q01",
+   "want": [
+    "320193"
+   ]
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "MSFT"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q02",
+   "want": [
+    "789019"
+   ]
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "AMZN"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q03",
+   "want": [
+    "1018724"
+   ]
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "NVDA"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q04",
+   "want": [
+    "1045810"
+   ]
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "TSLA"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q05",
+   "want": [
+    "1318605"
+   ]
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "META"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q06",
+   "want": [
+    "1326801"
+   ]
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "JPM"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q07",
+   "want": [
+    "19617"
+   ]
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "V"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q08",
+   "want": [
+    "1403161"
+   ]
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "JNJ"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q09",
+   "want": [
+    "200406"
+   ]
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "WMT"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q10",
+   "want": [
+    "104169"
+   ]
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "PG"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q11",
+   "want": [
+    "80424"
+   ]
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "XOM"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q12",
+   "want": [
+    "2115436"
+   ],
+   "note": "New issuer number since the July 2026 move to a Texas parent company"
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "KO"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q13",
+   "want": [
+    "21344"
+   ]
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "PEP"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q14",
+   "want": [
+    "77476"
+   ]
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "DIS"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q15",
+   "want": [
+    "1744489"
+   ]
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "NFLX"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q16",
+   "want": [
+    "1065280"
+   ]
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "INTC"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q17",
+   "want": [
+    "50863"
+   ]
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "AMD"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q18",
+   "want": [
+    "2488"
+   ]
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "CSCO"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q19",
+   "want": [
+    "858877"
+   ]
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "ORCL"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q20",
+   "want": [
+    "1341439"
+   ]
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "IBM"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q21",
+   "want": [
+    "51143"
+   ]
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "NKE"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q22",
+   "want": [
+    "320187"
+   ]
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "MCD"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q23",
+   "want": [
+    "63908"
+   ]
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "BA"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q24",
+   "want": [
+    "12927"
+   ]
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "CAT"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q25",
+   "want": [
+    "18230"
+   ]
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "GE"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q26",
+   "want": [
+    "40545"
+   ]
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "F"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q27",
+   "want": [
+    "37996"
+   ]
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "GM"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q28",
+   "want": [
+    "1467858"
+   ]
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "PFE"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q29",
+   "want": [
+    "78003"
+   ]
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "MRK"
+   },
+   "source": "https://www.sec.gov/files/company_tickers.json",
+   "id": "q30",
+   "want": [
+    "310158"
+   ]
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "zzqxv-nonexistent-40417"
+   },
+   "unknown": true,
+   "id": "u31"
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "zzqxv-nonexistent-77103"
+   },
+   "unknown": true,
+   "id": "u32"
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "zzqxv-nonexistent-55120"
+   },
+   "unknown": true,
+   "id": "u33"
+  },
+  {
+   "tool": "sec_company_search",
+   "args": {
+    "company": "zzqxv-nonexistent-90311"
+   },
+   "unknown": true,
+   "id": "u34"
+  }
+ ]
+}

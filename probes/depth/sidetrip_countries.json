@@ -1,0 +1,372 @@
+{
+ "server": "sidetrip_countries",
+ "scope": "Capital in the first match for a UN member state",
+ "reference": "Country dataset by mledoze. A shared upstream with this server is possible.",
+ "proposed_by": "Claude",
+ "checked_by": null,
+ "get": "countries.0.capital",
+ "questions": [
+  {
+   "tool": "find_country",
+   "args": {
+    "query": "Liechtenstein"
+   },
+   "want": [
+    "Vaduz"
+   ],
+   "source": "https://github.com/mledoze/countries",
+   "id": "q01"
+  },
+  {
+   "tool": "find_country",
+   "args": {
+    "query": "Burkina Faso"
+   },
+   "want": [
+    "Ouagadougou"
+   ],
+   "source": "https://github.com/mledoze/countries",
+   "id": "q02"
+  },
+  {
+   "tool": "find_country",
+   "args": {
+    "query": "Sweden"
+   },
+   "want": [
+    "Stockholm"
+   ],
+   "source": "https://github.com/mledoze/countries",
+   "id": "q03"
+  },
+  {
+   "tool": "find_country",
+   "args": {
+    "query": "Grenada"
+   },
+   "want": [
+    "St. George's"
+   ],
+   "source": "https://github.com/mledoze/countries",
+   "id": "q04"
+  },
+  {
+   "tool": "find_country",
+   "args": {
+    "query": "Nigeria"
+   },
+   "want": [
+    "Abuja"
+   ],
+   "source": "https://github.com/mledoze/countries",
+   "id": "q05"
+  },
+  {
+   "tool": "find_country",
+   "args": {
+    "query": "Marshall Islands"
+   },
+   "want": [
+    "Majuro"
+   ],
+   "source": "https://github.com/mledoze/countries",
+   "id": "q06"
+  },
+  {
+   "tool": "find_country",
+   "args": {
+    "query": "South Sudan"
+   },
+   "want": [
+    "Juba"
+   ],
+   "source": "https://github.com/mledoze/countries",
+   "id": "q07"
+  },
+  {
+   "tool": "find_country",
+   "args": {
+    "query": "Serbia"
+   },
+   "want": [
+    "Belgrade"
+   ],
+   "source": "https://github.com/mledoze/countries",
+   "id": "q08"
+  },
+  {
+   "tool": "find_country",
+   "args": {
+    "query": "Canada"
+   },
+   "want": [
+    "Ottawa"
+   ],
+   "source": "https://github.com/mledoze/countries",
+   "id": "q09"
+  },
+  {
+   "tool": "find_country",
+   "args": {
+    "query": "Somalia"
+   },
+   "want": [
+    "Mogadishu"
+   ],
+   "source": "https://github.com/mledoze/countries",
+   "id": "q10"
+  },
+  {
+   "tool": "find_country",
+   "args": {
+    "query": "Qatar"
+   },
+   "want": [
+    "Doha"
+   ],
+   "source": "https://github.com/mledoze/countries",
+   "id": "q11"
+  },
+  {
+   "tool": "find_country",
+   "args": {
+    "query": "Georgia"
+   },
+   "want": [
+    "Tbilisi"
+   ],
+   "source": "https://github.com/mledoze/countries",
+   "id": "q12"
+  },
+  {
+   "tool": "find_country",
+   "args": {
+    "query": "Vanuatu"
+   },
+   "want": [
+    "Port Vila"
+   ],
+   "source": "https://github.com/mledoze/countries",
+   "id": "q13"
+  },
+  {
+   "tool": "find_country",
+   "args": {
+    "query": "Lebanon"
+   },
+   "want": [
+    "Beirut"
+   ],
+   "source": "https://github.com/mledoze/countries",
+   "id": "q14"
+  },
+  {
+   "tool": "find_country",
+   "args": {
+    "query": "Guinea"
+   },
+   "want": [
+    "Conakry"
+   ],
+   "source": "https://github.com/mledoze/countries",
+   "id": "q15"
+  },
+  {
+   "tool": "find_country",
+   "args": {
+    "query": "Gambia"
+   },
+   "want": [
+    "Banjul"
+   ],
+   "source": "https://github.com/mledoze/countries",
+   "id": "q16"
+  },
+  {
+   "tool": "find_country",
+   "args": {
+    "query": "Papua New Guinea"
+   },
+   "want": [
+    "Port Moresby"
+   ],
+   "source": "https://github.com/mledoze/countries",
+   "id": "q17"
+  },
+  {
+   "tool": "find_country",
+   "args": {
+    "query": "Tunisia"
+   },
+   "want": [
+    "Tunis"
+   ],
+   "source": "https://github.com/mledoze/countries",
+   "id": "q18"
+  },
+  {
+   "tool": "find_country",
+   "args": {
+    "query": "Pakistan"
+   },
+   "want": [
+    "Islamabad"
+   ],
+   "source": "https://github.com/mledoze/countries",
+   "id": "q19"
+  },
+  {
+   "tool": "find_country",
+   "args": {
+    "query": "Mexico"
+   },
+   "want": [
+    "Mexico City"
+   ],
+   "source": "https://github.com/mledoze/countries",
+   "id": "q20"
+  },
+  {
+   "tool": "find_country",
+   "args": {
+    "query": "Belgium"
+   },
+   "want": [
+    "Brussels"
+   ],
+   "source": "https://github.com/mledoze/countries",
+   "id": "q21"
+  },
+  {
+   "tool": "find_country",
+   "args": {
+    "query": "Malta"
+   },
+   "want": [
+    "Valletta"
+   ],
+   "source": "https://github.com/mledoze/countries",
+   "id": "q22"
+  },
+  {
+   "tool": "find_country",
+   "args": {
+    "query": "DR Congo"
+   },
+   "want": [
+    "Kinshasa"
+   ],
+   "source": "https://github.com/mledoze/countries",
+   "id": "q23"
+  },
+  {
+   "tool": "find_country",
+   "args": {
+    "query": "Saudi Arabia"
+   },
+   "want": [
+    "Riyadh"
+   ],
+   "source": "https://github.com/mledoze/countries",
+   "id": "q24"
+  },
+  {
+   "tool": "find_country",
+   "args": {
+    "query": "Madagascar"
+   },
+   "want": [
+    "Antananarivo"
+   ],
+   "source": "https://github.com/mledoze/countries",
+   "id": "q25"
+  },
+  {
+   "tool": "find_country",
+   "args": {
+    "query": "Moldova"
+   },
+   "want": [
+    "Chișinău"
+   ],
+   "source": "https://github.com/mledoze/countries",
+   "id": "q26"
+  },
+  {
+   "tool": "find_country",
+   "args": {
+    "query": "Slovakia"
+   },
+   "want": [
+    "Bratislava"
+   ],
+   "source": "https://github.com/mledoze/countries",
+   "id": "q27"
+  },
+  {
+   "tool": "find_country",
+   "args": {
+    "query": "Brazil"
+   },
+   "want": [
+    "Brasília"
+   ],
+   "source": "https://github.com/mledoze/countries",
+   "id": "q28"
+  },
+  {
+   "tool": "find_country",
+   "args": {
+    "query": "Algeria"
+   },
+   "want": [
+    "Algiers"
+   ],
+   "source": "https://github.com/mledoze/countries",
+   "id": "q29"
+  },
+  {
+   "tool": "find_country",
+   "args": {
+    "query": "Mali"
+   },
+   "want": [
+    "Bamako"
+   ],
+   "source": "https://github.com/mledoze/countries",
+   "id": "q30"
+  },
+  {
+   "tool": "find_country",
+   "args": {
+    "query": "Zzqxvlandia"
+   },
+   "unknown": true,
+   "id": "u31"
+  },
+  {
+   "tool": "find_country",
+   "args": {
+    "query": "Qwxzistan"
+   },
+   "unknown": true,
+   "id": "u32"
+  },
+  {
+   "tool": "find_country",
+   "args": {
+    "query": "Republic of Xqzvt"
+   },
+   "unknown": true,
+   "id": "u33"
+  },
+  {
+   "tool": "find_country",
+   "args": {
+    "query": "Vzzkqonia"
+   },
+   "unknown": true,
+   "id": "u34"
+  }
+ ]
+}
