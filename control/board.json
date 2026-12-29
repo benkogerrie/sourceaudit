@@ -1,6 +1,7 @@
 {
   "updated": "2026-12-29",
   "items": [
+    {"title": "Bouwen ligt stil", "state": "wacht", "who": "Eigenaar", "next": "Niets nieuws bouwen zonder zijn akkoord. De automatische metingen lopen door"},
     {"title": "Letter pas na de test met 30 vragen", "state": "live", "who": "Claude", "next": "Vragen van de acht servers laten nalezen en moeilijker maken", "link": "https://github.com/benkogerrie/sourceaudit/pull/33"},
     {"title": "Dagelijkse meting van MCP-servers", "state": "live", "who": "Automatisch", "next": "Loopt vanzelf"},
     {"title": "Wekelijkse test met 30 vragen per server", "state": "live", "who": "Automatisch", "next": "Draait elke maandag"},
