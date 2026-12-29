@@ -1,6 +1,7 @@
 import {comparison} from "./comparisons";
 import { loadDepth } from "./depth";
 import { loadInventory } from "./inventory";
+import { loadRegisters } from "./registers";
 import {reports} from "./ratings";
 import {buildLaw} from "./law-build"
 import { loadOfficial } from "./official-catalog";
@@ -80,6 +81,8 @@ function main() {
   const tasks = catalog(audit, data, recent, official.sources);
   const depth = loadDepth(root);
   if (depth) write(join(root,"public/api/v1/depth.json"),JSON.stringify(depth)+"\n");
+  const registers = loadRegisters(root);
+  if (registers) write(join(root,"public/api/v1/registers.json"),JSON.stringify(registers)+"\n");
   const inventory = loadInventory(root);
   if (inventory) write(join(root,"public/api/v1/servers.json"),JSON.stringify(inventory)+"\n");
   const ratings=reports(tasks);
@@ -193,7 +196,7 @@ function main() {
   write(join(root, "src/generated/audit.json"), JSON.stringify(compact, null, 2) + "\n");
 
   const auditJson = JSON.stringify(compact).replaceAll("<", "\\u003c");
-  write(join(root, "index.html"), renderIndex(audit, auditJson,ratings,pairs,depth));
+  write(join(root, "index.html"), renderIndex(audit, auditJson,ratings,pairs,depth,registers));
   write(join(root, "methodology.html"), renderMethodology(audit));
   write(join(root, "servers.html"), renderServers(inventory, new Set(audit.servers.map((x) => x.url.replace(/\/$/, "")))));
   cpSync(dataPath, join(publicDir, "data/pilot-2026-12-27.json"));

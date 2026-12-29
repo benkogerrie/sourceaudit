@@ -205,7 +205,8 @@
     "ended": [
      "datumZaniku"
     ]
-   }
+   },
+   "max_calls": 30
   },
   {
    "name": "IČO, prosím",
