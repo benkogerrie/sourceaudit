@@ -1,0 +1,43 @@
+name: Bediening vragenmaker
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: Wat wil je doen?
+        type: choice
+        required: true
+        default: alles uit
+        options: [alles uit, alles aan, server uit, server aan, maandlimiet]
+      server:
+        description: Welke server? (alleen bij server aan of uit)
+        type: choice
+        options: [groundrules]
+      limit:
+        description: Limiet in dollars per maand (alleen bij maandlimiet)
+        default: '5'
+permissions:
+  contents: write
+concurrency: agent-control
+jobs:
+  set:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install requests jsonschema
+      - run: python scripts/agent.py set
+        env:
+          ACTION: ${{ inputs.action }}
+          SERVER: ${{ inputs.server }}
+          LIMIT: ${{ inputs.limit }}
+      - run: |
+          git add -- control/agent.json
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Change question maker settings"
+          git pull --rebase origin main
+          git push origin HEAD:main

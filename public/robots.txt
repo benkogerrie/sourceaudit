@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sourceaudit.org/llms.txt
+Sitemap: https://sourceaudit.org/sitemap.xml

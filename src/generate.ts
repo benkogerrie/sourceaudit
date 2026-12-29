@@ -1,7 +1,7 @@
 import {comparison} from "./comparisons";
 import { loadDepth } from "./depth";
-import { loadInventory } from "./inventory";
 import { loadRegisters } from "./registers";
+import { loadInventory } from "./inventory";
 import {reports} from "./ratings";
 import {buildLaw} from "./law-build"
 import { loadOfficial } from "./official-catalog";
@@ -11,8 +11,20 @@ import { mkdirSync, rmSync, writeFileSync, cpSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gatedBadgeSvg, gradeBadgeSvg } from "./engine/badge";
-import { renderIndex, renderLlmsTxt, renderMethodology, renderServers } from "./engine/html";
-import { compactServer, followupsFor, scorePilot } from "./engine/score";
+import { faviconIco, ogPng } from "./engine/image";
+import {
+  render404,
+  renderIndex,
+  renderLlmsTxt,
+  renderMethodology,
+  renderServerPage,
+  renderServers,
+  renderTaskPage,
+  renderTasks,
+} from "./engine/html";
+import { compactServer, followupsFor } from "./engine/score";
+import { hashRedirects, homeJsonLd, sitemapXml } from "./engine/seo";
+import { taskSlug } from "./routes";
 import type { PilotData, ScoredServer } from "./engine/types";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -63,6 +75,7 @@ function main() {
   const {data, audit, servers, dataset, recent} = loadHistory(root);
   const publicDirRoot = join(root, "public");
   for (const dir of ["api/v1/server", "badge", "data/history"]) rmSync(join(publicDirRoot, dir), {recursive:true, force:true});
+  for (const dir of ["servers", "tasks"]) rmSync(join(root, dir), {recursive:true, force:true});
   buildLaw(root);
   write(join(publicDirRoot, "api/v1/history.json"), JSON.stringify({servers}) + "\n");
   cpSync(join(root, dataset), join(publicDirRoot, dataset));
@@ -79,10 +92,10 @@ function main() {
 
   const official = loadOfficial(join(root, "data/official"));
   const tasks = catalog(audit, data, recent, official.sources);
-  const depth = loadDepth(root);
-  if (depth) write(join(root,"public/api/v1/depth.json"),JSON.stringify(depth)+"\n");
   const registers = loadRegisters(root);
   if (registers) write(join(root,"public/api/v1/registers.json"),JSON.stringify(registers)+"\n");
+  const depth = loadDepth(root);
+  if (depth) write(join(root,"public/api/v1/depth.json"),JSON.stringify(depth)+"\n");
   const inventory = loadInventory(root);
   if (inventory) write(join(root,"public/api/v1/servers.json"),JSON.stringify(inventory)+"\n");
   const ratings=reports(tasks);
@@ -195,14 +208,46 @@ function main() {
   };
   write(join(root, "src/generated/audit.json"), JSON.stringify(compact, null, 2) + "\n");
 
-  const auditJson = JSON.stringify(compact).replaceAll("<", "\\u003c");
-  write(join(root, "index.html"), renderIndex(audit, auditJson,ratings,pairs,depth,registers));
+  const redirects = hashRedirects(audit, ratings);
+  write(join(root, "index.html"), renderIndex(audit, ratings, redirects, homeJsonLd(audit, servers)));
   write(join(root, "methodology.html"), renderMethodology(audit));
-  write(join(root, "servers.html"), renderServers(inventory, new Set(audit.servers.map((x) => x.url.replace(/\/$/, "")))));
+  write(
+    join(root, "servers.html"),
+    renderServers(audit, inventory, new Set(audit.servers.map((x) => x.url.replace(/\/$/, "")))),
+  );
+  write(join(root, "tasks.html"), renderTasks(tasks, ratings, pairs, depth, registers));
+  write(join(root, "404.html"), render404());
+
+  const sitemap: { path: string; lastmod: string }[] = [
+    { path: "/", lastmod: audit.audit.started_at },
+    { path: "/methodology", lastmod: audit.audit.started_at },
+    { path: "/servers", lastmod: audit.audit.started_at },
+    { path: "/tasks", lastmod: tasks.as_of },
+  ];
+  const slugs = new Set<string>();
+  for (const s of [...audit.servers, ...audit.unreachable_or_gated]) {
+    if (slugs.has(s.slug)) throw Error("Duplicate server page slug " + s.slug);
+    slugs.add(s.slug);
+    write(join(root, "servers", s.slug + ".html"), renderServerPage(s, audit, tasks, servers[s.slug]));
+    sitemap.push({ path: "/servers/" + s.slug, lastmod: servers[s.slug]?.at(-1)?.date ?? audit.audit.started_at });
+  }
+  const taskIds = new Set<string>();
+  const pairByTask = new Map(pairs.map((p) => [p.task, p]));
+  for (const taskId of [...new Set(ratings.map((r) => r.task))]) {
+    const slug = taskSlug(taskId);
+    if (taskIds.has(slug)) throw Error("Duplicate task page slug " + slug);
+    taskIds.add(slug);
+    write(join(root, "tasks", slug + ".html"), renderTaskPage(taskId, tasks, ratings, pairByTask.get(taskId), audit));
+    const checked = ratings.find((r) => r.task === taskId)?.checked_at ?? tasks.as_of;
+    sitemap.push({ path: "/tasks/" + slug, lastmod: checked });
+  }
+  write(join(publicDir, "sitemap.xml"), sitemapXml(sitemap));
+  write(join(publicDir, "og.png"), ogPng());
+  write(join(publicDir, "favicon.ico"), faviconIco());
   cpSync(dataPath, join(publicDir, "data/pilot-2026-12-27.json"));
 
   console.log(
-    `SourceAudit generate: ${audit.summary.live} scored, ${audit.summary.failed_or_gated} gated, ${audit.summary.live_calls} calls`,
+    `SourceAudit generate: ${audit.summary.live} scored, ${audit.summary.failed_or_gated} gated, ${audit.summary.live_calls} calls, ${sitemap.length} HTML URLs`,
   );
 }
 
