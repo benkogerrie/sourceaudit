@@ -1,5 +1,12 @@
+import http.server
 import json
+import socket
+import threading
+import time
 import unittest
+from unittest import mock
+import requests
+import urllib3
 import inventory as inv
 
 
@@ -20,9 +27,56 @@ class Inventory(unittest.TestCase):
         self.assertNotIn("\n", got[0]["title"])
         self.assertNotIn("\x1b", got[0]["title"])
 
-    def test_private_hosts_are_refused(self):
-        for url in ("https://127.0.0.1/mcp", "https://169.254.169.254/", "https://10.0.0.1/", "https://[::1]/", "https://user@example.com/", "https://1.1.1.1:8443/"):
-            self.assertFalse(inv.public_host(url), url)
+    def test_private_addresses_are_refused_at_connect_time(self):
+        for host in ("127.0.0.1", "169.254.169.254", "10.0.0.1", "::1"):
+            with self.assertRaises(socket.gaierror):
+                inv.public_only(host, 443)
+        answers = iter([[(2, 1, 6, "", ("93.184.216.34", 443))], [(2, 1, 6, "", ("127.0.0.1", 443))]])
+        with mock.patch.object(inv, "_resolve", lambda *a, **k: next(answers)):
+            self.assertTrue(inv.public_only("rebind.example", 443))
+            with self.assertRaises(socket.gaierror):
+                inv.public_only("rebind.example", 443)
+        self.assertFalse(inv.public_host("https://user@example.com/"))
+        self.assertFalse(inv.public_host("https://example.com:8443/"))
+
+    def test_guard_is_used_by_the_http_client(self):
+        with mock.patch.object(socket, "getaddrinfo", inv.public_only):
+            with self.assertRaises(requests.RequestException):
+                requests.get("http://127.0.0.1:9/", timeout=2)
+
+    def test_hostile_servers(self):
+        class Handler(http.server.BaseHTTPRequestHandler):
+            def do_POST(self):
+                try:
+                    if self.path == "/headers":
+                        self.wfile.write(b"HTTP/1.1 200 OK\r\nX-Slow: ")
+                        while True:
+                            self.wfile.write(b"a")
+                            time.sleep(0.1)
+                    self.send_response(200)
+                    self.end_headers()
+                    while self.path == "/body":
+                        self.wfile.write(b" ")
+                        time.sleep(0.1)
+                    self.wfile.write(b"[" * 200_001)
+                except OSError:
+                    pass
+
+            def log_message(self, *a):
+                pass
+
+        server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        with mock.patch.object(urllib3.util.connection, "create_connection", inv.tracked_connection):
+            for path in ("/headers", "/body", "/nested"):
+                started = time.monotonic()
+                try:
+                    got = inv.post(requests.Session(), f"http://127.0.0.1:{server.server_port}{path}", {"id": 1}, {}, seconds=1)[2]
+                except (requests.RequestException, urllib3.exceptions.HTTPError, OSError):
+                    got = None
+                self.assertIsNone(got, path)
+                self.assertLess(time.monotonic() - started, 3, path)
+        server.shutdown()
 
     def test_reply(self):
         m = {"jsonrpc": "2.0", "id": 2, "result": {"tools": []}}

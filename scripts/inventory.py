@@ -12,6 +12,7 @@ import json
 import random
 import re
 import socket
+import threading
 import time
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -55,17 +56,60 @@ def candidates(entries):
 def public_host(url):
     try:
         parts = urlsplit(url)
-        if parts.username or parts.port not in (None, 443) or not parts.hostname:
-            return False
-        addresses = {a[4][0] for a in socket.getaddrinfo(parts.hostname, 443, type=socket.SOCK_STREAM)}
-        return bool(addresses) and all(ipaddress.ip_address(a).is_global for a in addresses)
-    except (OSError, ValueError):
+        return bool(parts.hostname) and not parts.username and parts.port in (None, 443)
+    except ValueError:
         return False
+
+
+_resolve = socket.getaddrinfo
+_connect = urllib3.util.connection.create_connection
+_open = threading.local()
+
+
+def public_only(*args, **kwargs):
+    """The addresses returned here are the ones connected to, so a second lookup cannot differ."""
+    found = [a for a in _resolve(*args, **kwargs) if ipaddress.ip_address(a[4][0].split("%")[0]).is_global]
+    if not found:
+        raise socket.gaierror("No public address")
+    return found
+
+
+def tracked_connection(*args, **kwargs):
+    """Keep a second handle, so a deadline can end the connection even during TLS or headers."""
+    sock = _connect(*args, **kwargs)
+    if hasattr(_open, "handles"):
+        _open.handles.append(sock.dup())
+    return sock
+
+
+def shut(handles):
+    for h in list(handles):
+        try:
+            h.shutdown(socket.SHUT_RDWR)
+        except OSError:
+            pass
+
+
+def install_guards():
+    socket.getaddrinfo = public_only
+    urllib3.util.connection.create_connection = tracked_connection
 
 
 def post(session, url, body, headers, seconds=15):
     """One bounded request. Stops at the matching reply, a size limit or a deadline."""
     end = time.monotonic() + seconds
+    if not hasattr(_open, "handles"):
+        _open.handles = []
+    timer = threading.Timer(seconds, shut, [_open.handles])
+    timer.daemon = True
+    timer.start()
+    try:
+        return exchange(session, url, body, headers, end)
+    finally:
+        timer.cancel()
+
+
+def exchange(session, url, body, headers, end):
     with session.post(url, json=body, headers=headers, timeout=10, allow_redirects=False, stream=True) as r:
         raw = b""
         stream = "text/event-stream" in r.headers.get("content-type", "")
@@ -89,7 +133,7 @@ def reply(raw, stream, id_):
     for p in parts:
         try:
             m = json.loads(p)
-        except ValueError:
+        except (ValueError, RecursionError):
             continue
         for x in m if isinstance(m, list) else [m]:
             if isinstance(x, dict) and x.get("id") == id_ and ("result" in x or "error" in x):
@@ -130,8 +174,12 @@ def probe(entry):
             read_only = [t for t in tools if isinstance(t.get("annotations"), dict) and t["annotations"].get("readOnlyHint") is True]
             return {**row, "status": "open", "tools": len(tools), "read_only_tools": len(read_only),
                     "tool_names": [clean(t["name"], 60) for t in tools[:8]]}
-    except (requests.RequestException, urllib3.exceptions.HTTPError, OSError, ValueError, AttributeError, TypeError):
+    except (requests.RequestException, urllib3.exceptions.HTTPError, OSError, ValueError, AttributeError, TypeError, RecursionError):
         return {**row, "status": "unreachable"}
+    finally:
+        for h in getattr(_open, "handles", []):
+            h.close()
+        _open.handles = []
 
 
 def fetch_registry(limit_pages=3000):
@@ -178,6 +226,7 @@ def main():
     p.add_argument("--minutes", type=float, default=60, help="stop starting new checks after this time")
     args = p.parse_args()
     started = dt.datetime.now(dt.timezone.utc)
+    install_guards()
     entries = fetch_registry()
     found = candidates(entries)
     groups, skipped = select(found)
