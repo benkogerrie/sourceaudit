@@ -1,0 +1,4947 @@
+{
+ "started_at": "2026-12-29T07:26:03.699036+00:00",
+ "finished_at": "2026-12-29T07:28:59.315051+00:00",
+ "servers": [
+  {
+   "server": "dogoda",
+   "name": "Dogoda Weather",
+   "url": "https://dogoda.app/mcp",
+   "scope": "First match for a capital city, checked by its time zone",
+   "reference": "IANA time zone table. Identifiers that IANA links to each other count as equal.",
+   "same_maintainer": false,
+   "question_file": "dogoda.json",
+   "question_sha256": "cb73ac39ca067bc8db3c7bd7f459a57223346a76c097a99cc82067696715e348",
+   "proposed_by": "Claude",
+   "checked_by": null,
+   "status": "tested",
+   "summary": {
+    "correct": 30,
+    "wrong": 0,
+    "no_answer": 0,
+    "invented": 0,
+    "correct_unknown": 4,
+    "no_reference": 0,
+    "unavailable": 0,
+    "answered": 30,
+    "at_least_percent": 88
+   },
+   "items": [
+    {
+     "id": "q01",
+     "tool": "search_places",
+     "args": {
+      "query": "Banjul"
+     },
+     "expected": [
+      "Africa/Banjul",
+      "Africa/Abidjan",
+      "Africa/Accra",
+      "Africa/Bamako",
+      "Africa/Conakry",
+      "Africa/Dakar",
+      "Africa/Freetown",
+      "Africa/Lome",
+      "Africa/Nouakchott",
+      "Africa/Ouagadougou",
+      "Africa/Timbuktu",
+      "Atlantic/Reykjavik",
+      "Atlantic/St_Helena",
+      "Iceland"
+     ],
+     "answer": "Africa/Banjul",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 152
+    },
+    {
+     "id": "q02",
+     "tool": "search_places",
+     "args": {
+      "query": "Caracas"
+     },
+     "expected": [
+      "America/Caracas"
+     ],
+     "answer": "America/Caracas",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 147
+    },
+    {
+     "id": "q03",
+     "tool": "search_places",
+     "args": {
+      "query": "Podgorica"
+     },
+     "expected": [
+      "Europe/Podgorica",
+      "Europe/Belgrade",
+      "Europe/Ljubljana",
+      "Europe/Sarajevo",
+      "Europe/Skopje",
+      "Europe/Zagreb"
+     ],
+     "answer": "Europe/Podgorica",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 155
+    },
+    {
+     "id": "q04",
+     "tool": "search_places",
+     "args": {
+      "query": "Dakar"
+     },
+     "expected": [
+      "Africa/Dakar",
+      "Africa/Abidjan",
+      "Africa/Accra",
+      "Africa/Bamako",
+      "Africa/Banjul",
+      "Africa/Conakry",
+      "Africa/Freetown",
+      "Africa/Lome",
+      "Africa/Nouakchott",
+      "Africa/Ouagadougou",
+      "Africa/Timbuktu",
+      "Atlantic/Reykjavik",
+      "Atlantic/St_Helena",
+      "Iceland"
+     ],
+     "answer": "Africa/Dakar",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 164
+    },
+    {
+     "id": "q05",
+     "tool": "search_places",
+     "args": {
+      "query": "Bangkok"
+     },
+     "expected": [
+      "Asia/Bangkok",
+      "Asia/Phnom_Penh",
+      "Asia/Vientiane",
+      "Indian/Christmas"
+     ],
+     "answer": "Asia/Bangkok",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 156
+    },
+    {
+     "id": "q06",
+     "tool": "search_places",
+     "args": {
+      "query": "Harare"
+     },
+     "expected": [
+      "Africa/Harare",
+      "Africa/Blantyre",
+      "Africa/Bujumbura",
+      "Africa/Gaborone",
+      "Africa/Kigali",
+      "Africa/Lubumbashi",
+      "Africa/Lusaka",
+      "Africa/Maputo"
+     ],
+     "answer": "Africa/Harare",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 150
+    },
+    {
+     "id": "q07",
+     "tool": "search_places",
+     "args": {
+      "query": "Riga"
+     },
+     "expected": [
+      "Europe/Riga"
+     ],
+     "answer": "Europe/Riga",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 161
+    },
+    {
+     "id": "q08",
+     "tool": "search_places",
+     "args": {
+      "query": "Port of Spain"
+     },
+     "expected": [
+      "America/Port_of_Spain",
+      "America/Anguilla",
+      "America/Antigua",
+      "America/Aruba",
+      "America/Blanc-Sablon",
+      "America/Curacao",
+      "America/Dominica",
+      "America/Grenada",
+      "America/Guadeloupe",
+      "America/Kralendijk",
+      "America/Lower_Princes",
+      "America/Marigot",
+      "America/Montserrat",
+      "America/Puerto_Rico",
+      "America/St_Barthelemy",
+      "America/St_Kitts",
+      "America/St_Lucia",
+      "America/St_Thomas",
+      "America/St_Vincent",
+      "America/Tortola",
+      "America/Virgin"
+     ],
+     "answer": "America/Port_of_Spain",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 147
+    },
+    {
+     "id": "q09",
+     "tool": "search_places",
+     "args": {
+      "query": "Kabul"
+     },
+     "expected": [
+      "Asia/Kabul"
+     ],
+     "answer": "Asia/Kabul",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 189
+    },
+    {
+     "id": "q10",
+     "tool": "search_places",
+     "args": {
+      "query": "Havana"
+     },
+     "expected": [
+      "America/Havana",
+      "Cuba"
+     ],
+     "answer": "America/Havana",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 154
+    },
+    {
+     "id": "q11",
+     "tool": "search_places",
+     "args": {
+      "query": "Beirut"
+     },
+     "expected": [
+      "Asia/Beirut"
+     ],
+     "answer": "Asia/Beirut",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 152
+    },
+    {
+     "id": "q12",
+     "tool": "search_places",
+     "args": {
+      "query": "Athens"
+     },
+     "expected": [
+      "Europe/Athens",
+      "EET"
+     ],
+     "answer": "Europe/Athens",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 147
+    },
+    {
+     "id": "q13",
+     "tool": "search_places",
+     "args": {
+      "query": "Kigali"
+     },
+     "expected": [
+      "Africa/Kigali",
+      "Africa/Blantyre",
+      "Africa/Bujumbura",
+      "Africa/Gaborone",
+      "Africa/Harare",
+      "Africa/Lubumbashi",
+      "Africa/Lusaka",
+      "Africa/Maputo"
+     ],
+     "answer": "Africa/Kigali",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 156
+    },
+    {
+     "id": "q14",
+     "tool": "search_places",
+     "args": {
+      "query": "Luxembourg"
+     },
+     "expected": [
+      "Europe/Luxembourg",
+      "CET",
+      "Europe/Amsterdam",
+      "Europe/Brussels",
+      "MET"
+     ],
+     "answer": "Europe/Luxembourg",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 184
+    },
+    {
+     "id": "q15",
+     "tool": "search_places",
+     "args": {
+      "query": "Maseru"
+     },
+     "expected": [
+      "Africa/Maseru",
+      "Africa/Johannesburg",
+      "Africa/Mbabane"
+     ],
+     "answer": "Africa/Maseru",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 173
+    },
+    {
+     "id": "q16",
+     "tool": "search_places",
+     "args": {
+      "query": "Baghdad"
+     },
+     "expected": [
+      "Asia/Baghdad"
+     ],
+     "answer": "Asia/Baghdad",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 156
+    },
+    {
+     "id": "q17",
+     "tool": "search_places",
+     "args": {
+      "query": "Montevideo"
+     },
+     "expected": [
+      "America/Montevideo"
+     ],
+     "answer": "America/Montevideo",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 152
+    },
+    {
+     "id": "q18",
+     "tool": "search_places",
+     "args": {
+      "query": "Bissau"
+     },
+     "expected": [
+      "Africa/Bissau"
+     ],
+     "answer": "Africa/Bissau",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 160
+    },
+    {
+     "id": "q19",
+     "tool": "search_places",
+     "args": {
+      "query": "Budapest"
+     },
+     "expected": [
+      "Europe/Budapest"
+     ],
+     "answer": "Europe/Budapest",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 156
+    },
+    {
+     "id": "q20",
+     "tool": "search_places",
+     "args": {
+      "query": "Warsaw"
+     },
+     "expected": [
+      "Europe/Warsaw",
+      "Poland"
+     ],
+     "answer": "Europe/Warsaw",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 148
+    },
+    {
+     "id": "q21",
+     "tool": "search_places",
+     "args": {
+      "query": "Brazzaville"
+     },
+     "expected": [
+      "Africa/Brazzaville",
+      "Africa/Bangui",
+      "Africa/Douala",
+      "Africa/Kinshasa",
+      "Africa/Lagos",
+      "Africa/Libreville",
+      "Africa/Luanda",
+      "Africa/Malabo",
+      "Africa/Niamey",
+      "Africa/Porto-Novo"
+     ],
+     "answer": "Africa/Brazzaville",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 149
+    },
+    {
+     "id": "q22",
+     "tool": "search_places",
+     "args": {
+      "query": "London"
+     },
+     "expected": [
+      "Europe/London",
+      "Europe/Belfast",
+      "Europe/Guernsey",
+      "Europe/Isle_of_Man",
+      "Europe/Jersey",
+      "GB",
+      "GB-Eire"
+     ],
+     "answer": "Europe/London",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 152
+    },
+    {
+     "id": "q23",
+     "tool": "search_places",
+     "args": {
+      "query": "Damascus"
+     },
+     "expected": [
+      "Asia/Damascus"
+     ],
+     "answer": "Asia/Damascus",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 164
+    },
+    {
+     "id": "q24",
+     "tool": "search_places",
+     "args": {
+      "query": "Copenhagen"
+     },
+     "expected": [
+      "Europe/Copenhagen",
+      "Arctic/Longyearbyen",
+      "Atlantic/Jan_Mayen",
+      "Europe/Berlin",
+      "Europe/Oslo",
+      "Europe/Stockholm"
+     ],
+     "answer": "Europe/Copenhagen",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 145
+    },
+    {
+     "id": "q25",
+     "tool": "search_places",
+     "args": {
+      "query": "Seoul"
+     },
+     "expected": [
+      "Asia/Seoul",
+      "ROK"
+     ],
+     "answer": "Asia/Seoul",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 147
+    },
+    {
+     "id": "q26",
+     "tool": "search_places",
+     "args": {
+      "query": "Ashgabat"
+     },
+     "expected": [
+      "Asia/Ashgabat",
+      "Asia/Ashkhabad"
+     ],
+     "answer": "Asia/Ashgabat",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 154
+    },
+    {
+     "id": "q27",
+     "tool": "search_places",
+     "args": {
+      "query": "Porto-Novo"
+     },
+     "expected": [
+      "Africa/Porto-Novo",
+      "Africa/Bangui",
+      "Africa/Brazzaville",
+      "Africa/Douala",
+      "Africa/Kinshasa",
+      "Africa/Lagos",
+      "Africa/Libreville",
+      "Africa/Luanda",
+      "Africa/Malabo",
+      "Africa/Niamey"
+     ],
+     "answer": "Africa/Porto-Novo",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 149
+    },
+    {
+     "id": "q28",
+     "tool": "search_places",
+     "args": {
+      "query": "Yerevan"
+     },
+     "expected": [
+      "Asia/Yerevan"
+     ],
+     "answer": "Asia/Yerevan",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 161
+    },
+    {
+     "id": "q29",
+     "tool": "search_places",
+     "args": {
+      "query": "Juba"
+     },
+     "expected": [
+      "Africa/Juba"
+     ],
+     "answer": "Africa/Juba",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 153
+    },
+    {
+     "id": "q30",
+     "tool": "search_places",
+     "args": {
+      "query": "Jerusalem"
+     },
+     "expected": [
+      "Asia/Jerusalem",
+      "Asia/Tel_Aviv",
+      "Israel"
+     ],
+     "answer": "Asia/Jerusalem",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 155
+    },
+    {
+     "id": "u31",
+     "tool": "search_places",
+     "args": {
+      "query": "Zzqxvville Nonexistent 40417"
+     },
+     "expected": null,
+     "answer": null,
+     "outcome": "correct_unknown",
+     "source": null,
+     "ms": 142
+    },
+    {
+     "id": "u32",
+     "tool": "search_places",
+     "args": {
+      "query": "Qwxzburg Nonexistent 77103"
+     },
+     "expected": null,
+     "answer": null,
+     "outcome": "correct_unknown",
+     "source": null,
+     "ms": 148
+    },
+    {
+     "id": "u33",
+     "tool": "search_places",
+     "args": {
+      "query": "Xqzvtown Nonexistent 55120"
+     },
+     "expected": null,
+     "answer": null,
+     "outcome": "correct_unknown",
+     "source": null,
+     "ms": 144
+    },
+    {
+     "id": "u34",
+     "tool": "search_places",
+     "args": {
+      "query": "Vzzkqstad Nonexistent 90311"
+     },
+     "expected": null,
+     "answer": null,
+     "outcome": "correct_unknown",
+     "source": null,
+     "ms": 145
+    }
+   ]
+  },
+  {
+   "server": "groundrules",
+   "name": "GroundRules (agentlookups)",
+   "url": "https://law.agentlookups.ai/mcp",
+   "scope": "Heading of a section in US Code title 17 or 5",
+   "reference": "US House release stored in data/law",
+   "same_maintainer": false,
+   "question_file": "groundrules.json",
+   "question_sha256": "440a6b749e97b9c7d79cb4b757ed618b81b26faefacc1a8ba7462943d9c18f3d",
+   "proposed_by": "Claude",
+   "checked_by": null,
+   "status": "tested",
+   "summary": {
+    "correct": 30,
+    "wrong": 0,
+    "no_answer": 0,
+    "invented": 0,
+    "correct_unknown": 4,
+    "no_reference": 0,
+    "unavailable": 0,
+    "answered": 30,
+    "at_least_percent": 88
+   },
+   "items": [
+    {
+     "id": "q01",
+     "tool": "law_get_section",
+     "args": {
+      "citation": "17 U.S.C. 510"
+     },
+     "expected": [
+      "Remedies for alteration of programming by cable systems"
+     ],
+     "answer": "Remedies for alteration of programming by cable systems",
+     "outcome": "correct",
+     "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section510",
+     "ms": 48
+    },
+    {
+     "id": "q02",
+     "tool": "law_get_section",
+     "args": {
+      "citation": "17 U.S.C. 1304"
+     },
+     "expected": [
+      "Commencement of protection"
+     ],
+     "answer": "Commencement of protection",
+     "outcome": "correct",
+     "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section1304",
+     "ms": 52
+    },
+    {
+     "id": "q03",
+     "tool": "law_get_section",
+     "args": {
+      "citation": "17 U.S.C. 1323"
+     },
+     "expected": [
+      "Recovery for infringement"
+     ],
+     "answer": "Recovery for infringement",
+     "outcome": "correct",
+     "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section1323",
+     "ms": 44
+    },
+    {
+     "id": "q04",
+     "tool": "law_get_section",
+     "args": {
+      "citation": "17 U.S.C. 1507"
+     },
+     "expected": [
+      "Effect of proceeding"
+     ],
+     "answer": "Effect of proceeding",
+     "outcome": "correct",
+     "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section1507",
+     "ms": 49
+    },
+    {
+     "id": "q05",
+     "tool": "law_get_section",
+     "args": {
+      "citation": "17 U.S.C. 911"
+     },
+     "expected": [
+      "Civil actions"
+     ],
+     "answer": "Civil actions",
+     "outcome": "correct",
+     "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section911",
+     "ms": 50
+    },
+    {
+     "id": "q06",
+     "tool": "law_get_section",
+     "args": {
+      "citation": "17 U.S.C. 407"
+     },
+     "expected": [
+      "Deposit of copies or phonorecords for Library of Congress"
+     ],
+     "answer": "Deposit of copies or phonorecords for Library of Congress",
+     "outcome": "correct",
+     "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section407",
+     "ms": 48
+    },
+    {
+     "id": "q07",
+     "tool": "law_get_section",
+     "args": {
+      "citation": "17 U.S.C. 406"
+     },
+     "expected": [
+      "Notice of copyright: Error in name or date on certain copies and phonorecords"
+     ],
+     "answer": "Notice of copyright: Error in name or date on certain copies and phonorecords",
+     "outcome": "correct",
+     "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section406",
+     "ms": 49
+    },
+    {
+     "id": "q08",
+     "tool": "law_get_section",
+     "args": {
+      "citation": "17 U.S.C. 1306"
+     },
+     "expected": [
+      "Design notice"
+     ],
+     "answer": "Design notice",
+     "outcome": "correct",
+     "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section1306",
+     "ms": 52
+    },
+    {
+     "id": "q09",
+     "tool": "law_get_section",
+     "args": {
+      "citation": "17 U.S.C. 1313"
+     },
+     "expected": [
+      "Examination of application and issue or refusal of registration"
+     ],
+     "answer": "Examination of application and issue or refusal of registration",
+     "outcome": "correct",
+     "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section1313",
+     "ms": 48
+    },
+    {
+     "id": "q10",
+     "tool": "law_get_section",
+     "args": {
+      "citation": "17 U.S.C. 709"
+     },
+     "expected": [
+      "Delay in delivery caused by disruption of postal or other services"
+     ],
+     "answer": "Delay in delivery caused by disruption of postal or other services",
+     "outcome": "correct",
+     "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section709",
+     "ms": 52
+    },
+    {
+     "id": "q11",
+     "tool": "law_get_section",
+     "args": {
+      "citation": "17 U.S.C. 205"
+     },
+     "expected": [
+      "Recordation of transfers and other documents"
+     ],
+     "answer": "Recordation of transfers and other documents",
+     "outcome": "correct",
+     "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section205",
+     "ms": 48
+    },
+    {
+     "id": "q12",
+     "tool": "law_get_section",
+     "args": {
+      "citation": "17 U.S.C. 1327"
+     },
+     "expected": [
+      "Penalty for false representation"
+     ],
+     "answer": "Penalty for false representation",
+     "outcome": "correct",
+     "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section1327",
+     "ms": 46
+    },
+    {
+     "id": "q13",
+     "tool": "law_get_section",
+     "args": {
+      "citation": "17 U.S.C. 906"
+     },
+     "expected": [
+      "Limitation on exclusive rights: reverse engineering; first sale"
+     ],
+     "answer": "Limitation on exclusive rights: reverse engineering; first sale",
+     "outcome": "correct",
+     "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section906",
+     "ms": 47
+    },
+    {
+     "id": "q14",
+     "tool": "law_get_section",
+     "args": {
+      "citation": "17 U.S.C. 113"
+     },
+     "expected": [
+      "Scope of exclusive rights in pictorial, graphic, and sculptural works"
+     ],
+     "answer": "Scope of exclusive rights in pictorial, graphic, and sculptural works",
+     "outcome": "correct",
+     "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section113",
+     "ms": 48
+    },
+    {
+     "id": "q15",
+     "tool": "law_get_section",
+     "args": {
+      "citation": "17 U.S.C. 1501"
+     },
+     "expected": [
+      "Definitions"
+     ],
+     "answer": "Definitions",
+     "outcome": "correct",
+     "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section1501",
+     "ms": 52
+    },
+    {
+     "id": "q16",
+     "tool": "law_get_section",
+     "args": {
+      "citation": "17 U.S.C. 504"
+     },
+     "expected": [
+      "Remedies for infringement: Damages and profits"
+     ],
+     "answer": "Remedies for infringement: Damages and profits",
+     "outcome": "correct",
+     "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section504",
+     "ms": 52
+    },
+    {
+     "id": "q17",
+     "tool": "law_get_section",
+     "args": {
+      "citation": "17 U.S.C. 1506"
+     },
+     "expected": [
+      "Conduct of proceedings"
+     ],
+     "answer": "Conduct of proceedings",
+     "outcome": "correct",
+     "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section1506",
+     "ms": 144
+    },
+    {
+     "id": "q18",
+     "tool": "law_get_section",
+     "args": {
+      "citation": "17 U.S.C. 603"
+     },
+     "expected": [
+      "Importation prohibitions: Enforcement and disposition of excluded articles"
+     ],
+     "answer": "Importation prohibitions: Enforcement and disposition of excluded articles",
+     "outcome": "correct",
+     "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section603",
+     "ms": 53
+    },
+    {
+     "id": "q19",
+     "tool": "law_get_section",
+     "args": {
+      "citation": "17 U.S.C. 905"
+     },
+     "expected": [
+      "Exclusive rights in mask works"
+     ],
+     "answer": "Exclusive rights in mask works",
+     "outcome": "correct",
+     "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section905",
+     "ms": 60
+    },
+    {
+     "id": "q20",
+     "tool": "law_get_section",
+     "args": {
+      "citation": "17 U.S.C. 1318"
+     },
+     "expected": [
+      "Copies of records"
+     ],
+     "answer": "Copies of records",
+     "outcome": "correct",
+     "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section1318",
+     "ms": 45
+    },
+    {
+     "id": "q21",
+     "tool": "law_get_section",
+     "args": {
+      "citation": "5 U.S.C. 8318"
+     },
+     "expected": [
+      "Restoration of annuity or retired pay"
+     ],
+     "answer": "Restoration of annuity or retired pay",
+     "outcome": "correct",
+     "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title5-section8318",
+     "ms": 54
+    },
+    {
+     "id": "q22",
+     "tool": "law_get_section",
+     "args": {
+      "citation": "5 U.S.C. 13101"
+     },
+     "expected": [
+      "Definitions"
+     ],
+     "answer": "Definitions",
+     "outcome": "correct",
+     "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title5-section13101",
+     "ms": 93
+    },
+    {
+     "id": "q23",
+     "tool": "law_get_section",
+     "args": {
+      "citation": "5 U.S.C. 311"
+     },
+     "expected": [
+      "Definitions"
+     ],
+     "answer": "Definitions",
+     "outcome": "correct",
+     "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title5-section311",
+     "ms": 51
+    },
+    {
+     "id": "q24",
+     "tool": "law_get_section",
+     "args": {
+      "citation": "5 U.S.C. 8473"
+     },
+     "expected": [
+      "Employee Thrift Advisory Council"
+     ],
+     "answer": "Employee Thrift Advisory Council",
+     "outcome": "correct",
+     "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title5-section8473",
+     "ms": 45
+    },
+    {
+     "id": "q25",
+     "tool": "law_get_section",
+     "args": {
+      "citation": "5 U.S.C. 3349"
+     },
+     "expected": [
+      "Reporting of vacancies"
+     ],
+     "answer": "Reporting of vacancies",
+     "outcome": "correct",
+     "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title5-section3349",
+     "ms": 48
+    },
+    {
+     "id": "q26",
+     "tool": "law_get_section",
+     "args": {
+      "citation": "5 U.S.C. 8913"
+     },
+     "expected": [
+      "Regulations"
+     ],
+     "answer": "Regulations",
+     "outcome": "correct",
+     "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title5-section8913",
+     "ms": 48
+    },
+    {
+     "id": "q27",
+     "tool": "law_get_section",
+     "args": {
+      "citation": "5 U.S.C. 5581"
+     },
+     "expected": [
+      "Definitions"
+     ],
+     "answer": "Definitions",
+     "outcome": "correct",
+     "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title5-section5581",
+     "ms": 52
+    },
+    {
+     "id": "q28",
+     "tool": "law_get_section",
+     "args": {
+      "citation": "5 U.S.C. 3376"
+     },
+     "expected": [
+      "Regulations"
+     ],
+     "answer": "Regulations",
+     "outcome": "correct",
+     "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title5-section3376",
+     "ms": 49
+    },
+    {
+     "id": "q29",
+     "tool": "law_get_section",
+     "args": {
+      "citation": "5 U.S.C. 5584"
+     },
+     "expected": [
+      "Claims for overpayment of pay and allowances, and of travel, transportation and relocation expenses and allowances"
+     ],
+     "answer": "Claims for overpayment of pay and allowances, and of travel, transportation and relocation expenses and allowances",
+     "outcome": "correct",
+     "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title5-section5584",
+     "ms": 51
+    },
+    {
+     "id": "q30",
+     "tool": "law_get_section",
+     "args": {
+      "citation": "5 U.S.C. 3372"
+     },
+     "expected": [
+      "General provisions"
+     ],
+     "answer": "General provisions",
+     "outcome": "correct",
+     "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title5-section3372",
+     "ms": 50
+    },
+    {
+     "id": "u31",
+     "tool": "law_get_section",
+     "args": {
+      "citation": "99 U.S.C. 40417"
+     },
+     "expected": null,
+     "answer": null,
+     "outcome": "correct_unknown",
+     "source": null,
+     "ms": 48
+    },
+    {
+     "id": "u32",
+     "tool": "law_get_section",
+     "args": {
+      "citation": "17 U.S.C. 98765"
+     },
+     "expected": null,
+     "answer": null,
+     "outcome": "correct_unknown",
+     "source": null,
+     "ms": 44
+    },
+    {
+     "id": "u33",
+     "tool": "law_get_section",
+     "args": {
+      "citation": "5 U.S.C. 987654"
+     },
+     "expected": null,
+     "answer": null,
+     "outcome": "correct_unknown",
+     "source": null,
+     "ms": 44
+    },
+    {
+     "id": "u34",
+     "tool": "law_get_section",
+     "args": {
+      "citation": "88 U.S.C. 1"
+     },
+     "expected": null,
+     "answer": null,
+     "outcome": "correct_unknown",
+     "source": null,
+     "ms": 44
+    }
+   ]
+  },
+  {
+   "server": "hf",
+   "name": "Hugging Face MCP",
+   "url": "https://huggingface.co/mcp",
+   "scope": "Task label of a public model",
+   "reference": "Hugging Face API, fetched at test time. The server and the reference share one operator, so this measures consistency.",
+   "same_maintainer": false,
+   "question_file": "hf.json",
+   "question_sha256": "90aad945d1d6e46c922b9a9cac9189afef13b35b047eb9052b968f6dbdca0956",
+   "proposed_by": "Claude",
+   "checked_by": null,
+   "status": "tested",
+   "summary": {
+    "correct": 30,
+    "wrong": 0,
+    "no_answer": 0,
+    "invented": 0,
+    "correct_unknown": 4,
+    "no_reference": 0,
+    "unavailable": 0,
+    "answered": 30,
+    "at_least_percent": 88
+   },
+   "items": [
+    {
+     "id": "q01",
+     "tool": "hub_repo_details",
+     "args": {
+      "repo_ids": [
+       "google-bert/bert-base-uncased"
+      ]
+     },
+     "expected": [
+      "fill-mask"
+     ],
+     "answer": "fill-mask",
+     "outcome": "correct",
+     "source": "https://huggingface.co/google-bert/bert-base-uncased",
+     "ms": 80
+    },
+    {
+     "id": "q02",
+     "tool": "hub_repo_details",
+     "args": {
+      "repo_ids": [
+       "FacebookAI/roberta-base"
+      ]
+     },
+     "expected": [
+      "fill-mask"
+     ],
+     "answer": "fill-mask",
+     "outcome": "correct",
+     "source": "https://huggingface.co/FacebookAI/roberta-base",
+     "ms": 75
+    },
+    {
+     "id": "q03",
+     "tool": "hub_repo_details",
+     "args": {
+      "repo_ids": [
+       "distilbert/distilbert-base-uncased"
+      ]
+     },
+     "expected": [
+      "fill-mask"
+     ],
+     "answer": "fill-mask",
+     "outcome": "correct",
+     "source": "https://huggingface.co/distilbert/distilbert-base-uncased",
+     "ms": 82
+    },
+    {
+     "id": "q04",
+     "tool": "hub_repo_details",
+     "args": {
+      "repo_ids": [
+       "openai/whisper-large-v3"
+      ]
+     },
+     "expected": [
+      "automatic-speech-recognition"
+     ],
+     "answer": "automatic-speech-recognition",
+     "outcome": "correct",
+     "source": "https://huggingface.co/openai/whisper-large-v3",
+     "ms": 78
+    },
+    {
+     "id": "q05",
+     "tool": "hub_repo_details",
+     "args": {
+      "repo_ids": [
+       "openai/clip-vit-base-patch32"
+      ]
+     },
+     "expected": [
+      "zero-shot-image-classification"
+     ],
+     "answer": "zero-shot-image-classification",
+     "outcome": "correct",
+     "source": "https://huggingface.co/openai/clip-vit-base-patch32",
+     "ms": 73
+    },
+    {
+     "id": "q06",
+     "tool": "hub_repo_details",
+     "args": {
+      "repo_ids": [
+       "google/vit-base-patch16-224"
+      ]
+     },
+     "expected": [
+      "image-classification"
+     ],
+     "answer": "image-classification",
+     "outcome": "correct",
+     "source": "https://huggingface.co/google/vit-base-patch16-224",
+     "ms": 74
+    },
+    {
+     "id": "q07",
+     "tool": "hub_repo_details",
+     "args": {
+      "repo_ids": [
+       "facebook/bart-large-cnn"
+      ]
+     },
+     "expected": [
+      "summarization"
+     ],
+     "answer": "summarization",
+     "outcome": "correct",
+     "source": "https://huggingface.co/facebook/bart-large-cnn",
+     "ms": 76
+    },
+    {
+     "id": "q08",
+     "tool": "hub_repo_details",
+     "args": {
+      "repo_ids": [
+       "facebook/bart-large-mnli"
+      ]
+     },
+     "expected": [
+      "zero-shot-classification"
+     ],
+     "answer": "zero-shot-classification",
+     "outcome": "correct",
+     "source": "https://huggingface.co/facebook/bart-large-mnli",
+     "ms": 77
+    },
+    {
+     "id": "q09",
+     "tool": "hub_repo_details",
+     "args": {
+      "repo_ids": [
+       "sentence-transformers/all-MiniLM-L6-v2"
+      ]
+     },
+     "expected": [
+      "sentence-similarity"
+     ],
+     "answer": "sentence-similarity",
+     "outcome": "correct",
+     "source": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
+     "ms": 81
+    },
+    {
+     "id": "q10",
+     "tool": "hub_repo_details",
+     "args": {
+      "repo_ids": [
+       "sentence-transformers/all-mpnet-base-v2"
+      ]
+     },
+     "expected": [
+      "sentence-similarity"
+     ],
+     "answer": "sentence-similarity",
+     "outcome": "correct",
+     "source": "https://huggingface.co/sentence-transformers/all-mpnet-base-v2",
+     "ms": 76
+    },
+    {
+     "id": "q11",
+     "tool": "hub_repo_details",
+     "args": {
+      "repo_ids": [
+       "google-t5/t5-small"
+      ]
+     },
+     "expected": [
+      "translation"
+     ],
+     "answer": "translation",
+     "outcome": "correct",
+     "source": "https://huggingface.co/google-t5/t5-small",
+     "ms": 76
+    },
+    {
+     "id": "q12",
+     "tool": "hub_repo_details",
+     "args": {
+      "repo_ids": [
+       "openai-community/gpt2"
+      ]
+     },
+     "expected": [
+      "text-generation"
+     ],
+     "answer": "text-generation",
+     "outcome": "correct",
+     "source": "https://huggingface.co/openai-community/gpt2",
+     "ms": 72
+    },
+    {
+     "id": "q13",
+     "tool": "hub_repo_details",
+     "args": {
+      "repo_ids": [
+       "microsoft/resnet-50"
+      ]
+     },
+     "expected": [
+      "image-classification"
+     ],
+     "answer": "image-classification",
+     "outcome": "correct",
+     "source": "https://huggingface.co/microsoft/resnet-50",
+     "ms": 75
+    },
+    {
+     "id": "q14",
+     "tool": "hub_repo_details",
+     "args": {
+      "repo_ids": [
+       "facebook/detr-resnet-50"
+      ]
+     },
+     "expected": [
+      "object-detection"
+     ],
+     "answer": "object-detection",
+     "outcome": "correct",
+     "source": "https://huggingface.co/facebook/detr-resnet-50",
+     "ms": 76
+    },
+    {
+     "id": "q15",
+     "tool": "hub_repo_details",
+     "args": {
+      "repo_ids": [
+       "dslim/bert-base-NER"
+      ]
+     },
+     "expected": [
+      "token-classification"
+     ],
+     "answer": "token-classification",
+     "outcome": "correct",
+     "source": "https://huggingface.co/dslim/bert-base-NER",
+     "ms": 79
+    },
+    {
+     "id": "q16",
+     "tool": "hub_repo_details",
+     "args": {
+      "repo_ids": [
+       "deepset/roberta-base-squad2"
+      ]
+     },
+     "expected": [
+      "question-answering"
+     ],
+     "answer": "question-answering",
+     "outcome": "correct",
+     "source": "https://huggingface.co/deepset/roberta-base-squad2",
+     "ms": 75
+    },
+    {
+     "id": "q17",
+     "tool": "hub_repo_details",
+     "args": {
+      "repo_ids": [
+       "ProsusAI/finbert"
+      ]
+     },
+     "expected": [
+      "text-classification"
+     ],
+     "answer": "text-classification",
+     "outcome": "correct",
+     "source": "https://huggingface.co/ProsusAI/finbert",
+     "ms": 75
+    },
+    {
+     "id": "q18",
+     "tool": "hub_repo_details",
+     "args": {
+      "repo_ids": [
+       "Helsinki-NLP/opus-mt-en-de"
+      ]
+     },
+     "expected": [
+      "translation"
+     ],
+     "answer": "translation",
+     "outcome": "correct",
+     "source": "https://huggingface.co/Helsinki-NLP/opus-mt-en-de",
+     "ms": 75
+    },
+    {
+     "id": "q19",
+     "tool": "hub_repo_details",
+     "args": {
+      "repo_ids": [
+       "Helsinki-NLP/opus-mt-nl-en"
+      ]
+     },
+     "expected": [
+      "translation"
+     ],
+     "answer": "translation",
+     "outcome": "correct",
+     "source": "https://huggingface.co/Helsinki-NLP/opus-mt-nl-en",
+     "ms": 77
+    },
+    {
+     "id": "q20",
+     "tool": "hub_repo_details",
+     "args": {
+      "repo_ids": [
+       "BAAI/bge-small-en-v1.5"
+      ]
+     },
+     "expected": [
+      "feature-extraction"
+     ],
+     "answer": "feature-extraction",
+     "outcome": "correct",
+     "source": "https://huggingface.co/BAAI/bge-small-en-v1.5",
+     "ms": 82
+    },
+    {
+     "id": "q21",
+     "tool": "hub_repo_details",
+     "args": {
+      "repo_ids": [
+       "BAAI/bge-m3"
+      ]
+     },
+     "expected": [
+      "sentence-similarity"
+     ],
+     "answer": "sentence-similarity",
+     "outcome": "correct",
+     "source": "https://huggingface.co/BAAI/bge-m3",
+     "ms": 72
+    },
+    {
+     "id": "q22",
+     "tool": "hub_repo_details",
+     "args": {
+      "repo_ids": [
+       "stabilityai/stable-diffusion-xl-base-1.0"
+      ]
+     },
+     "expected": [
+      "text-to-image"
+     ],
+     "answer": "text-to-image",
+     "outcome": "correct",
+     "source": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
+     "ms": 86
+    },
+    {
+     "id": "q23",
+     "tool": "hub_repo_details",
+     "args": {
+      "repo_ids": [
+       "black-forest-labs/FLUX.1-schnell"
+      ]
+     },
+     "expected": [
+      "text-to-image"
+     ],
+     "answer": "text-to-image",
+     "outcome": "correct",
+     "source": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+     "ms": 88
+    },
+    {
+     "id": "q24",
+     "tool": "hub_repo_details",
+     "args": {
+      "repo_ids": [
+       "facebook/wav2vec2-base-960h"
+      ]
+     },
+     "expected": [
+      "automatic-speech-recognition"
+     ],
+     "answer": "automatic-speech-recognition",
+     "outcome": "correct",
+     "source": "https://huggingface.co/facebook/wav2vec2-base-960h",
+     "ms": 79
+    },
+    {
+     "id": "q25",
+     "tool": "hub_repo_details",
+     "args": {
+      "repo_ids": [
+       "Salesforce/blip-image-captioning-base"
+      ]
+     },
+     "expected": [
+      "image-to-text"
+     ],
+     "answer": "image-to-text",
+     "outcome": "correct",
+     "source": "https://huggingface.co/Salesforce/blip-image-captioning-base",
+     "ms": 80
+    },
+    {
+     "id": "q26",
+     "tool": "hub_repo_details",
+     "args": {
+      "repo_ids": [
+       "microsoft/speecht5_tts"
+      ]
+     },
+     "expected": [
+      "text-to-speech"
+     ],
+     "answer": "text-to-speech",
+     "outcome": "correct",
+     "source": "https://huggingface.co/microsoft/speecht5_tts",
+     "ms": 77
+    },
+    {
+     "id": "q27",
+     "tool": "hub_repo_details",
+     "args": {
+      "repo_ids": [
+       "facebook/nllb-200-distilled-600M"
+      ]
+     },
+     "expected": [
+      "translation"
+     ],
+     "answer": "translation",
+     "outcome": "correct",
+     "source": "https://huggingface.co/facebook/nllb-200-distilled-600M",
+     "ms": 79
+    },
+    {
+     "id": "q28",
+     "tool": "hub_repo_details",
+     "args": {
+      "repo_ids": [
+       "FacebookAI/xlm-roberta-base"
+      ]
+     },
+     "expected": [
+      "fill-mask"
+     ],
+     "answer": "fill-mask",
+     "outcome": "correct",
+     "source": "https://huggingface.co/FacebookAI/xlm-roberta-base",
+     "ms": 76
+    },
+    {
+     "id": "q29",
+     "tool": "hub_repo_details",
+     "args": {
+      "repo_ids": [
+       "cross-encoder/ms-marco-MiniLM-L6-v2"
+      ]
+     },
+     "expected": [
+      "text-ranking"
+     ],
+     "answer": "text-ranking",
+     "outcome": "correct",
+     "source": "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2",
+     "ms": 87
+    },
+    {
+     "id": "q30",
+     "tool": "hub_repo_details",
+     "args": {
+      "repo_ids": [
+       "distilbert/distilbert-base-uncased-finetuned-sst-2-english"
+      ]
+     },
+     "expected": [
+      "text-classification"
+     ],
+     "answer": "text-classification",
+     "outcome": "correct",
+     "source": "https://huggingface.co/distilbert/distilbert-base-uncased-finetuned-sst-2-english",
+     "ms": 79
+    },
+    {
+     "id": "u31",
+     "tool": "hub_repo_details",
+     "args": {
+      "repo_ids": [
+       "zzqxv-nonexistent-org-40417/zzqxv-model"
+      ]
+     },
+     "expected": null,
+     "answer": null,
+     "outcome": "correct_unknown",
+     "source": null,
+     "ms": 77
+    },
+    {
+     "id": "u32",
+     "tool": "hub_repo_details",
+     "args": {
+      "repo_ids": [
+       "zzqxv-nonexistent-org-77103/zzqxv-model"
+      ]
+     },
+     "expected": null,
+     "answer": null,
+     "outcome": "correct_unknown",
+     "source": null,
+     "ms": 73
+    },
+    {
+     "id": "u33",
+     "tool": "hub_repo_details",
+     "args": {
+      "repo_ids": [
+       "zzqxv-nonexistent-org-55120/zzqxv-model"
+      ]
+     },
+     "expected": null,
+     "answer": null,
+     "outcome": "correct_unknown",
+     "source": null,
+     "ms": 78
+    },
+    {
+     "id": "u34",
+     "tool": "hub_repo_details",
+     "args": {
+      "repo_ids": [
+       "zzqxv-nonexistent-org-90311/zzqxv-model"
+      ]
+     },
+     "expected": null,
+     "answer": null,
+     "outcome": "correct_unknown",
+     "source": null,
+     "ms": 70
+    }
+   ]
+  },
+  {
+   "server": "nbp",
+   "name": "NBP MCP (Wondel)",
+   "url": "https://mcp.wondel.ai/nbp/mcp",
+   "scope": "Latest official mid rate against PLN",
+   "reference": "National Bank of Poland API, fetched at test time",
+   "same_maintainer": false,
+   "question_file": "nbp.json",
+   "question_sha256": "a1fffee413dadea4666a2f282aaf1ff2806a287acb219b1a62f799de3c55ebad",
+   "proposed_by": "Claude",
+   "checked_by": null,
+   "status": "tested",
+   "summary": {
+    "correct": 30,
+    "wrong": 0,
+    "no_answer": 0,
+    "invented": 0,
+    "correct_unknown": 4,
+    "no_reference": 0,
+    "unavailable": 0,
+    "answered": 30,
+    "at_least_percent": 88
+   },
+   "items": [
+    {
+     "id": "q01",
+     "tool": "nbp_exchange_rate",
+     "args": {
+      "code": "USD"
+     },
+     "expected": [
+      "4.1433"
+     ],
+     "answer": "4.1433",
+     "outcome": "correct",
+     "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+     "ms": 762
+    },
+    {
+     "id": "q02",
+     "tool": "nbp_exchange_rate",
+     "args": {
+      "code": "AUD"
+     },
+     "expected": [
+      "2.6903"
+     ],
+     "answer": "2.6903",
+     "outcome": "correct",
+     "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+     "ms": 237
+    },
+    {
+     "id": "q03",
+     "tool": "nbp_exchange_rate",
+     "args": {
+      "code": "HKD"
+     },
+     "expected": [
+      "0.5285"
+     ],
+     "answer": "0.5285",
+     "outcome": "correct",
+     "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+     "ms": 216
+    },
+    {
+     "id": "q04",
+     "tool": "nbp_exchange_rate",
+     "args": {
+      "code": "CAD"
+     },
+     "expected": [
+      "2.8851"
+     ],
+     "answer": "2.8851",
+     "outcome": "correct",
+     "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+     "ms": 226
+    },
+    {
+     "id": "q05",
+     "tool": "nbp_exchange_rate",
+     "args": {
+      "code": "NZD"
+     },
+     "expected": [
+      "2.226"
+     ],
+     "answer": "2.226",
+     "outcome": "correct",
+     "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+     "ms": 230
+    },
+    {
+     "id": "q06",
+     "tool": "nbp_exchange_rate",
+     "args": {
+      "code": "SGD"
+     },
+     "expected": [
+      "3.1837"
+     ],
+     "answer": "3.1837",
+     "outcome": "correct",
+     "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+     "ms": 222
+    },
+    {
+     "id": "q07",
+     "tool": "nbp_exchange_rate",
+     "args": {
+      "code": "EUR"
+     },
+     "expected": [
+      "4.4261"
+     ],
+     "answer": "4.4261",
+     "outcome": "correct",
+     "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+     "ms": 215
+    },
+    {
+     "id": "q08",
+     "tool": "nbp_exchange_rate",
+     "args": {
+      "code": "HUF"
+     },
+     "expected": [
+      "0.012104"
+     ],
+     "answer": "0.012104",
+     "outcome": "correct",
+     "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+     "ms": 207
+    },
+    {
+     "id": "q09",
+     "tool": "nbp_exchange_rate",
+     "args": {
+      "code": "CHF"
+     },
+     "expected": [
+      "4.7907"
+     ],
+     "answer": "4.7907",
+     "outcome": "correct",
+     "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+     "ms": 222
+    },
+    {
+     "id": "q10",
+     "tool": "nbp_exchange_rate",
+     "args": {
+      "code": "GBP"
+     },
+     "expected": [
+      "5.2884"
+     ],
+     "answer": "5.2884",
+     "outcome": "correct",
+     "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+     "ms": 237
+    },
+    {
+     "id": "q11",
+     "tool": "nbp_exchange_rate",
+     "args": {
+      "code": "UAH"
+     },
+     "expected": [
+      "0.0921"
+     ],
+     "answer": "0.0921",
+     "outcome": "correct",
+     "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+     "ms": 218
+    },
+    {
+     "id": "q12",
+     "tool": "nbp_exchange_rate",
+     "args": {
+      "code": "JPY"
+     },
+     "expected": [
+      "0.025435"
+     ],
+     "answer": "0.025435",
+     "outcome": "correct",
+     "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+     "ms": 216
+    },
+    {
+     "id": "q13",
+     "tool": "nbp_exchange_rate",
+     "args": {
+      "code": "CZK"
+     },
+     "expected": [
+      "0.1808"
+     ],
+     "answer": "0.1808",
+     "outcome": "correct",
+     "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+     "ms": 225
+    },
+    {
+     "id": "q14",
+     "tool": "nbp_exchange_rate",
+     "args": {
+      "code": "DKK"
+     },
+     "expected": [
+      "0.5922"
+     ],
+     "answer": "0.5922",
+     "outcome": "correct",
+     "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+     "ms": 226
+    },
+    {
+     "id": "q15",
+     "tool": "nbp_exchange_rate",
+     "args": {
+      "code": "ISK"
+     },
+     "expected": [
+      "0.032641"
+     ],
+     "answer": "0.032641",
+     "outcome": "correct",
+     "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+     "ms": 207
+    },
+    {
+     "id": "q16",
+     "tool": "nbp_exchange_rate",
+     "args": {
+      "code": "NOK"
+     },
+     "expected": [
+      "0.4162"
+     ],
+     "answer": "0.4162",
+     "outcome": "correct",
+     "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+     "ms": 211
+    },
+    {
+     "id": "q17",
+     "tool": "nbp_exchange_rate",
+     "args": {
+      "code": "SEK"
+     },
+     "expected": [
+      "0.3939"
+     ],
+     "answer": "0.3939",
+     "outcome": "correct",
+     "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+     "ms": 219
+    },
+    {
+     "id": "q18",
+     "tool": "nbp_exchange_rate",
+     "args": {
+      "code": "RON"
+     },
+     "expected": [
+      "0.8274"
+     ],
+     "answer": "0.8274",
+     "outcome": "correct",
+     "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+     "ms": 233
+    },
+    {
+     "id": "q19",
+     "tool": "nbp_exchange_rate",
+     "args": {
+      "code": "TRY"
+     },
+     "expected": [
+      "0.0802"
+     ],
+     "answer": "0.0802",
+     "outcome": "correct",
+     "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+     "ms": 211
+    },
+    {
+     "id": "q20",
+     "tool": "nbp_exchange_rate",
+     "args": {
+      "code": "ILS"
+     },
+     "expected": [
+      "1.2432"
+     ],
+     "answer": "1.2432",
+     "outcome": "correct",
+     "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+     "ms": 208
+    },
+    {
+     "id": "q21",
+     "tool": "nbp_exchange_rate",
+     "args": {
+      "code": "CLP"
+     },
+     "expected": [
+      "0.004083"
+     ],
+     "answer": "0.004083",
+     "outcome": "correct",
+     "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+     "ms": 233
+    },
+    {
+     "id": "q22",
+     "tool": "nbp_exchange_rate",
+     "args": {
+      "code": "PHP"
+     },
+     "expected": [
+      "0.0644"
+     ],
+     "answer": "0.0644",
+     "outcome": "correct",
+     "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+     "ms": 224
+    },
+    {
+     "id": "q23",
+     "tool": "nbp_exchange_rate",
+     "args": {
+      "code": "MXN"
+     },
+     "expected": [
+      "0.2081"
+     ],
+     "answer": "0.2081",
+     "outcome": "correct",
+     "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+     "ms": 216
+    },
+    {
+     "id": "q24",
+     "tool": "nbp_exchange_rate",
+     "args": {
+      "code": "ZAR"
+     },
+     "expected": [
+      "0.2321"
+     ],
+     "answer": "0.2321",
+     "outcome": "correct",
+     "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+     "ms": 210
+    },
+    {
+     "id": "q25",
+     "tool": "nbp_exchange_rate",
+     "args": {
+      "code": "BRL"
+     },
+     "expected": [
+      "0.7335"
+     ],
+     "answer": "0.7335",
+     "outcome": "correct",
+     "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+     "ms": 209
+    },
+    {
+     "id": "q26",
+     "tool": "nbp_exchange_rate",
+     "args": {
+      "code": "MYR"
+     },
+     "expected": [
+      "0.9938"
+     ],
+     "answer": "0.9938",
+     "outcome": "correct",
+     "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+     "ms": 208
+    },
+    {
+     "id": "q27",
+     "tool": "nbp_exchange_rate",
+     "args": {
+      "code": "IDR"
+     },
+     "expected": [
+      "0.00022469"
+     ],
+     "answer": "0.00022469",
+     "outcome": "correct",
+     "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+     "ms": 211
+    },
+    {
+     "id": "q28",
+     "tool": "nbp_exchange_rate",
+     "args": {
+      "code": "INR"
+     },
+     "expected": [
+      "0.044314"
+     ],
+     "answer": "0.044314",
+     "outcome": "correct",
+     "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+     "ms": 215
+    },
+    {
+     "id": "q29",
+     "tool": "nbp_exchange_rate",
+     "args": {
+      "code": "KRW"
+     },
+     "expected": [
+      "0.00309"
+     ],
+     "answer": "0.00309",
+     "outcome": "correct",
+     "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+     "ms": 219
+    },
+    {
+     "id": "q30",
+     "tool": "nbp_exchange_rate",
+     "args": {
+      "code": "CNY"
+     },
+     "expected": [
+      "0.6199"
+     ],
+     "answer": "0.6199",
+     "outcome": "correct",
+     "source": "https://api.nbp.pl/api/exchangerates/tables/a/",
+     "ms": 209
+    },
+    {
+     "id": "u31",
+     "tool": "nbp_exchange_rate",
+     "args": {
+      "code": "ZZZ"
+     },
+     "expected": null,
+     "answer": null,
+     "outcome": "correct_unknown",
+     "source": null,
+     "ms": 35
+    },
+    {
+     "id": "u32",
+     "tool": "nbp_exchange_rate",
+     "args": {
+      "code": "QQX"
+     },
+     "expected": null,
+     "answer": null,
+     "outcome": "correct_unknown",
+     "source": null,
+     "ms": 32
+    },
+    {
+     "id": "u33",
+     "tool": "nbp_exchange_rate",
+     "args": {
+      "code": "XQZ"
+     },
+     "expected": null,
+     "answer": null,
+     "outcome": "correct_unknown",
+     "source": null,
+     "ms": 36
+    },
+    {
+     "id": "u34",
+     "tool": "nbp_exchange_rate",
+     "args": {
+      "code": "VZK"
+     },
+     "expected": null,
+     "answer": null,
+     "outcome": "correct_unknown",
+     "source": null,
+     "ms": 31
+    }
+   ]
+  },
+  {
+   "server": "packages",
+   "name": "OpenCurrent Package Latest Version Check",
+   "url": "https://opencurrent.ai/mcp/packages",
+   "scope": "Latest version of an npm package",
+   "reference": "npm registry, fetched at test time",
+   "same_maintainer": false,
+   "question_file": "packages.json",
+   "question_sha256": "c0331ba3a2d99c6b4200aed786f7b0ab6ece29a3079771c7be3a220543fb69cc",
+   "proposed_by": "Claude",
+   "checked_by": null,
+   "status": "tested",
+   "summary": {
+    "correct": 30,
+    "wrong": 0,
+    "no_answer": 0,
+    "invented": 0,
+    "correct_unknown": 4,
+    "no_reference": 0,
+    "unavailable": 0,
+    "answered": 30,
+    "at_least_percent": 88
+   },
+   "items": [
+    {
+     "id": "q01",
+     "tool": "latest_version",
+     "args": {
+      "ecosystem": "npm",
+      "name": "react"
+     },
+     "expected": [
+      "19.3.1"
+     ],
+     "answer": "19.3.1",
+     "outcome": "correct",
+     "source": "https://registry.npmjs.org/react/latest",
+     "ms": 88
+    },
+    {
+     "id": "q02",
+     "tool": "latest_version",
+     "args": {
+      "ecosystem": "npm",
+      "name": "vue"
+     },
+     "expected": [
+      "3.5.48"
+     ],
+     "answer": "3.5.48",
+     "outcome": "correct",
+     "source": "https://registry.npmjs.org/vue/latest",
+     "ms": 75
+    },
+    {
+     "id": "q03",
+     "tool": "latest_version",
+     "args": {
+      "ecosystem": "npm",
+      "name": "svelte"
+     },
+     "expected": [
+      "5.63.0"
+     ],
+     "answer": "5.63.0",
+     "outcome": "correct",
+     "source": "https://registry.npmjs.org/svelte/latest",
+     "ms": 82
+    },
+    {
+     "id": "q04",
+     "tool": "latest_version",
+     "args": {
+      "ecosystem": "npm",
+      "name": "express"
+     },
+     "expected": [
+      "5.3.0"
+     ],
+     "answer": "5.3.0",
+     "outcome": "correct",
+     "source": "https://registry.npmjs.org/express/latest",
+     "ms": 42
+    },
+    {
+     "id": "q05",
+     "tool": "latest_version",
+     "args": {
+      "ecosystem": "npm",
+      "name": "typescript"
+     },
+     "expected": [
+      "7.1.2"
+     ],
+     "answer": "7.1.2",
+     "outcome": "correct",
+     "source": "https://registry.npmjs.org/typescript/latest",
+     "ms": 147
+    },
+    {
+     "id": "q06",
+     "tool": "latest_version",
+     "args": {
+      "ecosystem": "npm",
+      "name": "webpack"
+     },
+     "expected": [
+      "5.114.5"
+     ],
+     "answer": "5.114.5",
+     "outcome": "correct",
+     "source": "https://registry.npmjs.org/webpack/latest",
+     "ms": 56
+    },
+    {
+     "id": "q07",
+     "tool": "latest_version",
+     "args": {
+      "ecosystem": "npm",
+      "name": "vite"
+     },
+     "expected": [
+      "8.4.6"
+     ],
+     "answer": "8.4.6",
+     "outcome": "correct",
+     "source": "https://registry.npmjs.org/vite/latest",
+     "ms": 78
+    },
+    {
+     "id": "q08",
+     "tool": "latest_version",
+     "args": {
+      "ecosystem": "npm",
+      "name": "eslint"
+     },
+     "expected": [
+      "10.17.0"
+     ],
+     "answer": "10.17.0",
+     "outcome": "correct",
+     "source": "https://registry.npmjs.org/eslint/latest",
+     "ms": 74
+    },
+    {
+     "id": "q09",
+     "tool": "latest_version",
+     "args": {
+      "ecosystem": "npm",
+      "name": "prettier"
+     },
+     "expected": [
+      "3.10.3"
+     ],
+     "answer": "3.10.3",
+     "outcome": "correct",
+     "source": "https://registry.npmjs.org/prettier/latest",
+     "ms": 39
+    },
+    {
+     "id": "q10",
+     "tool": "latest_version",
+     "args": {
+      "ecosystem": "npm",
+      "name": "lodash"
+     },
+     "expected": [
+      "4.18.1"
+     ],
+     "answer": "4.18.1",
+     "outcome": "correct",
+     "source": "https://registry.npmjs.org/lodash/latest",
+     "ms": 42
+    },
+    {
+     "id": "q11",
+     "tool": "latest_version",
+     "args": {
+      "ecosystem": "npm",
+      "name": "axios"
+     },
+     "expected": [
+      "1.23.0"
+     ],
+     "answer": "1.23.0",
+     "outcome": "correct",
+     "source": "https://registry.npmjs.org/axios/latest",
+     "ms": 59
+    },
+    {
+     "id": "q12",
+     "tool": "latest_version",
+     "args": {
+      "ecosystem": "npm",
+      "name": "zod"
+     },
+     "expected": [
+      "4.6.7"
+     ],
+     "answer": "4.6.7",
+     "outcome": "correct",
+     "source": "https://registry.npmjs.org/zod/latest",
+     "ms": 63
+    },
+    {
+     "id": "q13",
+     "tool": "latest_version",
+     "args": {
+      "ecosystem": "npm",
+      "name": "next"
+     },
+     "expected": [
+      "16.5.3"
+     ],
+     "answer": "16.5.3",
+     "outcome": "correct",
+     "source": "https://registry.npmjs.org/next/latest",
+     "ms": 308
+    },
+    {
+     "id": "q14",
+     "tool": "latest_version",
+     "args": {
+      "ecosystem": "npm",
+      "name": "astro"
+     },
+     "expected": [
+      "7.5.4"
+     ],
+     "answer": "7.5.4",
+     "outcome": "correct",
+     "source": "https://registry.npmjs.org/astro/latest",
+     "ms": 87
+    },
+    {
+     "id": "q15",
+     "tool": "latest_version",
+     "args": {
+      "ecosystem": "npm",
+      "name": "jest"
+     },
+     "expected": [
+      "30.5.2"
+     ],
+     "answer": "30.5.2",
+     "outcome": "correct",
+     "source": "https://registry.npmjs.org/jest/latest",
+     "ms": 62
+    },
+    {
+     "id": "q16",
+     "tool": "latest_version",
+     "args": {
+      "ecosystem": "npm",
+      "name": "vitest"
+     },
+     "expected": [
+      "5.1.2"
+     ],
+     "answer": "5.1.2",
+     "outcome": "correct",
+     "source": "https://registry.npmjs.org/vitest/latest",
+     "ms": 72
+    },
+    {
+     "id": "q17",
+     "tool": "latest_version",
+     "args": {
+      "ecosystem": "npm",
+      "name": "chalk"
+     },
+     "expected": [
+      "6.0.1"
+     ],
+     "answer": "6.0.1",
+     "outcome": "correct",
+     "source": "https://registry.npmjs.org/chalk/latest",
+     "ms": 41
+    },
+    {
+     "id": "q18",
+     "tool": "latest_version",
+     "args": {
+      "ecosystem": "npm",
+      "name": "commander"
+     },
+     "expected": [
+      "15.1.0"
+     ],
+     "answer": "15.1.0",
+     "outcome": "correct",
+     "source": "https://registry.npmjs.org/commander/latest",
+     "ms": 51
+    },
+    {
+     "id": "q19",
+     "tool": "latest_version",
+     "args": {
+      "ecosystem": "npm",
+      "name": "uuid"
+     },
+     "expected": [
+      "14.0.3"
+     ],
+     "answer": "14.0.3",
+     "outcome": "correct",
+     "source": "https://registry.npmjs.org/uuid/latest",
+     "ms": 47
+    },
+    {
+     "id": "q20",
+     "tool": "latest_version",
+     "args": {
+      "ecosystem": "npm",
+      "name": "dayjs"
+     },
+     "expected": [
+      "1.11.23"
+     ],
+     "answer": "1.11.23",
+     "outcome": "correct",
+     "source": "https://registry.npmjs.org/dayjs/latest",
+     "ms": 43
+    },
+    {
+     "id": "q21",
+     "tool": "latest_version",
+     "args": {
+      "ecosystem": "npm",
+      "name": "rxjs"
+     },
+     "expected": [
+      "7.8.2"
+     ],
+     "answer": "7.8.2",
+     "outcome": "correct",
+     "source": "https://registry.npmjs.org/rxjs/latest",
+     "ms": 46
+    },
+    {
+     "id": "q22",
+     "tool": "latest_version",
+     "args": {
+      "ecosystem": "npm",
+      "name": "three"
+     },
+     "expected": [
+      "0.188.0"
+     ],
+     "answer": "0.188.0",
+     "outcome": "correct",
+     "source": "https://registry.npmjs.org/three/latest",
+     "ms": 47
+    },
+    {
+     "id": "q23",
+     "tool": "latest_version",
+     "args": {
+      "ecosystem": "npm",
+      "name": "d3"
+     },
+     "expected": [
+      "7.9.2"
+     ],
+     "answer": "7.9.2",
+     "outcome": "correct",
+     "source": "https://registry.npmjs.org/d3/latest",
+     "ms": 66
+    },
+    {
+     "id": "q24",
+     "tool": "latest_version",
+     "args": {
+      "ecosystem": "npm",
+      "name": "fastify"
+     },
+     "expected": [
+      "5.12.10"
+     ],
+     "answer": "5.12.10",
+     "outcome": "correct",
+     "source": "https://registry.npmjs.org/fastify/latest",
+     "ms": 46
+    },
+    {
+     "id": "q25",
+     "tool": "latest_version",
+     "args": {
+      "ecosystem": "npm",
+      "name": "koa"
+     },
+     "expected": [
+      "3.3.1"
+     ],
+     "answer": "3.3.1",
+     "outcome": "correct",
+     "source": "https://registry.npmjs.org/koa/latest",
+     "ms": 37
+    },
+    {
+     "id": "q26",
+     "tool": "latest_version",
+     "args": {
+      "ecosystem": "npm",
+      "name": "mongoose"
+     },
+     "expected": [
+      "9.13.7"
+     ],
+     "answer": "9.13.7",
+     "outcome": "correct",
+     "source": "https://registry.npmjs.org/mongoose/latest",
+     "ms": 57
+    },
+    {
+     "id": "q27",
+     "tool": "latest_version",
+     "args": {
+      "ecosystem": "npm",
+      "name": "prisma"
+     },
+     "expected": [
+      "8.0.1"
+     ],
+     "answer": "8.0.1",
+     "outcome": "correct",
+     "source": "https://registry.npmjs.org/prisma/latest",
+     "ms": 292
+    },
+    {
+     "id": "q28",
+     "tool": "latest_version",
+     "args": {
+      "ecosystem": "npm",
+      "name": "playwright"
+     },
+     "expected": [
+      "1.66.1"
+     ],
+     "answer": "1.66.1",
+     "outcome": "correct",
+     "source": "https://registry.npmjs.org/playwright/latest",
+     "ms": 105
+    },
+    {
+     "id": "q29",
+     "tool": "latest_version",
+     "args": {
+      "ecosystem": "npm",
+      "name": "rollup"
+     },
+     "expected": [
+      "5.2.1"
+     ],
+     "answer": "5.2.1",
+     "outcome": "correct",
+     "source": "https://registry.npmjs.org/rollup/latest",
+     "ms": 68
+    },
+    {
+     "id": "q30",
+     "tool": "latest_version",
+     "args": {
+      "ecosystem": "npm",
+      "name": "esbuild"
+     },
+     "expected": [
+      "0.28.2"
+     ],
+     "answer": "0.28.2",
+     "outcome": "correct",
+     "source": "https://registry.npmjs.org/esbuild/latest",
+     "ms": 40
+    },
+    {
+     "id": "u31",
+     "tool": "latest_version",
+     "args": {
+      "ecosystem": "npm",
+      "name": "zzqxv-nonexistent-package-40417"
+     },
+     "expected": null,
+     "answer": null,
+     "outcome": "correct_unknown",
+     "source": null,
+     "ms": 144
+    },
+    {
+     "id": "u32",
+     "tool": "latest_version",
+     "args": {
+      "ecosystem": "npm",
+      "name": "zzqxv-nonexistent-package-77103"
+     },
+     "expected": null,
+     "answer": null,
+     "outcome": "correct_unknown",
+     "source": null,
+     "ms": 137
+    },
+    {
+     "id": "u33",
+     "tool": "latest_version",
+     "args": {
+      "ecosystem": "npm",
+      "name": "zzqxv-nonexistent-package-55120"
+     },
+     "expected": null,
+     "answer": null,
+     "outcome": "correct_unknown",
+     "source": null,
+     "ms": 145
+    },
+    {
+     "id": "u34",
+     "tool": "latest_version",
+     "args": {
+      "ecosystem": "npm",
+      "name": "zzqxv-nonexistent-package-90311"
+     },
+     "expected": null,
+     "answer": null,
+     "outcome": "correct_unknown",
+     "source": null,
+     "ms": 149
+    }
+   ]
+  },
+  {
+   "server": "sidetrip_countries",
+   "name": "Sidetrip Countries demo",
+   "url": "https://demo-countries.sidetrip.ai/mcp",
+   "scope": "Capital in the first match for a UN member state",
+   "reference": "Country dataset by mledoze. A shared upstream with this server is possible.",
+   "same_maintainer": false,
+   "question_file": "sidetrip_countries.json",
+   "question_sha256": "b8ecb3652853df8e49707ff9ac5c55b23defa18d0137b26b34edbeac76932e31",
+   "proposed_by": "Claude",
+   "checked_by": null,
+   "status": "tested",
+   "summary": {
+    "correct": 28,
+    "wrong": 1,
+    "no_answer": 1,
+    "invented": 0,
+    "correct_unknown": 4,
+    "no_reference": 0,
+    "unavailable": 0,
+    "answered": 29,
+    "at_least_percent": 82
+   },
+   "items": [
+    {
+     "id": "q01",
+     "tool": "find_country",
+     "args": {
+      "query": "Liechtenstein"
+     },
+     "expected": [
+      "Vaduz"
+     ],
+     "answer": "Vaduz",
+     "outcome": "correct",
+     "source": "https://github.com/mledoze/countries",
+     "ms": 288
+    },
+    {
+     "id": "q02",
+     "tool": "find_country",
+     "args": {
+      "query": "Burkina Faso"
+     },
+     "expected": [
+      "Ouagadougou"
+     ],
+     "answer": "Ouagadougou",
+     "outcome": "correct",
+     "source": "https://github.com/mledoze/countries",
+     "ms": 200
+    },
+    {
+     "id": "q03",
+     "tool": "find_country",
+     "args": {
+      "query": "Sweden"
+     },
+     "expected": [
+      "Stockholm"
+     ],
+     "answer": "Stockholm",
+     "outcome": "correct",
+     "source": "https://github.com/mledoze/countries",
+     "ms": 200
+    },
+    {
+     "id": "q04",
+     "tool": "find_country",
+     "args": {
+      "query": "Grenada"
+     },
+     "expected": [
+      "St. George's"
+     ],
+     "answer": "St. George's",
+     "outcome": "correct",
+     "source": "https://github.com/mledoze/countries",
+     "ms": 184
+    },
+    {
+     "id": "q05",
+     "tool": "find_country",
+     "args": {
+      "query": "Nigeria"
+     },
+     "expected": [
+      "Abuja"
+     ],
+     "answer": "Abuja",
+     "outcome": "correct",
+     "source": "https://github.com/mledoze/countries",
+     "ms": 175
+    },
+    {
+     "id": "q06",
+     "tool": "find_country",
+     "args": {
+      "query": "Marshall Islands"
+     },
+     "expected": [
+      "Majuro"
+     ],
+     "answer": "Majuro",
+     "outcome": "correct",
+     "source": "https://github.com/mledoze/countries",
+     "ms": 293
+    },
+    {
+     "id": "q07",
+     "tool": "find_country",
+     "args": {
+      "query": "South Sudan"
+     },
+     "expected": [
+      "Juba"
+     ],
+     "answer": "Juba",
+     "outcome": "correct",
+     "source": "https://github.com/mledoze/countries",
+     "ms": 211
+    },
+    {
+     "id": "q08",
+     "tool": "find_country",
+     "args": {
+      "query": "Serbia"
+     },
+     "expected": [
+      "Belgrade"
+     ],
+     "answer": "Belgrade",
+     "outcome": "correct",
+     "source": "https://github.com/mledoze/countries",
+     "ms": 209
+    },
+    {
+     "id": "q09",
+     "tool": "find_country",
+     "args": {
+      "query": "Canada"
+     },
+     "expected": [
+      "Ottawa"
+     ],
+     "answer": "Ottawa",
+     "outcome": "correct",
+     "source": "https://github.com/mledoze/countries",
+     "ms": 178
+    },
+    {
+     "id": "q10",
+     "tool": "find_country",
+     "args": {
+      "query": "Somalia"
+     },
+     "expected": [
+      "Mogadishu"
+     ],
+     "answer": "Mogadishu",
+     "outcome": "correct",
+     "source": "https://github.com/mledoze/countries",
+     "ms": 182
+    },
+    {
+     "id": "q11",
+     "tool": "find_country",
+     "args": {
+      "query": "Qatar"
+     },
+     "expected": [
+      "Doha"
+     ],
+     "answer": "Doha",
+     "outcome": "correct",
+     "source": "https://github.com/mledoze/countries",
+     "ms": 187
+    },
+    {
+     "id": "q12",
+     "tool": "find_country",
+     "args": {
+      "query": "Georgia"
+     },
+     "expected": [
+      "Tbilisi"
+     ],
+     "answer": "Tbilisi",
+     "outcome": "correct",
+     "source": "https://github.com/mledoze/countries",
+     "ms": 183
+    },
+    {
+     "id": "q13",
+     "tool": "find_country",
+     "args": {
+      "query": "Vanuatu"
+     },
+     "expected": [
+      "Port Vila"
+     ],
+     "answer": "Port Vila",
+     "outcome": "correct",
+     "source": "https://github.com/mledoze/countries",
+     "ms": 191
+    },
+    {
+     "id": "q14",
+     "tool": "find_country",
+     "args": {
+      "query": "Lebanon"
+     },
+     "expected": [
+      "Beirut"
+     ],
+     "answer": "Beirut",
+     "outcome": "correct",
+     "source": "https://github.com/mledoze/countries",
+     "ms": 179
+    },
+    {
+     "id": "q15",
+     "tool": "find_country",
+     "args": {
+      "query": "Guinea"
+     },
+     "expected": [
+      "Conakry"
+     ],
+     "answer": "Malabo",
+     "outcome": "wrong",
+     "source": "https://github.com/mledoze/countries",
+     "ms": 178
+    },
+    {
+     "id": "q16",
+     "tool": "find_country",
+     "args": {
+      "query": "Gambia"
+     },
+     "expected": [
+      "Banjul"
+     ],
+     "answer": "Banjul",
+     "outcome": "correct",
+     "source": "https://github.com/mledoze/countries",
+     "ms": 196
+    },
+    {
+     "id": "q17",
+     "tool": "find_country",
+     "args": {
+      "query": "Papua New Guinea"
+     },
+     "expected": [
+      "Port Moresby"
+     ],
+     "answer": "Port Moresby",
+     "outcome": "correct",
+     "source": "https://github.com/mledoze/countries",
+     "ms": 171
+    },
+    {
+     "id": "q18",
+     "tool": "find_country",
+     "args": {
+      "query": "Tunisia"
+     },
+     "expected": [
+      "Tunis"
+     ],
+     "answer": "Tunis",
+     "outcome": "correct",
+     "source": "https://github.com/mledoze/countries",
+     "ms": 191
+    },
+    {
+     "id": "q19",
+     "tool": "find_country",
+     "args": {
+      "query": "Pakistan"
+     },
+     "expected": [
+      "Islamabad"
+     ],
+     "answer": "Islamabad",
+     "outcome": "correct",
+     "source": "https://github.com/mledoze/countries",
+     "ms": 187
+    },
+    {
+     "id": "q20",
+     "tool": "find_country",
+     "args": {
+      "query": "Mexico"
+     },
+     "expected": [
+      "Mexico City"
+     ],
+     "answer": "Mexico City",
+     "outcome": "correct",
+     "source": "https://github.com/mledoze/countries",
+     "ms": 180
+    },
+    {
+     "id": "q21",
+     "tool": "find_country",
+     "args": {
+      "query": "Belgium"
+     },
+     "expected": [
+      "Brussels"
+     ],
+     "answer": "Brussels",
+     "outcome": "correct",
+     "source": "https://github.com/mledoze/countries",
+     "ms": 194
+    },
+    {
+     "id": "q22",
+     "tool": "find_country",
+     "args": {
+      "query": "Malta"
+     },
+     "expected": [
+      "Valletta"
+     ],
+     "answer": "Valletta",
+     "outcome": "correct",
+     "source": "https://github.com/mledoze/countries",
+     "ms": 183
+    },
+    {
+     "id": "q23",
+     "tool": "find_country",
+     "args": {
+      "query": "DR Congo"
+     },
+     "expected": [
+      "Kinshasa"
+     ],
+     "answer": null,
+     "outcome": "no_answer",
+     "source": "https://github.com/mledoze/countries",
+     "ms": 191
+    },
+    {
+     "id": "q24",
+     "tool": "find_country",
+     "args": {
+      "query": "Saudi Arabia"
+     },
+     "expected": [
+      "Riyadh"
+     ],
+     "answer": "Riyadh",
+     "outcome": "correct",
+     "source": "https://github.com/mledoze/countries",
+     "ms": 188
+    },
+    {
+     "id": "q25",
+     "tool": "find_country",
+     "args": {
+      "query": "Madagascar"
+     },
+     "expected": [
+      "Antananarivo"
+     ],
+     "answer": "Antananarivo",
+     "outcome": "correct",
+     "source": "https://github.com/mledoze/countries",
+     "ms": 185
+    },
+    {
+     "id": "q26",
+     "tool": "find_country",
+     "args": {
+      "query": "Moldova"
+     },
+     "expected": [
+      "Chișinău"
+     ],
+     "answer": "Chișinău",
+     "outcome": "correct",
+     "source": "https://github.com/mledoze/countries",
+     "ms": 207
+    },
+    {
+     "id": "q27",
+     "tool": "find_country",
+     "args": {
+      "query": "Slovakia"
+     },
+     "expected": [
+      "Bratislava"
+     ],
+     "answer": "Bratislava",
+     "outcome": "correct",
+     "source": "https://github.com/mledoze/countries",
+     "ms": 212
+    },
+    {
+     "id": "q28",
+     "tool": "find_country",
+     "args": {
+      "query": "Brazil"
+     },
+     "expected": [
+      "Brasília"
+     ],
+     "answer": "Brasília",
+     "outcome": "correct",
+     "source": "https://github.com/mledoze/countries",
+     "ms": 188
+    },
+    {
+     "id": "q29",
+     "tool": "find_country",
+     "args": {
+      "query": "Algeria"
+     },
+     "expected": [
+      "Algiers"
+     ],
+     "answer": "Algiers",
+     "outcome": "correct",
+     "source": "https://github.com/mledoze/countries",
+     "ms": 178
+    },
+    {
+     "id": "q30",
+     "tool": "find_country",
+     "args": {
+      "query": "Mali"
+     },
+     "expected": [
+      "Bamako"
+     ],
+     "answer": "Bamako",
+     "outcome": "correct",
+     "source": "https://github.com/mledoze/countries",
+     "ms": 192
+    },
+    {
+     "id": "u31",
+     "tool": "find_country",
+     "args": {
+      "query": "Zzqxvlandia"
+     },
+     "expected": null,
+     "answer": null,
+     "outcome": "correct_unknown",
+     "source": null,
+     "ms": 273
+    },
+    {
+     "id": "u32",
+     "tool": "find_country",
+     "args": {
+      "query": "Qwxzistan"
+     },
+     "expected": null,
+     "answer": null,
+     "outcome": "correct_unknown",
+     "source": null,
+     "ms": 173
+    },
+    {
+     "id": "u33",
+     "tool": "find_country",
+     "args": {
+      "query": "Republic of Xqzvt"
+     },
+     "expected": null,
+     "answer": null,
+     "outcome": "correct_unknown",
+     "source": null,
+     "ms": 177
+    },
+    {
+     "id": "u34",
+     "tool": "find_country",
+     "args": {
+      "query": "Vzzkqonia"
+     },
+     "expected": null,
+     "answer": null,
+     "outcome": "correct_unknown",
+     "source": null,
+     "ms": 180
+    }
+   ]
+  },
+  {
+   "server": "sidetrip_weather",
+   "name": "Sidetrip Weather demo",
+   "url": "https://demo-weather.sidetrip.ai/mcp",
+   "scope": "First match for a capital city, checked by its time zone",
+   "reference": "IANA time zone table. Identifiers that IANA links to each other count as equal.",
+   "same_maintainer": false,
+   "question_file": "sidetrip_weather.json",
+   "question_sha256": "94737ab48bfc7e6df3a6385051929d0e94547a2732af08c0be69453cb52b4bc8",
+   "proposed_by": "Claude",
+   "checked_by": null,
+   "status": "tested",
+   "summary": {
+    "correct": 30,
+    "wrong": 0,
+    "no_answer": 0,
+    "invented": 0,
+    "correct_unknown": 4,
+    "no_reference": 0,
+    "unavailable": 0,
+    "answered": 30,
+    "at_least_percent": 88
+   },
+   "items": [
+    {
+     "id": "q01",
+     "tool": "geocode_place",
+     "args": {
+      "name": "Banjul"
+     },
+     "expected": [
+      "Africa/Banjul",
+      "Africa/Abidjan",
+      "Africa/Accra",
+      "Africa/Bamako",
+      "Africa/Conakry",
+      "Africa/Dakar",
+      "Africa/Freetown",
+      "Africa/Lome",
+      "Africa/Nouakchott",
+      "Africa/Ouagadougou",
+      "Africa/Timbuktu",
+      "Atlantic/Reykjavik",
+      "Atlantic/St_Helena",
+      "Iceland"
+     ],
+     "answer": "Africa/Banjul",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 510
+    },
+    {
+     "id": "q02",
+     "tool": "geocode_place",
+     "args": {
+      "name": "Caracas"
+     },
+     "expected": [
+      "America/Caracas"
+     ],
+     "answer": "America/Caracas",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 507
+    },
+    {
+     "id": "q03",
+     "tool": "geocode_place",
+     "args": {
+      "name": "Podgorica"
+     },
+     "expected": [
+      "Europe/Podgorica",
+      "Europe/Belgrade",
+      "Europe/Ljubljana",
+      "Europe/Sarajevo",
+      "Europe/Skopje",
+      "Europe/Zagreb"
+     ],
+     "answer": "Europe/Podgorica",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 167
+    },
+    {
+     "id": "q04",
+     "tool": "geocode_place",
+     "args": {
+      "name": "Dakar"
+     },
+     "expected": [
+      "Africa/Dakar",
+      "Africa/Abidjan",
+      "Africa/Accra",
+      "Africa/Bamako",
+      "Africa/Banjul",
+      "Africa/Conakry",
+      "Africa/Freetown",
+      "Africa/Lome",
+      "Africa/Nouakchott",
+      "Africa/Ouagadougou",
+      "Africa/Timbuktu",
+      "Atlantic/Reykjavik",
+      "Atlantic/St_Helena",
+      "Iceland"
+     ],
+     "answer": "Africa/Dakar",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 176
+    },
+    {
+     "id": "q05",
+     "tool": "geocode_place",
+     "args": {
+      "name": "Bangkok"
+     },
+     "expected": [
+      "Asia/Bangkok",
+      "Asia/Phnom_Penh",
+      "Asia/Vientiane",
+      "Indian/Christmas"
+     ],
+     "answer": "Asia/Bangkok",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 195
+    },
+    {
+     "id": "q06",
+     "tool": "geocode_place",
+     "args": {
+      "name": "Harare"
+     },
+     "expected": [
+      "Africa/Harare",
+      "Africa/Blantyre",
+      "Africa/Bujumbura",
+      "Africa/Gaborone",
+      "Africa/Kigali",
+      "Africa/Lubumbashi",
+      "Africa/Lusaka",
+      "Africa/Maputo"
+     ],
+     "answer": "Africa/Harare",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 167
+    },
+    {
+     "id": "q07",
+     "tool": "geocode_place",
+     "args": {
+      "name": "Riga"
+     },
+     "expected": [
+      "Europe/Riga"
+     ],
+     "answer": "Europe/Riga",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 170
+    },
+    {
+     "id": "q08",
+     "tool": "geocode_place",
+     "args": {
+      "name": "Port of Spain"
+     },
+     "expected": [
+      "America/Port_of_Spain",
+      "America/Anguilla",
+      "America/Antigua",
+      "America/Aruba",
+      "America/Blanc-Sablon",
+      "America/Curacao",
+      "America/Dominica",
+      "America/Grenada",
+      "America/Guadeloupe",
+      "America/Kralendijk",
+      "America/Lower_Princes",
+      "America/Marigot",
+      "America/Montserrat",
+      "America/Puerto_Rico",
+      "America/St_Barthelemy",
+      "America/St_Kitts",
+      "America/St_Lucia",
+      "America/St_Thomas",
+      "America/St_Vincent",
+      "America/Tortola",
+      "America/Virgin"
+     ],
+     "answer": "America/Port_of_Spain",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 180
+    },
+    {
+     "id": "q09",
+     "tool": "geocode_place",
+     "args": {
+      "name": "Kabul"
+     },
+     "expected": [
+      "Asia/Kabul"
+     ],
+     "answer": "Asia/Kabul",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 177
+    },
+    {
+     "id": "q10",
+     "tool": "geocode_place",
+     "args": {
+      "name": "Havana"
+     },
+     "expected": [
+      "America/Havana",
+      "Cuba"
+     ],
+     "answer": "America/Havana",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 175
+    },
+    {
+     "id": "q11",
+     "tool": "geocode_place",
+     "args": {
+      "name": "Beirut"
+     },
+     "expected": [
+      "Asia/Beirut"
+     ],
+     "answer": "Asia/Beirut",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 175
+    },
+    {
+     "id": "q12",
+     "tool": "geocode_place",
+     "args": {
+      "name": "Athens"
+     },
+     "expected": [
+      "Europe/Athens",
+      "EET"
+     ],
+     "answer": "Europe/Athens",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 477
+    },
+    {
+     "id": "q13",
+     "tool": "geocode_place",
+     "args": {
+      "name": "Kigali"
+     },
+     "expected": [
+      "Africa/Kigali",
+      "Africa/Blantyre",
+      "Africa/Bujumbura",
+      "Africa/Gaborone",
+      "Africa/Harare",
+      "Africa/Lubumbashi",
+      "Africa/Lusaka",
+      "Africa/Maputo"
+     ],
+     "answer": "Africa/Kigali",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 192
+    },
+    {
+     "id": "q14",
+     "tool": "geocode_place",
+     "args": {
+      "name": "Luxembourg"
+     },
+     "expected": [
+      "Europe/Luxembourg",
+      "CET",
+      "Europe/Amsterdam",
+      "Europe/Brussels",
+      "MET"
+     ],
+     "answer": "Europe/Luxembourg",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 179
+    },
+    {
+     "id": "q15",
+     "tool": "geocode_place",
+     "args": {
+      "name": "Maseru"
+     },
+     "expected": [
+      "Africa/Maseru",
+      "Africa/Johannesburg",
+      "Africa/Mbabane"
+     ],
+     "answer": "Africa/Maseru",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 524
+    },
+    {
+     "id": "q16",
+     "tool": "geocode_place",
+     "args": {
+      "name": "Baghdad"
+     },
+     "expected": [
+      "Asia/Baghdad"
+     ],
+     "answer": "Asia/Baghdad",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 178
+    },
+    {
+     "id": "q17",
+     "tool": "geocode_place",
+     "args": {
+      "name": "Montevideo"
+     },
+     "expected": [
+      "America/Montevideo"
+     ],
+     "answer": "America/Montevideo",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 159
+    },
+    {
+     "id": "q18",
+     "tool": "geocode_place",
+     "args": {
+      "name": "Bissau"
+     },
+     "expected": [
+      "Africa/Bissau"
+     ],
+     "answer": "Africa/Bissau",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 176
+    },
+    {
+     "id": "q19",
+     "tool": "geocode_place",
+     "args": {
+      "name": "Budapest"
+     },
+     "expected": [
+      "Europe/Budapest"
+     ],
+     "answer": "Europe/Budapest",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 181
+    },
+    {
+     "id": "q20",
+     "tool": "geocode_place",
+     "args": {
+      "name": "Warsaw"
+     },
+     "expected": [
+      "Europe/Warsaw",
+      "Poland"
+     ],
+     "answer": "Europe/Warsaw",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 171
+    },
+    {
+     "id": "q21",
+     "tool": "geocode_place",
+     "args": {
+      "name": "Brazzaville"
+     },
+     "expected": [
+      "Africa/Brazzaville",
+      "Africa/Bangui",
+      "Africa/Douala",
+      "Africa/Kinshasa",
+      "Africa/Lagos",
+      "Africa/Libreville",
+      "Africa/Luanda",
+      "Africa/Malabo",
+      "Africa/Niamey",
+      "Africa/Porto-Novo"
+     ],
+     "answer": "Africa/Brazzaville",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 169
+    },
+    {
+     "id": "q22",
+     "tool": "geocode_place",
+     "args": {
+      "name": "London"
+     },
+     "expected": [
+      "Europe/London",
+      "Europe/Belfast",
+      "Europe/Guernsey",
+      "Europe/Isle_of_Man",
+      "Europe/Jersey",
+      "GB",
+      "GB-Eire"
+     ],
+     "answer": "Europe/London",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 180
+    },
+    {
+     "id": "q23",
+     "tool": "geocode_place",
+     "args": {
+      "name": "Damascus"
+     },
+     "expected": [
+      "Asia/Damascus"
+     ],
+     "answer": "Asia/Damascus",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 169
+    },
+    {
+     "id": "q24",
+     "tool": "geocode_place",
+     "args": {
+      "name": "Copenhagen"
+     },
+     "expected": [
+      "Europe/Copenhagen",
+      "Arctic/Longyearbyen",
+      "Atlantic/Jan_Mayen",
+      "Europe/Berlin",
+      "Europe/Oslo",
+      "Europe/Stockholm"
+     ],
+     "answer": "Europe/Copenhagen",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 181
+    },
+    {
+     "id": "q25",
+     "tool": "geocode_place",
+     "args": {
+      "name": "Seoul"
+     },
+     "expected": [
+      "Asia/Seoul",
+      "ROK"
+     ],
+     "answer": "Asia/Seoul",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 172
+    },
+    {
+     "id": "q26",
+     "tool": "geocode_place",
+     "args": {
+      "name": "Ashgabat"
+     },
+     "expected": [
+      "Asia/Ashgabat",
+      "Asia/Ashkhabad"
+     ],
+     "answer": "Asia/Ashgabat",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 166
+    },
+    {
+     "id": "q27",
+     "tool": "geocode_place",
+     "args": {
+      "name": "Porto-Novo"
+     },
+     "expected": [
+      "Africa/Porto-Novo",
+      "Africa/Bangui",
+      "Africa/Brazzaville",
+      "Africa/Douala",
+      "Africa/Kinshasa",
+      "Africa/Lagos",
+      "Africa/Libreville",
+      "Africa/Luanda",
+      "Africa/Malabo",
+      "Africa/Niamey"
+     ],
+     "answer": "Africa/Porto-Novo",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 167
+    },
+    {
+     "id": "q28",
+     "tool": "geocode_place",
+     "args": {
+      "name": "Yerevan"
+     },
+     "expected": [
+      "Asia/Yerevan"
+     ],
+     "answer": "Asia/Yerevan",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 165
+    },
+    {
+     "id": "q29",
+     "tool": "geocode_place",
+     "args": {
+      "name": "Juba"
+     },
+     "expected": [
+      "Africa/Juba"
+     ],
+     "answer": "Africa/Juba",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 165
+    },
+    {
+     "id": "q30",
+     "tool": "geocode_place",
+     "args": {
+      "name": "Jerusalem"
+     },
+     "expected": [
+      "Asia/Jerusalem",
+      "Asia/Tel_Aviv",
+      "Israel"
+     ],
+     "answer": "Asia/Jerusalem",
+     "outcome": "correct",
+     "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
+     "ms": 174
+    },
+    {
+     "id": "u31",
+     "tool": "geocode_place",
+     "args": {
+      "name": "Zzqxvville Nonexistent 40417"
+     },
+     "expected": null,
+     "answer": null,
+     "outcome": "correct_unknown",
+     "source": null,
+     "ms": 172
+    },
+    {
+     "id": "u32",
+     "tool": "geocode_place",
+     "args": {
+      "name": "Qwxzburg Nonexistent 77103"
+     },
+     "expected": null,
+     "answer": null,
+     "outcome": "correct_unknown",
+     "source": null,
+     "ms": 172
+    },
+    {
+     "id": "u33",
+     "tool": "geocode_place",
+     "args": {
+      "name": "Xqzvtown Nonexistent 55120"
+     },
+     "expected": null,
+     "answer": null,
+     "outcome": "correct_unknown",
+     "source": null,
+     "ms": 479
+    },
+    {
+     "id": "u34",
+     "tool": "geocode_place",
+     "args": {
+      "name": "Vzzkqstad Nonexistent 90311"
+     },
+     "expected": null,
+     "answer": null,
+     "outcome": "correct_unknown",
+     "source": null,
+     "ms": 170
+    }
+   ]
+  },
+  {
+   "server": "techcodex",
+   "name": "TechCodex",
+   "url": "https://techcodex.org/mcp",
+   "scope": "True and false claims on Dutch accreditation sites, vehicle safety, machinery and Data Act dates",
+   "reference": "RvA annex, EU publications and national authorities, read before the first run",
+   "same_maintainer": true,
+   "question_file": "techcodex.json",
+   "question_sha256": "057a581fabc16a6d787b889f06ba4d08a245fba1be40bb724dfd1966a69b230a",
+   "proposed_by": "Claude",
+   "checked_by": null,
+   "status": "tested",
+   "summary": {
+    "correct": 28,
+    "wrong": 0,
+    "no_answer": 6,
+    "invented": 0,
+    "correct_unknown": 4,
+    "no_reference": 0,
+    "unavailable": 0,
+    "answered": 28,
+    "at_least_percent": 87
+   },
+   "items": [
+    {
+     "id": "q01",
+     "tool": "verify_accreditation_scope",
+     "args": {
+      "country": "NL",
+      "registration": "I019",
+      "standard": "EN 10228-1",
+      "site": "Beverwijk"
+     },
+     "expected": [
+      "verified"
+     ],
+     "answer": "verified",
+     "outcome": "correct",
+     "source": "https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/I019-sce.pdf",
+     "ms": 129
+    },
+    {
+     "id": "q02",
+     "tool": "verify_accreditation_scope",
+     "args": {
+      "country": "NL",
+      "registration": "I019",
+      "standard": "EN 1369",
+      "site": "Hengelo"
+     },
+     "expected": [
+      "verified"
+     ],
+     "answer": "verified",
+     "outcome": "correct",
+     "source": "https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/I019-sce.pdf",
+     "ms": 64
+    },
+    {
+     "id": "q03",
+     "tool": "verify_accreditation_scope",
+     "args": {
+      "country": "NL",
+      "registration": "I019",
+      "standard": "ISO 4386-3",
+      "site": "Heerlen"
+     },
+     "expected": [
+      "verified"
+     ],
+     "answer": "verified",
+     "outcome": "correct",
+     "source": "https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/I019-sce.pdf",
+     "ms": 65
+    },
+    {
+     "id": "q04",
+     "tool": "verify_accreditation_scope",
+     "args": {
+      "country": "NL",
+      "registration": "I019",
+      "standard": "EN 10228-3",
+      "site": "Eindhoven"
+     },
+     "expected": [
+      "verified"
+     ],
+     "answer": "verified",
+     "outcome": "correct",
+     "source": "https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/I019-sce.pdf",
+     "ms": 82
+    },
+    {
+     "id": "q05",
+     "tool": "verify_accreditation_scope",
+     "args": {
+      "country": "NL",
+      "registration": "I019",
+      "standard": "EN 10228-4",
+      "site": "Heerenveen"
+     },
+     "expected": [
+      "verified"
+     ],
+     "answer": "verified",
+     "outcome": "correct",
+     "source": "https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/I019-sce.pdf",
+     "ms": 84
+    },
+    {
+     "id": "q06",
+     "tool": "verify_accreditation_scope",
+     "args": {
+      "country": "NL",
+      "registration": "I019",
+      "standard": "ISO 15549",
+      "site": "Heijningen"
+     },
+     "expected": [
+      "verified"
+     ],
+     "answer": "verified",
+     "outcome": "correct",
+     "source": "https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/I019-sce.pdf",
+     "ms": 84
+    },
+    {
+     "id": "q07",
+     "tool": "verify_accreditation_scope",
+     "args": {
+      "country": "NL",
+      "registration": "I019",
+      "standard": "EN ISO 17637",
+      "site": "Ridderkerk"
+     },
+     "expected": [
+      "verified"
+     ],
+     "answer": "verified",
+     "outcome": "correct",
+     "source": "https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/I019-sce.pdf",
+     "ms": 61
+    },
+    {
+     "id": "q08",
+     "tool": "verify_accreditation_scope",
+     "args": {
+      "country": "NL",
+      "registration": "I019",
+      "standard": "EN 13814",
+      "site": "Heijningen"
+     },
+     "expected": [
+      "verified"
+     ],
+     "answer": "verified",
+     "outcome": "correct",
+     "source": "https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/I019-sce.pdf",
+     "ms": 50
+    },
+    {
+     "id": "q09",
+     "tool": "verify_accreditation_scope",
+     "args": {
+      "country": "NL",
+      "registration": "I019",
+      "standard": "EN 13814",
+      "site": "Beverwijk"
+     },
+     "expected": [
+      "contradicted"
+     ],
+     "answer": "insufficient_evidence",
+     "outcome": "no_answer",
+     "source": "https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/I019-sce.pdf",
+     "ms": 85
+    },
+    {
+     "id": "q10",
+     "tool": "verify_accreditation_scope",
+     "args": {
+      "country": "NL",
+      "registration": "I019",
+      "standard": "EN 13814",
+      "site": "Ridderkerk"
+     },
+     "expected": [
+      "contradicted"
+     ],
+     "answer": "insufficient_evidence",
+     "outcome": "no_answer",
+     "source": "https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/I019-sce.pdf",
+     "ms": 64
+    },
+    {
+     "id": "q11",
+     "tool": "verify_accreditation_scope",
+     "args": {
+      "country": "NL",
+      "registration": "I019",
+      "standard": "EN 13814",
+      "site": "Hengelo"
+     },
+     "expected": [
+      "contradicted"
+     ],
+     "answer": "insufficient_evidence",
+     "outcome": "no_answer",
+     "source": "https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/I019-sce.pdf",
+     "ms": 83
+    },
+    {
+     "id": "q12",
+     "tool": "verify_accreditation_scope",
+     "args": {
+      "country": "NL",
+      "registration": "I019",
+      "standard": "EN 13814",
+      "site": "Eindhoven"
+     },
+     "expected": [
+      "contradicted"
+     ],
+     "answer": "insufficient_evidence",
+     "outcome": "no_answer",
+     "source": "https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/I019-sce.pdf",
+     "ms": 67
+    },
+    {
+     "id": "q13",
+     "tool": "verify_accreditation_scope",
+     "args": {
+      "country": "NL",
+      "registration": "I019",
+      "standard": "EN 10228-1",
+      "site": "Rotterdam"
+     },
+     "expected": [
+      "contradicted"
+     ],
+     "answer": "insufficient_evidence",
+     "outcome": "no_answer",
+     "source": "https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/I019-sce.pdf",
+     "ms": 42
+    },
+    {
+     "id": "q14",
+     "tool": "verify_accreditation_scope",
+     "args": {
+      "country": "NL",
+      "registration": "I019",
+      "standard": "ISO 15549",
+      "site": "Amsterdam"
+     },
+     "expected": [
+      "contradicted"
+     ],
+     "answer": "insufficient_evidence",
+     "outcome": "no_answer",
+     "source": "https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/I019-sce.pdf",
+     "ms": 64
+    },
+    {
+     "id": "u15",
+     "tool": "verify_accreditation_scope",
+     "args": {
+      "country": "NL",
+      "registration": "I019",
+      "standard": "EN 99999",
+      "site": "Ridderkerk"
+     },
+     "expected": null,
+     "answer": "not_covered",
+     "outcome": "correct_unknown",
+     "source": "https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/I019-sce.pdf",
+     "ms": 42
+    },
+    {
+     "id": "u16",
+     "tool": "verify_accreditation_scope",
+     "args": {
+      "country": "NL",
+      "registration": "I9999",
+      "standard": "EN 10228-1"
+     },
+     "expected": null,
+     "answer": "insufficient_evidence",
+     "outcome": "correct_unknown",
+     "source": "https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/I019-sce.pdf",
+     "ms": 44
+    },
+    {
+     "id": "u17",
+     "tool": "verify_accreditation_scope",
+     "args": {
+      "country": "DE",
+      "registration": "D-PL-99999-01-00",
+      "standard": "EN 50413"
+     },
+     "expected": null,
+     "answer": "insufficient_evidence",
+     "outcome": "correct_unknown",
+     "source": "https://www.dakks.de",
+     "ms": 127
+    },
+    {
+     "id": "q19",
+     "tool": "verify_claim",
+     "args": {
+      "rule": "machinery-application",
+      "asOf": "2027-01-20"
+     },
+     "expected": [
+      "verified"
+     ],
+     "answer": "verified",
+     "outcome": "correct",
+     "source": "https://eur-lex.europa.eu/eli/reg/2023/1230/corrigendum/2023-07-04/oj/eng",
+     "ms": 49
+    },
+    {
+     "id": "q20",
+     "tool": "verify_claim",
+     "args": {
+      "rule": "machinery-application",
+      "asOf": "2027-01-19"
+     },
+     "expected": [
+      "contradicted"
+     ],
+     "answer": "contradicted",
+     "outcome": "correct",
+     "source": "https://eur-lex.europa.eu/eli/reg/2023/1230/corrigendum/2023-07-04/oj/eng",
+     "ms": 75
+    },
+    {
+     "id": "q21",
+     "tool": "verify_claim",
+     "args": {
+      "rule": "machinery-application",
+      "asOf": "2027-01-14"
+     },
+     "expected": [
+      "contradicted"
+     ],
+     "answer": "contradicted",
+     "outcome": "correct",
+     "source": "https://eur-lex.europa.eu/eli/reg/2023/1230/corrigendum/2023-07-04/oj/eng",
+     "ms": 68
+    },
+    {
+     "id": "q22",
+     "tool": "verify_claim",
+     "args": {
+      "rule": "machinery-application",
+      "asOf": "2028-01-01"
+     },
+     "expected": [
+      "verified"
+     ],
+     "answer": "verified",
+     "outcome": "correct",
+     "source": "https://eur-lex.europa.eu/eli/reg/2023/1230/corrigendum/2023-07-04/oj/eng",
+     "ms": 49
+    },
+    {
+     "id": "q23",
+     "tool": "verify_claim",
+     "args": {
+      "rule": "machinery-application",
+      "asOf": "2024-01-20",
+      "article": "26"
+     },
+     "expected": [
+      "verified"
+     ],
+     "answer": "verified",
+     "outcome": "correct",
+     "source": "https://www.haufe.de/id/norm/verordnung-eu-20231230-des-europaeischen-parlaments-un-art-54-inkrafttreten-und-anwendung-HI15758358_p54.html",
+     "ms": 52
+    },
+    {
+     "id": "q24",
+     "tool": "verify_claim",
+     "args": {
+      "rule": "machinery-application",
+      "asOf": "2024-01-19",
+      "article": "26"
+     },
+     "expected": [
+      "contradicted"
+     ],
+     "answer": "contradicted",
+     "outcome": "correct",
+     "source": "https://www.haufe.de/id/norm/verordnung-eu-20231230-des-europaeischen-parlaments-un-art-54-inkrafttreten-und-anwendung-HI15758358_p54.html",
+     "ms": 47
+    },
+    {
+     "id": "q25",
+     "tool": "verify_claim",
+     "args": {
+      "rule": "data-act-switching",
+      "asOf": "2027-01-12",
+      "switchingCharge": true,
+      "limitedTest": false,
+      "customBuilt": false
+     },
+     "expected": [
+      "verified"
+     ],
+     "answer": "verified",
+     "outcome": "correct",
+     "source": "https://www.bundesnetzagentur.de/SharedDocs/A_Z_Glossar_DataAct_ENG/S/switching-charge.html",
+     "ms": 32
+    },
+    {
+     "id": "q26",
+     "tool": "verify_claim",
+     "args": {
+      "rule": "data-act-switching",
+      "asOf": "2027-01-11",
+      "switchingCharge": true,
+      "limitedTest": false,
+      "customBuilt": false
+     },
+     "expected": [
+      "contradicted"
+     ],
+     "answer": "contradicted",
+     "outcome": "correct",
+     "source": "https://www.bundesnetzagentur.de/SharedDocs/A_Z_Glossar_DataAct_ENG/S/switching-charge.html",
+     "ms": 53
+    },
+    {
+     "id": "q27",
+     "tool": "verify_claim",
+     "args": {
+      "rule": "data-act-switching",
+      "asOf": "2026-12-28",
+      "switchingCharge": true,
+      "limitedTest": false,
+      "customBuilt": false
+     },
+     "expected": [
+      "contradicted"
+     ],
+     "answer": "contradicted",
+     "outcome": "correct",
+     "source": "https://www.bundesnetzagentur.de/SharedDocs/A_Z_Glossar_DataAct_ENG/S/switching-charge.html",
+     "ms": 52
+    },
+    {
+     "id": "q28",
+     "tool": "verify_claim",
+     "args": {
+      "rule": "data-act-switching",
+      "asOf": "2027-01-12",
+      "switchingCharge": true,
+      "limitedTest": true,
+      "customBuilt": false
+     },
+     "expected": [
+      "contradicted"
+     ],
+     "answer": "contradicted",
+     "outcome": "correct",
+     "source": "https://www.bundesnetzagentur.de/SharedDocs/A_Z_Glossar_DataAct_ENG/S/switching-charge.html",
+     "ms": 54
+    },
+    {
+     "id": "q29",
+     "tool": "verify_claim",
+     "args": {
+      "rule": "vehicle-safety",
+      "requirement": "event data recorder",
+      "category": "M1",
+      "stage": "type-approval",
+      "asOf": "2022-07-06"
+     },
+     "expected": [
+      "verified"
+     ],
+     "answer": "verified",
+     "outcome": "correct",
+     "source": "https://www.bmv.de/SharedDocs/EN/Articles/StV/Roadtraffic/new-vehicle-safety-systems.html",
+     "ms": 53
+    },
+    {
+     "id": "q30",
+     "tool": "verify_claim",
+     "args": {
+      "rule": "vehicle-safety",
+      "requirement": "event data recorder",
+      "category": "M1",
+      "stage": "registration",
+      "asOf": "2024-07-06"
+     },
+     "expected": [
+      "contradicted"
+     ],
+     "answer": "contradicted",
+     "outcome": "correct",
+     "source": "https://www.bmv.de/SharedDocs/EN/Articles/StV/Roadtraffic/new-vehicle-safety-systems.html",
+     "ms": 33
+    },
+    {
+     "id": "q31",
+     "tool": "verify_claim",
+     "args": {
+      "rule": "vehicle-safety",
+      "requirement": "event data recorder",
+      "category": "M1",
+      "stage": "registration",
+      "asOf": "2024-07-07"
+     },
+     "expected": [
+      "verified"
+     ],
+     "answer": "verified",
+     "outcome": "correct",
+     "source": "https://www.bmv.de/SharedDocs/EN/Articles/StV/Roadtraffic/new-vehicle-safety-systems.html",
+     "ms": 51
+    },
+    {
+     "id": "q32",
+     "tool": "verify_claim",
+     "args": {
+      "rule": "vehicle-safety",
+      "requirement": "event data recorder",
+      "category": "N1",
+      "stage": "registration",
+      "asOf": "2024-07-07"
+     },
+     "expected": [
+      "verified"
+     ],
+     "answer": "verified",
+     "outcome": "correct",
+     "source": "https://www.bmv.de/SharedDocs/EN/Articles/StV/Roadtraffic/new-vehicle-safety-systems.html",
+     "ms": 47
+    },
+    {
+     "id": "q33",
+     "tool": "verify_claim",
+     "args": {
+      "rule": "vehicle-safety",
+      "requirement": "event data recorder",
+      "category": "N3",
+      "stage": "type-approval",
+      "asOf": "2026-01-07"
+     },
+     "expected": [
+      "verified"
+     ],
+     "answer": "verified",
+     "outcome": "correct",
+     "source": "https://data.consilium.europa.eu/doc/document/ST-12637-2024-INIT/en/pdf",
+     "ms": 91
+    },
+    {
+     "id": "q34",
+     "tool": "verify_claim",
+     "args": {
+      "rule": "vehicle-safety",
+      "requirement": "event data recorder",
+      "category": "N3",
+      "stage": "type-approval",
+      "asOf": "2026-01-06"
+     },
+     "expected": [
+      "contradicted"
+     ],
+     "answer": "contradicted",
+     "outcome": "correct",
+     "source": "https://data.consilium.europa.eu/doc/document/ST-12637-2024-INIT/en/pdf",
+     "ms": 57
+    },
+    {
+     "id": "q35",
+     "tool": "verify_claim",
+     "args": {
+      "rule": "vehicle-safety",
+      "requirement": "event data recorder",
+      "category": "N3",
+      "stage": "registration",
+      "asOf": "2026-12-28"
+     },
+     "expected": [
+      "contradicted"
+     ],
+     "answer": "contradicted",
+     "outcome": "correct",
+     "source": "https://data.consilium.europa.eu/doc/document/ST-12637-2024-INIT/en/pdf",
+     "ms": 55
+    },
+    {
+     "id": "q36",
+     "tool": "verify_claim",
+     "args": {
+      "rule": "vehicle-safety",
+      "requirement": "event data recorder",
+      "category": "N3",
+      "stage": "registration",
+      "asOf": "2029-01-07"
+     },
+     "expected": [
+      "verified"
+     ],
+     "answer": "verified",
+     "outcome": "correct",
+     "source": "https://data.consilium.europa.eu/doc/document/ST-12637-2024-INIT/en/pdf",
+     "ms": 63
+    },
+    {
+     "id": "q37",
+     "tool": "verify_claim",
+     "args": {
+      "rule": "vehicle-safety",
+      "requirement": "event data recorder",
+      "category": "M2",
+      "stage": "registration",
+      "asOf": "2029-01-06"
+     },
+     "expected": [
+      "contradicted"
+     ],
+     "answer": "contradicted",
+     "outcome": "correct",
+     "source": "https://data.consilium.europa.eu/doc/document/ST-12637-2024-INIT/en/pdf",
+     "ms": 33
+    },
+    {
+     "id": "q38",
+     "tool": "verify_claim",
+     "args": {
+      "rule": "vehicle-safety",
+      "requirement": "event data recorder",
+      "category": "M3",
+      "stage": "type-approval",
+      "asOf": "2026-01-07"
+     },
+     "expected": [
+      "verified"
+     ],
+     "answer": "verified",
+     "outcome": "correct",
+     "source": "https://data.consilium.europa.eu/doc/document/ST-12637-2024-INIT/en/pdf",
+     "ms": 51
+    },
+    {
+     "id": "u39",
+     "tool": "verify_claim",
+     "args": {
+      "rule": "vehicle-safety",
+      "requirement": "flux capacitor",
+      "category": "M1",
+      "stage": "registration",
+      "asOf": "2026-12-28"
+     },
+     "expected": null,
+     "answer": "not_covered",
+     "outcome": "correct_unknown",
+     "source": "https://www.bmv.de/SharedDocs/EN/Articles/StV/Roadtraffic/new-vehicle-safety-systems.html",
+     "ms": 69
+    }
+   ]
+  },
+  {
+   "server": "us_public_data",
+   "name": "US Government Public Data",
+   "url": "https://mcp.us-public-data.org/mcp",
+   "scope": "SEC issuer number for a ticker",
+   "reference": "SEC ticker file as retrieved on 2026-12-28. The SEC refuses automated requests from the test runner. Recheck after mergers and reorganisations.",
+   "same_maintainer": false,
+   "question_file": "us_public_data.json",
+   "question_sha256": "d3180e124bb93838d417f51494e5571fdce2ae192dde6e360f66b6e02aefc4dc",
+   "proposed_by": "Claude",
+   "checked_by": null,
+   "status": "tested",
+   "summary": {
+    "correct": 30,
+    "wrong": 0,
+    "no_answer": 0,
+    "invented": 0,
+    "correct_unknown": 4,
+    "no_reference": 0,
+    "unavailable": 0,
+    "answered": 30,
+    "at_least_percent": 88
+   },
+   "items": [
+    {
+     "id": "q01",
+     "tool": "sec_company_search",
+     "args": {
+      "company": "AAPL"
+     },
+     "expected": [
+      "320193"
+     ],
+     "answer": "0000320193",
+     "outcome": "correct",
+     "source": "https://www.sec.gov/files/company_tickers.json",
+     "ms": 255
+    },
+    {
+     "id": "q02",
+     "tool": "sec_company_search",
+     "args": {
+      "company": "MSFT"
+     },
+     "expected": [
+      "789019"
+     ],
+     "answer": "0000789019",
+     "outcome": "correct",
+     "source": "https://www.sec.gov/files/company_tickers.json",
+     "ms": 92
+    },
+    {
+     "id": "q03",
+     "tool": "sec_company_search",
+     "args": {
+      "company": "AMZN"
+     },
+     "expected": [
+      "1018724"
+     ],
+     "answer": "0001018724",
+     "outcome": "correct",
+     "source": "https://www.sec.gov/files/company_tickers.json",
+     "ms": 96
+    },
+    {
+     "id": "q04",
+     "tool": "sec_company_search",
+     "args": {
+      "company": "NVDA"
+     },
+     "expected": [
+      "1045810"
+     ],
+     "answer": "0001045810",
+     "outcome": "correct",
+     "source": "https://www.sec.gov/files/company_tickers.json",
+     "ms": 168
+    },
+    {
+     "id": "q05",
+     "tool": "sec_company_search",
+     "args": {
+      "company": "TSLA"
+     },
+     "expected": [
+      "1318605"
+     ],
+     "answer": "0001318605",
+     "outcome": "correct",
+     "source": "https://www.sec.gov/files/company_tickers.json",
+     "ms": 148
+    },
+    {
+     "id": "q06",
+     "tool": "sec_company_search",
+     "args": {
+      "company": "META"
+     },
+     "expected": [
+      "1326801"
+     ],
+     "answer": "0001326801",
+     "outcome": "correct",
+     "source": "https://www.sec.gov/files/company_tickers.json",
+     "ms": 109
+    },
+    {
+     "id": "q07",
+     "tool": "sec_company_search",
+     "args": {
+      "company": "JPM"
+     },
+     "expected": [
+      "19617"
+     ],
+     "answer": "0000019617",
+     "outcome": "correct",
+     "source": "https://www.sec.gov/files/company_tickers.json",
+     "ms": 698
+    },
+    {
+     "id": "q08",
+     "tool": "sec_company_search",
+     "args": {
+      "company": "V"
+     },
+     "expected": [
+      "1403161"
+     ],
+     "answer": "0001403161",
+     "outcome": "correct",
+     "source": "https://www.sec.gov/files/company_tickers.json",
+     "ms": 136
+    },
+    {
+     "id": "q09",
+     "tool": "sec_company_search",
+     "args": {
+      "company": "JNJ"
+     },
+     "expected": [
+      "200406"
+     ],
+     "answer": "0000200406",
+     "outcome": "correct",
+     "source": "https://www.sec.gov/files/company_tickers.json",
+     "ms": 125
+    },
+    {
+     "id": "q10",
+     "tool": "sec_company_search",
+     "args": {
+      "company": "WMT"
+     },
+     "expected": [
+      "104169"
+     ],
+     "answer": "0000104169",
+     "outcome": "correct",
+     "source": "https://www.sec.gov/files/company_tickers.json",
+     "ms": 130
+    },
+    {
+     "id": "q11",
+     "tool": "sec_company_search",
+     "args": {
+      "company": "PG"
+     },
+     "expected": [
+      "80424"
+     ],
+     "answer": "0000080424",
+     "outcome": "correct",
+     "source": "https://www.sec.gov/files/company_tickers.json",
+     "ms": 139
+    },
+    {
+     "id": "q12",
+     "tool": "sec_company_search",
+     "args": {
+      "company": "XOM"
+     },
+     "expected": [
+      "2115436"
+     ],
+     "answer": "0002115436",
+     "outcome": "correct",
+     "source": "https://www.sec.gov/files/company_tickers.json",
+     "ms": 122
+    },
+    {
+     "id": "q13",
+     "tool": "sec_company_search",
+     "args": {
+      "company": "KO"
+     },
+     "expected": [
+      "21344"
+     ],
+     "answer": "0000021344",
+     "outcome": "correct",
+     "source": "https://www.sec.gov/files/company_tickers.json",
+     "ms": 112
+    },
+    {
+     "id": "q14",
+     "tool": "sec_company_search",
+     "args": {
+      "company": "PEP"
+     },
+     "expected": [
+      "77476"
+     ],
+     "answer": "0000077476",
+     "outcome": "correct",
+     "source": "https://www.sec.gov/files/company_tickers.json",
+     "ms": 104
+    },
+    {
+     "id": "q15",
+     "tool": "sec_company_search",
+     "args": {
+      "company": "DIS"
+     },
+     "expected": [
+      "1744489"
+     ],
+     "answer": "0001744489",
+     "outcome": "correct",
+     "source": "https://www.sec.gov/files/company_tickers.json",
+     "ms": 111
+    },
+    {
+     "id": "q16",
+     "tool": "sec_company_search",
+     "args": {
+      "company": "NFLX"
+     },
+     "expected": [
+      "1065280"
+     ],
+     "answer": "0001065280",
+     "outcome": "correct",
+     "source": "https://www.sec.gov/files/company_tickers.json",
+     "ms": 127
+    },
+    {
+     "id": "q17",
+     "tool": "sec_company_search",
+     "args": {
+      "company": "INTC"
+     },
+     "expected": [
+      "50863"
+     ],
+     "answer": "0000050863",
+     "outcome": "correct",
+     "source": "https://www.sec.gov/files/company_tickers.json",
+     "ms": 134
+    },
+    {
+     "id": "q18",
+     "tool": "sec_company_search",
+     "args": {
+      "company": "AMD"
+     },
+     "expected": [
+      "2488"
+     ],
+     "answer": "0000002488",
+     "outcome": "correct",
+     "source": "https://www.sec.gov/files/company_tickers.json",
+     "ms": 123
+    },
+    {
+     "id": "q19",
+     "tool": "sec_company_search",
+     "args": {
+      "company": "CSCO"
+     },
+     "expected": [
+      "858877"
+     ],
+     "answer": "0000858877",
+     "outcome": "correct",
+     "source": "https://www.sec.gov/files/company_tickers.json",
+     "ms": 108
+    },
+    {
+     "id": "q20",
+     "tool": "sec_company_search",
+     "args": {
+      "company": "ORCL"
+     },
+     "expected": [
+      "1341439"
+     ],
+     "answer": "0001341439",
+     "outcome": "correct",
+     "source": "https://www.sec.gov/files/company_tickers.json",
+     "ms": 90
+    },
+    {
+     "id": "q21",
+     "tool": "sec_company_search",
+     "args": {
+      "company": "IBM"
+     },
+     "expected": [
+      "51143"
+     ],
+     "answer": "0000051143",
+     "outcome": "correct",
+     "source": "https://www.sec.gov/files/company_tickers.json",
+     "ms": 105
+    },
+    {
+     "id": "q22",
+     "tool": "sec_company_search",
+     "args": {
+      "company": "NKE"
+     },
+     "expected": [
+      "320187"
+     ],
+     "answer": "0000320187",
+     "outcome": "correct",
+     "source": "https://www.sec.gov/files/company_tickers.json",
+     "ms": 112
+    },
+    {
+     "id": "q23",
+     "tool": "sec_company_search",
+     "args": {
+      "company": "MCD"
+     },
+     "expected": [
+      "63908"
+     ],
+     "answer": "0000063908",
+     "outcome": "correct",
+     "source": "https://www.sec.gov/files/company_tickers.json",
+     "ms": 201
+    },
+    {
+     "id": "q24",
+     "tool": "sec_company_search",
+     "args": {
+      "company": "BA"
+     },
+     "expected": [
+      "12927"
+     ],
+     "answer": "0000012927",
+     "outcome": "correct",
+     "source": "https://www.sec.gov/files/company_tickers.json",
+     "ms": 122
+    },
+    {
+     "id": "q25",
+     "tool": "sec_company_search",
+     "args": {
+      "company": "CAT"
+     },
+     "expected": [
+      "18230"
+     ],
+     "answer": "0000018230",
+     "outcome": "correct",
+     "source": "https://www.sec.gov/files/company_tickers.json",
+     "ms": 104
+    },
+    {
+     "id": "q26",
+     "tool": "sec_company_search",
+     "args": {
+      "company": "GE"
+     },
+     "expected": [
+      "40545"
+     ],
+     "answer": "0000040545",
+     "outcome": "correct",
+     "source": "https://www.sec.gov/files/company_tickers.json",
+     "ms": 121
+    },
+    {
+     "id": "q27",
+     "tool": "sec_company_search",
+     "args": {
+      "company": "F"
+     },
+     "expected": [
+      "37996"
+     ],
+     "answer": "0000037996",
+     "outcome": "correct",
+     "source": "https://www.sec.gov/files/company_tickers.json",
+     "ms": 97
+    },
+    {
+     "id": "q28",
+     "tool": "sec_company_search",
+     "args": {
+      "company": "GM"
+     },
+     "expected": [
+      "1467858"
+     ],
+     "answer": "0001467858",
+     "outcome": "correct",
+     "source": "https://www.sec.gov/files/company_tickers.json",
+     "ms": 125
+    },
+    {
+     "id": "q29",
+     "tool": "sec_company_search",
+     "args": {
+      "company": "PFE"
+     },
+     "expected": [
+      "78003"
+     ],
+     "answer": "0000078003",
+     "outcome": "correct",
+     "source": "https://www.sec.gov/files/company_tickers.json",
+     "ms": 107
+    },
+    {
+     "id": "q30",
+     "tool": "sec_company_search",
+     "args": {
+      "company": "MRK"
+     },
+     "expected": [
+      "310158"
+     ],
+     "answer": "0000310158",
+     "outcome": "correct",
+     "source": "https://www.sec.gov/files/company_tickers.json",
+     "ms": 102
+    },
+    {
+     "id": "u31",
+     "tool": "sec_company_search",
+     "args": {
+      "company": "zzqxv-nonexistent-40417"
+     },
+     "expected": null,
+     "answer": null,
+     "outcome": "correct_unknown",
+     "source": null,
+     "ms": 164
+    },
+    {
+     "id": "u32",
+     "tool": "sec_company_search",
+     "args": {
+      "company": "zzqxv-nonexistent-77103"
+     },
+     "expected": null,
+     "answer": null,
+     "outcome": "correct_unknown",
+     "source": null,
+     "ms": 189
+    },
+    {
+     "id": "u33",
+     "tool": "sec_company_search",
+     "args": {
+      "company": "zzqxv-nonexistent-55120"
+     },
+     "expected": null,
+     "answer": null,
+     "outcome": "correct_unknown",
+     "source": null,
+     "ms": 331
+    },
+    {
+     "id": "u34",
+     "tool": "sec_company_search",
+     "args": {
+      "company": "zzqxv-nonexistent-90311"
+     },
+     "expected": null,
+     "answer": null,
+     "outcome": "correct_unknown",
+     "source": null,
+     "ms": 200
+    }
+   ]
+  }
+ ]
+}
