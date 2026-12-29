@@ -34,7 +34,8 @@ def official(ico):
         return {"state": "disputed"}
     if d:
         # The registers inside ARES can hold different founding dates. Each official one counts.
-        dates = {d.get("datumVzniku"), row.get("datumZapisu")} - {None}
+        res = (get("ekonomicke-subjekty-res/") or {}).get("zaznamy") or []
+        dates = {d.get("datumVzniku"), row.get("datumZapisu"), *(r.get("datumVzniku") for r in res)} - {None}
         return {"state": "active", "name": d["obchodniJmeno"], "town": d["sidlo"]["nazevObce"], "founded": sorted(dates)}
     if gone:
         return {"state": "dissolved", "name": row["obchodniJmeno"][-1]["hodnota"], "dissolved": row["datumVymazu"]}
@@ -146,7 +147,9 @@ def run(path, skip=()):
         client = MCP(server["url"], timeout=30)
         client.initialize()
         items = []
-        for c in s["companies"] if client.proto else []:
+        # Ask the hardest groups first, and stay within a published daily limit.
+        order = sorted(s["companies"], key=lambda c: ("made_up", "dissolved", "new", "established").index(c["group"]))
+        for c in order[:server.get("max_calls")] if client.proto else []:
             res = client.call(server["tool"], {server["argument"]: c["ico"], **server.get("extra", {})})
             msg = res.get("msg")
             truth = truths[c["ico"]]
