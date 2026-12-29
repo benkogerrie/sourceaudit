@@ -1,5 +1,6 @@
 // Read-only control panel. It reads the current state from main, so a switch shows without a new deployment.
-// Changes go through GitHub forms: only people with write access can use them, and no extra password or token exists.
+// Changes go through GitHub forms: only people with write access can use them.
+// Reading needs the ADMIN_PASSWORD secret from Cloudflare. Without a usable password the page stays closed.
 const REPO = "benkogerrie/sourceaudit";
 const RAW = `https://raw.githubusercontent.com/${REPO}/main/`;
 const ACTIONS = `https://github.com/${REPO}/actions/workflows/`;
@@ -64,7 +65,26 @@ ul.replaceChildren(...p.sort((a,b)=>a.draft-b.draft).map(x=>{const li=document.c
 a.href="https://github.com/${REPO}/pull/"+Number(x.number);a.textContent=x.title;t.className="tag "+(x.draft?"wacht":"bezig");t.textContent=x.draft?"Nog in de maak":"Klaar voor jouw besluit";
 const w=x.head.ref.split("/")[0];s.textContent="Van "+({claude:"Claude",codex:"ChatGPT",cursor:"Cursor"}[w]||"onbekend")+", laatst gewijzigd "+new Date(x.updated_at).toLocaleDateString("nl-NL",{day:"numeric",month:"long"});li.append(t,a,s);return li}))}catch{say("De open voorstellen konden niet worden geladen. Ververs de pagina later.")}})()`;
 
-export async function onRequestGet(): Promise<Response> {
+const MIN_LENGTH = 12;
+const hash = async (v: string) => new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(v)));
+
+async function allowed(request: Request, password: string): Promise<boolean> {
+  const [scheme, encoded] = (request.headers.get("Authorization") ?? "").split(" ");
+  if (scheme?.toLowerCase() !== "basic" || !encoded) return false;
+  let given: string;
+  try { given = new TextDecoder().decode(Uint8Array.from(atob(encoded), (c) => c.charCodeAt(0))); } catch { return false; }
+  // The user name does not matter. Hashes have equal length, so the comparison time reveals nothing.
+  const [x, y] = await Promise.all([hash(given.slice(given.indexOf(":") + 1)), hash(password)]);
+  return x.reduce((diff, byte, i) => diff | (byte ^ y[i]), 0) === 0;
+}
+
+const closed = (status: number, text: string, extra: Record<string, string> = {}) => new Response(text, { status, headers: {
+  "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex", ...extra } });
+
+export async function onRequestGet({ request, env }: { request: Request; env: { ADMIN_PASSWORD?: string } }): Promise<Response> {
+  const password = env.ADMIN_PASSWORD ?? "";
+  if (password.length < MIN_LENGTH) return closed(503, `Het beheerpaneel is dicht. Stel in Cloudflare een ADMIN_PASSWORD in van minstens ${MIN_LENGTH} tekens.`);
+  if (!await allowed(request, password)) return closed(401, "Wachtwoord nodig.", { "WWW-Authenticate": 'Basic realm="Beheer SourceAudit", charset="UTF-8"' });
   const [settings, index, board] = await Promise.all([read<Settings>("control/agent.json"), read<Index>("data/agent/index.json"), read<Board>("control/board.json")]);
   const file = index?.runs[0]?.file;
   const run = file ? await read<{ questions: Question[] }>("data/agent/runs/" + encodeURIComponent(file)) : null;
