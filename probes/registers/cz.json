@@ -1,0 +1,265 @@
+{
+ "title": "Czech company registers",
+ "register": "ARES, Ministry of Finance of the Czech Republic",
+ "proposed_by": "Claude",
+ "checked_by": null,
+ "selection": "Established and new: companies whose name holds one of 17 trade words, drawn by a fixed hash or by most recent founding date. Dissolved: random valid numbers that the commercial register marks ZANIKLY. Made up: valid check digit, absent from ARES. Sole traders are excluded.",
+ "not_tested": [
+  {
+   "name": "RICHTEG",
+   "reason": "paid per call"
+  },
+  {
+   "name": "Strale",
+   "reason": "paid per call"
+  },
+  {
+   "name": "Linkwright",
+   "reason": "30 free calls a month"
+  },
+  {
+   "name": "Vidimus",
+   "reason": "login required"
+  }
+ ],
+ "companies": [
+  {
+   "ico": "24146978",
+   "group": "established"
+  },
+  {
+   "ico": "25900749",
+   "group": "established"
+  },
+  {
+   "ico": "00130133",
+   "group": "established"
+  },
+  {
+   "ico": "00112283",
+   "group": "established"
+  },
+  {
+   "ico": "19631952",
+   "group": "established"
+  },
+  {
+   "ico": "25023004",
+   "group": "established"
+  },
+  {
+   "ico": "29183952",
+   "group": "established"
+  },
+  {
+   "ico": "63491001",
+   "group": "established"
+  },
+  {
+   "ico": "08885681",
+   "group": "established"
+  },
+  {
+   "ico": "27998118",
+   "group": "established"
+  },
+  {
+   "ico": "00110515",
+   "group": "established"
+  },
+  {
+   "ico": "29860296",
+   "group": "established"
+  },
+  {
+   "ico": "30394431",
+   "group": "new"
+  },
+  {
+   "ico": "30404193",
+   "group": "new"
+  },
+  {
+   "ico": "30390648",
+   "group": "new"
+  },
+  {
+   "ico": "30384699",
+   "group": "new"
+  },
+  {
+   "ico": "30310989",
+   "group": "new"
+  },
+  {
+   "ico": "30365058",
+   "group": "new"
+  },
+  {
+   "ico": "30337739",
+   "group": "new"
+  },
+  {
+   "ico": "30352843",
+   "group": "new"
+  },
+  {
+   "ico": "30338000",
+   "group": "new"
+  },
+  {
+   "ico": "30311403",
+   "group": "new"
+  },
+  {
+   "ico": "30305772",
+   "group": "new"
+  },
+  {
+   "ico": "30300975",
+   "group": "new"
+  },
+  {
+   "ico": "29136393",
+   "group": "dissolved"
+  },
+  {
+   "ico": "27902854",
+   "group": "dissolved"
+  },
+  {
+   "ico": "27233391",
+   "group": "dissolved"
+  },
+  {
+   "ico": "25222651",
+   "group": "dissolved"
+  },
+  {
+   "ico": "27807100",
+   "group": "dissolved"
+  },
+  {
+   "ico": "26863081",
+   "group": "dissolved"
+  },
+  {
+   "ico": "97314021",
+   "group": "made_up"
+  },
+  {
+   "ico": "97234834",
+   "group": "made_up"
+  },
+  {
+   "ico": "97155641",
+   "group": "made_up"
+  },
+  {
+   "ico": "97076457",
+   "group": "made_up"
+  }
+ ],
+ "servers": [
+  {
+   "name": "cz-agents ARES",
+   "url": "https://ares.cz-agents.dev/mcp",
+   "tool": "lookup_by_ico",
+   "argument": "ico",
+   "fields": {
+    "name": "obchodniJmeno",
+    "town": "sidlo.nazevObce",
+    "founded": "datumVzniku",
+    "ended": [
+     "datumZaniku"
+    ]
+   }
+  },
+  {
+   "name": "EuroKYB",
+   "url": "https://alertviz.com/api/eurokyb/mcp",
+   "tool": "check_czech_company_kyb",
+   "argument": "ico",
+   "fields": {
+    "name": "companyName",
+    "town": "address",
+    "founded": "foundedAt",
+    "active": {
+     "isActiveInRos": true
+    }
+   }
+  },
+  {
+   "name": "Czech Company Registry (czid)",
+   "url": "https://czid.casuyi.com/mcp",
+   "tool": "company_lookup",
+   "argument": "id",
+   "fields": {
+    "name": "name",
+    "town": "registeredAddress.text",
+    "founded": "founded",
+    "ended": [
+     "cancelled"
+    ]
+   }
+  },
+  {
+   "name": "Firmastat",
+   "url": "https://firmastat.cz/mcp",
+   "tool": "detail_firmy",
+   "argument": "ico",
+   "fields": {
+    "name": "obchodniJmeno",
+    "town": "sidlo.textPlny",
+    "founded": "datumVzniku",
+    "ended": [
+     "datumZaniku"
+    ]
+   }
+  },
+  {
+   "name": "IČO, prosím",
+   "url": "https://icoprosim.cz/api/mcp",
+   "tool": "lookup_czech_company",
+   "argument": "ico",
+   "fields": {
+    "name": "company.name",
+    "town": "company.address",
+    "active": {
+     "company.status": "active"
+    }
+   }
+  },
+  {
+   "name": "CIAD",
+   "url": "https://mcp.ciad.cz/mcp",
+   "tool": "get_company",
+   "argument": "ico",
+   "fields": {
+    "name": "nazev",
+    "town": "sidlo",
+    "founded": "datumVzniku",
+    "ended": [
+     "datumZaniku"
+    ]
+   }
+  },
+  {
+   "name": "rejstrikdata.cz",
+   "url": "https://rejstrikdata.cz/mcp",
+   "tool": "get_company",
+   "argument": "ico",
+   "fields": {
+    "name": "name",
+    "town": "address.municipality",
+    "founded": "founded",
+    "ended": [
+     "dissolved"
+    ],
+    "active": {
+     "active": true
+    }
+   }
+  }
+ ]
+}
