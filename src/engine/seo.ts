@@ -185,7 +185,7 @@ export function homeJsonLd(audit: AuditIndex, history: Record<string, HistoryPoi
 }
 
 export function scoredDescription(s: ScoredServer, date: string): string {
-  return `${s.name} (${s.slug}) scored ${s.score}/100 (grade ${s.grade}) in the SourceAudit MCP audit on ${date}. Five pillars: factual, unknown-input, honesty, tokens and speed.`;
+  return `${s.name} (${s.slug}) scored ${s.score}/100${s.grade ? ` (grade ${s.grade})` : ""} in the SourceAudit MCP audit on ${date}. Five pillars: factual, unknown-input, honesty, tokens and speed.`;
 }
 
 export function gatedDescription(g: GatedEndpoint, date: string): string {

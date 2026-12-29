@@ -174,7 +174,9 @@ export interface ScoredServer {
   url: string;
   category: string;
   status: LiveStatus;
-  grade: Grade;
+  /** Null until a depth test of at least 30 facts supports a letter. See src/grade.ts. */
+  grade: Grade | null;
+  grade_note: string;
   score: number;
   pillars: Record<PillarId, PillarScore>;
   flags: DefectFlag[];

@@ -63,9 +63,9 @@ function result(value: unknown, isError = false) {
 const invalid = (message: string) => result(message, true);
 
 function compact(s: ScoredServer) {
-  const {slug, name, category, grade, score} = s;
+  const {slug, name, category, grade, grade_note, score} = s;
   const pillars = Object.fromEntries(Object.entries(s.pillars).map(([id,p]) => [id, p.score]));
-  return {slug, name, category, score, grade, pillars};
+  return {slug, name, category, score, grade, grade_note, pillars};
 }
 
 async function call(ctx: Context, name: string, args: Args) {

@@ -28,7 +28,7 @@ See the [weekly reports](https://sourceaudit.org/reports). The current week is p
 | Token Hygiene | 15 |
 | Speed & Availability | 15 |
 
-Composite is `round(weighted mean)` over the pillars that apply. Unknown-input hygiene does not apply to documentation search. Grades: A 90–100, B 80–89, C 70–79, D 60–69, F 0–59. The nine failed/gated endpoints are listed, not graded. Full rules: `/methodology`.
+Composite is `round(weighted mean)` over the pillars that apply. Unknown-input hygiene does not apply to documentation search. A letter needs a depth test of at least 30 facts and follows the lower of both results. Grades: A 90–100, B 80–89, C 70–79, D 60–69, F 0–59. The nine failed/gated endpoints are listed, not graded. Full rules: `/methodology`.
 
 ## Site & API
 
