@@ -53,6 +53,8 @@ const PILLAR_ORDER: PillarId[] = ["factual", "unknown", "honesty", "tokens", "sp
 const SITE_JS = `<script type="module" src="/src/site.ts"></script>`;
 const HOME_JS = `<script type="module" src="/src/main.ts"></script>`;
 const SERVERS_JS = `<script type="module" src="/src/servers.ts"></script>`;
+const MCP_REGISTRY_LISTING = "https://registry.modelcontextprotocol.io/v0/servers?search=org.sourceaudit";
+const GLAMA_LISTING = "https://glama.ai/mcp/connectors/org.sourceaudit/sourceaudit";
 
 function chrome(active: "home" | "methodology" | "servers" | "tasks" | "about" | "reports"): string {
   return `
@@ -82,6 +84,7 @@ function footer(): string {
   <footer class="site-footer">
     <p><strong>SourceAudit</strong> · sourceaudit.org · Independent Source Ratings for AI</p>
     <p>Maintained by Robbie Höll — AI Architect · <a href="https://github.com/benkogerrie/sourceaudit">github.com/benkogerrie/sourceaudit</a></p>
+    <p>Listed on: <a href="${MCP_REGISTRY_LISTING}">MCP Registry</a> · <a href="${GLAMA_LISTING}">Glama</a></p>
     <p><a href="/about">About</a> · <a href="/reports">Weekly reports</a> · <a href="/methodology">Methodology</a> · <a href="/reports/feed.xml">Atom feed</a></p>
     <p class="foot-meta">Pilot dataset frozen at <code>data/pilot-2026-12-27.json</code>. Scores are computed at build time. Nothing on this page is estimated or invented.</p>
   </footer>
@@ -959,6 +962,9 @@ ${chrome("about")}
 
   <h2>Who maintains it</h2>
   <p>Maintained by Robbie Höll — AI Architect. Source code, issues and evidence live at <a href="https://github.com/benkogerrie/sourceaudit">github.com/benkogerrie/sourceaudit</a>.</p>
+
+  <h2>Listings</h2>
+  <p>SourceAudit's MCP endpoint is listed on the <a href="${MCP_REGISTRY_LISTING}">official MCP Registry</a> as <code>${MCP_SERVER_NAME}</code> and on <a href="${GLAMA_LISTING}">Glama</a>.</p>
 
   <h2>Independence policy</h2>
   <p>SourceAudit does not sell placements, scores, badges or rank. Operators cannot buy a grade, a higher composite, a featured listing or the removal of a defect flag. Payments, sponsorship and vendor claims are not scoring inputs. SourceAudit also tests TechCodex, which has the same maintainer. That is a conflict of interest: TechCodex gets the same protocol as the others and is labelled where it is compared. Auth-gated or unreachable endpoints are listed without a 0–100 composite; a missing score is not a passing score.</p>

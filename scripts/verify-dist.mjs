@@ -410,6 +410,21 @@ if (!about.includes("AI Architect")) fail("about missing attribution role");
 if (!about.includes("cannot buy")) fail("about missing independence policy");
 if (!about.toLowerCase().includes("license to be announced")) fail("about missing license placeholder");
 if (!about.includes("github.com/benkogerrie/sourceaudit/issues")) fail("about missing dispute process");
+const GLAMA_HREF = "https://glama.ai/mcp/connectors/org.sourceaudit/sourceaudit";
+const REGISTRY_HREF = "https://registry.modelcontextprotocol.io/v0/servers?search=org.sourceaudit";
+if (!about.includes(`href="${REGISTRY_HREF}"`)) fail("about missing MCP Registry listing href");
+if (!about.includes(`href="${GLAMA_HREF}"`)) fail("about missing Glama listing href");
+if (!about.includes("<h2>Listings</h2>")) fail("about missing Listings heading");
+if (!html.includes(`href="${GLAMA_HREF}"`)) fail("homepage missing Glama listing href");
+if (!html.includes(`href="${REGISTRY_HREF}"`)) fail("homepage missing MCP Registry listing href");
+if (!html.includes("Listed on:")) fail("homepage missing Listed on footer");
+if (/<img\b[^>]*glama\.ai/i.test(about) || /<img\b[^>]*glama\.ai/i.test(html)) {
+  fail("must not embed a Glama badge or image");
+}
+if (/\bglama\.ai\/[^"'\s]*badge/i.test(about + html)) fail("must not embed a Glama score badge");
+if (new RegExp(`href="${GLAMA_HREF.replaceAll(".", "\\.")}"[^>]*rel=`, "i").test(about + html)) {
+  fail("Glama listing link must not set rel (directory backlink)");
+}
 
 try {
   execFileSync("python3", ["-c", "import xml.etree.ElementTree as ET, sys; ET.parse(sys.argv[1])", join(dist, "reports/feed.xml")], { stdio: "pipe" });
