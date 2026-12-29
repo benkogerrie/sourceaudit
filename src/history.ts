@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { scorePilot } from "./engine/score";
+import { scorePilot, withdrawInvalid } from "./engine/score";
 import type { AuditIndex, PilotData } from "./engine/types";
 
 export type HistorySnapshot = {
@@ -13,7 +13,7 @@ export type HistorySnapshot = {
 export type HistoryPoint = {
   date: string;
   score: number | null;
-  pillars: Record<string, number> | null;
+  pillars: Record<string, number | null> | null;
   available: boolean | null;
   latency_ms: number | null;
 };
@@ -47,7 +47,7 @@ export function loadHistory(root: string) {
   const snapshots: HistorySnapshot[] = [];
   const cutoff = Date.parse([...files.keys()].sort().at(-1)!) - 29 * 86400000;
   function read(date: string, dataset: string) {
-    const data: PilotData = JSON.parse(readFileSync(join(root, dataset), "utf8"));
+    const data = withdrawInvalid(JSON.parse(readFileSync(join(root, dataset), "utf8")));
     if (new Date(data.started_at).toISOString().slice(0, 10) !== date) throw Error(dataset);
     if (Date.parse(date) >= cutoff && dataset.includes("/history/")) recent.push(data);
     const audit = scorePilot(data);

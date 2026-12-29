@@ -5,8 +5,6 @@
 
 SourceAudit measures what public, auth-free MCP servers actually return: factual probes, unknown-input hygiene, silent failures, token size and speed. Operators cannot buy a score or a placement. TechCodex, which is also tested, has the same maintainer. Every number on the site is computed at build time from committed snapshots. If a server, metric or quote is not in the dataset, it does not appear.
 
-Maintained by Robbie Höll — AI Architect.
-
 ## Latest findings
 
 See the [weekly reports](https://sourceaudit.org/reports). The current week is provisional and refreshed with each daily measurement; it becomes final once a later week has been measured. Findings are not copied here, because a copy goes out of date.
@@ -30,7 +28,7 @@ See the [weekly reports](https://sourceaudit.org/reports). The current week is p
 | Token Hygiene | 15 |
 | Speed & Availability | 15 |
 
-Composite is `round(weighted mean)`. Grades: A 90–100, B 80–89, C 70–79, D 60–69, F 0–59. The nine failed/gated endpoints are listed, not graded. Full rules: `/methodology`.
+Composite is `round(weighted mean)` over the pillars that apply. Unknown-input hygiene does not apply to documentation search. Grades: A 90–100, B 80–89, C 70–79, D 60–69, F 0–59. The nine failed/gated endpoints are listed, not graded. Full rules: `/methodology`.
 
 ## Site & API
 
@@ -65,7 +63,6 @@ The SVG is static (`/badge/<slug>.svg`). It is not for sale and does not change 
 
 ## Maintainer
 
-Maintained by Robbie Höll — AI Architect  
 [github.com/benkogerrie/sourceaudit](https://github.com/benkogerrie/sourceaudit)
 
 ## MCP Registry

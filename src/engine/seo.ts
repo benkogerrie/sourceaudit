@@ -10,23 +10,12 @@ export function canonicalUrl(path: string): string {
   return SITE_URL + path;
 }
 
-export function personNode() {
-  return {
-    "@type": "Person",
-    "@id": `${SITE_URL}/#person`,
-    name: "Robbie Höll",
-    jobTitle: "AI Architect",
-    url: `${SITE_URL}/about`,
-  };
-}
-
 export function organizationNode() {
   return {
     "@type": "Organization",
     "@id": `${SITE_URL}/#organization`,
     name: "SourceAudit",
     url: SITE_URL,
-    employee: { "@id": `${SITE_URL}/#person` },
   };
 }
 
@@ -133,9 +122,8 @@ export function articleNode(opts: {
     datePublished: opts.datePublished,
     dateModified: opts.dateModified,
     author: {
-      "@type": "Person",
-      name: "Robbie Höll",
-      jobTitle: "AI Architect",
+      "@type": "Organization",
+      name: "SourceAudit",
       url: `${SITE_URL}/about`,
     },
     publisher: {
@@ -193,7 +181,7 @@ export function head(opts: {
 }
 
 export function homeJsonLd(audit: AuditIndex, history: Record<string, HistoryPoint[]>) {
-  return [personNode(), organizationNode(), websiteNode(), datasetNode(audit, history), mcpApiNode()];
+  return [organizationNode(), websiteNode(), datasetNode(audit, history), mcpApiNode()];
 }
 
 export function scoredDescription(s: ScoredServer, date: string): string {

@@ -24,12 +24,12 @@ const EXPECTED_SCORES = {
   countrystats: { score: 93, grade: "A" },
   hf: { score: 93, grade: "A" },
   papers: { score: 90, grade: "A" },
-  cfdocs: { score: 88, grade: "B" },
+  cfdocs: { score: 85, grade: "B" },
   rules: { score: 85, grade: "B" },
   sidetrip_countries: { score: 81, grade: "B" },
-  astro: { score: 72, grade: "C" },
+  astro: { score: 93, grade: "A" },
   context7: { score: 72, grade: "C" },
-  aws: { score: 70, grade: "C" },
+  aws: { score: 89, grade: "B" },
   greyridge: { score: 67, grade: "D" },
   gitmcp: { score: 50, grade: "F" },
 };
@@ -127,11 +127,11 @@ if (!scores.servers.find((s) => s.slug === "rules")?.flags.includes("token_bloat
 if (!scores.servers.find((s) => s.slug === "hf")?.flags.includes("token_bloat_schema")) {
   fail("hf must flag token_bloat_schema");
 }
-if (!scores.servers.find((s) => s.slug === "astro")?.flags.includes("unrelated_unknown_results")) {
-  fail("astro must flag unrelated_unknown_results");
+if (scores.servers.find((s) => s.slug === "astro")?.pillars.unknown.score !== null) {
+  fail("astro searches documentation, so unknown input must not apply");
 }
-if (!scores.servers.find((s) => s.slug === "aws")?.flags.includes("unrelated_unknown_results")) {
-  fail("aws must flag unrelated_unknown_results");
+if (scores.servers.find((s) => s.slug === "aws")?.pillars.unknown.score !== null) {
+  fail("aws searches documentation, so unknown input must not apply");
 }
 if (!scores.servers.find((s) => s.slug === "context7")?.flags.includes("unrelated_unknown_results")) {
   fail("context7 must flag unrelated_unknown_results");
@@ -152,8 +152,6 @@ if (!Array.isArray(evidence.followup_checks)) fail("evidence missing followup_ch
 
 const html = readFileSync(join(dist, "index.html"), "utf8");
 if (!html.includes("SourceAudit")) fail("index missing brand");
-if (!html.includes("Robbie Höll")) fail("index missing maintainer");
-if (!html.includes("AI Architect")) fail("index missing attribution role");
 if (!html.includes("d up")) fail("index missing live server");
 if (!html.includes("unscored")) fail("index missing unscored mention");
 if (statSync(join(dist, "index.html")).size > 150_000) {
@@ -405,8 +403,7 @@ for (const path of reportLocs) {
 }
 
 const about = readFileSync(join(dist, "about.html"), "utf8");
-if (!about.includes("Robbie Höll")) fail("about missing maintainer");
-if (!about.includes("AI Architect")) fail("about missing attribution role");
+for (const page of [html, about, method]) if (/Robbie Höll|AI Architect/.test(page)) fail("personal name on a public page");
 if (!about.includes("cannot buy")) fail("about missing independence policy");
 if (!about.toLowerCase().includes("license to be announced")) fail("about missing license placeholder");
 if (!about.includes("github.com/benkogerrie/sourceaudit/issues")) fail("about missing dispute process");
@@ -438,7 +435,7 @@ for (const file of pages) {
   if (!article.headline) fail(`${rel} Article missing headline`);
   if (!article.datePublished) fail(`${rel} Article missing datePublished`);
   if (!article.dateModified) fail(`${rel} Article missing dateModified`);
-  if (article.author?.["@type"] !== "Person" || article.author?.name !== "Robbie Höll") fail(`${rel} Article author`);
+  if (article.author?.["@type"] !== "Organization" || article.author?.name !== "SourceAudit") fail(`${rel} Article author`);
   if (article.publisher?.["@type"] !== "Organization" || article.publisher?.name !== "SourceAudit") fail(`${rel} Article publisher`);
   if (!body.includes("How to cite")) fail(`${rel} missing cite line`);
   articleCount++;
