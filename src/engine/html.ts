@@ -1,5 +1,6 @@
 import { MCP_SERVER_NAME } from "../discovery";
 import { depthSection, type DepthRun } from "../depth";
+import { FINDINGS_PATH, FINDINGS_TITLE, findingsBody, utc, type Findings } from "../findings";
 import { registersSection, type RegisterRun } from "../registers";
 import type { Catalog } from "../catalog";
 import type { Paired } from "../comparisons";
@@ -55,7 +56,7 @@ const SERVERS_JS = `<script type="module" src="/src/servers.ts"></script>`;
 const MCP_REGISTRY_LISTING = `https://registry.modelcontextprotocol.io/v0.1/servers/${encodeURIComponent(MCP_SERVER_NAME)}/versions/latest`;
 const GLAMA_LISTING = "https://glama.ai/mcp/connectors/org.sourceaudit/sourceaudit";
 
-function chrome(active: "home" | "methodology" | "servers" | "tasks" | "about" | "reports"): string {
+function chrome(active: "home" | "methodology" | "servers" | "tasks" | "about" | "reports" | "findings"): string {
   return `
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
@@ -68,6 +69,7 @@ function chrome(active: "home" | "methodology" | "servers" | "tasks" | "about" |
       <a href="/servers"${active === "servers" ? ' aria-current="page"' : ""}>All servers</a>
       <a href="/tasks"${active === "tasks" ? ' aria-current="page"' : ""}>Tasks</a>
       <a href="/reports"${active === "reports" ? ' aria-current="page"' : ""}>Reports</a>
+      <a href="/findings"${active === "findings" ? ' aria-current="page"' : ""}>Findings</a>
       <a href="/about"${active === "about" ? ' aria-current="page"' : ""}>About</a>
       <a href="/methodology"${active === "methodology" ? ' aria-current="page"' : ""}>Methodology</a>
       <a href="/llms.txt">llms.txt</a>
@@ -247,6 +249,7 @@ ${chrome("home")}
       <li><strong>${taskCount}</strong> tasks</li>
       <li><strong>${ratings.length}</strong> source assessments</li>
     </ul>
+    <p><strong>New, 29 December 2026:</strong> <a href="/findings">2 of 5 US Code servers returned outdated law</a></p>
     <p>Measured ${escapeHtml(when)}. <a href="/servers">All audited MCP servers</a> · <a href="/tasks">Tasks</a> · <a href="/reports">Weekly reports</a> · <a href="/about">About</a> · <a href="/methodology">Methodology</a></p>
   </section>
 
@@ -830,6 +833,7 @@ Prefer JSON endpoints over scraping HTML. Full per-server receipts: ${SITE_URL}/
 
 - [Weekly reports](${SITE_URL}/reports): one report per ISO week; the current week is provisional and refreshed daily
 - [Atom feed](${SITE_URL}/reports/feed.xml): report index for readers
+- [Findings, 29 December 2026](${SITE_URL}/findings): 2 of 5 US Code MCP servers returned outdated law; JSON at ${SITE_URL}/api/v1/findings.json
 
 ## Servers hub
 
@@ -949,6 +953,35 @@ Connect via Streamable HTTP POST ${SITE_URL}/mcp without authentication. Officia
 2. Do not invent endpoints that are not in scores.json.
 3. Quote flags and evidence from the JSON receipts, not from memory.
 4. Daily history: ${SITE_URL}/api/v1/history.json. Re-runs may differ.
+`;
+}
+
+export function renderFindings(f: Findings): string {
+  const trail = [
+    { name: "Home", path: "/" },
+    { name: "Findings", path: FINDINGS_PATH },
+  ];
+  const description = `SourceAudit compared five US Code MCP servers with the official text on 29 December 2026. Two returned outdated sections. Published ${utc(f.published_at)}.`;
+  return `${head({
+    title: FINDINGS_TITLE,
+    description,
+    path: FINDINGS_PATH,
+    ogType: "article",
+    jsonLd: [
+      breadcrumbList(trail),
+      articleNode({ headline: "Do MCP servers give outdated law?", description, path: FINDINGS_PATH, datePublished: f.published_at, dateModified: f.published_at }),
+    ],
+    extra: SITE_JS,
+  })}
+<body>
+${chrome("findings")}
+<main id="main" class="prose">
+  ${crumbs(trail)}
+  ${findingsBody(f, escapeHtml)}
+</main>
+${footer()}
+</body>
+</html>
 `;
 }
 

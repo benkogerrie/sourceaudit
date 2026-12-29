@@ -1,0 +1,305 @@
+{
+ "published_at": "2026-12-29T21:18:33+00:00",
+ "law": {
+  "tested_from": "2026-12-29T20:30:00Z",
+  "tested_until": "2026-12-29T21:00:00Z",
+  "reference": "House of Representatives USLM XML, release point 119-162not155",
+  "reference_urls": [
+   "https://uscode.house.gov/download/download.shtml"
+  ],
+  "selection": "Titles 5, 17, 18, 26 and 42. Per title the first ten sections in hash order whose official source credit names a law of the 119th Congress, plus two others. Fixed before any server was asked.",
+  "sections": [
+   {
+    "section": "5 U.S.C. 8425",
+    "recently_amended": true
+   },
+   {
+    "section": "5 U.S.C. 5547",
+    "recently_amended": true
+   },
+   {
+    "section": "5 U.S.C. 5348",
+    "recently_amended": true
+   },
+   {
+    "section": "5 U.S.C. 3301",
+    "recently_amended": true
+   },
+   {
+    "section": "5 U.S.C. 3330g",
+    "recently_amended": true
+   },
+   {
+    "section": "5 U.S.C. 5343",
+    "recently_amended": true
+   },
+   {
+    "section": "5 U.S.C. 5544",
+    "recently_amended": true
+   },
+   {
+    "section": "5 U.S.C. 5315",
+    "recently_amended": true
+   },
+   {
+    "section": "5 U.S.C. 5545c",
+    "recently_amended": true
+   },
+   {
+    "section": "5 U.S.C. 8909",
+    "recently_amended": true
+   },
+   {
+    "section": "5 U.S.C. 8116",
+    "recently_amended": false
+   },
+   {
+    "section": "5 U.S.C. 5595",
+    "recently_amended": false
+   },
+   {
+    "section": "17 U.S.C. 105",
+    "recently_amended": true
+   },
+   {
+    "section": "17 U.S.C. 121",
+    "recently_amended": false
+   },
+   {
+    "section": "17 U.S.C. 302",
+    "recently_amended": false
+   },
+   {
+    "section": "18 U.S.C. 2258A",
+    "recently_amended": true
+   },
+   {
+    "section": "18 U.S.C. 3771A",
+    "recently_amended": true
+   },
+   {
+    "section": "18 U.S.C. 1992",
+    "recently_amended": true
+   },
+   {
+    "section": "18 U.S.C. 28",
+    "recently_amended": true
+   },
+   {
+    "section": "18 U.S.C. 3014",
+    "recently_amended": true
+   },
+   {
+    "section": "18 U.S.C. 798B",
+    "recently_amended": true
+   },
+   {
+    "section": "18 U.S.C. 926B",
+    "recently_amended": false
+   },
+   {
+    "section": "18 U.S.C. 3501",
+    "recently_amended": false
+   },
+   {
+    "section": "26 U.S.C. 6039L",
+    "recently_amended": true
+   },
+   {
+    "section": "26 U.S.C. 263",
+    "recently_amended": true
+   },
+   {
+    "section": "26 U.S.C. 139M",
+    "recently_amended": true
+   },
+   {
+    "section": "26 U.S.C. 461",
+    "recently_amended": true
+   },
+   {
+    "section": "26 U.S.C. 225",
+    "recently_amended": true
+   },
+   {
+    "section": "26 U.S.C. 25E",
+    "recently_amended": true
+   },
+   {
+    "section": "26 U.S.C. 2010",
+    "recently_amended": true
+   },
+   {
+    "section": "26 U.S.C. 6434",
+    "recently_amended": true
+   },
+   {
+    "section": "26 U.S.C. 6501",
+    "recently_amended": true
+   },
+   {
+    "section": "26 U.S.C. 954",
+    "recently_amended": true
+   },
+   {
+    "section": "26 U.S.C. 468A",
+    "recently_amended": false
+   },
+   {
+    "section": "26 U.S.C. 354",
+    "recently_amended": false
+   },
+   {
+    "section": "42 U.S.C. 1471a",
+    "recently_amended": true
+   },
+   {
+    "section": "42 U.S.C. 12745",
+    "recently_amended": true
+   },
+   {
+    "section": "42 U.S.C. 300hh-32",
+    "recently_amended": true
+   },
+   {
+    "section": "42 U.S.C. 19503",
+    "recently_amended": true
+   },
+   {
+    "section": "42 U.S.C. 254c-3",
+    "recently_amended": true
+   },
+   {
+    "section": "42 U.S.C. 12773",
+    "recently_amended": true
+   },
+   {
+    "section": "42 U.S.C. 5304",
+    "recently_amended": true
+   },
+   {
+    "section": "42 U.S.C. 3535",
+    "recently_amended": true
+   },
+   {
+    "section": "42 U.S.C. 12748",
+    "recently_amended": true
+   },
+   {
+    "section": "42 U.S.C. 1395m-1",
+    "recently_amended": true
+   },
+   {
+    "section": "42 U.S.C. 9804",
+    "recently_amended": false
+   },
+   {
+    "section": "42 U.S.C. 628c",
+    "recently_amended": false
+   }
+  ],
+  "servers": [
+   {
+    "key": "groundrules",
+    "name": "GroundRules",
+    "sections_compared": 47,
+    "recently_amended": 37,
+    "outdated": [],
+    "note": null
+   },
+   {
+    "key": "uscode-ecfr",
+    "name": "US Code Federal Statutes (uscode.ecfr.io)",
+    "sections_compared": 47,
+    "recently_amended": 37,
+    "outdated": [],
+    "note": null
+   },
+   {
+    "key": "uscode-caseyjhand",
+    "name": "US Code (us-code.caseyjhand.com)",
+    "sections_compared": 47,
+    "recently_amended": 37,
+    "outdated": [],
+    "note": null
+   },
+   {
+    "key": "us-codex",
+    "name": "US Codex",
+    "sections_compared": 47,
+    "recently_amended": 37,
+    "outdated": [
+     {
+      "section": "42 U.S.C. 300hh-32",
+      "amended_by": "Pub. L. 119-118",
+      "amended_on": "2026-09-30",
+      "server_text": "(c) still authorises funds for fiscal years 2021 through 2025",
+      "official_text": "Fiscal years 2026 through 2030"
+     }
+    ],
+    "note": "Labels its text as release 119-117."
+   },
+   {
+    "key": "corpus",
+    "name": "Corpus",
+    "sections_compared": 43,
+    "recently_amended": 33,
+    "outdated": [
+     {
+      "section": "42 U.S.C. 12745",
+      "amended_by": "Pub. L. 119-101",
+      "amended_on": "2026-07-11",
+      "server_text": "(b) still caps the purchase price at 95 percent of the area median",
+      "official_text": "The cap is 110 percent"
+     },
+     {
+      "section": "42 U.S.C. 12748",
+      "amended_by": "Pub. L. 119-101",
+      "amended_on": "2026-07-11",
+      "server_text": "(g) still says that uncommitted funds expire after 24 months",
+      "official_text": "That rule was removed"
+     },
+     {
+      "section": "42 U.S.C. 300hh-32",
+      "amended_by": "Pub. L. 119-118",
+      "amended_on": "2026-09-30",
+      "server_text": "(c) still authorises funds for fiscal years 2021 through 2025",
+      "official_text": "Fiscal years 2026 through 2030"
+     },
+     {
+      "section": "42 U.S.C. 3535",
+      "amended_by": "Pub. L. 119-101",
+      "amended_on": "2026-07-11",
+      "server_text": "Subsection (u) is missing",
+      "official_text": "(u) requires annual testimony by the Secretary"
+     },
+     {
+      "section": "42 U.S.C. 5304",
+      "amended_by": "Pub. L. 119-101",
+      "amended_on": "2026-07-11",
+      "server_text": "Subsection (b)(7) is missing",
+      "official_text": "(b)(7) requires a public, searchable database"
+     },
+     {
+      "section": "42 U.S.C. 12773",
+      "amended_by": "Pub. L. 119-101",
+      "amended_on": "2026-07-11",
+      "server_text": "Still carries its own definition of community land trust",
+      "official_text": "Refers to the definition in section 12704"
+     }
+    ],
+    "note": "Marks the sections as in effect. Its file reference names release 119-95, fetched on 7 June 2026."
+   }
+  ],
+  "left_out": "Four sections at Corpus, because our own lookup opened a different provision."
+ },
+ "packages": {
+  "tested_at": "2026-12-29T20:27:11Z",
+  "evidence": "https://github.com/benkogerrie/sourceaudit/blob/main/data/packages/2026-12-29T202711.json",
+  "servers_tested": 5,
+  "questions_about_vulnerable_versions": 100,
+  "vulnerability_reported": 80,
+  "no_usable_answer": 20,
+  "wrongly_reported_as_clean": 0
+ }
+}
