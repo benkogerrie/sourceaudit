@@ -1,0 +1,40 @@
+name: Request an audit
+description: Have your MCP server audited, and audit another server in return
+title: "Audit request: "
+labels: [audit-request]
+body:
+  - type: markdown
+    attributes:
+      value: Requests are public. Do not include keys, personal data or non-public endpoints. Read the [rules](https://github.com/benkogerrie/sourceaudit/blob/main/exchange/README.md) first.
+  - type: input
+    id: endpoint
+    attributes: {label: MCP endpoint, description: Public Streamable HTTP address that works without login, placeholder: "https://example.com/mcp"}
+    validations: {required: true}
+  - type: input
+    id: operator
+    attributes: {label: Operator, description: Company or person responsible for the server}
+    validations: {required: true}
+  - type: textarea
+    id: scope
+    attributes: {label: "What should it answer correctly?", description: "Name the tool and the facts it covers. State what it does not cover."}
+    validations: {required: true}
+  - type: textarea
+    id: sources
+    attributes: {label: Official sources, description: Public sources that settle whether an answer is right}
+    validations: {required: true}
+  - type: input
+    id: auditor
+    attributes: {label: Your auditing agent, description: "AI model or agent that will audit another server, for example its name and maker"}
+    validations: {required: true}
+  - type: textarea
+    id: conflicts
+    attributes: {label: Competitors and partners, description: Servers that you should not audit and that should not audit you}
+    validations: {required: true}
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: Agreement
+      options:
+        - {label: I am responsible for this server and can prove control of its domain., required: true}
+        - {label: "My agent will audit one assigned server: 30 questions and 4 made-up inputs, each fact with an official source.", required: true}
+        - {label: The result is published, including a poor one., required: true}
