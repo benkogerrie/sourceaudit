@@ -1,28 +1,33 @@
-import json,requests,time,hashlib,collections
-import inventory as inv
-from mcpclient import MCP,result_text
-B="https://ares.gov.cz/ekonomicke-subjekty-v-be/rest/ekonomicke-subjekty"
-s=requests.Session();s.headers['User-Agent']=inv.UA
+import json,requests,time,collections,random
+B="https://ares.gov.cz/ekonomicke-subjekty-v-be/rest/"
+s=requests.Session();s.headers['User-Agent']="SourceAudit (https://sourceaudit.org)"
 def ico(n):
     d=[int(c) for c in f"{n:07d}"];r=sum(a*b for a,b in zip(d,range(8,1,-1)))%11;return f"{n:07d}{(11-r)%10}"
-import random
-rnd=random.Random("sourceaudit-cz-dissolved-1");dead=[];st=collections.Counter()
+pool={}
+for term in ("pivovar","textil","energetika","nakladatelství","logistika","software","elektromontáže","strojírny","teplárna","slévárna"):
+    st=0
+    while True:
+        r=s.post(B+"ekonomicke-subjekty/vyhledat",json={"obchodniJmeno":term,"pocet":100,"start":st},timeout=30)
+        if r.status_code!=200: break
+        d=r.json()
+        for e in d['ekonomickeSubjekty']:
+            if e.get('ico') and e.get('pravniForma') in('112','121','205'): pool[e['ico']]=e
+        st+=100
+        if st>=d['pocetCelkem'] or st>=1000: break
+        time.sleep(.2)
+for e in sorted(pool.values(),key=lambda e:e.get('datumVzniku')or'',reverse=True)[:12]: print('NEW',json.dumps([e['ico'],e['obchodniJmeno'],e.get('sidlo',{}).get('nazevObce'),e['datumVzniku']],ensure_ascii=False))
+for path in("ekonomicke-subjekty-res/","ekonomicke-subjekty-vr/"):
+    r=s.get(B+path+"06992030",timeout=20);print('FMT',path,r.status_code,r.text[:900])
+rnd=random.Random("sourceaudit-cz-dissolved-1");n=0;c=collections.Counter();shown=0
 for _ in range(420):
-    i=ico(rnd.randint(2500000,2939999));r=s.get(f"{B}/{i}",timeout=20)
-    if r.status_code!=200: st[r.status_code]+=1;time.sleep(.12);continue
-    d=r.json();z=d.get('datumZaniku');f=d.get('pravniForma');st[(f,bool(z))]+=1
-    if z and f in("111","112","113","121","205"):
-        dead.append(d);print('DEAD',json.dumps([i,d.get('obchodniJmeno'),d.get('sidlo',{}).get('nazevObce'),f,d.get('datumVzniku'),z,d.get('seznamRegistraci',{}).get('stavZdrojeVr'),d.get('seznamRegistraci',{}).get('stavZdrojeRos')],ensure_ascii=False))
-    if len(dead)==16: break
-    time.sleep(.12)
-print('STAT',st.most_common(20))
-act=[{'ico':'06992030'}];fake=['96759691']
-if not dead: dead=[{'ico':'25083325'}]
-S=[("https://ares.cz-agents.dev/mcp","lookup_by_ico","ico",{}),("https://alertviz.com/api/eurokyb/mcp","check_czech_company_kyb","ico",{}),("https://czid.casuyi.com/mcp","company_lookup","id",{}),("https://firmastat.cz/mcp","detail_firmy","ico",{}),("https://icoprosim.cz/api/mcp","lookup_czech_company","ico",{}),("https://mcp.ciad.cz/mcp","get_company","ico",{}),("https://rejstrikdata.cz/mcp","get_company","ico",{}),("https://vidimus.cz/api/v1/mcp","get_company","ico",{"country":"CZ"})]
-inv.install_guards()
-for u,t,a,x in S:
-    c=MCP(u,timeout=25);c.initialize()
-    for lab,i in(('ACTIVE',act[-1]['ico']),('DEAD',dead[-1]['ico']),('FAKE',fake[-1])):
-        r=c.call(t,{a:i,**x});print('\n@@@',u,lab,i,r.get('status'),r.get('ms'),result_text(r.get('msg')).replace('\n',' ')[:1500]);time.sleep(1)
-    if t=="company_lookup":
-        r=c.call("entity_status",{"id":dead[-1]['ico']});print('\n@@@ entity_status',result_text(r.get('msg'))[:1200])
+    i=ico(rnd.randint(2500000,2939999));r=s.get(B+"ekonomicke-subjekty/"+i,timeout=20);time.sleep(.1)
+    if r.status_code!=404: continue
+    q=s.get(B+"ekonomicke-subjekty-res/"+i,timeout=20);time.sleep(.1);c['res',q.status_code]+=1
+    if q.status_code!=200: continue
+    if shown<1: print('RAW',q.text[:1200]);shown+=1
+    z=[x for x in q.json().get('zaznamy',[])]
+    x=next((x for x in z if x.get('primarniZaznam')),z[0]) if z else {}
+    if x.get('datumZaniku') and x.get('pravniForma') in('112','121','205','111','113'):
+        n+=1;print('GONE',json.dumps([i,x.get('obchodniJmeno'),x.get('sidlo',{}).get('nazevObce'),x.get('pravniForma'),x.get('datumVzniku'),x['datumZaniku']],ensure_ascii=False))
+        if n==14: break
+print(c)
