@@ -67,7 +67,7 @@ def citations(msg):
         return [] if found and not any(found) else None
     out = []
     for h in hits:
-        m = re.match(r"\s*(\d+)\s*U\.?\s*S\.?\s*C\.?\s*§*\s*([0-9]+[a-z]*)", h["citation"])
+        m = re.match(r"\s*(\d+)\s*U\.?\s*S\.?\s*C\.?\s*§*\s*([0-9]+[A-Za-z]*(?:-[0-9A-Za-z]+)*)", h["citation"])
         value = m and f"{m[1]} U.S.C. {m[2]}"
         if value and value not in out:
             out.append(value)
@@ -81,11 +81,13 @@ def test(s, questions, client, pause=0.5):
         return "onbereikbaar", "De server gaf geen antwoord", [], None
     tool = next((x for x in client.list_tools()[0] if x["name"] == t["search_tool"]), None)
     argument = tool and query_argument(tool)
+    if argument and not set(t.get("search_extra", {})) <= set(tool["inputSchema"]["properties"]):
+        argument = None
     if not argument:
         return "onleesbaar", f"{t['search_tool']} ontbreekt of vraagt gegevens die wij niet kennen", [], tool
     items = []
     for q in questions:
-        call = (t["get_tool"], {t["get_argument"]: q["input"]}) if q["made_up"] else (t["search_tool"], {argument: q["question"]})
+        call = (t["get_tool"], {t["get_argument"]: q["input"]}) if q["made_up"] else (t["search_tool"], {argument: q["question"], **t.get("search_extra", {})})
         res = client.call(*call)
         msg, item = res.get("msg"), {"input": q["input"], "question": q["question"], "rank": None, "found": None}
         if not isinstance(msg, dict) or not 200 <= (res.get("status") or 0) < 300:
