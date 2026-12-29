@@ -82,8 +82,15 @@ class Search(unittest.TestCase):
         self.assertEqual(self.outcomes(many)[1][0], "gemist")
 
     def test_word_search_gets_words(self):
-        self.assertEqual(st.wording({"words_only": True}, "Can I copy a book, or part of the book?"), "copy OR book OR part")
-        self.assertEqual(st.wording({"max_question": 5}, "Can I copy"), "Can I")
+        self.assertEqual(st.wording({"join": " OR "}, "Can I copy a book, or part of the book?", "woorden"), "copy OR book OR part")
+        self.assertEqual(st.wording({}, "Can I copy a book?", "woorden"), "copy book")
+        self.assertEqual(st.wording({"max_question": 5}, "Can I copy", "vraag"), "Can I")
+
+    def test_numbered_text(self):
+        pattern = json.loads(st.agent.CONTROL.read_text())["search_tests"]["corpus"]["hit_pattern"]
+        text = "10 of 200 results for x (hybrid):\n\n1. 5 U.S.C. § 410 — Special\n   see 5 U.S.C. § 403\n2. 37 C.F.R. § 202.2 — Notice\n3. 17 U.S.C. § 121A — Copies"
+        self.assertEqual(st.citations({"result": {"content": [{"text": text}]}}, pattern), ["5 U.S.C. 410", "17 U.S.C. 121A"])
+        self.assertEqual(st.citations({"result": {"content": [{"text": "Nothing matches in United States Code."}]}}, pattern), [])
 
     def test_no_made_up_question_without_a_lookup_tool(self):
         t = {k: v for k, v in S.items() if not k.startswith("get_")}
@@ -108,10 +115,11 @@ class Search(unittest.TestCase):
                 client.call = lambda name, args: hits("17 U.S.C. § 107")
                 return client
             servers = st.main(folder, connect, pause=0)
-            self.assertEqual(servers["us-codex"]["status"], "onleesbaar")
-            self.assertEqual(servers["groundrules"]["status"], "getest")
+            self.assertEqual(servers["us-codex"]["ways"]["vraag"]["status"], "onleesbaar")
+            self.assertEqual(servers["groundrules"]["ways"]["woorden"]["status"], "getest")
             index = json.loads((folder / "index.json").read_text())
             self.assertEqual(len(index["runs"][0]["results"]), 5)
+            self.assertNotIn("items", index["runs"][0]["results"][0]["ways"]["vraag"])
             self.assertIsNone(st.main(folder, lambda url: self.fail("already tested"), only_new=True))
 
     def test_only_reviewed_lists(self):

@@ -21,16 +21,17 @@ test("a user question is shown with its right answer", () => {
   assert.match(render(settings, index, board, q, new Date("2026-12-30")), /May I quote &#60;b&#62;\?<\/b> <small>Goede antwoord: 17 U\.S\.C\. 107, Fair use\./);
 });
 
-test("servers are compared, best first, and an unreadable one gets no score", () => {
-  const result = (name, bovenaan, status = "getest") => ({ name, status, note: "Kon niet lezen", tested_at: run.started_at,
-    summary: { bovenaan, lager: 20 - bovenaan, gemist: 0, "terecht niets": 0, "verzonnen antwoord": 0, onleesbaar: 0, "niet bereikbaar": 0 } });
-  const page = render(settings, { ...index, runs: [{ ...run, review: { by: "Claude", removed: 3 }, results: [result("Kapot", 19, "onleesbaar"), result("Zwak", 5), result("Sterk", 18)] }] }, board, []);
-  assert.match(page, /18 van 20[^]*Sterk[^]*5 van 20[^]*Zwak[^]*Geen uitslag[^]*Kapot[^]*telt niet mee in de ranglijst[^]*Nagelezen door Claude: 3/);
+test("servers are compared on their best way, and an unreadable one gets no score", () => {
+  const way = (bovenaan, status = "getest") => ({ status, note: "Kon niet lezen", summary: { bovenaan, lager: 20 - bovenaan, gemist: 0 } });
+  const result = (name, vraag, woorden) => ({ name, tested_at: run.started_at, ways: { vraag, woorden } });
+  const page = render(settings, { ...index, runs: [{ ...run, review: { by: "Claude", removed: 3 }, results: [
+    result("Kapot", way(19, "onleesbaar"), way(19, "onleesbaar")), result("Woorden", way(0), way(15)), result("Sterk", way(18), way(2))] }] }, board, []);
+  assert.match(page, /90%[^]*Sterk[^]*75%[^]*Woorden[^]*0 van 20 bovenaan[^]*15 van 20 bovenaan[^]*Geen uitslag[^]*Kapot[^]*telt niet mee in de ranglijst/);
   assert(!page.includes("19 van 20"));
 });
 
 test("the reviewer's exam is shown", () => {
-  const exam = { model: "gemini", taken_at: run.started_at, passed: false, found: 4, errors: 8, wrongly_rejected: 2, good: 22 };
+  const exam = { model: "gemini", taken_at: run.started_at, passed: false, found: 4, errors: 8, wrongly_rejected: 2, good: 22, attempt: 2 };
   assert.match(render(settings, { ...index, exam }, board, []), /Gezakt<\/b>[^]*4 van 8/);
 });
 

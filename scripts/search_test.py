@@ -62,7 +62,7 @@ def citations(msg, pattern=None):
         found = [f"{a} U.S.C. {b}" for a, b in re.findall(pattern, text)]
         if found:
             return list(dict.fromkeys(found))
-        return [] if re.search(r"(?i)\bno (results|matches|documents)|\b0 results", text) else None
+        return [] if re.search(r"(?i)\bno (results|matches|documents)|\b0 (of \d+ )?results|nothing matches", text) else None
     data = result.get("structuredContent")
     if data is None:
         try:
@@ -85,10 +85,13 @@ def citations(msg, pattern=None):
     return list(dict.fromkeys(filter(None, cited)))
 
 
-def wording(t, question):
-    """Servers that only match words get the content words, joined with OR. A full sentence would find nothing there."""
-    if t.get("words_only"):
-        return " OR ".join(dict.fromkeys(w for w in re.findall(r"[a-z]+", question.lower()) if w not in STOP and len(w) > 2))
+WAYS = ("vraag", "woorden")
+
+
+def wording(t, question, way):
+    """Every server gets each question twice: as asked, and as loose words. Some only match words and find nothing for a sentence."""
+    if way == "woorden":
+        return t.get("join", " ").join(dict.fromkeys(w for w in re.findall(r"[a-z]+", question.lower()) if w not in STOP and len(w) > 2))
     return question[:t.get("max_question", 1000)]
 
 
@@ -96,7 +99,7 @@ STOP = agent.SMALL | set("""i my me we our you your they their he she who what w
 am was were been being have has had if then than there here so about after before get got just only like also someone""".split())
 
 
-def test(t, questions, client, pause=0.5):
+def test(t, questions, client, pause=0.5, way="vraag"):
     client.initialize()
     if not client.proto:
         return "onbereikbaar", "De server gaf geen antwoord", [], None
@@ -110,11 +113,11 @@ def test(t, questions, client, pause=0.5):
     items = []
     for q in questions:
         if q["made_up"]:
-            if not t.get("get_tool"):
+            if not t.get("get_tool") or way != "vraag":
                 continue
             call = (t["get_tool"], {t["get_argument"]: q["input"]})
         else:
-            call = (t["search_tool"], {argument: wording(t, q["question"]), **extra})
+            call = (t["search_tool"], {argument: wording(t, q["question"], way), **extra})
         res = client.call(*call)
         msg, item = res.get("msg"), {"input": q["input"], "question": q["question"], "rank": None, "found": None}
         if not isinstance(msg, dict) or not 200 <= (res.get("status") or 0) < 300 or "error" in msg:
@@ -149,13 +152,15 @@ def main(folder=agent.DATA, connect=lambda url: MCP(url, timeout=25), only_new=F
             continue
         servers = {}
         for key, t in tests.items():
-            try:
-                status, note, items, tool = test(t, questions, connect(t["url"]), t.get("pause", 0.5) if pause is None else pause)
-            except Exception as e:  # One broken server must not spoil the comparison.
-                status, note, items, tool = "onleesbaar", f"Test afgebroken ({type(e).__name__})", [], None
-            servers[key] = {"name": t["name"], "tested_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "status": status, "note": note,
-                            "summary": {n: sum(i["outcome"] == n for i in items) for n in NAMES}, "words_only": bool(t.get("words_only")), "tool": tool, "items": items}
-            print(key, status, note or "", servers[key]["summary"])
+            servers[key] = {"name": t["name"], "tested_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "ways": {}}
+            for way in WAYS:
+                try:
+                    status, note, items, tool = test(t, questions, connect(t["url"]), t.get("pause", 0.5) if pause is None else pause, way)
+                except Exception as e:  # One broken server must not spoil the comparison.
+                    status, note, items, tool = "onleesbaar", f"Test afgebroken ({type(e).__name__})", [], None
+                servers[key]["tool"] = tool or servers[key].get("tool")
+                servers[key]["ways"][way] = {"status": status, "note": note, "summary": {n: sum(i["outcome"] == n for i in items) for n in NAMES}, "items": items}
+                print(key, way, status, note or "", servers[key]["ways"][way]["summary"])
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps({"run": path.name, "servers": servers}, ensure_ascii=False, indent=1) + "\n")
         agent.write_index(folder)

@@ -60,7 +60,9 @@ class Review(unittest.TestCase):
         for found, wrong, passed in ((8, 0, True), (6, 4, True), (5, 0, False), (8, 5, False)):
             e = self.exam(found, wrong)
             self.assertEqual((e["found"], e["wrongly_rejected"], e["passed"]), (found, wrong, passed))
-        self.assertAlmostEqual(e["usd"], 5 * (1000 * .25 + 200 * 1.5) / 1e6)
+        p = settings()()["reviewer"]["price_per_million_usd"]
+        self.assertAlmostEqual(e["usd"], 5 * (1000 * p["input"] + 200 * p["output"]) / 1e6)
+        self.assertEqual((e["attempt"], [x["found"] for x in e["earlier"]]), (4, [8, 6, 5]))
 
     def test_reviewer_does_not_see_the_earlier_verdict(self):
         post = Gemini(set())
@@ -100,11 +102,11 @@ class Review(unittest.TestCase):
             self.assertEqual(post.calls, [])
 
     def test_busy_free_tier(self):
-        post = Gemini(set(), codes=[429, 200])
+        post = Gemini(set(), codes=[429, 503, 200])
         review.exam(settings(), self.dir, post)
         self.assertEqual(len(agent.costs(self.dir)), 5)
         with self.assertRaisesRegex(agent.Stopped, "429"):
-            review.exam(settings(), self.dir, Gemini(set(), codes=[429] * 3))
+            review.exam(settings(), self.dir, Gemini(set(), codes=[429] * 5))
 
     def test_key_is_not_in_the_address(self):
         post = Gemini(set())
