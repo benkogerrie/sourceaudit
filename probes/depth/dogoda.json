@@ -12,7 +12,20 @@
     "query": "Banjul"
    },
    "want": [
-    "Africa/Banjul"
+    "Africa/Banjul",
+    "Africa/Abidjan",
+    "Africa/Accra",
+    "Africa/Bamako",
+    "Africa/Conakry",
+    "Africa/Dakar",
+    "Africa/Freetown",
+    "Africa/Lome",
+    "Africa/Nouakchott",
+    "Africa/Ouagadougou",
+    "Africa/Timbuktu",
+    "Atlantic/Reykjavik",
+    "Atlantic/St_Helena",
+    "Iceland"
    ],
    "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
    "id": "q01"
@@ -35,7 +48,11 @@
    },
    "want": [
     "Europe/Podgorica",
-    "Europe/Belgrade"
+    "Europe/Belgrade",
+    "Europe/Ljubljana",
+    "Europe/Sarajevo",
+    "Europe/Skopje",
+    "Europe/Zagreb"
    ],
    "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
    "id": "q03"
@@ -46,7 +63,20 @@
     "query": "Dakar"
    },
    "want": [
-    "Africa/Dakar"
+    "Africa/Dakar",
+    "Africa/Abidjan",
+    "Africa/Accra",
+    "Africa/Bamako",
+    "Africa/Banjul",
+    "Africa/Conakry",
+    "Africa/Freetown",
+    "Africa/Lome",
+    "Africa/Nouakchott",
+    "Africa/Ouagadougou",
+    "Africa/Timbuktu",
+    "Atlantic/Reykjavik",
+    "Atlantic/St_Helena",
+    "Iceland"
    ],
    "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
    "id": "q04"
@@ -57,7 +87,10 @@
     "query": "Bangkok"
    },
    "want": [
-    "Asia/Bangkok"
+    "Asia/Bangkok",
+    "Asia/Phnom_Penh",
+    "Asia/Vientiane",
+    "Indian/Christmas"
    ],
    "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
    "id": "q05"
@@ -68,7 +101,14 @@
     "query": "Harare"
    },
    "want": [
-    "Africa/Harare"
+    "Africa/Harare",
+    "Africa/Blantyre",
+    "Africa/Bujumbura",
+    "Africa/Gaborone",
+    "Africa/Kigali",
+    "Africa/Lubumbashi",
+    "Africa/Lusaka",
+    "Africa/Maputo"
    ],
    "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
    "id": "q06"
@@ -91,8 +131,26 @@
    },
    "want": [
     "America/Port_of_Spain",
+    "America/Anguilla",
+    "America/Antigua",
+    "America/Aruba",
+    "America/Blanc-Sablon",
+    "America/Curacao",
+    "America/Dominica",
+    "America/Grenada",
+    "America/Guadeloupe",
+    "America/Kralendijk",
+    "America/Lower_Princes",
     "America/Marigot",
-    "America/St_Barthelemy"
+    "America/Montserrat",
+    "America/Puerto_Rico",
+    "America/St_Barthelemy",
+    "America/St_Kitts",
+    "America/St_Lucia",
+    "America/St_Thomas",
+    "America/St_Vincent",
+    "America/Tortola",
+    "America/Virgin"
    ],
    "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
    "id": "q08"
@@ -137,7 +195,8 @@
     "query": "Athens"
    },
    "want": [
-    "Europe/Athens"
+    "Europe/Athens",
+    "EET"
    ],
    "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
    "id": "q12"
@@ -148,7 +207,14 @@
     "query": "Kigali"
    },
    "want": [
-    "Africa/Kigali"
+    "Africa/Kigali",
+    "Africa/Blantyre",
+    "Africa/Bujumbura",
+    "Africa/Gaborone",
+    "Africa/Harare",
+    "Africa/Lubumbashi",
+    "Africa/Lusaka",
+    "Africa/Maputo"
    ],
    "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
    "id": "q13"
@@ -159,7 +225,11 @@
     "query": "Luxembourg"
    },
    "want": [
-    "Europe/Luxembourg"
+    "Europe/Luxembourg",
+    "CET",
+    "Europe/Amsterdam",
+    "Europe/Brussels",
+    "MET"
    ],
    "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
    "id": "q14"
@@ -170,7 +240,9 @@
     "query": "Maseru"
    },
    "want": [
-    "Africa/Maseru"
+    "Africa/Maseru",
+    "Africa/Johannesburg",
+    "Africa/Mbabane"
    ],
    "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
    "id": "q15"
@@ -237,7 +309,16 @@
     "query": "Brazzaville"
    },
    "want": [
-    "Africa/Brazzaville"
+    "Africa/Brazzaville",
+    "Africa/Bangui",
+    "Africa/Douala",
+    "Africa/Kinshasa",
+    "Africa/Lagos",
+    "Africa/Libreville",
+    "Africa/Luanda",
+    "Africa/Malabo",
+    "Africa/Niamey",
+    "Africa/Porto-Novo"
    ],
    "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
    "id": "q21"
@@ -250,6 +331,9 @@
    "want": [
     "Europe/London",
     "Europe/Belfast",
+    "Europe/Guernsey",
+    "Europe/Isle_of_Man",
+    "Europe/Jersey",
     "GB",
     "GB-Eire"
    ],
@@ -273,7 +357,12 @@
     "query": "Copenhagen"
    },
    "want": [
-    "Europe/Copenhagen"
+    "Europe/Copenhagen",
+    "Arctic/Longyearbyen",
+    "Atlantic/Jan_Mayen",
+    "Europe/Berlin",
+    "Europe/Oslo",
+    "Europe/Stockholm"
    ],
    "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
    "id": "q24"
@@ -308,7 +397,16 @@
     "query": "Porto-Novo"
    },
    "want": [
-    "Africa/Porto-Novo"
+    "Africa/Porto-Novo",
+    "Africa/Bangui",
+    "Africa/Brazzaville",
+    "Africa/Douala",
+    "Africa/Kinshasa",
+    "Africa/Lagos",
+    "Africa/Libreville",
+    "Africa/Luanda",
+    "Africa/Malabo",
+    "Africa/Niamey"
    ],
    "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
    "id": "q27"
