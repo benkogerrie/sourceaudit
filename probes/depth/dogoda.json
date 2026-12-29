@@ -1,7 +1,7 @@
 {
  "server": "dogoda",
- "scope": "First match for a capital city, checked by its unique time zone",
- "reference": "IANA time zone table",
+ "scope": "First match for a capital city, checked by its time zone",
+ "reference": "IANA time zone table. Identifiers that IANA links to each other count as equal.",
  "proposed_by": "Claude",
  "checked_by": null,
  "get": "places.0.timezone",
@@ -34,7 +34,8 @@
     "query": "Podgorica"
    },
    "want": [
-    "Europe/Podgorica"
+    "Europe/Podgorica",
+    "Europe/Belgrade"
    ],
    "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
    "id": "q03"
@@ -89,7 +90,9 @@
     "query": "Port of Spain"
    },
    "want": [
-    "America/Port_of_Spain"
+    "America/Port_of_Spain",
+    "America/Marigot",
+    "America/St_Barthelemy"
    ],
    "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
    "id": "q08"
@@ -111,7 +114,8 @@
     "query": "Havana"
    },
    "want": [
-    "America/Havana"
+    "America/Havana",
+    "Cuba"
    ],
    "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
    "id": "q10"
@@ -221,7 +225,8 @@
     "query": "Warsaw"
    },
    "want": [
-    "Europe/Warsaw"
+    "Europe/Warsaw",
+    "Poland"
    ],
    "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
    "id": "q20"
@@ -243,7 +248,10 @@
     "query": "London"
    },
    "want": [
-    "Europe/London"
+    "Europe/London",
+    "Europe/Belfast",
+    "GB",
+    "GB-Eire"
    ],
    "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
    "id": "q22"
@@ -276,7 +284,8 @@
     "query": "Seoul"
    },
    "want": [
-    "Asia/Seoul"
+    "Asia/Seoul",
+    "ROK"
    ],
    "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
    "id": "q25"
@@ -287,7 +296,8 @@
     "query": "Ashgabat"
    },
    "want": [
-    "Asia/Ashgabat"
+    "Asia/Ashgabat",
+    "Asia/Ashkhabad"
    ],
    "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
    "id": "q26"
@@ -331,7 +341,9 @@
     "query": "Jerusalem"
    },
    "want": [
-    "Asia/Jerusalem"
+    "Asia/Jerusalem",
+    "Asia/Tel_Aviv",
+    "Israel"
    ],
    "source": "https://data.iana.org/time-zones/tzdb/zone.tab",
    "id": "q30"

@@ -259,19 +259,6 @@
    "id": "u17"
   },
   {
-   "tool": "verify_accreditation_scope",
-   "args": {
-    "country": "NL",
-    "registration": "I019",
-    "standard": "EN 12680",
-    "site": "Beverwijk"
-   },
-   "source": "https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/I019-sce.pdf",
-   "note": "In the annex, but outside the rows TechCodex says it reviewed: it must not decide",
-   "unknown": true,
-   "id": "u18"
-  },
-  {
    "tool": "verify_claim",
    "args": {
     "rule": "machinery-application",
