@@ -3,8 +3,12 @@
  "register": "ARES, Ministry of Finance of the Czech Republic",
  "proposed_by": "Claude",
  "checked_by": null,
- "selection": "Established and new: companies whose name holds one of 17 trade words, drawn by a fixed hash or by most recent founding date. Dissolved: random valid numbers that the commercial register marks ZANIKLY. Made up: valid check digit, absent from ARES. Sole traders are excluded.",
+ "selection": "Established and new: companies whose name holds one of 17 trade words, drawn by a fixed hash or by most recent founding date. Dissolved: random valid numbers that the commercial register marks ZANIKLY. Made up: valid check digit, absent from ARES. Sole traders are excluded. One drawn company was replaced because two parts of ARES disagreed on whether it still exists.",
  "not_tested": [
+  {
+   "name": "EuroKYB",
+   "reason": "stopped answering after about ten calls"
+  },
   {
    "name": "RICHTEG",
    "reason": "paid per call"
@@ -72,6 +76,10 @@
    "group": "established"
   },
   {
+   "ico": "03614468",
+   "group": "established"
+  },
+  {
    "ico": "30394431",
    "group": "new"
   },
@@ -128,10 +136,6 @@
    "group": "dissolved"
   },
   {
-   "ico": "27233391",
-   "group": "dissolved"
-  },
-  {
    "ico": "25222651",
    "group": "dissolved"
   },
@@ -173,20 +177,6 @@
     "ended": [
      "datumZaniku"
     ]
-   }
-  },
-  {
-   "name": "EuroKYB",
-   "url": "https://alertviz.com/api/eurokyb/mcp",
-   "tool": "check_czech_company_kyb",
-   "argument": "ico",
-   "fields": {
-    "name": "companyName",
-    "town": "address",
-    "founded": "foundedAt",
-    "active": {
-     "isActiveInRos": true
-    }
    }
   },
   {
@@ -261,5 +251,6 @@
     }
    }
   }
- ]
+ ],
+ "pause_seconds": 4
 }
