@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-29",
   "items": [
-    {"title": "Letter pas na de test met 30 vragen", "state": "wacht", "who": "Claude", "next": "Wacht op akkoord van de eigenaar", "link": "https://github.com/benkogerrie/sourceaudit/pulls"},
+    {"title": "Letter pas na de test met 30 vragen", "state": "wacht", "who": "Claude", "next": "Wacht op akkoord van de eigenaar", "link": "https://github.com/benkogerrie/sourceaudit/pull/33"},
     {"title": "Dagelijkse meting van MCP-servers", "state": "live", "who": "Automatisch", "next": "Loopt vanzelf"},
     {"title": "Wekelijkse test met 30 vragen per server", "state": "live", "who": "Automatisch", "next": "Draait elke maandag"},
     {"title": "Wekelijkse inventaris van openbare MCP-servers", "state": "live", "who": "Automatisch", "next": "Loopt vanzelf"},
