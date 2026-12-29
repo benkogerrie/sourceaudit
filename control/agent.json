@@ -2,7 +2,10 @@
   "enabled": false,
   "monthly_limit_usd": 5,
   "model": "deepseek-flash",
-  "price_per_million_usd": {"input": 0.3, "output": 1.2},
+  "price_per_million_usd": {
+    "input": 0.3,
+    "output": 1.2
+  },
   "price_source": "https://api-docs.deepseek.com/quick_start/pricing (peak rate without cache discount, read 2026-12-28)",
   "servers": {
     "groundrules": {
@@ -12,10 +15,12 @@
       "argument": "citation",
       "get": "result.heading",
       "input_format": "17 U.S.C. 510",
-      "input_pattern": "(?P<title>5|17) U\\.S\\.C\\. (?P<section>[0-9]{1,4}[a-z]?)",
-      "source_url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title{title}-section{section}&num=0&edition=prelim",
-      "source_heading": "§{section}\\. (?P<answer>[^\\n]+)",
-      "source_missing": "(?i)document not found|no documents? found|not found in"
+      "input_pattern": "(?P<title>5|17) U\\.S\\.C\\. (?P<section>[0-9]{1,6}[a-z]?)",
+      "source_url": "https://www.govinfo.gov/link/uscode/{title}/{section}",
+      "law": {
+        "5": "usc05",
+        "17": "usc17"
+      }
     }
   }
 }

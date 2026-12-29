@@ -3,24 +3,12 @@ on:
   schedule:
     - cron: '30 17 * * 0'
   workflow_dispatch:
-  pull_request:
-    paths: ['scripts/agent.py', 'control/agent.json', '.github/workflows/agent.yml']
 permissions:
   contents: read
 concurrency: agent-${{ github.ref }}
 jobs:
-  check:
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: {python-version: '3.12'}
-      - run: pip install requests jsonschema
-      - run: python scripts/agent.py validate && python scripts/agent.py check-source
   propose:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:

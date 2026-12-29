@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
 """Let a cheap model propose audit questions. A script, not the model, decides which ones count.
 
-The model only supplies an input and the answer it expects. The source address is built from
-control/agent.json, so the model cannot choose or invent a source.
+The model only supplies an input and the answer it expects. The script compares both with the
+official text stored in data/law, so the model cannot choose or invent a source.
 """
 import argparse
 import datetime as dt
-import html
+import functools
+import gzip
 import json
 import os
 import re
 import subprocess
 import sys
-import time
 from pathlib import Path
 import requests
-from depth import HEADERS, load_sets, same
+from depth import load_sets, same
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTROL = ROOT / "control/agent.json"
@@ -105,7 +105,7 @@ def ask(prompt, server, settings, folder=DATA, post=requests.post):
 def make_prompt(s, facts, unknown, used):
     return f"""Write test questions for a server that answers from an official source.
 Subject: {s['about']}.
-Give {facts} real inputs with the exact official answer, and {unknown} made-up inputs that look real but do not exist.
+Give {facts} real inputs with the exact official answer, and {unknown} made-up inputs that look real but do not exist. Made-up section numbers must be higher than the last section of the title.
 Choose real inputs that are easy to get wrong: similar names, exceptions, letters after numbers, little-known entries. Only use inputs you are sure of.
 Input format: {s['input_format']}
 Do not use these inputs: {'; '.join(sorted(used)) or 'none'}
@@ -121,26 +121,18 @@ def parse(content):
         return []
 
 
-def page_text(raw):
-    raw = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", raw)
-    raw = re.sub(r"(?i)<(/?(p|div|h[1-6]|li|tr|table)\b|br)[^>]*>", "\n", raw)
-    text = html.unescape(re.sub(r"<[^>]+>", "", raw)).replace("\xa0", " ")
-    return "\n".join(" ".join(l.split()) for l in text.splitlines() if l.strip())
+@functools.lru_cache
+def official_headings(code):
+    """Section headings from the pinned official release in data/law."""
+    rows = {}
+    for path in sorted((ROOT / "data/law" / code).glob("*.gz")):
+        rows |= json.loads(gzip.decompress(path.read_bytes()))
+    if not rows:
+        raise ValueError(f"No stored law text for {code}")
+    return {key: row["text"].split("\n")[1].strip() for key, row in rows.items()}
 
 
-def fetch(url):
-    for wait in (2, 5, 0):
-        try:
-            r = requests.get(url, headers=HEADERS, timeout=30)
-            if r.status_code in (200, 404):
-                return page_text(r.text)
-        except requests.RequestException:
-            pass
-        time.sleep(wait)
-    return None
-
-
-def check(s, value, answer, used, get=fetch):
+def check(s, value, answer, used, headings=official_headings):
     """Return (accepted, reason, source, official answer)."""
     m = re.fullmatch(s["input_pattern"], value)
     if not m:
@@ -148,25 +140,23 @@ def check(s, value, answer, used, get=fetch):
     if value in used:
         return False, "Bestaat al", None, None
     url = s["source_url"].format(**m.groupdict())
-    text = get(url)
-    if not text:
-        return False, "Officiële bron was niet bereikbaar", url, None
-    found = re.search("(?m)^" + s["source_heading"].replace("{section}", re.escape(m["section"])), text)
-    official = found["answer"].strip() if found else None
+    law = headings(s["law"][m["title"]])
+    official = law.get(m["section"])
     if answer is None:
         if official:
             return False, "Zogenaamd verzonnen, maar bestaat echt", url, official
-        if not re.search(s["source_missing"], text):
-            return False, "Bron zegt niet duidelijk dat dit niet bestaat", url, None
-        return True, "Bestaat niet volgens de bron", url, None
+        # A gap between existing numbers can be a repealed section. Beyond the last number nothing ever existed.
+        if int(re.match(r"\d+", m["section"])[0]) <= max(int(re.match(r"\d+", k)[0]) for k in law):
+            return False, "Kan een vervallen artikel zijn", url, None
+        return True, "Bestaat niet in de officiële tekst", None, None
     if not official:
-        return False, "Niet gevonden in de officiële bron", url, None
+        return False, "Niet gevonden in de officiële tekst", url, None
     if not same(answer, official):
-        return False, "Antwoord wijkt af van de officiële bron", url, official
-    return True, "Klopt met de officiële bron", url, official
+        return False, "Antwoord wijkt af van de officiële tekst", url, official
+    return True, "Klopt met de officiële tekst", url, official
 
 
-def run(server, settings=current_settings, folder=DATA, post=requests.post, get=fetch, pause=1):
+def run(server, settings=current_settings, folder=DATA, post=requests.post, headings=official_headings):
     s = settings()["servers"][server]
     used = {str(q["args"].get(s["argument"])) for x in load_sets() if x["server"] == server for q in x["questions"]}
     for old in (Path(folder) / "runs").glob(f"*-{server}.json"):
@@ -188,12 +178,11 @@ def run(server, settings=current_settings, folder=DATA, post=requests.post, get=
             note = str(e)
             break
         for value, answer in parse(content)[:60]:
-            ok, reason, url, official = check(s, value, answer, used | {q["input"] for q in items}, get)
+            ok, reason, url, official = check(s, value, answer, used | {q["input"] for q in items}, headings)
             if ok and count(answer is None) >= (UNKNOWN if answer is None else FACTS):
                 continue
             items.append({"input": value[:200], "answer": answer and answer[:500], "made_up": answer is None, "accepted": ok,
                           "reason": reason, "official": official, "source": url})
-            time.sleep(pause)
     done = count(False) >= FACTS and count(True) >= UNKNOWN
     report = {"server": server, "started_at": started.isoformat(timespec="seconds"), "status": "klaar" if done else "gestopt" if note else "onvolledig",
               "note": note, "facts": count(False), "made_up": count(True), "rejected": sum(not q["accepted"] for q in items),
@@ -233,7 +222,7 @@ def change(c, action, server=None, limit=None):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("command", choices=("run", "set", "validate", "check-source"))
+    p.add_argument("command", choices=("run", "set", "validate"))
     a = p.parse_args()
     c = validate(json.loads(CONTROL.read_text()))
     if a.command == "validate":
@@ -242,17 +231,6 @@ def main():
         change(c, os.environ["ACTION"], os.environ.get("SERVER"), os.environ.get("LIMIT"))
         CONTROL.write_text(json.dumps(c, ensure_ascii=False, indent=2) + "\n")
         print("Aan" if c["enabled"] else "Uit", "- limiet", c["monthly_limit_usd"], "dollar per maand")
-    elif a.command == "check-source":
-        # Live proof that the checker accepts the truth and refuses errors. Costs nothing.
-        s, bad = c["servers"]["groundrules"], 0
-        for value, answer, want in (("17 U.S.C. 107", "Limitations on exclusive rights: Fair use", True), ("5 U.S.C. 552a", "Records maintained on individuals", True),
-                                    ("17 U.S.C. 107", "Fair use of music", False), ("17 U.S.C. 107", None, False), ("17 U.S.C. 9999", None, True), ("17 U.S.C. 9999", "Fair use", False)):
-            got = check(s, value, answer, set())
-            print("ok " if got[0] is want else "BAD", value, "|", answer, "->", got[1], "|", got[3])
-            if got[0] is not want:
-                bad += 1
-                print("    page:", repr((fetch(got[2]) or "unreachable")[:1500]))
-        sys.exit(bool(bad))
     else:
         if not c["enabled"]:
             return print("De vragenmaker staat uit. Er is niets gevraagd en niets uitgegeven.")

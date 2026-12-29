@@ -15,9 +15,8 @@ def settings(**kw):
     return lambda: json.loads(json.dumps(C)) | {"enabled": True} | kw
 
 
-def page(url):
-    n = url.split("section")[-1].split("&")[0]
-    return "Document not found" if int(n) >= 9000 else f"17 USC {n}: Heading {n}\n§{n}. Heading {n}\nText"
+def headings(code):
+    return {str(n): f"Heading {n}" for n in range(3000, 3200)}
 
 
 class Reply:
@@ -39,7 +38,7 @@ class Agent(unittest.TestCase):
 
     def run_with(self, *replies, **kw):
         post = mock.Mock(side_effect=replies)
-        return agent.run("groundrules", settings(**kw), self.dir, post, page, 0), post
+        return agent.run("groundrules", settings(**kw), self.dir, post, headings), post
 
     def test_checks_and_refills(self):
         first = Reply([(n, f"Heading {n}") for n in range(3000, 3025)] + [(3050, "Wrong"), (9500, "Invented")], [9001, 9002, 3060])
@@ -66,7 +65,7 @@ class Agent(unittest.TestCase):
     def test_stop_during_run(self):
         state = [settings()(), settings()(), settings(enabled=False)()]
         post = mock.Mock(return_value=Reply([(3000, "Heading 3000")], []))
-        r = agent.run("groundrules", lambda: state.pop(0), self.dir, post, page, 0)
+        r = agent.run("groundrules", lambda: state.pop(0), self.dir, post, headings)
         self.assertEqual((post.call_count, r["note"]), (1, "uitgezet"))
 
     def test_unknown_cost_is_booked_at_ceiling(self):
@@ -75,14 +74,16 @@ class Agent(unittest.TestCase):
         self.assertTrue(row["estimated"] and row["usd"] > 0.007)
         self.assertEqual(r["usd"], row["usd"])
 
-    def test_unreachable_source_is_never_proof(self):
-        for answer in ("Heading 1", None):
-            self.assertFalse(agent.check(S, "17 U.S.C. 9001", answer, set(), lambda u: None)[0])
-        self.assertFalse(agent.check(S, "17 U.S.C. 9001", None, set(), lambda u: "Maintenance")[0])
+    def test_against_real_official_text(self):
+        for value, answer, want in (
+                ("17 U.S.C. 107", "Limitations on exclusive rights: Fair use", True), ("5 U.S.C. 552a", "Records maintained on individuals", True),
+                ("17 U.S.C. 107", "Fair use of music", False), ("17 U.S.C. 107", None, False), ("17 U.S.C. 601", None, False),
+                ("17 U.S.C. 99999", None, True), ("17 U.S.C. 99999", "Fair use", False)):
+            self.assertIs(agent.check(S, value, answer, set())[0], want, (value, answer))
 
     def test_model_cannot_pick_a_source(self):
-        for value in ("https://evil.example", "17 U.S.C. 107&x=1", "17 U.S.C. 107\n"):
-            self.assertIsNone(agent.check(S, value, "x", set(), self.fail)[2])
+        for value in ("https://evil.example", "17 U.S.C. 107&x=1", "17 U.S.C. 107\n", "18 U.S.C. 1"):
+            self.assertIsNone(agent.check(S, value, "x", set())[2])
 
     def test_bad_output(self):
         for text in ("", "[]", '{"facts":3}', None):
