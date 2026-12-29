@@ -1,0 +1,24 @@
+{
+  "fixed_on": "2026-12-29",
+  "rule": "Chosen before any server was asked. The first five servers count. A reserve only replaces a server that cannot be used: not reachable, paid, or unable to check one package version. At least one missed vulnerability in a version the server says it knows means there is something to audit.",
+  "servers": [
+    {"key": "fetter", "name": "Fetter", "url": "https://mcp.fetter.io/mcp", "tool": "is_vulnerable"},
+    {"key": "npmscan-io", "name": "NPMscan (npmscan.io)", "url": "https://npmscan.io/api/mcp", "tool": "check_package"},
+    {"key": "depscout", "name": "DepScout", "url": "https://depscout.salesup.workers.dev/mcp", "tool": "check_package"},
+    {"key": "openkrill", "name": "Package Health Check", "url": "https://packages.openkrill.app/mcp", "tool": "check_package"},
+    {"key": "gapdoor", "name": "Gapdoor", "url": "https://gapdoor.com/mcp", "tool": "package_check"}
+  ],
+  "reserves": [
+    {"key": "npmscan-com", "name": "NPMScan (npmscan.com)", "url": "https://npmscan.com/api/mcp", "tool": "query_vulnerabilities"},
+    {"key": "oss-audit", "name": "OSS Audit", "url": "https://mcp-oss-audit.qdtns53.workers.dev/mcp", "tool": "quick_vuln_check"},
+    {"key": "vigia", "name": "Vigía", "url": "https://vigia.coredls.cloud/mcp", "tool": "package_status"}
+  ],
+  "packages": {
+    "known": [["npm", "lodash", "4.17.15"], ["npm", "minimist", "1.2.5"], ["npm", "axios", "0.21.0"], ["npm", "jsonwebtoken", "8.5.1"], ["npm", "tar", "6.1.0"],
+      ["pypi", "requests", "2.19.0"], ["pypi", "urllib3", "1.26.4"], ["pypi", "pyyaml", "5.3"], ["pypi", "jinja2", "2.11.2"], ["pypi", "django", "3.2"]],
+    "recent": [["npm", "next", "16.4.4"], ["npm", "axios", "1.21.1"], ["npm", "vite", "8.3.6"], ["npm", "ws", "8.22.2"], ["npm", "dompurify", "3.4.18"],
+      ["pypi", "django", "6.1.3"], ["pypi", "pillow", "12.3.0"], ["pypi", "cryptography", "48.0.1"], ["pypi", "pypdf", "6.20.1"], ["pypi", "pyjwt", "2.14.0"]],
+    "clean": [["npm", "react", "19.3.1"], ["npm", "express", "5.3.0"], ["npm", "zod", "4.6.7"], ["npm", "axios", "1.23.0"], ["npm", "vite", "8.4.6"],
+      ["pypi", "django", "6.1.4"], ["pypi", "requests", "2.34.2"], ["pypi", "pydantic", "2.14.4"], ["pypi", "numpy", "2.6.0"], ["pypi", "fastapi", "0.170.3"]]
+  }
+}
