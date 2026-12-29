@@ -48,6 +48,18 @@ class Search(unittest.TestCase):
         self.assertEqual(self.outcomes(hits("5 U.S.C. § 552")), ("getest", ["gemist", "gemist", "terecht niets"]))
         self.assertEqual(self.outcomes(reply({"results": []})), ("getest", ["gemist", "gemist", "terecht niets"]))
 
+    def test_letters_belong_to_the_section(self):
+        found = st.citations(hits("17 U.S.C. § 121A", "17 U.S.C. § 121", "5 U.S.C. § 552a(b)", "42 U.S.C. § 300aa-1")["msg"])
+        self.assertEqual(found, ["17 U.S.C. 121A", "17 U.S.C. 121", "5 U.S.C. 552a", "42 U.S.C. 300aa-1"])
+
+    def test_scope_is_sent_only_if_the_server_knows_it(self):
+        scoped = {"test": S["test"] | {"search_extra": {"sources": "us"}}}
+        client = Client(hits())
+        self.assertEqual((st.test(scoped, QUESTIONS, client, 0)[0], client.calls), ("onleesbaar", []))
+        client = Client(hits(), {"properties": {"q": {}, "sources": {}}, "required": ["q"]})
+        st.test(scoped, QUESTIONS, client, 0)
+        self.assertEqual(client.calls[0], ("law_search", {"q": "May I quote?", "sources": "us"}))
+
     def test_our_problem_is_not_their_score(self):
         for bad in (reply({"results": [{"name": "x"}]}), reply({"text": "x"}), {"status": 500, "msg": None}, {"error": "timeout"}):
             self.assertEqual(self.outcomes(bad)[0], "onleesbaar")

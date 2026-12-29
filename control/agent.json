@@ -21,7 +21,11 @@
         "search_tool": "law_search",
         "get_tool": "law_get_section",
         "get_argument": "citation",
-        "get_path": "result.heading"
+        "get_path": "result.heading",
+        "search_extra": {
+          "sources": "us",
+          "limit": 10
+        }
       }
     }
   }
