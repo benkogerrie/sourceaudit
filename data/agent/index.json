@@ -1,5 +1,23 @@
 {
- "cost_per_day": {},
- "cost_per_server": {},
- "runs": []
+ "cost_per_day": {
+  "2026-12-29": 0.002319
+ },
+ "cost_per_server": {
+  "2026-12": {
+   "groundrules": 0.002319
+  }
+ },
+ "runs": [
+  {
+   "server": "groundrules",
+   "started_at": "2026-12-29T10:22:36+00:00",
+   "status": "onvolledig",
+   "note": null,
+   "facts": 27,
+   "made_up": 1,
+   "rejected": 31,
+   "usd": 0.002319,
+   "file": "2026-12-29T102236-groundrules.json"
+  }
+ ]
 }
