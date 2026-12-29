@@ -1,11 +1,19 @@
 {
- "exam": null,
+ "exam": {
+  "model": "gemini-3.1-flash-lite",
+  "taken_at": "2026-12-29T15:17:09+00:00",
+  "passed": false,
+  "found": 3,
+  "errors": 8,
+  "wrongly_rejected": 4,
+  "good": 22
+ },
  "cost_per_day": {
-  "2026-12-29": 0.060974
+  "2026-12-29": 0.094067
  },
  "cost_per_server": {
   "2026-12": {
-   "groundrules": 0.060974
+   "groundrules": 0.094067
   }
  },
  "runs": [

@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "version": "179d0e31ce76",
+ "taken_at": "2026-12-29T15:17:09+00:00",
+ "list": "2026-12-29T132848-groundrules.json",
+ "passed": false,
+ "found": 3,
+ "errors": 8,
+ "wrongly_rejected": 4,
+ "good": 22,
+ "missed": [
+  "17 U.S.C. 1508",
+  "5 U.S.C. 3522",
+  "5 U.S.C. 5110",
+  "5 U.S.C. 8131",
+  "5 U.S.C. 8466"
+ ],
+ "removed": {
+  "5 U.S.C. 410": "also answered by 5 U.S.C. 411",
+  "17 U.S.C. 1320": "also answered by 17 U.S.C. 205",
+  "5 U.S.C. 3375": "also answered by 5 U.S.C. 5724",
+  "5 U.S.C. 1507": "also answered by 5 U.S.C. 1204",
+  "17 U.S.C. 1008": "also answered by 17 U.S.C. 115",
+  "17 U.S.C. 1006": "also answered by 17 U.S.C. 114",
+  "5 U.S.C. 3327": "also answered by 5 U.S.C. 3330"
+ },
+ "usd": 0.010943
+}
