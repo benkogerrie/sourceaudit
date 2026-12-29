@@ -361,8 +361,8 @@ def write_index(folder=DATA):
         if result.exists():
             v = json.loads(result.read_text())
             runs[-1]["results"] = [{k: x[k] for k in ("name", "tested_at", "ways")} for x in v["servers"].values()]
-                for x in runs[-1]["results"]:
-                    x["ways"] = {w: {k: y[k] for k in ("status", "note", "summary")} for w, y in x["ways"].items()}
+            for x in runs[-1]["results"]:
+                x["ways"] = {w: {k: y[k] for k in ("status", "note", "summary")} for w, y in x["ways"].items()}
     exam = Path(folder) / "exam.json"
     exam = {k: v for k, v in json.loads(exam.read_text()).items() if k in ("model", "taken_at", "passed", "found", "errors", "wrongly_rejected", "good", "attempt")} if exam.exists() else None
     (Path(folder) / "index.json").write_text(json.dumps({"exam": exam, "cost_per_day": days, "cost_per_server": servers, "runs": runs}, ensure_ascii=False, indent=1) + "\n")
