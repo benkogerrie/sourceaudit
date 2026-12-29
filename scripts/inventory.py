@@ -9,12 +9,14 @@ import concurrent.futures as cf
 import datetime as dt
 import ipaddress
 import json
+import random
 import re
 import socket
 import time
 from pathlib import Path
 from urllib.parse import urlsplit
 import requests
+import urllib3
 from mcpclient import PROTO
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -67,10 +69,12 @@ def post(session, url, body, headers, seconds=15):
     with session.post(url, json=body, headers=headers, timeout=10, allow_redirects=False, stream=True) as r:
         raw = b""
         stream = "text/event-stream" in r.headers.get("content-type", "")
-        for chunk in r.iter_content(8192 if not stream else 512):
-            raw += chunk
-            if len(raw) > MAX_BYTES or time.monotonic() > end:
+        # read1 returns what has arrived, so a server that drips bytes cannot hold us.
+        while time.monotonic() < end and len(raw) <= MAX_BYTES:
+            chunk = r.raw.read1(65536, decode_content=True)
+            if not chunk:
                 break
+            raw += chunk
             if stream and "id" in body and reply(raw, True, body["id"]):
                 break
         return r.status_code, r.headers, reply(raw, stream, body.get("id"))
@@ -126,7 +130,7 @@ def probe(entry):
             read_only = [t for t in tools if isinstance(t.get("annotations"), dict) and t["annotations"].get("readOnlyHint") is True]
             return {**row, "status": "open", "tools": len(tools), "read_only_tools": len(read_only),
                     "tool_names": [clean(t["name"], 60) for t in tools[:25]]}
-    except (requests.RequestException, ValueError, AttributeError, TypeError):
+    except (requests.RequestException, urllib3.exceptions.HTTPError, OSError, ValueError, AttributeError, TypeError):
         return {**row, "status": "unreachable"}
 
 
@@ -170,30 +174,43 @@ def select(found, per_host=PER_HOST):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--limit", type=int, help="only the first N hosts")
+    p.add_argument("--limit", type=int, help="only a fixed sample of N hosts")
+    p.add_argument("--minutes", type=float, default=60, help="stop starting new checks after this time")
     args = p.parse_args()
     started = dt.datetime.now(dt.timezone.utc)
     entries = fetch_registry()
     found = candidates(entries)
     groups, skipped = select(found)
+    random.Random(1).shuffle(groups)
     groups = groups[:args.limit]
     print(f"{len(entries)} registry entries, {len(found)} remote endpoints, {len(groups)} hosts", flush=True)
+
+    stop = time.monotonic() + 60 * args.minutes
 
     def host(group):
         out = []
         for e in group:
+            if time.monotonic() > stop:
+                break
             out.append(probe(e))
             time.sleep(0.5)
         return out
 
-    with cf.ThreadPoolExecutor(32) as pool:
-        rows = [r for rows in pool.map(host, groups) for r in rows]
+    rows = []
+    with cf.ThreadPoolExecutor(64) as pool:
+        for n, done in enumerate(cf.as_completed([pool.submit(host, g) for g in groups]), 1):
+            rows += done.result()
+            if n % 500 == 0:
+                print(f"{n} hosts done, {time.monotonic() - stop + 60 * args.minutes:.0f} s", flush=True)
+    rows.sort(key=lambda r: r["url"])
+    planned = sum(len(g) for g in groups)
     if len(found) < 100 or not any(r["status"] == "open" for r in rows):
         raise SystemExit("Implausibly few servers. Nothing written.")
     counts = dict(sorted(collections.Counter(r["status"] for r in rows).items()))
     report = {"checked_at": started.isoformat(timespec="seconds"), "source": REGISTRY,
               "registry_entries": len(entries), "remote_endpoints": len(found), "checked": len(rows),
-              "not_checked_host_limit": skipped, "counts": counts, "servers": rows}
+              "not_checked_host_limit": skipped,
+              "not_checked_time_limit": planned - len(rows), "counts": counts, "servers": rows}
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "latest.json").write_text(json.dumps(report, ensure_ascii=False, separators=(",", ":")) + "\n")
     with open(OUT / "history.jsonl", "a") as f:
