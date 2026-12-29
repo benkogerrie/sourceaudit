@@ -3,22 +3,15 @@
 **Independent live audit of public MCP servers and AI sources**  
 [sourceaudit.org](https://sourceaudit.org)
 
-SourceAudit measures what public, auth-free MCP servers actually return: factual probes, unknown-input hygiene, silent failures, token size and speed. Operators cannot buy a score or a placement. Every number on the site is computed at build time from committed snapshots. If a server, metric or quote is not in the dataset, it does not appear.
+SourceAudit measures what public, auth-free MCP servers actually return: factual probes, unknown-input hygiene, silent failures, token size and speed. Operators cannot buy a score or a placement. TechCodex, which is also tested, has the same maintainer. Every number on the site is computed at build time from committed snapshots. If a server, metric or quote is not in the dataset, it does not appear.
 
 Maintained by Robbie Höll — AI Architect.
 
-## Latest findings (weekly report 2026-W53)
+## Latest findings
 
-From snapshot `data/history/2026-12-28.json`. Full cite: [SourceAudit, Weekly Report 2026-W53](https://sourceaudit.org/reports/2026-w53).
+See the [weekly reports](https://sourceaudit.org/reports). The current week is provisional and refreshed with each daily measurement; it becomes final once a later week has been measured. Findings are not copied here, because a copy goes out of date.
 
-- SourceAudit tested **68** public MCP endpoints in this week's latest snapshot. **57 of 68** completed the five-pillar protocol without login; **11 of 68** were unreachable, auth-gated, or not fully audited. The run recorded **171** live tools/call probes.
-- **1 of 57** live servers was flagged `silent_false_negative` (a silent miss on a known input): GitMCP.
-- The largest fact-probe response among 57 live servers was GitMCP at **791,878** characters (~**197,970** estimated tokens).
-- **17 of 57** live servers were flagged `token_bloat_response` or `token_bloat_schema`.
-- **38 of 57** live servers returned unrelated documentation or library hits for a nonsense query instead of a clean not-found.
-- Among **56** servers scored in both weeks, the largest composite-score change was GitMCP: **−28** (from 50 to 22).
-
-Archive: [weekly reports](https://sourceaudit.org/reports) · [Atom feed](https://sourceaudit.org/reports/feed.xml).
+[Atom feed](https://sourceaudit.org/reports/feed.xml).
 
 ## Site
 

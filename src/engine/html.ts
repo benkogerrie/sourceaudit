@@ -806,11 +806,11 @@ Maintained by Robbie Höll — AI Architect. Prefer JSON endpoints over scraping
 
 ## Latest report
 
-- [Weekly report ${latest.label}](${SITE_URL}${latest.path}): key findings from snapshot ${latest.snapshotDate}
+- [Weekly report ${latest.label}](${SITE_URL}${latest.path}): ${latest.final ? "final" : "provisional"}, key findings from snapshot ${latest.snapshotDate}
 
 ## Reports archive
 
-- [Weekly reports](${SITE_URL}/reports): immutable ISO-week reports
+- [Weekly reports](${SITE_URL}/reports): one report per ISO week; the current week is provisional and refreshed daily
 - [Atom feed](${SITE_URL}/reports/feed.xml): report index for readers
 
 ## Servers hub
@@ -961,7 +961,7 @@ ${chrome("about")}
   <p>Maintained by Robbie Höll — AI Architect. Source code, issues and evidence live at <a href="https://github.com/benkogerrie/sourceaudit">github.com/benkogerrie/sourceaudit</a>.</p>
 
   <h2>Independence policy</h2>
-  <p>SourceAudit does not sell placements, scores, badges or rank. Operators cannot buy a grade, a higher composite, a featured listing or the removal of a defect flag. Payments, sponsorship and vendor claims are not scoring inputs. Auth-gated or unreachable endpoints are listed without a 0–100 composite; a missing score is not a passing score.</p>
+  <p>SourceAudit does not sell placements, scores, badges or rank. Operators cannot buy a grade, a higher composite, a featured listing or the removal of a defect flag. Payments, sponsorship and vendor claims are not scoring inputs. SourceAudit also tests TechCodex, which has the same maintainer. That is a conflict of interest: TechCodex gets the same protocol as the others and is labelled where it is compared. Auth-gated or unreachable endpoints are listed without a 0–100 composite; a missing score is not a passing score.</p>
 
   <h2>How measurement works</h2>
   <p>The five-pillar engine, weights, grade bands and probe protocol are documented on the <a href="/methodology">methodology</a> page. Daily snapshots are stored under <code>data/history/</code>. Weekly reports quote the latest snapshot of each ISO week. Weekly depth tests (at least 30 facts per listed server) do not change the five-pillar composite.</p>
@@ -970,7 +970,7 @@ ${chrome("about")}
   <ul>
     <li>Daily MCP probes and paired channel checks run on a published GitHub Actions schedule (04:00 UTC) and write a dated snapshot when measurements change.</li>
     <li>Weekly depth tests run on Mondays (06:00 UTC).</li>
-    <li>The public site is rebuilt from the latest committed snapshot. Weekly report pages are immutable: they always use that week's latest stored snapshot.</li>
+    <li>The public site is rebuilt from the latest committed snapshot. The report of the current week is provisional and follows each new daily measurement. Once a later week has been measured, its snapshot no longer changes. A correction to the scoring can still change published figures.</li>
   </ul>
 
   <h2>Corrections and disputes</h2>
@@ -1001,13 +1001,14 @@ export function renderReports(reports: WeeklyReport[]): string {
       (r) => `<tr>
       <td><a href="${escapeHtml(r.path)}">${escapeHtml(r.label)}</a></td>
       <td>${escapeHtml(r.snapshotDate)}</td>
+      <td>${r.final ? "Final" : "Provisional"}</td>
       <td>${r.summary.tested} tested · ${r.summary.live} live</td>
     </tr>`,
     )
     .join("");
   return `${head({
     title: REPORTS_TITLE,
-    description: `Immutable SourceAudit weekly MCP reports. Latest: ${latest.label} from snapshot ${latest.snapshotDate}. ${reports.length} ISO week${reports.length === 1 ? "" : "s"} published.`,
+    description: `SourceAudit weekly MCP reports. Latest: ${latest.label} from snapshot ${latest.snapshotDate}. ${reports.length} ISO week${reports.length === 1 ? "" : "s"} published.`,
     path: "/reports",
     jsonLd: [breadcrumbList(trail), itemList("SourceAudit weekly reports", listItems)],
     extra: SITE_JS,
@@ -1017,10 +1018,10 @@ ${chrome("reports")}
 <main id="main" class="prose">
   ${crumbs(trail)}
   <h1>Weekly reports</h1>
-  <p class="lede">Each report is generated from the latest stored snapshot in that ISO week. Pages are not rewritten when later weeks arrive. Latest: <a href="${escapeHtml(latest.path)}">${escapeHtml(latest.label)}</a>.</p>
+  <p class="lede">Each report is generated from the latest stored snapshot in that ISO week. The current week is provisional and changes with each daily measurement. It becomes final once a later week has been measured. Latest: <a href="${escapeHtml(latest.path)}">${escapeHtml(latest.label)}</a>.</p>
   <p><a href="/reports/feed.xml">Atom feed of weekly reports</a></p>
   <div class="table-wrap"><table>
-    <thead><tr><th>Week</th><th>Snapshot date</th><th>Coverage</th></tr></thead>
+    <thead><tr><th>Week</th><th>Snapshot date</th><th>Status</th><th>Coverage</th></tr></thead>
     <tbody>${rows}</tbody>
   </table></div>
 </main>
@@ -1064,8 +1065,8 @@ export function renderReport(report: WeeklyReport): string {
         .join("")}</tbody>
     </table></div>`;
   const prev = report.previous
-    ? `<p>Previous week: <a href="${escapeHtml(report.previous.path)}">${escapeHtml(report.previous.label)}</a> (snapshot ${escapeHtml(report.previous.snapshotDate)}).</p>`
-    : `<p>No earlier ISO week is stored in this repository, so score-change findings versus a previous week are omitted.</p>`;
+    ? `<p>Previous report: <a href="${escapeHtml(report.previous.path)}">${escapeHtml(report.previous.label)}</a> (snapshot ${escapeHtml(report.previous.snapshotDate)}).</p>`
+    : `<p>No earlier ISO week is stored in this repository, so score-change findings are omitted.</p>`;
 
   return `${head({
     title,
@@ -1088,9 +1089,12 @@ export function renderReport(report: WeeklyReport): string {
 ${chrome("reports")}
 <main id="main" class="prose">
   ${crumbs(trail)}
-  <p class="kicker">Weekly report · ${escapeHtml(report.label)} · snapshot ${escapeHtml(report.snapshotDate)}</p>
+  <p class="kicker">Weekly report · ${escapeHtml(report.label)} · ${report.final ? "final" : "provisional"} · snapshot ${escapeHtml(report.snapshotDate)}</p>
   <h1>SourceAudit weekly report ${escapeHtml(report.label)}</h1>
   <p class="lede">Published from the latest stored snapshot of ISO week ${escapeHtml(report.label)} (${escapeHtml(when)}). Dataset <code>${escapeHtml(report.dataset)}</code>.</p>
+  <p>${report.final
+    ? "Final: this week has ended and its snapshot no longer changes. A correction to the scoring can still change the figures."
+    : "Provisional: these figures change with each daily measurement until a later week has been measured. When citing, include the snapshot date."}</p>
 
   <h2>Key findings</h2>
   <div class="finding-grid">${findings}</div>
