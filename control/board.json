@@ -9,7 +9,7 @@
     {"title": "Citeerbare weekrapporten en LLM-discovery", "state": "live", "who": "Cursor", "next": "Klaar", "link": "https://github.com/benkogerrie/sourceaudit/pull/16"},
     {"title": "Weekrapporten eerlijker: voorlopig of definitief, en TechCodex vermeld", "state": "live", "who": "Claude", "next": "Klaar", "link": "https://github.com/benkogerrie/sourceaudit/pull/20"},
     {"title": "Tsjechische bedrijfsregisters vergeleken, zes servers", "state": "live", "who": "Automatisch", "next": "Eerste officiële test op 2 januari, daarna elke maand", "link": "https://github.com/benkogerrie/sourceaudit/pull/18"},
-    {"title": "Onterechte D- en F-cijfers hersteld en persoonsnaam van de site gehaald", "state": "wacht", "who": "Claude", "next": "Wacht op akkoord van de eigenaar", "link": "https://github.com/benkogerrie/sourceaudit/pull/29"},
+    {"title": "Onterechte D- en F-cijfers hersteld en persoonsnaam van de site gehaald", "state": "live", "who": "Claude", "next": "Klaar", "link": "https://github.com/benkogerrie/sourceaudit/pull/29"},
     {"title": "Makers keuren elkaars server", "state": "wacht", "who": "Claude", "next": "Eerst de vragenmaker een week laten draaien", "link": "https://github.com/benkogerrie/sourceaudit/pull/12"},
     {"title": "MCP-registernaam naar org.sourceaudit/sourceaudit", "state": "bezig", "who": "Cursor", "next": "Klaar voor review op GitHub", "link": "https://github.com/benkogerrie/sourceaudit/pull/19"},
     {"title": "Vermelding in MCP-register en Glama op de site", "state": "bezig", "who": "Cursor", "next": "Klaar voor review op GitHub", "link": "https://github.com/benkogerrie/sourceaudit/pull/26"}
