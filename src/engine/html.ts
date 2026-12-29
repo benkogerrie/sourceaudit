@@ -1,3 +1,5 @@
+import { depthSection, type DepthRun } from "../depth";
+import { registersSection, type RegisterRun } from "../registers";
 import type { Catalog } from "../catalog";
 import type { Paired } from "../comparisons";
 import type { HistoryPoint } from "../history";
@@ -482,7 +484,7 @@ ${footer()}
 `;
 }
 
-export function renderTasks(catalog: Catalog, ratings: Report[], pairs: Paired[]): string {
+export function renderTasks(catalog: Catalog, ratings: Report[], pairs: Paired[], depth: DepthRun | null = null, registers: RegisterRun | null = null): string {
   const date = isoDate(catalog.as_of);
   const tasks = [...new Map(catalog.sources.map((s) => [s.id, s])).values()].sort((a, b) =>
     taskHeading(a.id, a.title).localeCompare(taskHeading(b.id, b.title)),
@@ -517,6 +519,9 @@ ${chrome("tasks")}
   ${crumbs(trail)}
   <h1>Tasks SourceAudit tests</h1>
   <p class="lede">Each task is one named operation. Headings are human-readable; JSON and MCP still use the original task IDs. Paired channel checks: ${pairs.length} tasks.</p>
+  ${depthSection(depth, escapeHtml)}
+  ${registersSection(registers, escapeHtml)}
+  <h2>All tasks</h2>
   <div class="table-wrap"><table>
     <thead><tr><th>Task</th><th>Sources</th><th>Passing</th></tr></thead>
     <tbody>${rows}</tbody>
@@ -697,6 +702,8 @@ ${chrome("methodology")}
   <h2 id="depth">Weekly depth tests</h2>
   <p>Each set holds at least 30 facts and four made-up inputs for one operation. Expected answers come from the listed reference, fixed in advance or fetched during the run. We count correct answers, wrong answers, missing answers and answers to made-up inputs separately. “At least” is the lower end of the 95% Wilson interval over answered facts. It assumes independent questions and covers only the stated scope. Anyone can propose questions. The reference decides the answer, not a vote.</p>
   <p>Hugging Face is compared with its own API, which measures consistency. TechCodex has the same maintainer as SourceAudit and is labelled. Every run is chained to the previous one by SHA-256 in <code>data/depth/ledger.jsonl</code>. Depth results do not change the five-pillar scores.</p>
+  <h2 id="registers">Company registers</h2>
+  <p>The same companies go to every server once a month: established companies, companies founded in recent weeks, dissolved companies and made-up numbers. ARES is read during the test. If its parts hold different founding dates, each one counts. If they disagree on whether a company exists, that company is not scored. Only an explicit “not found” counts as an answer. Rate limits and failures are listed as no reply. We store only the compared fields, never the names of directors or owners.</p>
   <h2 id="paired">Paired daily checks</h2>
   <p>Two public fixtures per task share the same target across channels. Documentation searches use a fixed query and a weekly query. We compare exact page paths within the first five unique same-host links, ignoring fragments and Markdown extensions. Publisher indexes and sitemaps use local word overlap (intersection divided by union), with file order breaking ties. Context7 uses topic search where an index was confirmed. Historical samples from <a href="https://huggingface.co/datasets/sempite/llmstxt-corpus">Sempite (CC BY 4.0, filtered links)</a> and <a href="https://huggingface.co/datasets/commoncrawl/llms.txt">Common Crawl</a> are shown separately when found. They can be truncated and never count as live operators.</p>
   <p>Other checks use fixed records and expected fragments, with live reference values for npm, ECB and NBP. A preselected page can test retrieval but cannot establish search quality. Matching a name or number alone cannot verify an entity, edition or effective date. Timing includes adapter work and can include initialization or cached indexes. Do not rank speed from this sample.</p>

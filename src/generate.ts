@@ -1,5 +1,6 @@
 import {comparison} from "./comparisons";
 import { loadDepth } from "./depth";
+import { loadRegisters } from "./registers";
 import { loadInventory } from "./inventory";
 import {reports} from "./ratings";
 import {buildLaw} from "./law-build"
@@ -91,6 +92,8 @@ function main() {
 
   const official = loadOfficial(join(root, "data/official"));
   const tasks = catalog(audit, data, recent, official.sources);
+  const registers = loadRegisters(root);
+  if (registers) write(join(root,"public/api/v1/registers.json"),JSON.stringify(registers)+"\n");
   const depth = loadDepth(root);
   if (depth) write(join(root,"public/api/v1/depth.json"),JSON.stringify(depth)+"\n");
   const inventory = loadInventory(root);
@@ -212,7 +215,7 @@ function main() {
     join(root, "servers.html"),
     renderServers(audit, inventory, new Set(audit.servers.map((x) => x.url.replace(/\/$/, "")))),
   );
-  write(join(root, "tasks.html"), renderTasks(tasks, ratings, pairs));
+  write(join(root, "tasks.html"), renderTasks(tasks, ratings, pairs, depth, registers));
   write(join(root, "404.html"), render404());
 
   const sitemap: { path: string; lastmod: string }[] = [

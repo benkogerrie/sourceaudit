@@ -6,6 +6,7 @@
     {"title": "Wekelijkse inventaris van openbare MCP-servers", "state": "live", "who": "Automatisch", "next": "Loopt vanzelf"},
     {"title": "Vragenmaker met DeepSeek en dit beheerpaneel", "state": "bezig", "who": "Claude", "next": "Sleutel instellen, daarna een proef met één server", "link": "https://github.com/benkogerrie/sourceaudit/pull/15"},
     {"title": "Site beter vindbaar maken voor zoekmachines", "state": "live", "who": "Cursor", "next": "Klaar"},
+    {"title": "Tsjechische bedrijfsregisters vergeleken, zes servers", "state": "live", "who": "Automatisch", "next": "Eerste officiële test op 2 januari, daarna elke maand", "link": "https://github.com/benkogerrie/sourceaudit/pull/18"},
     {"title": "Makers keuren elkaars server", "state": "wacht", "who": "Claude", "next": "Eerst de vragenmaker een week laten draaien", "link": "https://github.com/benkogerrie/sourceaudit/pull/12"}
   ]
 }
