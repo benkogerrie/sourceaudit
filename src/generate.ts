@@ -1,5 +1,6 @@
 import {comparison} from "./comparisons";
 import { loadDepth } from "./depth";
+import { loadInventory } from "./inventory";
 import {reports} from "./ratings";
 import {buildLaw} from "./law-build"
 import { loadOfficial } from "./official-catalog";
@@ -9,7 +10,7 @@ import { mkdirSync, rmSync, writeFileSync, cpSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gatedBadgeSvg, gradeBadgeSvg } from "./engine/badge";
-import { renderIndex, renderLlmsTxt, renderMethodology } from "./engine/html";
+import { renderIndex, renderLlmsTxt, renderMethodology, renderServers } from "./engine/html";
 import { compactServer, followupsFor, scorePilot } from "./engine/score";
 import type { PilotData, ScoredServer } from "./engine/types";
 
@@ -79,6 +80,8 @@ function main() {
   const tasks = catalog(audit, data, recent, official.sources);
   const depth = loadDepth(root);
   if (depth) write(join(root,"public/api/v1/depth.json"),JSON.stringify(depth)+"\n");
+  const inventory = loadInventory(root);
+  if (inventory) write(join(root,"public/api/v1/servers.json"),JSON.stringify(inventory)+"\n");
   const ratings=reports(tasks);
   const pairs=[...new Set(ratings.map(r=>r.task))].sort().map(task=>comparison(root,task));
   const coverage=pairs.map(({task,method,started_at,completed_operators,matched_operators,coverage,sources})=>({task,method,started_at,completed_operators,matched_operators,coverage,channels:sources.length,path:"/api/v1/comparisons/"+task+".json"}));
@@ -192,6 +195,7 @@ function main() {
   const auditJson = JSON.stringify(compact).replaceAll("<", "\\u003c");
   write(join(root, "index.html"), renderIndex(audit, auditJson,ratings,pairs,depth));
   write(join(root, "methodology.html"), renderMethodology(audit));
+  write(join(root, "servers.html"), renderServers(inventory, new Set(audit.servers.map((x) => x.url.replace(/\/$/, "")))));
   cpSync(dataPath, join(publicDir, "data/pilot-2026-12-27.json"));
 
   console.log(

@@ -10,6 +10,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, "index.html"),
         methodology: resolve(__dirname, "methodology.html"),
+        servers: resolve(__dirname, "servers.html"),
       },
     },
   },

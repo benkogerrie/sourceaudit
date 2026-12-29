@@ -62,6 +62,7 @@ function json(rel) {
 
 mustExist("index.html");
 mustExist("methodology.html");
+mustExist("servers.html");
 mustExist("llms.txt");
 mustExist("favicon.svg");
 
