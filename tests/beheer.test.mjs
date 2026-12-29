@@ -16,6 +16,11 @@ test("panel shows this month's costs and escapes proposed text", () => {
   assert(!page.includes("<script>alert") && !page.includes("javascript:alert"));
 });
 
+test("a user question is shown with its right answer", () => {
+  const q = [{ input: "17 U.S.C. 107", question: "May I quote <b>?", answer: "Fair use", made_up: false, accepted: true, reason: "r", official: null, source: null }];
+  assert.match(render(settings, index, board, q, new Date("2026-12-30")), /May I quote &#60;b&#62;\?<\/b> <small>Goede antwoord: 17 U\.S\.C\. 107, Fair use\./);
+});
+
 test("missing data is reported, never shown as zero cost", async () => {
   assert.match(render(settings, null, board, null), /Onbekend/);
   const real = globalThis.fetch;

@@ -53,6 +53,7 @@ test("registry server.json and server-card stay within schema limits", () => {
   const json = serverJson(version);
   const card = serverCard(version);
   const catalog = aiCatalog();
+  assert.equal(MCP_SERVER_NAME, "org.sourceaudit/sourceaudit");
   assert.equal(json.name, MCP_SERVER_NAME);
   assert.equal(json.version, version);
   assert.ok(json.description.length <= 100);

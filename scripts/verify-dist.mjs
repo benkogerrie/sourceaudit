@@ -170,6 +170,9 @@ if (!llms.includes("\n> ")) fail("llms.txt missing blockquote");
 if (!llms.includes("/api/v1/scores.json")) fail("llms.txt missing scores endpoint");
 if (!llms.includes("sourceaudit.org")) fail("llms.txt missing domain");
 if (!llms.includes("/llms-full.txt")) fail("llms.txt missing llms-full.txt");
+if (!llms.includes("org.sourceaudit/sourceaudit")) fail("llms.txt missing registry name");
+const llmsFull = readFileSync(join(dist, "llms-full.txt"), "utf8");
+if (!llmsFull.includes("org.sourceaudit/sourceaudit")) fail("llms-full.txt missing registry name");
 
 
 const catalog = json("api/v1/tasks.json");
@@ -438,7 +441,7 @@ if (articleCount !== reportLocs.length) fail(`Article JSON-LD on ${articleCount}
 
 const pkg = JSON.parse(readFileSync(join(process.cwd(), "package.json"), "utf8"));
 const registry = json("server.json");
-assert.equal(registry.name, "io.github.benkogerrie/sourceaudit");
+assert.equal(registry.name, "org.sourceaudit/sourceaudit");
 assert.equal(registry.version, pkg.version);
 assert.equal(registry.$schema, "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json");
 assert.equal(registry.remotes[0].type, "streamable-http");

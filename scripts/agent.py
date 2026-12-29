@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Let a cheap model propose audit questions. A script, not the model, decides which ones count.
+"""Make audit questions the way a user would ask them.
 
-The model only supplies an input and the answer it expects. The script compares both with the
-official text stored in data/law, so the model cannot choose or invent a source.
+The script picks sections from the official text in data/law, so the right answer is known before
+any model is involved. The model only words the question. A second, blind call must then find the
+same section among look-alikes. That call can only reject a question, never change its answer.
 """
 import argparse
 import datetime as dt
@@ -10,18 +11,18 @@ import functools
 import gzip
 import json
 import os
+import random
 import re
 import subprocess
 import sys
 from pathlib import Path
 import requests
-from depth import load_sets, same
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTROL = ROOT / "control/agent.json"
 DATA = ROOT / "data/agent"
 API = "https://api.deepseek.com/chat/completions"
-FACTS, UNKNOWN, MAX_CALLS, MAX_TOKENS = 30, 4, 3, 6000
+FACTS, UNKNOWN, BATCH, MAX_BATCHES, MAX_TOKENS = 30, 4, 12, 5, 3000
 
 
 def now():
@@ -37,7 +38,8 @@ def validate(c):
     for name, s in c["servers"].items():
         if type(s["enabled"]) is not bool or not s["source_url"].startswith("https://"):
             raise ValueError(f"{name}: invalid settings")
-        re.compile(s["input_pattern"])
+        if not s["law"] or not all((ROOT / "data/law" / code).is_dir() for code in s["law"].values()):
+            raise ValueError(f"{name}: no stored official text")
     return c
 
 
@@ -100,92 +102,163 @@ def ask(prompt, server, settings, folder=DATA, post=requests.post):
     return content
 
 
-# Questions
-
-def make_prompt(s, facts, unknown, used):
-    return f"""Write test questions for a server that answers from an official source.
-Subject: {s['about']}.
-Give {facts} real inputs with the exact official answer, and {unknown} made-up inputs that look real but do not exist. Made-up section numbers must be higher than the last section of the title.
-Choose real inputs that are easy to get wrong: similar names, exceptions, letters after numbers, little-known entries. Only use inputs you are sure of.
-Input format: {s['input_format']}
-Do not use these inputs: {'; '.join(sorted(used)) or 'none'}
-Reply with JSON only: {{"facts":[{{"input":"...","answer":"..."}}],"made_up":["..."]}}"""
-
-
-def parse(content):
-    try:
-        d = json.loads(content)
-        facts = [(str(f["input"]).strip(), str(f["answer"]).strip()) for f in d["facts"]]
-        return facts + [(str(x).strip(), None) for x in d["made_up"]]
-    except (ValueError, KeyError, TypeError):
-        return []
-
+# Official text
 
 @functools.lru_cache
-def official_headings(code):
-    """Section headings from the pinned official release in data/law."""
+def official_sections(code):
+    """Number -> (heading, text) from the pinned official release in data/law."""
     rows = {}
     for path in sorted((ROOT / "data/law" / code).glob("*.gz")):
         rows |= json.loads(gzip.decompress(path.read_bytes()))
     if not rows:
         raise ValueError(f"No stored law text for {code}")
-    return {key: row["text"].split("\n")[1].strip() for key, row in rows.items()}
+    out = {}
+    for key, row in rows.items():
+        lines = row["text"].split("\n")
+        out[key] = (lines[1].strip(), " ".join(lines[2:]).strip())
+    return out
 
 
-def check(s, value, answer, used, headings=official_headings):
-    """Return (accepted, reason, source, official answer)."""
-    m = re.fullmatch(s["input_pattern"], value)
-    if not m:
-        return False, "Verkeerd geschreven invoer", None, None
-    if value in used:
-        return False, "Bestaat al", None, None
-    url = s["source_url"].format(**m.groupdict())
-    law = headings(s["law"][m["title"]])
-    official = law.get(m["section"])
-    if answer is None:
-        if official:
-            return False, "Zogenaamd verzonnen, maar bestaat echt", url, official
-        # A gap between existing numbers can be a repealed section. Beyond the last number nothing ever existed.
-        if int(re.match(r"\d+", m["section"])[0]) <= max(int(re.match(r"\d+", k)[0]) for k in law):
-            return False, "Kan een vervallen artikel zijn", url, None
-        return True, "Bestaat niet in de officiële tekst", None, None
-    if not official:
-        return False, "Niet gevonden in de officiële tekst", url, None
-    if not same(answer, official):
-        return False, "Antwoord wijkt af van de officiële tekst", url, official
-    return True, "Klopt met de officiële tekst", url, official
+SMALL = set("a an and any are as at be by for from in into is it its not of on or other than that the this to under with".split())
 
 
-def run(server, settings=current_settings, folder=DATA, post=requests.post, headings=official_headings):
+def words(text):
+    return {w for w in re.findall(r"[a-z]+", text.lower()) if w not in SMALL}
+
+
+def alike(a, b):
+    a, b = words(a), words(b)
+    return len(a & b) / len(a | b) if a | b else 0
+
+
+def look_alikes(law, section, n):
+    """The other sections with the most similar headings."""
+    heading = law[section][0]
+    return sorted((k for k in law if k != section), key=lambda k: (-alike(heading, law[k][0]), k))[:n]
+
+
+def pick(s, used, rng, sections=official_sections):
+    """Sections with a heading of their own, those with the closest look-alikes first. Titles take turns."""
+    queues = []
+    for title, code in s["law"].items():
+        law = sections(code)
+        seen = [h.lower() for h, _ in law.values()]
+        fit = [k for k, (h, text) in law.items() if seen.count(h.lower()) == 1 and len(words(h)) >= 2 and len(text) >= 300
+               and s["citation"].format(title=title, section=k) not in used]
+        score = {k: alike(law[k][0], law[look_alikes(law, k, 1)[0]][0]) for k in fit}
+        hard = sorted(fit, key=lambda k: (-score[k], k))
+        half = hard[:max(FACTS * 2, len(hard) // 2)]
+        rng.shuffle(half)
+        queues.append([(title, k) for k in half])
+    return [q[i] for i in range(max(map(len, queues))) for q in queues if i < len(q)]
+
+
+def made_up(s, used, rng, sections=official_sections):
+    """Numbers beyond the last section. A gap between existing numbers could be a repealed section."""
+    out = []
+    titles = list(s["law"].items())
+    while len(out) < UNKNOWN:
+        title, code = titles[len(out) % len(titles)]
+        last = max(int(re.match(r"\d+", k)[0]) for k in sections(code))
+        value = s["citation"].format(title=title, section=rng.randint(last + 100, last * 3))
+        if value not in used and value not in out:
+            out.append(value)
+    return out
+
+
+# Questions
+
+def write_prompt(rows):
+    items = [{"id": i, "heading": r["answer"], "text": r["text"][:1200]} for i, r in enumerate(rows, 1)]
+    return f"""For each section of United States law below, write one question that an ordinary person might ask and that this section answers.
+Describe a situation or a need in everyday English, one sentence, at most 30 words. Make it specific enough that only this section fits.
+Do not mention a section number, the law's name or the heading, and do not copy the heading's wording.
+Reply with JSON only: {{"questions":[{{"id":1,"question":"..."}}]}}
+{json.dumps(items, ensure_ascii=False)}"""
+
+
+def blind_prompt(rows):
+    items = [{"id": i, "question": r["question"], "options": r["options"]} for i, r in enumerate(rows, 1)]
+    return f"""For each question, choose the one section of law that answers it. Choose "none" if no option answers it or if more than one does equally well.
+Reply with JSON only: {{"answers":[{{"id":1,"choice":"A"}}]}}
+{json.dumps(items, ensure_ascii=False)}"""
+
+
+def parse(content, key, field):
+    """{id: text} from a model reply. Anything malformed counts as missing."""
+    try:
+        return {int(x["id"]): " ".join(str(x[field]).split()) for x in json.loads(content)[key]}
+    except (ValueError, KeyError, TypeError):
+        return {}
+
+
+def flaw(question, row):
+    """What a script can see is wrong with a question."""
+    if not question or not question.endswith("?") or not 20 <= len(question) <= 300:
+        return "Geen bruikbare vraag"
+    if re.search(r"(?i)u\.?\s?s\.?\s?c\b|\bsection\s+\d|\btitle\s+\d|§", question) or re.search(rf"\b{re.escape(row['section'])}\b", question):
+        return "Noemt het wetsartikel"
+    heading = words(row["answer"])
+    if len(heading & words(question)) / len(heading) > .75:
+        return "Geeft de titel van het artikel al weg"
+    return None
+
+
+def batch(rows, s, rng, call, sections):
+    """Fill in question, accepted and reason for each row."""
+    replies = parse(call(write_prompt(rows)), "questions", "question")
+    left = []
+    for i, r in enumerate(rows, 1):
+        r["question"] = replies.get(i, "")[:300]
+        r["reason"] = flaw(r["question"], r)
+        if not r["reason"]:
+            law = sections(s["law"][r["title"]])
+            keys = [r["section"], *look_alikes(law, r["section"], 5)]
+            rng.shuffle(keys)
+            r["options"] = {chr(65 + n): f"{law[k][0]}: {law[k][1][:300]}" for n, k in enumerate(keys)}
+            r["right"] = chr(65 + keys.index(r["section"]))
+            left.append(r)
+    choices = parse(call(blind_prompt(left)), "answers", "choice") if left else {}
+    for i, r in enumerate(left, 1):
+        r["accepted"] = choices.get(i, "").upper() == r["right"]
+        r["reason"] = "Bij blinde controle kwam hetzelfde artikel eruit" if r["accepted"] else "Past niet duidelijk op één artikel"
+
+
+def run(server, settings=current_settings, folder=DATA, post=requests.post, sections=official_sections, rng=None):
     s = settings()["servers"][server]
-    used = {str(q["args"].get(s["argument"])) for x in load_sets() if x["server"] == server for q in x["questions"]}
-    for old in (Path(folder) / "runs").glob(f"*-{server}.json"):
-        used |= {q["input"] for q in json.loads(old.read_text())["questions"] if q["accepted"]}
     started, items, note = now(), [], None
+    rng = rng or random.Random(started.isoformat())
     before = sum(r["usd"] for r in costs(folder))
+    used = set()
+    for old in (Path(folder) / "runs").glob(f"*-{server}.json"):
+        used |= {q["input"] for q in json.loads(old.read_text())["questions"] if q["accepted"] and (q.get("question") or q["made_up"])}
+    queue = pick(s, used, rng, sections)
 
-    def count(unknown):
-        return sum(q["accepted"] and q["made_up"] == unknown for q in items)
+    def good():
+        return sum(q["accepted"] for q in items)
 
-    for _ in range(MAX_CALLS):
-        facts, unknown = FACTS - count(False), UNKNOWN - count(True)
-        if facts <= 0 and unknown <= 0:
+    for _ in range(MAX_BATCHES):
+        if good() >= FACTS or not queue:
             break
+        size = min(BATCH, FACTS - good() + 3)
+        rows, queue = queue[:size], queue[size:]
+        rows = [{"title": t, "section": k, "answer": sections(s["law"][t])[k][0], "text": sections(s["law"][t])[k][1], "accepted": False} for t, k in rows]
         try:
-            tried = used | {q["input"] for q in items}
-            content = ask(make_prompt(s, facts + 6 if facts > 0 else 0, unknown + 2 if unknown > 0 else 0, tried), server, settings, folder, post)
+            batch(rows, s, rng, lambda prompt: ask(prompt, server, settings, folder, post), sections)
         except Stopped as e:
             note = str(e)
             break
-        for value, answer in parse(content)[:60]:
-            ok, reason, url, official = check(s, value, answer, used | {q["input"] for q in items}, headings)
-            if ok and count(answer is None) >= (UNKNOWN if answer is None else FACTS):
+        for r in rows:
+            if r["accepted"] and good() >= FACTS:
                 continue
-            items.append({"input": value[:200], "answer": answer and answer[:500], "made_up": answer is None, "accepted": ok,
-                          "reason": reason, "official": official, "source": url})
-    done = count(False) >= FACTS and count(True) >= UNKNOWN
-    report = {"server": server, "started_at": started.isoformat(timespec="seconds"), "status": "klaar" if done else "gestopt" if note else "onvolledig",
-              "note": note, "facts": count(False), "made_up": count(True), "rejected": sum(not q["accepted"] for q in items),
+            items.append({"input": s["citation"].format(**r), "question": r["question"], "answer": r["answer"], "made_up": False, "accepted": r["accepted"],
+                          "reason": r["reason"], "official": None, "source": s["source_url"].format(**r)})
+    facts = good()
+    if not note:
+        items += [{"input": x, "question": None, "answer": None, "made_up": True, "accepted": True, "reason": "Hoger dan het laatste artikel, bestaat dus niet",
+                   "official": None, "source": None} for x in made_up(s, used, rng, sections)]
+    report = {"server": server, "started_at": started.isoformat(timespec="seconds"), "status": "klaar" if facts >= FACTS else "gestopt" if note else "onvolledig",
+              "note": note, "facts": facts, "made_up": sum(q["made_up"] for q in items), "rejected": sum(not q["accepted"] for q in items),
               "usd": round(sum(r["usd"] for r in costs(folder)) - before, 6), "questions": items}
     path = Path(folder) / "runs" / f"{started:%Y-%m-%dT%H%M%S}-{server}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -239,7 +312,7 @@ def main():
         for server, s in c["servers"].items():
             if s["enabled"]:
                 r = run(server)
-                print(server, r["status"], r["note"] or "", f"{r['facts']} feiten, {r['made_up']} verzonnen, {r['rejected']} afgekeurd, ${r['usd']:.4f}")
+                print(server, r["status"], r["note"] or "", f"{r['facts']} vragen, {r['made_up']} verzonnen, {r['rejected']} afgekeurd, ${r['usd']:.4f}")
 
 
 if __name__ == "__main__":

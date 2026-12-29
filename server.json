@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.benkogerrie/sourceaudit",
+  "name": "org.sourceaudit/sourceaudit",
   "title": "SourceAudit",
   "description": "Independent MCP ratings of public AI sources. Five-pillar scores, task checks, official lookups.",
   "version": "0.9.0",

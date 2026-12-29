@@ -68,6 +68,10 @@ The SVG is static (`/badge/<slug>.svg`). It is not for sale and does not change 
 Maintained by Robbie Höll — AI Architect  
 [github.com/benkogerrie/sourceaudit](https://github.com/benkogerrie/sourceaudit)
 
+## MCP Registry
+
+SourceAudit is published to the [official MCP Registry](https://registry.modelcontextprotocol.io) as `org.sourceaudit/sourceaudit`. Publishing uses DNS authentication for sourceaudit.org. There are no secrets in this repository; never commit private keys.
+
 ## Read-only MCP
 
 Connect a Streamable HTTP client to `https://sourceaudit.org/mcp` without credentials. For example, run `claude mcp add --transport http sourceaudit https://sourceaudit.org/mcp`. Send JSON-RPC via POST with Content-Type application/json and Accept application/json, text/event-stream. Initialize, send notifications/initialized, then use tools/list and tools/call. No sessions or GET stream. Browser origins must match the endpoint.

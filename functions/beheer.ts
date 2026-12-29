@@ -7,7 +7,7 @@ const ACTIONS = `https://github.com/${REPO}/actions/workflows/`;
 type Settings = { enabled: boolean; monthly_limit_usd: number; model: string; servers: Record<string, { enabled: boolean }> };
 type Run = { server: string; started_at: string; status: string; note: string | null; facts: number; made_up: number; rejected: number; usd: number; file: string };
 type Index = { cost_per_day: Record<string, number>; cost_per_server: Record<string, Record<string, number>>; runs: Run[] };
-type Question = { input: string; answer: string | null; made_up: boolean; accepted: boolean; reason: string; official: string | null; source: string | null };
+type Question = { input: string; question?: string | null; answer: string | null; made_up: boolean; accepted: boolean; reason: string; official: string | null; source: string | null };
 type Board = { updated: string; items: { title: string; state: string; who: string; next: string; link?: string }[] };
 
 const esc = (v: unknown) => String(v ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -32,7 +32,7 @@ export function render(settings: Settings | null, index: Index | null, board: Bo
   const last = index?.runs[0];
   const rejected = questions?.filter((q) => !q.accepted) ?? [];
   const accepted = questions?.filter((q) => q.accepted) ?? [];
-  const list = (rows: Question[]) => `<ul class="rows">${rows.map((q) => `<li><b>${esc(q.input)}</b> ${q.made_up ? "<i>verzonnen vraag</i>" : esc(q.answer)}<small>${esc(q.reason)}${!q.accepted && q.official ? `. De bron zegt: ${esc(q.official)}` : ""} ${link(q.source, "Bron")}</small></li>`).join("")}</ul>`;
+  const list = (rows: Question[]) => `<ul class="rows">${rows.map((q) => `<li><b>${esc(q.question || q.input)}</b> ${q.made_up ? "<i>verzonnen artikel</i>" : q.question ? "" : esc(q.answer)}<small>${q.question ? `Goede antwoord: ${esc(q.input)}, ${esc(q.answer)}. ` : ""}${esc(q.reason)}${!q.accepted && q.official ? `. De bron zegt: ${esc(q.official)}` : ""} ${link(q.source, "Bron")}</small></li>`).join("")}</ul>`;
   return `<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Beheer SourceAudit</title><link rel="icon" href="/favicon.svg"><style>
 :root{--paper:#f3efe6;--ink:#161410;--muted:#5c574c;--rule:#cfc6b4;--card:#faf7f0;--red:#8c1d1d;--green:#1b4332}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif}
@@ -52,7 +52,7 @@ ${settings ? `<div class="now"><div><small>Vragenmaker (${esc(settings.model)})<
 <p><small>De knop opent GitHub. Klik daar op “Run workflow”, kies wat je wilt en bevestig. Alleen jij en anderen met schrijfrechten kunnen dit. Een wijziging is hier binnen ongeveer vijf minuten zichtbaar.</small></p>` : missing}
 <h2>Wacht op jou</h2><ul class="rows" id="prs"><li>Voorstellen worden geladen…</li></ul>
 <h2>Waar wordt aan gewerkt</h2>${board ? `<ul class="rows">${board.items.map((i) => `<li><span class="tag ${i.state in STATES ? i.state : ""}">${esc(STATES[i.state] ?? i.state)}</span><b>${esc(i.title)}</b><small>${esc(i.who)}. Volgende stap: ${esc(i.next)}. ${link(i.link, "Bekijken")}</small></li>`).join("")}</ul><p><small>Bijgewerkt op ${esc(day(board.updated))}. Alle AI’s houden deze lijst bij.</small></p>` : missing}
-<h2>Laatste vragen</h2>${!index ? missing : !last ? "<p>Er is nog geen ronde gedraaid.</p>" : `<p>${esc(last.server)}, ${esc(day(last.started_at))}: ${last.facts} vragen en ${last.made_up} verzonnen vragen goedgekeurd, ${last.rejected} afgekeurd. Kosten: ${usd(last.usd)}.${last.note ? ` <span class="warn">Gestopt: ${esc(last.note)}.</span>` : ""}</p>${questions ? `<details open><summary>Afgekeurd (${rejected.length})</summary>${list(rejected)}</details><details><summary>Goedgekeurd (${accepted.length})</summary>${list(accepted)}</details>` : missing}`}
+<h2>Laatste vragen</h2>${!index ? missing : !last ? "<p>Er is nog geen ronde gedraaid.</p>" : `<p>${esc(last.server)}, ${esc(day(last.started_at))}: ${last.facts} vragen en ${last.made_up} verzonnen artikelen goedgekeurd, ${last.rejected} afgekeurd. Kosten: ${usd(last.usd)}.${last.note ? ` <span class="warn">Gestopt: ${esc(last.note)}.</span>` : ""}</p>${questions ? `<details open><summary>Afgekeurd (${rejected.length})</summary>${list(rejected)}</details><details><summary>Goedgekeurd (${accepted.length})</summary>${list(accepted)}</details>` : missing}`}
 ${index && index.runs.length > 1 ? `<h2>Eerdere rondes</h2><ul class="rows">${index.runs.slice(1).map((r) => `<li><span class="tag">${usd(r.usd)}</span>${esc(r.server)}, ${esc(day(r.started_at))}<small>${esc(r.status)}: ${r.facts + r.made_up} goedgekeurd, ${r.rejected} afgekeurd</small></li>`).join("")}</ul>` : ""}
 ${Object.keys(perServer).length ? `<h2>Kosten per server deze maand</h2><ul class="rows">${Object.entries(perServer).map(([k, v]) => `<li><span class="tag">${usd(v)}</span>${esc(k)}</li>`).join("")}</ul><p><small>Berekend met het hoogste tarief, dus de rekening van DeepSeek valt gelijk of lager uit.</small></p>` : ""}
 </main><script>${SCRIPT}</script></body></html>`;
