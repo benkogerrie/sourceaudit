@@ -21,11 +21,17 @@ test("a user question is shown with its right answer", () => {
   assert.match(render(settings, index, board, q, new Date("2026-12-30")), /May I quote &#60;b&#62;\?<\/b> <small>Goede antwoord: 17 U\.S\.C\. 107, Fair use\./);
 });
 
-test("a test result is shown as provisional, and an unreadable one never as a score", () => {
-  const summary = { bovenaan: 20, lager: 5, gemist: 2, "terecht niets": 4, "verzonnen antwoord": 0, onleesbaar: 0, "niet bereikbaar": 0 };
-  const show = (status, note) => render(settings, { ...index, runs: [{ ...run, review: { by: "Claude", removed: 3 }, result: { status, note, tested_at: run.started_at, summary } }] }, board, []);
-  assert.match(show("getest", null), /20 van 27 vragen[^]*Telt niet mee in de ranglijst[^]*Nagelezen door Claude: 3/);
-  assert(!show("onleesbaar", "x").includes("20 van 27"));
+test("servers are compared, best first, and an unreadable one gets no score", () => {
+  const result = (name, bovenaan, status = "getest") => ({ name, status, note: "Kon niet lezen", tested_at: run.started_at,
+    summary: { bovenaan, lager: 20 - bovenaan, gemist: 0, "terecht niets": 0, "verzonnen antwoord": 0, onleesbaar: 0, "niet bereikbaar": 0 } });
+  const page = render(settings, { ...index, runs: [{ ...run, review: { by: "Claude", removed: 3 }, results: [result("Kapot", 19, "onleesbaar"), result("Zwak", 5), result("Sterk", 18)] }] }, board, []);
+  assert.match(page, /18 van 20[^]*Sterk[^]*5 van 20[^]*Zwak[^]*Geen uitslag[^]*Kapot[^]*telt niet mee in de ranglijst[^]*Nagelezen door Claude: 3/);
+  assert(!page.includes("19 van 20"));
+});
+
+test("the reviewer's exam is shown", () => {
+  const exam = { model: "gemini", taken_at: run.started_at, passed: false, found: 4, errors: 8, wrongly_rejected: 2, good: 22 };
+  assert.match(render(settings, { ...index, exam }, board, []), /Gezakt<\/b>[^]*4 van 8/);
 });
 
 test("missing data is reported, never shown as zero cost", async () => {

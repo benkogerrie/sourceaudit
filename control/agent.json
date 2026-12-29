@@ -7,6 +7,14 @@
     "output": 1.2
   },
   "price_source": "https://api-docs.deepseek.com/quick_start/pricing (peak rate without cache discount, read 2026-12-28)",
+  "reviewer": {
+    "model": "gemini-3.1-flash-lite",
+    "price_per_million_usd": {
+      "input": 0.25,
+      "output": 1.5
+    },
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid rate; the free tier costs nothing, read 2026-12-29)"
+  },
   "servers": {
     "groundrules": {
       "enabled": true,
@@ -15,18 +23,57 @@
         "17": "usc17"
       },
       "citation": "{title} U.S.C. {section}",
-      "source_url": "https://www.govinfo.gov/link/uscode/{title}/{section}",
-      "test": {
-        "url": "https://law.agentlookups.ai/mcp",
-        "search_tool": "law_search",
-        "get_tool": "law_get_section",
-        "get_argument": "citation",
-        "get_path": "result.heading",
-        "search_extra": {
-          "sources": "us",
-          "limit": 10
-        }
+      "source_url": "https://www.govinfo.gov/link/uscode/{title}/{section}"
+    }
+  },
+  "search_tests": {
+    "groundrules": {
+      "name": "GroundRules",
+      "url": "https://law.agentlookups.ai/mcp",
+      "search_tool": "law_search",
+      "get_tool": "law_get_section",
+      "get_argument": "citation",
+      "get_path": "result.heading",
+      "search_extra": {
+        "sources": "us",
+        "limit": 10
       }
+    },
+    "us-codex": {
+      "name": "US Codex",
+      "url": "https://uscodex.org/mcp",
+      "search_tool": "search",
+      "search_extra": {
+        "corpus": "usc"
+      },
+      "hit_pattern": "\\]\\((?:https://uscodex\\.org)?/usc/(\\d+)/([0-9A-Za-z-]+)"
+    },
+    "uscode-ecfr": {
+      "name": "US Code Federal Statutes",
+      "url": "https://uscode.ecfr.io/mcp",
+      "search_tool": "search_uscode",
+      "search_extra": {
+        "limit": 10
+      },
+      "max_question": 300
+    },
+    "uscode-caseyjhand": {
+      "name": "US Code (Casey Hand)",
+      "url": "https://us-code.caseyjhand.com/mcp",
+      "search_tool": "uscode_search_sections",
+      "search_extra": {
+        "limit": 10
+      },
+      "words_only": true
+    },
+    "corpus": {
+      "name": "Corpus",
+      "url": "https://corpuslaw.us/api/mcp",
+      "search_tool": "law.search",
+      "search_extra": {
+        "limit": 10
+      },
+      "pause": 7
     }
   }
 }

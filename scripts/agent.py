@@ -16,6 +16,7 @@ import random
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 import requests
 
@@ -23,6 +24,8 @@ ROOT = Path(__file__).resolve().parents[1]
 CONTROL = ROOT / "control/agent.json"
 DATA = ROOT / "data/agent"
 API = "https://api.deepseek.com/chat/completions"
+REVIEW_API = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+REVIEW_TOKENS = 8000
 FACTS, UNKNOWN, BATCH, MAX_BATCHES, MAX_TOKENS = 30, 4, 10, 6, 4000
 LONGEST = 8000  # characters: the fact check must be able to read the whole section
 
@@ -35,8 +38,13 @@ def validate(c):
     limit = c["monthly_limit_usd"]
     if type(c["enabled"]) is not bool or isinstance(limit, bool) or not isinstance(limit, (int, float)) or not 0 <= limit <= 100:
         raise ValueError("enabled must be true or false and the monthly limit between 0 and 100 dollars")
-    if min(c["price_per_million_usd"][k] for k in ("input", "output")) <= 0:
+    if min(x["price_per_million_usd"][k] for x in (c, c["reviewer"]) for k in ("input", "output")) <= 0:
         raise ValueError("Prices must be above zero, otherwise the limit does nothing")
+    if not re.fullmatch(r"[a-z0-9.-]+", c["reviewer"]["model"]) or "deepseek" in c["reviewer"]["model"]:
+        raise ValueError("The reviewer must be a different model")
+    for name, t in c["search_tests"].items():
+        if not t["url"].startswith("https://") or not t["name"]:
+            raise ValueError(f"{name}: invalid search test")
     for name, s in c["servers"].items():
         if type(s["enabled"]) is not bool or not s["source_url"].startswith("https://"):
             raise ValueError(f"{name}: invalid settings")
@@ -72,30 +80,52 @@ class Stopped(Exception):
     pass
 
 
-def ask(prompt, server, settings, folder=DATA, post=requests.post):
+def deepseek(c, prompt):
+    def read(body):
+        u = body["usage"]
+        return body["choices"][0]["message"]["content"], u["prompt_tokens"], u["completion_tokens"]
+    return API, {"Authorization": "Bearer " + os.environ["DEEPSEEK_API_KEY"]}, {
+        "model": c["model"], "max_tokens": MAX_TOKENS, "thinking": {"type": "disabled"},
+        "response_format": {"type": "json_object"}, "messages": [{"role": "user", "content": prompt}]}, MAX_TOKENS, read
+
+
+def gemini(c, prompt):
+    def read(body):
+        u = body["usageMetadata"]
+        text = "".join(x.get("text", "") for x in body["candidates"][0]["content"]["parts"])
+        return text, u["promptTokenCount"], u.get("candidatesTokenCount", 0) + u.get("thoughtsTokenCount", 0)
+    return REVIEW_API.format(model=c["model"]), {"x-goog-api-key": os.environ["GEMINI_API_KEY"]}, {
+        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        "generationConfig": {"responseMimeType": "application/json", "maxOutputTokens": REVIEW_TOKENS}}, REVIEW_TOKENS, read
+
+
+def ask(prompt, server, settings, folder=DATA, post=requests.post, reviewer=False, wait=45):
+    """The only place that calls a paid model. Writer and reviewer share the switches and the monthly limit."""
     c = settings()
     if not c["enabled"] or not c["servers"].get(server, {}).get("enabled"):
         raise Stopped("uitgezet")
+    limit = c["monthly_limit_usd"]
+    c, name = (c["reviewer"], "Gemini") if reviewer else (c, "DeepSeek")
+    url, headers, body, most, read = (gemini if reviewer else deepseek)(c, prompt)
     # One token per byte is more than any real text uses, so this is an upper bound.
-    ceiling = price(c, len(prompt.encode()) + 500, MAX_TOKENS)
-    if spent(now().strftime("%Y-%m"), folder) + ceiling > c["monthly_limit_usd"]:
+    ceiling = price(c, len(prompt.encode()) + 500, most)
+    if spent(now().strftime("%Y-%m"), folder) + ceiling > limit:
         raise Stopped("maandlimiet bereikt")
     row = {"at": now().isoformat(timespec="seconds"), "server": server, "model": c["model"], "usd": round(ceiling, 6), "estimated": True}
     content = None
     try:
-        r = post(API, timeout=300, headers={"Authorization": "Bearer " + os.environ["DEEPSEEK_API_KEY"]}, json={
-            "model": c["model"], "max_tokens": MAX_TOKENS, "thinking": {"type": "disabled"},
-            "response_format": {"type": "json_object"}, "messages": [{"role": "user", "content": prompt}]})
-        if r.status_code != 200:
+        for attempt in range(3):
+            reply = post(url, timeout=300, headers=headers, json=body)
+            if reply.status_code != 429 or attempt == 2:
+                break
+            time.sleep(wait)  # The free tier allows only a few calls per minute.
+        if reply.status_code != 200:
             # Never print the response headers or request: they can hold the key.
-            raise Stopped(f"DeepSeek gaf fout {r.status_code}")
-        body = r.json()
-        u = body["usage"]
-        row |= {"tokens_in": u["prompt_tokens"], "tokens_out": u["completion_tokens"], "estimated": False,
-                "usd": round(price(c, u["prompt_tokens"], u["completion_tokens"]), 6)}
-        content = body["choices"][0]["message"]["content"]
+            raise Stopped(f"{name} gaf fout {reply.status_code}")
+        content, tokens_in, tokens_out = read(reply.json())
+        row |= {"tokens_in": tokens_in, "tokens_out": tokens_out, "estimated": False, "usd": round(price(c, tokens_in, tokens_out), 6)}
     except (requests.RequestException, ValueError, KeyError, IndexError, TypeError) as e:
-        raise Stopped(f"DeepSeek gaf geen bruikbaar antwoord ({type(e).__name__})") from None
+        raise Stopped(f"{name} gaf geen bruikbaar antwoord ({type(e).__name__})") from None
     finally:
         # Without a usage report the ceiling is booked: too high is safer than too low.
         Path(folder).mkdir(parents=True, exist_ok=True)
@@ -330,8 +360,10 @@ def write_index(folder=DATA):
         result = Path(folder) / "results" / p.name
         if result.exists():
             v = json.loads(result.read_text())
-            runs[-1]["result"] = {k: v[k] for k in ("status", "note", "tested_at", "summary")}
-    (Path(folder) / "index.json").write_text(json.dumps({"cost_per_day": days, "cost_per_server": servers, "runs": runs}, ensure_ascii=False, indent=1) + "\n")
+            runs[-1]["results"] = [{k: x[k] for k in ("name", "status", "note", "tested_at", "summary")} for x in v["servers"].values()]
+    exam = Path(folder) / "exam.json"
+    exam = {k: v for k, v in json.loads(exam.read_text()).items() if k in ("model", "taken_at", "passed", "found", "errors", "wrongly_rejected", "good")} if exam.exists() else None
+    (Path(folder) / "index.json").write_text(json.dumps({"exam": exam, "cost_per_day": days, "cost_per_server": servers, "runs": runs}, ensure_ascii=False, indent=1) + "\n")
 
 
 def change(c, action, server=None, limit=None):
