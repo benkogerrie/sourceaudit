@@ -16,7 +16,7 @@ body:
     validations: {required: true}
   - type: textarea
     id: scope
-    attributes: {label: What should it answer correctly?, description: Name the tool and the facts it covers. State what it does not cover.}
+    attributes: {label: "What should it answer correctly?", description: "Name the tool and the facts it covers. State what it does not cover."}
     validations: {required: true}
   - type: textarea
     id: sources
