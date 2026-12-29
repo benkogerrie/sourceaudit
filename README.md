@@ -45,8 +45,11 @@ npm run dev      # local Vite
 
 Build outputs:
 
-- `/` leaderboard + evidence drawers
+- `/` MCP benchmark overview (links to detail pages)
+- `/servers` and `/servers/<slug>` audited MCP endpoints
+- `/tasks` and `/tasks/<task-slug>` measured operations
 - `/methodology`
+- `/sitemap.xml`
 - `/llms.txt`
 - `/api/v1/tasks.json` task catalog and supporting evidence
 - `/api/v1/history.json` daily observations

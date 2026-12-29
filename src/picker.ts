@@ -1,4 +1,5 @@
 import { labels, rating } from "./ratings";
+import { taskHeading, taskPath } from "./routes";
 import { select, tasks } from "./select";
 import type { Catalog } from "./catalog";
 
@@ -66,8 +67,8 @@ async function start(form: HTMLFormElement, output: HTMLElement) {
             ? "First match · "
             : "Only qualifying source · ") + s.name;
       const link = document.createElement("a");
-      link.href = "#rating-" + s.slug;
-      link.textContent = "View task rating";
+      link.href = taskPath(s.id);
+      link.textContent = "Open " + taskHeading(s.id, s.title) + " task page";
       const code = document.createElement("code");
       code.textContent =
         s.kind === "official"
