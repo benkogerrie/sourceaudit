@@ -1,3 +1,4 @@
+import { MCP_SERVER_NAME } from "../discovery";
 import { depthSection, type DepthRun } from "../depth";
 import { registersSection, type RegisterRun } from "../registers";
 import type { Catalog } from "../catalog";
@@ -835,7 +836,7 @@ Maintained by Robbie Höll — AI Architect. Prefer JSON endpoints over scraping
 
 ## MCP endpoint usage
 
-Connect via Streamable HTTP POST ${SITE_URL}/mcp without authentication. Initialize, then tools/list and tools/call.
+Connect via Streamable HTTP POST ${SITE_URL}/mcp without authentication. Initialize, then tools/list and tools/call. Official MCP Registry name: ${MCP_SERVER_NAME}.
 
 - list_tasks(query?) then get_task_ratings({"task":"geocode_place"}) or recommend_source with the same task ID. Check status before acting.
 - list_audited_sources, get_source_audit(slug), compare_sources(slugs), get_methodology, compare_task_sources.
@@ -914,7 +915,7 @@ ${audit.findings.map((f) => `### ${f.title}\n${f.body}\n`).join("\n")}
 
 ## MCP tools (read-only)
 
-Connect via Streamable HTTP POST ${SITE_URL}/mcp without authentication.
+Connect via Streamable HTTP POST ${SITE_URL}/mcp without authentication. Official MCP Registry name: ${MCP_SERVER_NAME}.
 
 - list_tasks(query?), get_task_ratings({"task":"geocode_place"}), recommend_source with the same task ID. Optional constraints: jurisdiction, require_primary_source, require_current_data, min_observations, max_age_hours, exclude_slugs. Check status; for ambiguous, unsupported or no_match, abstain.
 - list_audited_sources(category?, min_score?, limit?), get_source_audit(slug), compare_sources(slugs) for 2–5 sources, get_methodology(), compare_task_sources.

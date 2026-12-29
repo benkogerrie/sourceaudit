@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { SITE_URL } from "./engine/types";
 
-export const MCP_SERVER_NAME = "io.github.benkogerrie/sourceaudit";
+export const MCP_SERVER_NAME = "org.sourceaudit/sourceaudit";
 export const MCP_REMOTE_URL = `${SITE_URL}/mcp`;
 export const SERVER_JSON_SCHEMA = "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json";
 export const SERVER_CARD_SCHEMA = "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json";
