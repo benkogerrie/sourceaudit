@@ -3,8 +3,8 @@ title 17 amended by the 119th Congress: 1 others: 133
 title 18 amended by the 119th Congress: 6 others: 1115
 title 26 amended by the 119th Congress: 146 others: 1555
 title 42 amended by the 119th Congress: 145 others: 5797
-groundrules answered 47 of 47 full 23 below 24
-us-codex answered 47 of 47 full 46 below 1
-uscode-ecfr answered 47 of 47 full 23 below 24
-uscode-caseyjhand answered 47 of 47 full 47 below 0
-corpus answered 47 of 47 full 22 below 25
+groundrules checked 24 really different []
+us-codex checked 47 really different [('5 U.S.C. 8425', 7), ('5 U.S.C. 5315', 14), ('18 U.S.C. 2258A', 7), ('18 U.S.C. 1992', 21), ('18 U.S.C. 3014', 14), ('26 U.S.C. 139M', 7), ('26 U.S.C. 6434', 7), ('26 U.S.C. 354', 7), ('42 U.S.C. 12745', 28), ('42 U.S.C. 300hh-32', 3), ('42 U.S.C. 3535', 7), ('42 U.S.C. 12748', 7), ('42 U.S.C. 1395m-1', 7)]
+uscode-ecfr checked 24 really different [('26 U.S.C. 139M', 7), ('26 U.S.C. 6434', 7), ('26 U.S.C. 354', 7), ('42 U.S.C. 12745', 28), ('42 U.S.C. 3535', 7), ('42 U.S.C. 12748', 7), ('42 U.S.C. 1395m-1', 7)]
+uscode-caseyjhand checked 0 really different []
+corpus checked 25 really different [('5 U.S.C. 5348', 136), ('26 U.S.C. 139M', 245), ('26 U.S.C. 6434', 7), ('26 U.S.C. 354', 7), ('42 U.S.C. 1471a', 307), ('42 U.S.C. 12745', 996), ('42 U.S.C. 300hh-32', 3), ('42 U.S.C. 19503', 1177), ('42 U.S.C. 12773', 12), ('42 U.S.C. 5304', 37), ('42 U.S.C. 3535', 140), ('42 U.S.C. 12748', 14), ('42 U.S.C. 1395m-1', 7)]
