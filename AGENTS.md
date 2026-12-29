@@ -4,7 +4,7 @@ Several agents work here, started from separate chats. `control/board.json` is t
 
 1. Before starting, read `control/board.json` and the open pull requests. If someone is already on it, build on that work or stop.
 2. One task, one branch, one pull request. Prefix the branch with your name: `claude/`, `codex/` or `cursor/`.
-3. In the same pull request, update your task on the board: `state` (`live`, `bezig` or `wacht`), `who`, `next`, `link` and the `updated` date. Write in plain Dutch, for a reader who does not program.
+3. In the same pull request, update your task on the board: `state` (`live`, `bezig`, `wacht` or `klaar`), `who`, `next`, `link` and the `updated` date. Write in plain Dutch, for a reader who does not program.
 4. The owner decides what goes live. Do not merge without his explicit approval.
 5. This repository is public. Never add keys, private mail, names of people who declined, or anything else not meant for everyone.
 6. The official source decides whether an answer is right, never a model or a majority of models.

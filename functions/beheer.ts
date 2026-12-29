@@ -18,7 +18,7 @@ const esc = (v: unknown) => String(v ?? "").replace(/[&<>"']/g, (c) => `&#${c.ch
 const link = (url: string | null | undefined, text: string) => url?.startsWith("https://") ? `<a href="${esc(url)}">${esc(text)}</a>` : "";
 const usd = (n: number) => "$" + n.toFixed(n > 0 && n < 1 ? 3 : 2).replace(".", ",");
 const day = (s: string) => new Date(s).toLocaleDateString("nl-NL", { day: "numeric", month: "long", timeZone: "Europe/Amsterdam" });
-const STATES: Record<string, string> = { live: "Live", bezig: "Mee bezig", wacht: "Wacht" };
+const STATES: Record<string, string> = { live: "Live", bezig: "Mee bezig", wacht: "Wacht", klaar: "Afgerond" };
 
 async function read<T>(path: string): Promise<T | null> {
   try {
@@ -54,7 +54,7 @@ a{color:var(--red)}.top{border-bottom:2px solid var(--ink);padding-bottom:16px}.
 .meter{height:8px;background:var(--rule);width:180px;margin-top:8px}.meter i{display:block;height:100%;background:var(--ink)}
 .btn{display:inline-block;background:var(--ink);color:var(--paper);padding:11px 18px;text-decoration:none;font-weight:600}.btn.stop{background:var(--red)}.btn.alt{background:none;color:var(--ink);border:1px solid var(--ink)}.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}.rows li{padding:11px 0;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}.rows small{display:block}.rows i{color:var(--muted)}
-.tag{float:right;margin-left:12px;font-size:.85rem;font-weight:600}.tag.live{color:var(--green)}.tag.bezig{color:var(--red)}.tag.wacht{color:var(--muted)}summary{cursor:pointer;padding:10px 0;font-weight:600}.warn{color:var(--red)}
+.tag{float:right;margin-left:12px;font-size:.85rem;font-weight:600}.tag.live{color:var(--green)}.tag.bezig{color:var(--red)}.tag.wacht,.tag.klaar{color:var(--muted)}summary{cursor:pointer;padding:10px 0;font-weight:600}.warn{color:var(--red)}
 </style></head><body><main>
 <div class="top"><h1>Beheer SourceAudit</h1><p>Hier zie je wat er loopt, wat het kost en wat op jou wacht.</p></div>
 ${settings ? `<div class="now"><div><small>Vragenmaker (${esc(settings.model)})</small><strong class="${settings.enabled ? "on" : "off"}">${settings.enabled ? "Aan" : "Uit"}</strong></div>

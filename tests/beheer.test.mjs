@@ -48,7 +48,7 @@ test("missing data is reported, never shown as zero cost", async () => {
 
 test("board entries are complete", () => {
   for (const i of board.items) {
-    assert(["live", "bezig", "wacht"].includes(i.state) && i.title && i.who && i.next);
+    assert(["live", "bezig", "wacht", "klaar"].includes(i.state) && i.title && i.who && i.next);
     assert(!i.link || i.link.startsWith("https://"));
   }
 });

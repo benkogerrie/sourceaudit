@@ -5,7 +5,6 @@
     {"title": "Dagelijkse meting van MCP-servers", "state": "live", "who": "Automatisch", "next": "Loopt vanzelf"},
     {"title": "Wekelijkse test met 30 vragen per server", "state": "live", "who": "Automatisch", "next": "Draait elke maandag"},
     {"title": "Wekelijkse inventaris van openbare MCP-servers", "state": "live", "who": "Automatisch", "next": "Loopt vanzelf"},
-    {"title": "Proef: missen servers bekende lekken in softwarepakketten?", "state": "bezig", "who": "Claude", "next": "Vijf servers testen met 30 pakketversies, daarna de uitslag met de hand nalezen"},
     {"title": "Vragenmaker, nalezer en zoektest met vijf servers", "state": "wacht", "who": "Claude", "next": "Staat stil. De vergelijking met vijf servers is gelukt; de gratis nalezer zakte voor zijn examen"},
     {"title": "Site beter vindbaar maken voor zoekmachines", "state": "live", "who": "Cursor", "next": "Klaar"},
     {"title": "Citeerbare weekrapporten en LLM-discovery", "state": "live", "who": "Cursor", "next": "Klaar", "link": "https://github.com/benkogerrie/sourceaudit/pull/16"},
@@ -15,6 +14,7 @@
     {"title": "Makers keuren elkaars server", "state": "wacht", "who": "Claude", "next": "Eerst de vragenmaker een week laten draaien", "link": "https://github.com/benkogerrie/sourceaudit/pull/12"},
     {"title": "MCP-registernaam naar org.sourceaudit/sourceaudit", "state": "live", "who": "Cursor", "next": "Klaar", "link": "https://github.com/benkogerrie/sourceaudit/pull/19"},
     {"title": "Vermelding in MCP-register en Glama op de site", "state": "live", "who": "Cursor", "next": "Klaar", "link": "https://github.com/benkogerrie/sourceaudit/pull/26"},
-    {"title": "Voorkomen dat bestanden met geheime sleutels per ongeluk openbaar worden", "state": "live", "who": "Claude", "next": "Klaar", "link": "https://github.com/benkogerrie/sourceaudit/pull/31"}
+    {"title": "Voorkomen dat bestanden met geheime sleutels per ongeluk openbaar worden", "state": "live", "who": "Claude", "next": "Klaar", "link": "https://github.com/benkogerrie/sourceaudit/pull/31"},
+    {"title": "Proef: missen servers bekende lekken in softwarepakketten?", "state": "klaar", "who": "Claude", "next": "Geen. Vijf servers misten niets, dus gestopt volgens de afspraak vooraf", "link": "https://github.com/benkogerrie/sourceaudit/blob/main/data/packages/README.md"}
   ]
 }
