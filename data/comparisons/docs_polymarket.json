@@ -28,8 +28,8 @@
             "/trading/combos/requesters",
             "/trading/combos/market-makers"
           ],
-          "sha256": "f7941aa79784412c324ec378b2af8a6842d7f0786b77a8977eab5c8b44a7dfb2",
-          "ms": 1084
+          "sha256": "27c5322b0112822673a7a803a91b557c241bdfd21c42616bdf2ba4192caa41c9",
+          "ms": 1033
         },
         {
           "status": "pass",
@@ -40,8 +40,8 @@
             "/resources/contracts",
             "/resources/error-codes"
           ],
-          "sha256": "26d19d8c781c33b8e526f3fa82487fa0fd7dfc81dd212953d04523c9a2c0ec56",
-          "ms": 592
+          "sha256": "665483bba9f402ac933ae0d6e910d5788483cf1274c4bc45c9c357910da478c8",
+          "ms": 476
         }
       ],
       "passed": 2,
@@ -62,7 +62,7 @@
             "/migrate/clob-sdk-to-unified-sdk"
           ],
           "sha256": "36ba2d4a59002ae227d2613d6a0a394e14277709e6b1f08a7123b3b282464aa7",
-          "ms": 101
+          "ms": 123
         },
         {
           "status": "pass",
@@ -95,7 +95,7 @@
             "/cn/migrate/clob-sdk-to-unified-sdk"
           ],
           "sha256": "0d1ad926d6db79da0a934fb1a1c4fef8925dcdd6a370ab10da556ed1a058409e",
-          "ms": 129
+          "ms": 103
         },
         {
           "status": "pass",
@@ -127,8 +127,8 @@
             "/perps/market-data",
             "/market-data/realtime-data"
           ],
-          "sha256": "d88435cf8a09927f2c3d8e1cb226c92d5cc1c448a0005cac9b94fc424ebc085a",
-          "ms": 667
+          "sha256": "48a21a8b3abab9ec70cff2c1f86896f77fe5db9e9b9205f7cc44cc39f921950b",
+          "ms": 1508
         },
         {
           "status": "miss",
@@ -140,7 +140,7 @@
             "/market-data/discover-markets"
           ],
           "sha256": "86847bdae287449542d93771476fdd1985c7cc2d7173cb602de748921148af84",
-          "ms": 597
+          "ms": 1209
         }
       ],
       "archive": false,
@@ -148,5 +148,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-28T12:54:29.592080+00:00"
+  "started_at": "2026-12-29T12:05:42.064764+00:00"
 }

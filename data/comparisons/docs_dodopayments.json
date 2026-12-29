@@ -24,12 +24,12 @@
           "evidence": [
             "/developer-resources/integration-guide",
             "/api-reference/introduction",
-            "/developer-resources/mobile-integration",
             "/developer-resources/usage-based-billing-guide",
+            "/developer-resources/mobile-integration",
             "/developer-resources/manual-license-key-fulfillment"
           ],
-          "sha256": "80bb6e4db384ef0c0151615b42b8be48fa08325293ba512d3bfb8c1c66c1ecd4",
-          "ms": 893
+          "sha256": "ff5b95b90c307bfab8ef3b66c9ebee34e3ae9327676a358a325377b60d911ab6",
+          "ms": 1037
         },
         {
           "status": "pass",
@@ -40,8 +40,8 @@
             "/developer-resources/handle-payment-failures",
             "/changelog/v0.15.1"
           ],
-          "sha256": "536f94fbc8374ea4fae8234fd24eb5d26182ffc1f990fc4de954f9293632bf9c",
-          "ms": 456
+          "sha256": "c35d3bb1b5a1d608bdd81d57152a3afc7784953c1ebae0a35b902b1defa85cb0",
+          "ms": 483
         }
       ],
       "passed": 2,
@@ -62,7 +62,7 @@
             "/developer-resources/subscription-upgrade-downgrade"
           ],
           "sha256": "48880798ccbf4b4089ce79e3849dfd99492cd6f2daa869c1e600a5fba7a03d6a",
-          "ms": 164
+          "ms": 131
         },
         {
           "status": "pass",
@@ -88,12 +88,12 @@
         {
           "status": "unavailable",
           "error": "ValueError",
-          "ms": 262
+          "ms": 223
         },
         {
           "status": "unavailable",
           "error": "ValueError",
-          "ms": 256
+          "ms": 245
         }
       ],
       "passed": 0,
@@ -114,7 +114,7 @@
             "/developer-resources/inline-checkout"
           ],
           "sha256": "99cc75c4f1b4507e207e60603c7dd87dc0b2e9c547e398d44764870624d3aed2",
-          "ms": 784
+          "ms": 598
         },
         {
           "status": "pass",
@@ -126,7 +126,7 @@
             "/developer-resources/sdks/rust"
           ],
           "sha256": "61b449a633d9e6cf371ea25fd12afda107e0b49977f0901d3ebfdb2d5547fb64",
-          "ms": 677
+          "ms": 458
         }
       ],
       "archive": false,
@@ -134,5 +134,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-28T12:54:29.592080+00:00"
+  "started_at": "2026-12-29T12:05:42.064764+00:00"
 }

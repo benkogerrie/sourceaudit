@@ -32,7 +32,7 @@
           "evidence": [
             "wolfsburg"
           ],
-          "sha256": "5d6c241445d6708c2a5e9a452270659c1f374f881414cd7d32879d22dc1f6452",
+          "sha256": "3aff58cd71f9082deedb3265114ff41db2bba532f01602c86418cb30921292af",
           "ms": 144
         },
         {
@@ -40,8 +40,8 @@
           "evidence": [
             "walldorf"
           ],
-          "sha256": "b60c0a15f19b2f36cf3368eb7c4253a705194adb55eafed44b36bf5a902cb5e5",
-          "ms": 127
+          "sha256": "9f449a4d3a62e80c8cd778d765dde1e6e82fe7d1099bff3ca35e90ba6b3057a4",
+          "ms": 126
         }
       ],
       "passed": 2,
@@ -59,12 +59,12 @@
         {
           "status": "unavailable",
           "error": "HTTP 400",
-          "ms": 677
+          "ms": 652
         },
         {
           "status": "unavailable",
           "error": "HTTP 400",
-          "ms": 509
+          "ms": 492
         }
       ],
       "passed": 0,
@@ -85,19 +85,16 @@
             "wolfsburg"
           ],
           "sha256": "13f4b6193c2f4ba00c8af0f9b54827a7f41c7720148bd0ccfdf438b2139f346b",
-          "ms": 1497
+          "ms": 8992
         },
         {
-          "status": "pass",
-          "evidence": [
-            "walldorf"
-          ],
-          "sha256": "2b958f2f57fa788a8ec1834485887fcf8ee33ee7510a32c1175d977736d10b7d",
-          "ms": 568
+          "status": "unavailable",
+          "error": "ReadTimeout",
+          "ms": 18754
         }
       ],
-      "passed": 2,
-      "complete": true
+      "passed": 1,
+      "complete": false
     },
     {
       "name": "Open Company Atlas",
@@ -112,18 +109,18 @@
           "status": "miss",
           "evidence": [],
           "sha256": "946ddb3f685c23ac12f65f03d76bdb47b2a40c60bcd0ec623ce2e4d3b7c9ed45",
-          "ms": 905
+          "ms": 1418
         },
         {
           "status": "miss",
           "evidence": [],
           "sha256": "498141763c924e27265047b89204fa04b367479a2a2c0e447aaae6aa1f229421",
-          "ms": 186
+          "ms": 185
         }
       ],
       "passed": 0,
       "complete": true
     }
   ],
-  "started_at": "2026-12-28T12:54:29.592080+00:00"
+  "started_at": "2026-12-29T12:05:42.064764+00:00"
 }

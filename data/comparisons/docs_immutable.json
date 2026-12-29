@@ -28,8 +28,8 @@
             "/audience/reference/sdks",
             "/docs/products/play/questing"
           ],
-          "sha256": "84da4015a6aa3f111870adaa4a72dbc8ef0a4921f402a3e651b4af5c9438eb8d",
-          "ms": 986
+          "sha256": "483b41ba862870dd0fcef16d2678ae240e42bb54da5fa5509f28d4663a5f45ec",
+          "ms": 979
         },
         {
           "status": "pass",
@@ -40,8 +40,8 @@
             "/audience/track/overview",
             "/audience/connect/x"
           ],
-          "sha256": "13ced50260b0afa7c90e69a73db1908e0e484a9f96449053ca43800a46090881",
-          "ms": 654
+          "sha256": "fca2d009259f09cb840b07be44067a512e34ceac91d9cde11ba858521ff5d0b6",
+          "ms": 430
         }
       ],
       "passed": 2,
@@ -62,7 +62,7 @@
             "/audience/how-audience-works"
           ],
           "sha256": "0a5ce081cfed4f74fdfacf946b64defd017ae69c318bd8c524c6ce4bd4adc4ad",
-          "ms": 1464
+          "ms": 796
         },
         {
           "status": "pass",
@@ -95,7 +95,7 @@
             "/audience/account/webhooks"
           ],
           "sha256": "0dc89bd97dcf61f4f5413a1f4d65f4c4e466ce2f809b541a4a313c36c04687a7",
-          "ms": 142
+          "ms": 107
         },
         {
           "status": "pass",
@@ -114,5 +114,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-28T12:54:29.592080+00:00"
+  "started_at": "2026-12-29T12:05:42.064764+00:00"
 }

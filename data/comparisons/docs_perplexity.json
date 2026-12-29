@@ -28,8 +28,8 @@
             "/docs/agent-api/tools/overview",
             "/docs/agent-api/background-mode"
           ],
-          "sha256": "4484a74dc38e85eadbb0071afeaa7487532f0c3e21e6c81a7afc201973bcf017",
-          "ms": 1306
+          "sha256": "4f945f337d5e36ac26ba7d5358a5d8e2e90509d8e1b3ecabe92d4c542f9b7fc5",
+          "ms": 867
         },
         {
           "status": "pass",
@@ -40,8 +40,8 @@
             "/docs/agent-api/tools/sandbox",
             "/docs/resources/aws-marketplace"
           ],
-          "sha256": "84dc6616fda347d8768617a5acaa5c78167f1303cebbb1e596ad046d0e7642a3",
-          "ms": 420
+          "sha256": "a41be7994e5f53138ef66c4d2c85d4c1017847ebf208ed524325069e0a2d7591",
+          "ms": 435
         }
       ],
       "passed": 2,
@@ -62,7 +62,7 @@
             "/docs/agent-api/tools/overview"
           ],
           "sha256": "28bf8405a32a373b22fbde6f25943404dd1ab44ac3a9bedc1909065883659c5b",
-          "ms": 194
+          "ms": 113
         },
         {
           "status": "pass",
@@ -91,15 +91,15 @@
             "/docs/search/overview",
             "/docs/getting-started/overview"
           ],
-          "sha256": "2058b888e47baa34539076f765d2e1e15ae6f11f1f17f3d4c8b5b504028da21b",
-          "ms": 110
+          "sha256": "29c91e7a9350c8d795885698b62ffd0f21381ed96c139519193cb8d1021e02de",
+          "ms": 180
         },
         {
           "status": "pass",
           "evidence": [
             "/docs/getting-started/pricing"
           ],
-          "sha256": "2058b888e47baa34539076f765d2e1e15ae6f11f1f17f3d4c8b5b504028da21b",
+          "sha256": "29c91e7a9350c8d795885698b62ffd0f21381ed96c139519193cb8d1021e02de",
           "ms": 2
         }
       ],
@@ -137,5 +137,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-28T12:54:29.592080+00:00"
+  "started_at": "2026-12-29T12:05:42.064764+00:00"
 }

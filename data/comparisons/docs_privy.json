@@ -28,17 +28,24 @@
             "/authentication/user-authentication/access-tokens",
             "/recipes/gas-sponsorship-rate-limits"
           ],
-          "sha256": "82c47a2381ab65f719192d2beb298bc33d4408f6909b9cbd953a2cd977e7f9f1",
-          "ms": 1736
+          "sha256": "77439514d9501d8235a735a431656bb004f9e0de926b983410d30198b943e3b5",
+          "ms": 1025
         },
         {
-          "status": "unavailable",
-          "error": "ValueError",
-          "ms": 464
+          "status": "pass",
+          "evidence": [
+            "/basics/get-started/platforms",
+            "/financial-flows/cards",
+            "/financial-flows/cards/overview",
+            "/wallets/actions/earn/tokenized-money-market-funds/overview",
+            "/recipes/migrating-jwt-authentication-from-alchemy"
+          ],
+          "sha256": "3620100697304da32161fef145156546193b382c76905656f4b23dab9e1a7874",
+          "ms": 530
         }
       ],
-      "passed": 1,
-      "complete": false
+      "passed": 2,
+      "complete": true
     },
     {
       "name": "Publisher documentation index",
@@ -55,7 +62,7 @@
             "/recipes/solana/getting-started-with-privy-and-solana"
           ],
           "sha256": "72a88963bc1a3868db05636fee1a1692dcdbfb54a188cad59bb8d76225e50597",
-          "ms": 118
+          "ms": 126
         },
         {
           "status": "pass",
@@ -88,7 +95,7 @@
             "/user-management/migrating-users-to-privy/overview"
           ],
           "sha256": "ae9817a09955c7ef606455c5be44b006ae35a8eca4424c2f8f4ede77e65819e1",
-          "ms": 205
+          "ms": 119
         },
         {
           "status": "miss",
@@ -99,12 +106,12 @@
             "/wallets/global-wallets/launch-your-wallet/solana-provider"
           ],
           "sha256": "ae9817a09955c7ef606455c5be44b006ae35a8eca4424c2f8f4ede77e65819e1",
-          "ms": 13
+          "ms": 7
         }
       ],
       "passed": 1,
       "complete": true
     }
   ],
-  "started_at": "2026-12-28T12:54:29.592080+00:00"
+  "started_at": "2026-12-29T12:05:42.064764+00:00"
 }

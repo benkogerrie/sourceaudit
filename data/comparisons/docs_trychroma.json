@@ -28,8 +28,8 @@
             "/cloud/search-api/hybrid-search",
             "/guides/build/agentic-search"
           ],
-          "sha256": "76023a06462a505d6b8e52a77271b4d18156bcf91179d07a3518a1eb0e7716ec",
-          "ms": 916
+          "sha256": "16b7a0f083edb6ce337028eafaad6e55a8841488c735b2168344e31803dd120f",
+          "ms": 1086
         },
         {
           "status": "pass",
@@ -40,8 +40,8 @@
             "/docs/overview/introduction",
             "/docs/run-chroma/clients"
           ],
-          "sha256": "c672ca8802c3099273d4b3b49f29a465db0e3cc16dc12f300132c7bb3180797c",
-          "ms": 575
+          "sha256": "38a5f966e0ba5864335d16f232f299254ebd4bd65abc251687a9ca8a35cc58ea",
+          "ms": 452
         }
       ],
       "passed": 2,
@@ -58,7 +58,7 @@
             "/docs/overview/introduction"
           ],
           "sha256": "dad68958d19a5119230b7dabbfb3ac87e76a70b90a5ce3f48195832aa081a84a",
-          "ms": 204
+          "ms": 246
         },
         {
           "status": "pass",
@@ -84,7 +84,7 @@
             "/docs/overview/introduction"
           ],
           "sha256": "813c318a03a34b4362b344512448cfc923b4a9fc0daeb1aa20e44da96d24d545",
-          "ms": 112
+          "ms": 94
         },
         {
           "status": "pass",
@@ -113,8 +113,8 @@
             "/docs/cli/sample-apps",
             "/docs/run-chroma/clients"
           ],
-          "sha256": "beaf2d8a997410142b10742b8f59fcdcc96ef02c941760ba567d78e1f559b653",
-          "ms": 1550
+          "sha256": "4b8fec581401eecca6759b2e7a0ffb35f9cbd58f7d009b498e1eb3235373e33f",
+          "ms": 550
         },
         {
           "status": "pass",
@@ -126,7 +126,7 @@
             "/docs/cli/run"
           ],
           "sha256": "70e37542dcff049936c6e6cebde390b6d4fb24f0aadcd1810db4d457b69d9009",
-          "ms": 596
+          "ms": 346
         }
       ],
       "archive": false,
@@ -134,5 +134,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-28T12:54:29.592080+00:00"
+  "started_at": "2026-12-29T12:05:42.064764+00:00"
 }

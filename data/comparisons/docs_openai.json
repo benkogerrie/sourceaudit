@@ -28,8 +28,8 @@
             "/siwc/quickstart",
             "/api/docs"
           ],
-          "sha256": "996eec79bc57fd93c15807d69c4ba425c19e02214fbd74e0916564796686aa92",
-          "ms": 398
+          "sha256": "921f91a151c2048d13af5df57e3efc29fa19c6ac1cecfb325f0fb824a751751d",
+          "ms": 577
         },
         {
           "status": "pass",
@@ -40,8 +40,8 @@
             "/api/docs/guides/migrate-to-responses",
             "/api/reference/resources/images/methods/generate"
           ],
-          "sha256": "1b9ddfbbc6066fe1161787b61b2c90e6c90353d93e7318793865d9ebf01761bc",
-          "ms": 438
+          "sha256": "c0a7060f07039f27d25104a59f941d06a7169899fbf058397f515d5e187b883b",
+          "ms": 327
         }
       ],
       "passed": 2,
@@ -62,7 +62,7 @@
             "/api/docs/libraries/openai-cli"
           ],
           "sha256": "92cf20e24c58d979bb12b51c8fb5ada0d4b4be60c510409f7499964c96c68e83",
-          "ms": 60
+          "ms": 49
         },
         {
           "status": "pass",
@@ -88,12 +88,12 @@
         {
           "status": "unavailable",
           "error": "HTTP 404",
-          "ms": 59
+          "ms": 56
         },
         {
           "status": "unavailable",
           "error": "HTTP 404",
-          "ms": 99
+          "ms": 59
         }
       ],
       "passed": 0,
@@ -113,7 +113,7 @@
             "/mcp"
           ],
           "sha256": "a4bb3a6614b2081e4789c59c9076eec44022b7ed825f04a7c8579f64ce0ca092",
-          "ms": 532
+          "ms": 517
         },
         {
           "status": "miss",
@@ -125,7 +125,7 @@
             "/api/reference/resources/live/fork-websocket"
           ],
           "sha256": "a098595d1277579960b80b33e95c06351ddcb3f87690f219ad5df92f0a4deac6",
-          "ms": 343
+          "ms": 589
         }
       ],
       "archive": false,
@@ -133,5 +133,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-28T12:54:29.592080+00:00"
+  "started_at": "2026-12-29T12:05:42.064764+00:00"
 }

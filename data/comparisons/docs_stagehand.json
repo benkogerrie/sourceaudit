@@ -28,8 +28,8 @@
             "/v3/best-practices/deployments",
             "/v3/integrations/convex/configuration"
           ],
-          "sha256": "70401ef2b7afd0e6536f21cb9693a240434270cdf93f3757a2bb2a996566787a",
-          "ms": 1345
+          "sha256": "df4f5b7ec5a94a4db446563c91cafa01d5c586aa64252c78936c7ec292c12770",
+          "ms": 1425
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/v4/basics/act"
           ],
           "sha256": "5de8325ff0a7b253e6459a342a644993bb1243685d862ec35bc32fe863ce6137",
-          "ms": 665
+          "ms": 545
         }
       ],
       "passed": 2,
@@ -62,7 +62,7 @@
             "/v4/cookbooks/overview"
           ],
           "sha256": "30ee4be9b82a0e4470d5185a75744f9ebeb73f2265063dd90f8ae173c2b40116",
-          "ms": 195
+          "ms": 116
         },
         {
           "status": "pass",
@@ -88,7 +88,7 @@
             "/v4/reference/stagehand"
           ],
           "sha256": "0adf69888cfbbad5f368eb75319e815c403e33ece4f634d6a3950510a47b4fed",
-          "ms": 103
+          "ms": 223
         },
         {
           "status": "pass",
@@ -117,7 +117,7 @@
             "/v3/first-steps/introduction"
           ],
           "sha256": "25d178407fc077761ce24cc1c37b75059fd30c06e5b32b3fd2e1f5aa8c615eb7",
-          "ms": 411
+          "ms": 428
         },
         {
           "status": "miss",
@@ -129,7 +129,7 @@
             "/v3/references/context"
           ],
           "sha256": "350ba77ad4e317f2ae20df5000982c4b16eb012945a33dc8608dc62ea76fa92c",
-          "ms": 625
+          "ms": 536
         }
       ],
       "archive": false,
@@ -137,5 +137,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-28T12:54:29.592080+00:00"
+  "started_at": "2026-12-29T12:05:42.064764+00:00"
 }

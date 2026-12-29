@@ -28,8 +28,8 @@
             "/integrations/community/bandwidth-cartesia",
             "/integrations/community/anam-cartesia"
           ],
-          "sha256": "5a87ff6d7eb474b01653e8164022202fcb1e72f90321da033136b0bbdb91b86c",
-          "ms": 1044
+          "sha256": "b0d88ac6cf38a23b99b24e16369f6fb2ce5752c28ec166827a438bf93c7382da",
+          "ms": 918
         },
         {
           "status": "pass",
@@ -40,8 +40,8 @@
             "/2026-03-01/api-reference/stt/websocket",
             "/2026-03-01/api-reference/stt/turns/websocket"
           ],
-          "sha256": "93f4adc3c521c08766eeaa02021bed03f87eba6ac6d8d97be3d7df5cb4570f63",
-          "ms": 544
+          "sha256": "5be1dcb4849818da501bb1d445721b3a14f6d69ca1a9782c087fe352a1ce8a9c",
+          "ms": 594
         }
       ],
       "passed": 2,
@@ -61,8 +61,8 @@
             "/integrations/community/liveavatar-cartesia",
             "/integrations/community/truefoundry"
           ],
-          "sha256": "3ce9f4f27d6fbc8f4c7d879f9ef9e6fe16942a4e5534d925126ef5b46defc6d3",
-          "ms": 1082
+          "sha256": "1a95201cf2343a91bb85ebcdde97db3d9ca88182b63dfa7e28211ced5c047fb8",
+          "ms": 1121
         },
         {
           "status": "pass",
@@ -73,7 +73,7 @@
             "/ja-jp/use-the-api/stt/migrate-from-elevenlabs-realtime-speech-to-text/manual",
             "/use-the-api/stt/migrate-from-elevenlabs-realtime-speech-to-text/manual"
           ],
-          "sha256": "3ce9f4f27d6fbc8f4c7d879f9ef9e6fe16942a4e5534d925126ef5b46defc6d3",
+          "sha256": "1a95201cf2343a91bb85ebcdde97db3d9ca88182b63dfa7e28211ced5c047fb8",
           "ms": 2
         }
       ],
@@ -94,8 +94,8 @@
             "/integrations/community/bandwidth-cartesia",
             "/integrations/community/bolna-cartesia"
           ],
-          "sha256": "e53ca9571a89f196fcf1f8fd6a31ecbd7ece416438a3c5c5e48491f9853e1677",
-          "ms": 121
+          "sha256": "c84ffc2897dc0bdd1c8387734380d40846089dd7385a76bdd53e0b2b1967e641",
+          "ms": 153
         },
         {
           "status": "pass",
@@ -106,7 +106,7 @@
             "/ja-jp/get-started/realtime-text-to-speech-quickstart",
             "/use-the-api/stt/migrate-from-elevenlabs-realtime-speech-to-text/auto"
           ],
-          "sha256": "e53ca9571a89f196fcf1f8fd6a31ecbd7ece416438a3c5c5e48491f9853e1677",
+          "sha256": "c84ffc2897dc0bdd1c8387734380d40846089dd7385a76bdd53e0b2b1967e641",
           "ms": 13
         }
       ],
@@ -128,7 +128,7 @@
             "/use-the-api/stt/migrate-from-deepgram-flux"
           ],
           "sha256": "7fe93788398c567704e8ee491ed42754cca93d55eb4b3ab8d5dced6fae80492d",
-          "ms": 511
+          "ms": 509
         },
         {
           "status": "pass",
@@ -140,7 +140,7 @@
             "/api-reference/stt/turns/websocket"
           ],
           "sha256": "d4fc4c29d4e201ce9bdf97b3d1ce3bba791bcb251c0f35060f4d337078f631a2",
-          "ms": 523
+          "ms": 692
         }
       ],
       "archive": false,
@@ -148,5 +148,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-28T12:54:29.592080+00:00"
+  "started_at": "2026-12-29T12:05:42.064764+00:00"
 }

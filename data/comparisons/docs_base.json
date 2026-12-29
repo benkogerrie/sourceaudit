@@ -28,8 +28,8 @@
             "/specifications/base-protocol/bridging/base-solana-bridge",
             "/base-chain/api-reference/rpc-overview"
           ],
-          "sha256": "fad254104663a1627a046d63d26437056a10fda5470acc6d393a687666f9fe5a",
-          "ms": 939
+          "sha256": "8aee0f32a651ac1035ad8a0b483903cc8d8624d1a8940043972e4c716758ff78",
+          "ms": 870
         },
         {
           "status": "pass",
@@ -40,8 +40,8 @@
             "/build-on-base/test-on-vibenet",
             "/build-on-base/deploy-a-smart-contract"
           ],
-          "sha256": "4d6ededd1dade5cb691dc0b97ac83ad2f36109322b530b1f6502024a9e5f7913",
-          "ms": 629
+          "sha256": "b251dfd172db7b2e9a7ce0625b9325da354db5e712f2ddff18a84c7fee993947",
+          "ms": 515
         }
       ],
       "passed": 2,
@@ -62,7 +62,7 @@
             "/specifications/base-transactions"
           ],
           "sha256": "b16467d6e429f42e73e8af853dccf22f368f3828753efbd87b6d923f2fb721fb",
-          "ms": 344
+          "ms": 489
         },
         {
           "status": "pass",
@@ -95,7 +95,7 @@
             "/get-started/base-batches"
           ],
           "sha256": "78ef9712595127494764c866483c8d17e74a6866931165ed90e50d07178dc87c",
-          "ms": 99
+          "ms": 153
         },
         {
           "status": "pass",
@@ -107,7 +107,7 @@
             "/build-on-base/overview"
           ],
           "sha256": "78ef9712595127494764c866483c8d17e74a6866931165ed90e50d07178dc87c",
-          "ms": 3
+          "ms": 4
         }
       ],
       "passed": 1,
@@ -127,8 +127,8 @@
             "/sdks/base-anvil",
             "/specifications/base-protocol/bridging/base-solana-bridge"
           ],
-          "sha256": "f0c091fbdb051d1b6d2635fcd931d24df239521940726ab85cf571406484cc7b",
-          "ms": 692
+          "sha256": "daabdfd3092125515683a0b960c2f7a8bb6d02d5078d69b60cc2423445ef4ae4",
+          "ms": 469
         },
         {
           "status": "miss",
@@ -140,7 +140,7 @@
             "/sdks/base-anvil"
           ],
           "sha256": "7ee8533a158f8d1e262b24fe2aec6a9d64dc53b0a41d87bdcd1ed0835206eedd",
-          "ms": 452
+          "ms": 551
         }
       ],
       "archive": false,
@@ -148,5 +148,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-28T12:54:29.592080+00:00"
+  "started_at": "2026-12-29T12:05:42.064764+00:00"
 }

@@ -33,7 +33,7 @@
             "content collections"
           ],
           "sha256": "b551bd25a23f2b2b1cda2e10a92923afdf5076072941065d0b75236805e693c0",
-          "ms": 93
+          "ms": 76
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "client:load"
           ],
           "sha256": "088d6febe4da39eb6b6fb492cf1c2a95af411e8fda3b68fd0c88f49b5378cb12",
-          "ms": 61
+          "ms": 53
         }
       ],
       "passed": 2,
@@ -62,7 +62,7 @@
             "content collections"
           ],
           "sha256": "bcf02eecf55c06f6579dc5a25aa3a3cf9f95f363570addd4cda183b30aac87bf",
-          "ms": 1234
+          "ms": 1026
         },
         {
           "status": "pass",
@@ -70,7 +70,7 @@
             "client:load"
           ],
           "sha256": "3f307e92cd88a6b47fe50a3c690a497f33f7d58db1ac9b47488e6e8bbb160716",
-          "ms": 929
+          "ms": 963
         }
       ],
       "passed": 2,
@@ -91,7 +91,7 @@
             "content collections"
           ],
           "sha256": "cd1ba24eea3427f32ea810c3709338fc7f5990a890cc3a0c90580060c5a8d1a7",
-          "ms": 2023
+          "ms": 1629
         },
         {
           "status": "pass",
@@ -99,7 +99,7 @@
             "client:load"
           ],
           "sha256": "23253fba6c7f0b19697eb69e07a91f5ec49d00f1b976c776d9c85e413045e158",
-          "ms": 371
+          "ms": 354
         }
       ],
       "passed": 2,
@@ -119,19 +119,19 @@
           "evidence": [
             "content collections"
           ],
-          "sha256": "cabf4f7b8b9c7560b2d4d927197c38dc36fdcc77ee1e44cfc52fa5a286eeb6a2",
-          "ms": 453
+          "sha256": "5aaf996b395256492879cf1fd199338930a5744ad5befddab06eb85d9d681bb1",
+          "ms": 444
         },
         {
           "status": "miss",
           "evidence": [],
-          "sha256": "73bb3775c178d6076c25a7fffbb10b612d0bb779adf0a601136042ef67bf2fdc",
-          "ms": 401
+          "sha256": "393f9297c13d8506f7e4fd4b645da6cf110123918a5c25c7666b0fb596b05701",
+          "ms": 212
         }
       ],
       "passed": 1,
       "complete": true
     }
   ],
-  "started_at": "2026-12-28T12:54:29.592080+00:00"
+  "started_at": "2026-12-29T12:05:42.064764+00:00"
 }

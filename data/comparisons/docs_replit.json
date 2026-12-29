@@ -28,8 +28,8 @@
             "/features/monetization/whop-payments",
             "/teams/welcome"
           ],
-          "sha256": "e8ffb24f802749eedcb23ed906cf369a277214b0a4f87267fcffc65b177439bb",
-          "ms": 1060
+          "sha256": "a739932aeb8b73dce7cacc72d5eacd9e86a235fb9e5f59723d7143babe42e3b3",
+          "ms": 1294
         },
         {
           "status": "pass",
@@ -40,8 +40,8 @@
             "/chat/chats",
             "/chat/overview"
           ],
-          "sha256": "d2ecd6253a189a749477ebe6efd7e57acf61a604ce65bd9dfe1c89a75b092d27",
-          "ms": 439
+          "sha256": "f38ff6a823ee4363464c8a012fd90c107e066b295121c0cfd99be24ce01882e2",
+          "ms": 483
         }
       ],
       "passed": 2,
@@ -60,7 +60,7 @@
             "/chat/free-mode"
           ],
           "sha256": "23b6d2090810b57bc9f024ce0169f8245936bf045fb4103badf9bf5964df248a",
-          "ms": 100
+          "ms": 110
         },
         {
           "status": "pass",
@@ -93,7 +93,7 @@
             "/ko/home/get-started"
           ],
           "sha256": "b779592171126edbb822da255d37d25df670934ff7694f7392bd1cdc1532947f",
-          "ms": 224
+          "ms": 238
         },
         {
           "status": "pass",
@@ -105,7 +105,7 @@
             "/ja/chat/import-a-project"
           ],
           "sha256": "b779592171126edbb822da255d37d25df670934ff7694f7392bd1cdc1532947f",
-          "ms": 111
+          "ms": 100
         }
       ],
       "passed": 2,
@@ -126,7 +126,7 @@
             "/connectors/warehouses/snowflake"
           ],
           "sha256": "a2fa726dc6999e679d797846b75491659740be839a5f5f2c240014124a893ae2",
-          "ms": 318
+          "ms": 372
         },
         {
           "status": "miss",
@@ -138,7 +138,7 @@
             "/features/project-setup/configuration"
           ],
           "sha256": "c49221c60df66a248408e59c17251b401143cee45bc25baa43c62e92e8854402",
-          "ms": 337
+          "ms": 320
         }
       ],
       "archive": false,
@@ -146,5 +146,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-28T12:54:29.592080+00:00"
+  "started_at": "2026-12-29T12:05:42.064764+00:00"
 }
