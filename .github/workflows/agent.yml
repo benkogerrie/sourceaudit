@@ -1,0 +1,45 @@
+name: Vragenmaker
+on:
+  schedule:
+    - cron: '30 17 * * 0'
+  workflow_dispatch:
+  pull_request:
+    paths: ['scripts/agent.py', 'control/agent.json', '.github/workflows/agent.yml']
+permissions:
+  contents: read
+concurrency: agent-${{ github.ref }}
+jobs:
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install requests jsonschema
+      - run: python scripts/agent.py validate && python scripts/agent.py check-source
+  propose:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install requests jsonschema
+      - run: python scripts/agent.py run
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+      # Also after a failure, so that no costs get lost.
+      - if: always()
+        run: |
+          git add -- data/agent
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Record proposed questions and costs"
+          git pull --rebase origin main
+          git push origin HEAD:main

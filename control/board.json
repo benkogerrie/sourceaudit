@@ -1,0 +1,11 @@
+{
+  "updated": "2026-12-29",
+  "items": [
+    {"title": "Dagelijkse meting van MCP-servers", "state": "live", "who": "Automatisch", "next": "Loopt vanzelf"},
+    {"title": "Wekelijkse test met 30 vragen per server", "state": "live", "who": "Automatisch", "next": "Draait elke maandag"},
+    {"title": "Wekelijkse inventaris van openbare MCP-servers", "state": "live", "who": "Automatisch", "next": "Loopt vanzelf"},
+    {"title": "Vragenmaker met DeepSeek en dit beheerpaneel", "state": "bezig", "who": "Claude", "next": "Sleutel instellen, daarna een proef met één server"},
+    {"title": "Site beter vindbaar maken voor zoekmachines", "state": "bezig", "who": "Cursor", "next": "Nakijken en besluiten of het live gaat", "link": "https://github.com/benkogerrie/sourceaudit/pull/14"},
+    {"title": "Makers keuren elkaars server", "state": "wacht", "who": "Claude", "next": "Eerst de vragenmaker een week laten draaien", "link": "https://github.com/benkogerrie/sourceaudit/pull/12"}
+  ]
+}
