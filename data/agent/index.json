@@ -1,4 +1,5 @@
 {
+ "exam": null,
  "cost_per_day": {
   "2026-12-29": 0.03638
  },
@@ -22,20 +23,23 @@
     "by": "Claude",
     "removed": 8
    },
-   "result": {
-    "status": "getest",
-    "note": null,
-    "tested_at": "2026-12-29T14:50:24+00:00",
-    "summary": {
-     "bovenaan": 20,
-     "lager": 2,
-     "gemist": 0,
-     "terecht niets": 4,
-     "verzonnen antwoord": 0,
-     "onleesbaar": 0,
-     "niet bereikbaar": 0
+   "results": [
+    {
+     "name": "GroundRules",
+     "status": "getest",
+     "note": null,
+     "tested_at": "2026-12-29T14:50:24+00:00",
+     "summary": {
+      "bovenaan": 20,
+      "lager": 2,
+      "gemist": 0,
+      "terecht niets": 4,
+      "verzonnen antwoord": 0,
+      "onleesbaar": 0,
+      "niet bereikbaar": 0
+     }
     }
-   }
+   ]
   },
   {
    "server": "groundrules",

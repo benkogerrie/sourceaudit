@@ -21,6 +21,11 @@ jobs:
       - run: python scripts/agent.py run
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+      # Does nothing until the reviewer has passed its exam.
+      - run: python scripts/review.py run
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - run: python scripts/search_test.py --new
       # Also after a failure, so that no costs get lost.
       - if: always()
         run: |
