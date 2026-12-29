@@ -10,11 +10,11 @@
   "attempt": 1
  },
  "cost_per_day": {
-  "2026-12-29": 0.094067
+  "2026-12-29": 0.226967
  },
  "cost_per_server": {
   "2026-12": {
-   "groundrules": 0.094067
+   "groundrules": 0.226967
   }
  },
  "runs": [
@@ -35,7 +35,7 @@
    "results": [
     {
      "name": "GroundRules",
-     "tested_at": "2026-12-29T15:08:37+00:00",
+     "tested_at": "2026-12-29T15:54:27+00:00",
      "ways": {
       "vraag": {
        "status": "getest",
@@ -49,23 +49,49 @@
         "onleesbaar": 0,
         "niet bereikbaar": 0
        }
+      },
+      "woorden": {
+       "status": "getest",
+       "note": null,
+       "summary": {
+        "bovenaan": 19,
+        "lager": 2,
+        "gemist": 1,
+        "terecht niets": 0,
+        "verzonnen antwoord": 0,
+        "onleesbaar": 0,
+        "niet bereikbaar": 0
+       }
       }
      }
     },
     {
      "name": "US Codex",
-     "tested_at": "2026-12-29T15:09:32+00:00",
+     "tested_at": "2026-12-29T15:55:47+00:00",
      "ways": {
       "vraag": {
-       "status": "onleesbaar",
-       "note": "19 van 22 antwoorden konden wij niet lezen, dus geen oordeel",
+       "status": "getest",
+       "note": null,
        "summary": {
         "bovenaan": 0,
         "lager": 0,
-        "gemist": 3,
+        "gemist": 22,
         "terecht niets": 0,
         "verzonnen antwoord": 0,
-        "onleesbaar": 19,
+        "onleesbaar": 0,
+        "niet bereikbaar": 0
+       }
+      },
+      "woorden": {
+       "status": "getest",
+       "note": null,
+       "summary": {
+        "bovenaan": 0,
+        "lager": 0,
+        "gemist": 21,
+        "terecht niets": 0,
+        "verzonnen antwoord": 0,
+        "onleesbaar": 1,
         "niet bereikbaar": 0
        }
       }
@@ -73,7 +99,7 @@
     },
     {
      "name": "US Code Federal Statutes",
-     "tested_at": "2026-12-29T15:09:46+00:00",
+     "tested_at": "2026-12-29T15:56:49+00:00",
      "ways": {
       "vraag": {
        "status": "getest",
@@ -87,13 +113,39 @@
         "onleesbaar": 0,
         "niet bereikbaar": 0
        }
+      },
+      "woorden": {
+       "status": "getest",
+       "note": null,
+       "summary": {
+        "bovenaan": 2,
+        "lager": 4,
+        "gemist": 16,
+        "terecht niets": 0,
+        "verzonnen antwoord": 0,
+        "onleesbaar": 0,
+        "niet bereikbaar": 0
+       }
       }
      }
     },
     {
      "name": "US Code (Casey Hand)",
-     "tested_at": "2026-12-29T15:10:01+00:00",
+     "tested_at": "2026-12-29T15:57:16+00:00",
      "ways": {
+      "vraag": {
+       "status": "getest",
+       "note": null,
+       "summary": {
+        "bovenaan": 0,
+        "lager": 0,
+        "gemist": 22,
+        "terecht niets": 0,
+        "verzonnen antwoord": 0,
+        "onleesbaar": 0,
+        "niet bereikbaar": 0
+       }
+      },
       "woorden": {
        "status": "getest",
        "note": null,
@@ -111,18 +163,31 @@
     },
     {
      "name": "Corpus",
-     "tested_at": "2026-12-29T15:14:34+00:00",
+     "tested_at": "2026-12-29T15:57:41+00:00",
      "ways": {
       "vraag": {
-       "status": "onleesbaar",
-       "note": "22 van 22 antwoorden konden wij niet lezen, dus geen oordeel",
+       "status": "getest",
+       "note": null,
        "summary": {
-        "bovenaan": 0,
-        "lager": 0,
-        "gemist": 0,
+        "bovenaan": 13,
+        "lager": 4,
+        "gemist": 4,
         "terecht niets": 0,
         "verzonnen antwoord": 0,
-        "onleesbaar": 22,
+        "onleesbaar": 0,
+        "niet bereikbaar": 1
+       }
+      },
+      "woorden": {
+       "status": "getest",
+       "note": null,
+       "summary": {
+        "bovenaan": 16,
+        "lager": 5,
+        "gemist": 1,
+        "terecht niets": 0,
+        "verzonnen antwoord": 0,
+        "onleesbaar": 0,
         "niet bereikbaar": 0
        }
       }
