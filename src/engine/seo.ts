@@ -16,6 +16,7 @@ export function personNode() {
     "@id": `${SITE_URL}/#person`,
     name: "Robbie Höll",
     jobTitle: "AI Architect",
+    url: `${SITE_URL}/about`,
   };
 }
 
@@ -117,6 +118,36 @@ function jsonLdTag(nodes: unknown[]): string {
     .join("\n  ");
 }
 
+export function articleNode(opts: {
+  headline: string;
+  description: string;
+  path: string;
+  datePublished: string;
+  dateModified: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: opts.headline,
+    description: opts.description,
+    datePublished: opts.datePublished,
+    dateModified: opts.dateModified,
+    author: {
+      "@type": "Person",
+      name: "Robbie Höll",
+      jobTitle: "AI Architect",
+      url: `${SITE_URL}/about`,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "SourceAudit",
+      url: SITE_URL,
+    },
+    image: `${SITE_URL}/og.png`,
+    mainEntityOfPage: canonicalUrl(opts.path),
+  };
+}
+
 export function head(opts: {
   title: string;
   description: string;
@@ -124,6 +155,7 @@ export function head(opts: {
   extra?: string;
   noindex?: boolean;
   jsonLd?: unknown[];
+  ogType?: string;
 }): string {
   const url = canonicalUrl(opts.path);
   const robots = opts.noindex ? "noindex,follow" : "index,follow";
@@ -139,9 +171,10 @@ export function head(opts: {
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="canonical" href="${escapeHtml(url)}" />
+  <link rel="alternate" type="application/atom+xml" title="SourceAudit weekly reports" href="${SITE_URL}/reports/feed.xml" />
   <meta property="og:title" content="${escapeHtml(opts.title)}" />
   <meta property="og:description" content="${escapeHtml(opts.description)}" />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content="${escapeHtml(opts.ogType ?? "website")}" />
   <meta property="og:url" content="${escapeHtml(url)}" />
   <meta property="og:site_name" content="SourceAudit" />
   <meta property="og:image" content="${SITE_URL}/og.png" />

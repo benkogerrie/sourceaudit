@@ -2,6 +2,7 @@ import { scorePilot } from "../src/engine/score.ts";
 import { loadHistory, trend } from "../src/history.ts";
 import { taskSlug } from "../src/routes.ts";
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
 import { extname, join, relative } from "node:path";
 
@@ -65,13 +66,21 @@ mustExist("index.html");
 mustExist("methodology.html");
 mustExist("servers.html");
 mustExist("tasks.html");
+mustExist("about.html");
+mustExist("reports.html");
 mustExist("404.html");
 mustExist("llms.txt");
+mustExist("llms-full.txt");
 mustExist("favicon.svg");
 mustExist("favicon.ico");
 mustExist("og.png");
 mustExist("sitemap.xml");
 mustExist("robots.txt");
+mustExist("server.json");
+mustExist("mcp/server-card");
+mustExist(".well-known/mcp/server-card.json");
+mustExist(".well-known/ai-catalog.json");
+mustExist("reports/feed.xml");
 
 const current = json("api/v1/scores.json");
 const evidence = json("api/v1/evidence.json");
@@ -156,8 +165,11 @@ if (!method.includes("scripts/pilot.py")) fail("methodology missing pilot.py");
 if (!method.includes("Factual Accuracy")) fail("methodology missing pillars");
 
 const llms = readFileSync(join(dist, "llms.txt"), "utf8");
+if (!llms.startsWith("# SourceAudit\n")) fail("llms.txt must start with '# SourceAudit'");
+if (!llms.includes("\n> ")) fail("llms.txt missing blockquote");
 if (!llms.includes("/api/v1/scores.json")) fail("llms.txt missing scores endpoint");
 if (!llms.includes("sourceaudit.org")) fail("llms.txt missing domain");
+if (!llms.includes("/llms-full.txt")) fail("llms.txt missing llms-full.txt");
 
 
 const catalog = json("api/v1/tasks.json");
@@ -380,3 +392,76 @@ for (const file of pages) {
 assert.ok(html.includes("Independent MCP"));
 assert.ok(method.includes("canonical") || method.includes("og:url"));
 console.log("Verified SEO: unique titles/descriptions/canonicals, JSON-LD, sitemap, 404, redirects");
+
+if (!sitemapSet.has("/about")) fail("sitemap missing /about");
+if (!sitemapSet.has("/reports")) fail("sitemap missing /reports");
+const reportLocs = loc.filter((p) => /^\/reports\/\d{4}-w\d{2}$/.test(p));
+if (!reportLocs.length) fail("sitemap missing weekly report URLs");
+for (const path of reportLocs) {
+  mustExist(path.slice(1) + ".html");
+}
+
+const about = readFileSync(join(dist, "about.html"), "utf8");
+if (!about.includes("Robbie Höll")) fail("about missing maintainer");
+if (!about.includes("AI Architect")) fail("about missing attribution role");
+if (!about.includes("cannot buy")) fail("about missing independence policy");
+if (!about.toLowerCase().includes("license to be announced")) fail("about missing license placeholder");
+if (!about.includes("github.com/benkogerrie/sourceaudit/issues")) fail("about missing dispute process");
+
+try {
+  execFileSync("python3", ["-c", "import xml.etree.ElementTree as ET, sys; ET.parse(sys.argv[1])", join(dist, "reports/feed.xml")], { stdio: "pipe" });
+} catch (err) {
+  fail(`reports/feed.xml is not well-formed XML: ${err.message}`);
+}
+const feed = readFileSync(join(dist, "reports/feed.xml"), "utf8");
+if (!feed.includes('xmlns="http://www.w3.org/2005/Atom"')) fail("feed missing Atom namespace");
+if (!feed.includes("<entry>")) fail("feed missing entries");
+if (!feed.includes("/reports/")) fail("feed missing report links");
+
+let articleCount = 0;
+for (const file of pages) {
+  const rel = relative(dist, file).replaceAll("\\", "/");
+  if (!/^reports\/\d{4}-w\d{2}\.html$/.test(rel)) continue;
+  const body = readFileSync(file, "utf8");
+  const blocks = [...body.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  const article = blocks.find((b) => b["@type"] === "Article");
+  if (!article) fail(`${rel} missing Article JSON-LD`);
+  if (!article.headline) fail(`${rel} Article missing headline`);
+  if (!article.datePublished) fail(`${rel} Article missing datePublished`);
+  if (!article.dateModified) fail(`${rel} Article missing dateModified`);
+  if (article.author?.["@type"] !== "Person" || article.author?.name !== "Robbie Höll") fail(`${rel} Article author`);
+  if (article.publisher?.["@type"] !== "Organization" || article.publisher?.name !== "SourceAudit") fail(`${rel} Article publisher`);
+  if (!body.includes("How to cite")) fail(`${rel} missing cite line`);
+  articleCount++;
+}
+if (articleCount !== reportLocs.length) fail(`Article JSON-LD on ${articleCount} reports, sitemap has ${reportLocs.length}`);
+
+const pkg = JSON.parse(readFileSync(join(process.cwd(), "package.json"), "utf8"));
+const registry = json("server.json");
+assert.equal(registry.name, "io.github.benkogerrie/sourceaudit");
+assert.equal(registry.version, pkg.version);
+assert.equal(registry.$schema, "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json");
+assert.equal(registry.remotes[0].type, "streamable-http");
+assert.equal(registry.remotes[0].url, "https://sourceaudit.org/mcp");
+assert.ok(registry.description.length <= 100);
+
+const cardWellKnown = json(".well-known/mcp/server-card.json");
+const cardMcp = JSON.parse(readFileSync(mustExist("mcp/server-card"), "utf8"));
+assert.deepEqual(cardWellKnown, cardMcp);
+assert.equal(cardWellKnown.$schema, "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json");
+assert.equal(cardWellKnown.name, registry.name);
+assert.equal(cardWellKnown.version, pkg.version);
+assert.equal(cardWellKnown.remotes[0].type, "streamable-http");
+assert.equal(cardWellKnown.remotes[0].url, "https://sourceaudit.org/mcp");
+
+const aiCatalog = json(".well-known/ai-catalog.json");
+assert.equal(aiCatalog.specVersion, "1.0");
+const cardEntry = aiCatalog.entries.find((e) => e.type === "application/mcp-server-card+json");
+if (!cardEntry) fail("ai-catalog.json missing mcp-server-card entry");
+assert.equal(cardEntry.url, "https://sourceaudit.org/mcp/server-card");
+
+const scoredPage = readFileSync(join(dist, "servers", current.servers[0].slug + ".html"), "utf8");
+if (!scoredPage.includes(`/badge/${current.servers[0].slug}.svg`)) fail("server page missing badge snippet");
+if (!scoredPage.includes("Embed this SourceAudit badge")) fail("server page missing badge heading");
+
+console.log("Verified about, weekly reports, Atom feed, Article JSON-LD, llms.txt shape, discovery files");

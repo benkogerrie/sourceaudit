@@ -21,6 +21,36 @@
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=300
 
+/llms-full.txt
+  Access-Control-Allow-Origin: *
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=300
+
+/server.json
+  Access-Control-Allow-Origin: *
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=300
+
+/mcp/server-card
+  Access-Control-Allow-Origin: *
+  Content-Type: application/mcp-server-card+json; charset=utf-8
+  Cache-Control: public, max-age=300
+
+/.well-known/mcp/server-card.json
+  Access-Control-Allow-Origin: *
+  Content-Type: application/mcp-server-card+json; charset=utf-8
+  Cache-Control: public, max-age=300
+
+/.well-known/ai-catalog.json
+  Access-Control-Allow-Origin: *
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=300
+
+/reports/feed.xml
+  Access-Control-Allow-Origin: *
+  Content-Type: application/atom+xml; charset=utf-8
+  Cache-Control: public, max-age=300
+
 /data/*
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=300

@@ -1,7 +1,14 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { scorePilot } from "./engine/score";
-import type { PilotData } from "./engine/types";
+import type { AuditIndex, PilotData } from "./engine/types";
+
+export type HistorySnapshot = {
+  date: string;
+  data: PilotData;
+  audit: AuditIndex;
+  dataset: string;
+};
 
 export type HistoryPoint = {
   date: string;
@@ -37,6 +44,7 @@ export function loadHistory(root: string) {
   }
   const servers: Record<string, Point[]> = Object.create(null);
   const recent: PilotData[] = [];
+  const snapshots: HistorySnapshot[] = [];
   const cutoff = Date.parse([...files.keys()].sort().at(-1)!) - 29 * 86400000;
   function read(date: string, dataset: string) {
     const data: PilotData = JSON.parse(readFileSync(join(root, dataset), "utf8"));
@@ -56,9 +64,11 @@ export function loadHistory(root: string) {
         points.push({date, score: null, pillars: null, available: s.status === "handshake_ok_unscored" ? null : false, latency_ms: s.latency_ms});
       }
     }
-    return { data, audit, dataset };
+    const snapshot: HistorySnapshot = { date, data, audit, dataset };
+    snapshots.push(snapshot);
+    return snapshot;
   }
   let latest;
   for (const date of [...files.keys()].sort()) latest = read(date, files.get(date)!);
-  return { ...latest!, servers, recent };
+  return { ...latest!, servers, recent, snapshots };
 }

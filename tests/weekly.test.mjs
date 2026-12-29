@@ -1,0 +1,63 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { isoWeekId, weeklyFindings, weeklyReports } from "../src/weekly.ts";
+import { loadHistory } from "../src/history.ts";
+import { serverCard, serverJson, aiCatalog, packageVersion, MCP_SERVER_NAME } from "../src/discovery.ts";
+
+test("ISO weeks for stored snapshot dates", () => {
+  assert.deepEqual(isoWeekId("2026-12-27"), {
+    year: 2026,
+    week: 52,
+    id: "2026-w52",
+    label: "2026-W52",
+    path: "/reports/2026-w52",
+  });
+  assert.deepEqual(isoWeekId("2026-12-28"), {
+    year: 2026,
+    week: 53,
+    id: "2026-w53",
+    label: "2026-W53",
+    path: "/reports/2026-w53",
+  });
+});
+
+test("weekly reports use the latest snapshot of each ISO week", () => {
+  const { snapshots } = loadHistory(process.cwd());
+  const reports = weeklyReports(snapshots);
+  assert.ok(reports.length >= 1);
+  const ids = reports.map((r) => r.id);
+  assert.deepEqual(ids, [...new Set(ids)]);
+  for (const report of reports) {
+    assert.ok(report.findings.length >= 3 && report.findings.length <= 6);
+    assert.ok(report.cite.includes(report.label));
+    assert.ok(report.cite.includes("https://sourceaudit.org" + report.path));
+    assert.equal(report.summary.tested, report.summary.live + report.summary.failed_or_gated);
+    const coverage = report.findings.find((f) => f.id === "coverage");
+    assert.ok(coverage.body.includes(`${report.summary.tested} public MCP endpoints`));
+    assert.ok(coverage.body.includes(`${report.summary.live} of ${report.summary.tested}`));
+  }
+});
+
+test("findings quote exact silent-failure counts from the snapshot", () => {
+  const { snapshots } = loadHistory(process.cwd());
+  const latest = snapshots.at(-1);
+  const findings = weeklyFindings(latest.audit, snapshots.length > 1 ? snapshots.at(-2).audit : null);
+  const silent = latest.audit.servers.filter((s) => s.flags.includes("silent_false_negative"));
+  const row = findings.find((f) => f.id === "silent-failures");
+  assert.ok(row.body.startsWith(`${silent.length} of ${latest.audit.servers.length} live servers`));
+  assert.deepEqual(row.slugs, silent.map((s) => s.slug).sort());
+});
+
+test("registry server.json and server-card stay within schema limits", () => {
+  const version = packageVersion(process.cwd());
+  const json = serverJson(version);
+  const card = serverCard(version);
+  const catalog = aiCatalog();
+  assert.equal(json.name, MCP_SERVER_NAME);
+  assert.equal(json.version, version);
+  assert.ok(json.description.length <= 100);
+  assert.equal(json.remotes[0].type, "streamable-http");
+  assert.equal(card.remotes[0].url, json.remotes[0].url);
+  assert.equal(catalog.specVersion, "1.0");
+  assert.equal(catalog.entries[0].type, "application/mcp-server-card+json");
+});
