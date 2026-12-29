@@ -24,5 +24,7 @@
   "17 U.S.C. 1006": "also answered by 17 U.S.C. 114",
   "5 U.S.C. 3327": "also answered by 5 U.S.C. 3330"
  },
- "usd": 0.010943
+ "usd": 0.010943,
+ "attempt": 1,
+ "earlier": []
 }

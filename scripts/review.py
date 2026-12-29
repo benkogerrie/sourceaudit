@@ -112,6 +112,9 @@ def caller(run, settings, folder, post):
 
 def exam(settings=agent.current_settings, folder=agent.DATA, post=requests.post):
     folder = Path(folder)
+    # Every attempt stays on record: a pass after many tries says less than a first-time pass.
+    last = json.loads((folder / "exam.json").read_text()) if (folder / "exam.json").exists() else None
+    earlier = last["earlier"] + [{k: last[k] for k in ("model", "version", "taken_at", "passed", "found", "wrongly_rejected")}] if last else []
     run, questions = load(folder / "runs" / EXAM)
     bad = set(json.loads((folder / "reviews" / EXAM).read_text())["removed"])
     before = sum(r["usd"] for r in agent.costs(folder))
@@ -120,7 +123,7 @@ def exam(settings=agent.current_settings, folder=agent.DATA, post=requests.post)
     found, wrong = sorted(bad & set(removed)), sorted(good & set(removed))
     report = {"model": settings()["reviewer"]["model"], "version": VERSION, "taken_at": agent.now().isoformat(timespec="seconds"), "list": EXAM,
               "passed": len(found) >= MIN_FOUND and len(wrong) <= MAX_WRONG, "found": len(found), "errors": len(bad), "wrongly_rejected": len(wrong), "good": len(good),
-              "missed": sorted(bad - set(removed)), "removed": removed, "usd": round(sum(r["usd"] for r in agent.costs(folder)) - before, 6)}
+              "attempt": len(earlier) + 1, "earlier": earlier, "missed": sorted(bad - set(removed)), "removed": removed, "usd": round(sum(r["usd"] for r in agent.costs(folder)) - before, 6)}
     (folder / "exam.json").write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n")
     agent.write_index(folder)
     return report

@@ -8,10 +8,10 @@
   },
   "price_source": "https://api-docs.deepseek.com/quick_start/pricing (peak rate without cache discount, read 2026-12-28)",
   "reviewer": {
-    "model": "gemini-3.1-flash-lite",
+    "model": "gemini-3.5-flash",
     "price_per_million_usd": {
-      "input": 0.25,
-      "output": 1.5
+      "input": 1.5,
+      "output": 9
     },
     "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid rate; the free tier costs nothing, read 2026-12-29)"
   },
@@ -64,16 +64,18 @@
       "search_extra": {
         "limit": 10
       },
-      "words_only": true
+      "join": " OR "
     },
     "corpus": {
       "name": "Corpus",
       "url": "https://corpuslaw.us/api/mcp",
       "search_tool": "law.search",
       "search_extra": {
-        "limit": 10
+        "jurisdiction": "US",
+        "limit": 20
       },
-      "pause": 7
+      "pause": 7,
+      "hit_pattern": "(?m)^\\d+\\. (\\d+) U\\.S\\.C\\. § ([0-9A-Za-z-]+)"
     }
   }
 }
