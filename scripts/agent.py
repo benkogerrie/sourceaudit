@@ -249,7 +249,9 @@ def main():
                                     ("17 U.S.C. 107", "Fair use of music", False), ("17 U.S.C. 107", None, False), ("17 U.S.C. 9999", None, True), ("17 U.S.C. 9999", "Fair use", False)):
             got = check(s, value, answer, set())
             print("ok " if got[0] is want else "BAD", value, "|", answer, "->", got[1], "|", got[3])
-            bad += got[0] is not want
+            if got[0] is not want:
+                bad += 1
+                print("    page:", repr((fetch(got[2]) or "unreachable")[:1500]))
         sys.exit(bool(bad))
     else:
         if not c["enabled"]:
