@@ -410,6 +410,12 @@ if (!about.includes("AI Architect")) fail("about missing attribution role");
 if (!about.includes("cannot buy")) fail("about missing independence policy");
 if (!about.toLowerCase().includes("license to be announced")) fail("about missing license placeholder");
 if (!about.includes("github.com/benkogerrie/sourceaudit/issues")) fail("about missing dispute process");
+const GLAMA_HREF = "https://glama.ai/mcp/connectors/org.sourceaudit/sourceaudit";
+if (!about.includes(`href="${GLAMA_HREF}"`)) fail("about missing Glama listing href");
+if (!html.includes(`href="${GLAMA_HREF}"`)) fail("index missing Glama listing href");
+if (!about.includes("<h2>Listings</h2>")) fail("about missing Listings heading");
+if (/<img[^>]+glama/i.test(about) || /<img[^>]+glama/i.test(html)) fail("must not embed a Glama image");
+if (/glama\.ai\/[^"']*badge/i.test(about) || /glama\.ai\/[^"']*badge/i.test(html)) fail("must not embed a Glama badge");
 
 try {
   execFileSync("python3", ["-c", "import xml.etree.ElementTree as ET, sys; ET.parse(sys.argv[1])", join(dist, "reports/feed.xml")], { stdio: "pipe" });
