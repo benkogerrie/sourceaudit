@@ -10,17 +10,12 @@
   "servers": {
     "groundrules": {
       "enabled": true,
-      "about": "Headings of sections in title 5 (Government Organization and Employees) and title 17 (Copyrights) of the United States Code",
-      "tool": "law_get_section",
-      "argument": "citation",
-      "get": "result.heading",
-      "input_format": "17 U.S.C. 510",
-      "input_pattern": "(?P<title>5|17) U\\.S\\.C\\. (?P<section>[0-9]{1,6}[a-z]?)",
-      "source_url": "https://www.govinfo.gov/link/uscode/{title}/{section}",
       "law": {
         "5": "usc05",
         "17": "usc17"
-      }
+      },
+      "citation": "{title} U.S.C. {section}",
+      "source_url": "https://www.govinfo.gov/link/uscode/{title}/{section}"
     }
   }
 }
