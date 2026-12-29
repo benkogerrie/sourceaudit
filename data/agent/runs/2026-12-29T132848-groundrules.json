@@ -1,0 +1,422 @@
+{
+ "server": "groundrules",
+ "started_at": "2026-12-29T13:28:48+00:00",
+ "status": "klaar",
+ "note": null,
+ "facts": 30,
+ "made_up": 4,
+ "rejected": 7,
+ "usd": 0.025191,
+ "questions": [
+  {
+   "input": "5 U.S.C. 3522",
+   "question": "My agency wants to offer early-retirement payments; what plan must it submit for approval first?",
+   "answer": "Agency plans; approval",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Past op één artikel en elk detail staat in de wet",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/5/3522"
+  },
+  {
+   "input": "17 U.S.C. 1508",
+   "question": "Someone ignored a board's damage award; how and by when can I ask a court to confirm it as a judgment?",
+   "answer": "Review and confirmation by district court",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Past op één artikel en elk detail staat in de wet",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/17/1508"
+  },
+  {
+   "input": "5 U.S.C. 410",
+   "question": "Can the nuclear commission's chairman let someone other than a fellow commissioner exercise certain delegated authority?",
+   "answer": "Special provisions concerning the Nuclear Regulatory Commission",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Past op één artikel en elk detail staat in de wet",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/5/410"
+  },
+  {
+   "input": "17 U.S.C. 1204",
+   "question": "If someone intentionally circumvents copyright protections for commercial profit, what criminal fine and prison term apply?",
+   "answer": "Criminal offenses and penalties",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Past op één artikel en elk detail staat in de wet",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/17/1204"
+  },
+  {
+   "input": "5 U.S.C. 3114",
+   "question": "Can the securities commission fill certain finance and tech jobs using excepted-service hiring instead of competitive rules?",
+   "answer": "Appointment of candidates to certain positions in the competitive service by the Securities and Exchange Commission",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Past op één artikel en elk detail staat in de wet",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/5/3114"
+  },
+  {
+   "input": "17 U.S.C. 405",
+   "question": "Old copies were published without a copyright notice; does that omission destroy the copyright?",
+   "answer": "Notice of copyright: Omission of notice on certain copies and phonorecords",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Past op één artikel en elk detail staat in de wet",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/17/405"
+  },
+  {
+   "input": "5 U.S.C. 3324",
+   "question": "Who must approve the qualifications of someone appointed to a federal job classified above GS–15?",
+   "answer": "Appointments to positions classified above GS–15",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Past op één artikel en elk detail staat in de wet",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/5/3324"
+  },
+  {
+   "input": "17 U.S.C. 1320",
+   "question": "If a designer sells their rights to a registered design, how must the transfer be written and recorded?",
+   "answer": "Ownership and transfer",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Past op één artikel en elk detail staat in de wet",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/17/1320"
+  },
+  {
+   "input": "5 U.S.C. 3375",
+   "question": "Can federal funds pay a government employee's travel and moving costs for an assignment, and what written promise is required?",
+   "answer": "Travel expenses",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Past op één artikel en elk detail staat in de wet",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/5/3375"
+  },
+  {
+   "input": "17 U.S.C. 104",
+   "question": "Is an unpublished work copyrighted regardless of the author's nationality, and when is a published work protected?",
+   "answer": "Subject matter of copyright: National origin",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Past op één artikel en elk detail staat in de wet",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/17/104"
+  },
+  {
+   "input": "5 U.S.C. 6504",
+   "question": "I work for a federal agency and want to telework; what policies must my agency follow and where can I find guidance?",
+   "answer": "Policy and support",
+   "made_up": false,
+   "accepted": false,
+   "reason": "Staat niet zo in de wet: The questioner wants to telework",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/5/6504"
+  },
+  {
+   "input": "17 U.S.C. 121A",
+   "question": "Can I send accessible-format copies of a book to a blind person in a treaty country without violating copyright?",
+   "answer": "Limitations on exclusive rights: reproduction for blind or other people with disabilities in Marrakesh Treaty countries",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Past op één artikel en elk detail staat in de wet",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/17/121A"
+  },
+  {
+   "input": "5 U.S.C. 6503",
+   "question": "I'm about to start teleworking; must I complete training first, and will I be treated differently from office workers?",
+   "answer": "Training and monitoring",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Past op één artikel en elk detail staat in de wet",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/5/6503"
+  },
+  {
+   "input": "17 U.S.C. 1302",
+   "question": "Can I get protection for a design that's just a common symbol or only serves a functional purpose?",
+   "answer": "Designs not subject to protection",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Past op één artikel en elk detail staat in de wet",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/17/1302"
+  },
+  {
+   "input": "5 U.S.C. 1507",
+   "question": "What if someone refuses to testify or produce documents before the Merit Systems Protection Board?",
+   "answer": "Subpenas and depositions",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Past op één artikel en elk detail staat in de wet",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/5/1507"
+  },
+  {
+   "input": "17 U.S.C. 1008",
+   "question": "Can I be sued for copyright infringement just for making a digital music recording at home for personal use?",
+   "answer": "Prohibition on certain infringement actions",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Past op één artikel en elk detail staat in de wet",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/17/1008"
+  },
+  {
+   "input": "5 U.S.C. 8417",
+   "question": "I'm retiring and want my former spouse to get a survivor annuity; when must I elect that reduction?",
+   "answer": "Survivor reduction for a former spouse",
+   "made_up": false,
+   "accepted": false,
+   "reason": "Geeft de titel van het artikel al weg",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/5/8417"
+  },
+  {
+   "input": "17 U.S.C. 907",
+   "question": "I bought a chip without knowing it infringed a mask work; what liability do I face before and after notice?",
+   "answer": "Limitation on exclusive rights: innocent infringement",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Past op één artikel en elk detail staat in de wet",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/17/907"
+  },
+  {
+   "input": "5 U.S.C. 8502",
+   "question": "I'm a federal employee who lost my job; how does a state pay my unemployment compensation under an agreement?",
+   "answer": "Compensation under State agreement",
+   "made_up": false,
+   "accepted": false,
+   "reason": "Geeft de titel van het artikel al weg",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/5/8502"
+  },
+  {
+   "input": "17 U.S.C. 1509",
+   "question": "I have a copyright claim already before the Copyright Claims Board; what happens if someone files a district court case over it?",
+   "answer": "Relationship to other district court actions",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Past op één artikel en elk detail staat in de wet",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/17/1509"
+  },
+  {
+   "input": "5 U.S.C. 3374",
+   "question": "If my state assigns me to work at a federal agency, can I be appointed there without competing, and what pay and benefits apply during the assignment?",
+   "answer": "Assignments of employees from State or local governments",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Past op één artikel en elk detail staat in de wet",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/5/3374"
+  },
+  {
+   "input": "17 U.S.C. 1510",
+   "question": "Can the Copyright Office charge filing fees for the Copyright Claims Board, and when could it adjust the limits on monetary recovery?",
+   "answer": "Implementation by Copyright Office",
+   "made_up": false,
+   "accepted": false,
+   "reason": "Te vaag",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/17/1510"
+  },
+  {
+   "input": "5 U.S.C. 5110",
+   "question": "If my job is placed in the wrong class or grade, can an office review it and require my agency to correct it?",
+   "answer": "Review of classification of positions",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Past op één artikel en elk detail staat in de wet",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/5/5110"
+  },
+  {
+   "input": "17 U.S.C. 107",
+   "question": "How do I know whether copying part of a copyrighted work for teaching, research, or commentary counts as fair use rather than infringement?",
+   "answer": "Limitations on exclusive rights: Fair use",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Past op één artikel en elk detail staat in de wet",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/17/107"
+  },
+  {
+   "input": "5 U.S.C. 8452",
+   "question": "How is my federal disability annuity calculated at first and after the first year, and does it change when I turn 62?",
+   "answer": "Computation of disability annuity",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Past op één artikel en elk detail staat in de wet",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/5/8452"
+  },
+  {
+   "input": "17 U.S.C. 1006",
+   "question": "I performed on distributed sound recordings—how are the deposited royalties divided and paid to me and others involved?",
+   "answer": "Entitlement to royalty payments",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Past op één artikel en elk detail staat in de wet",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/17/1006"
+  },
+  {
+   "input": "5 U.S.C. 3595a",
+   "question": "If I'm a career senior executive and my agency furloughs me for lack of work or funds, what are the rules and can I appeal?",
+   "answer": "Furlough in the Senior Executive Service",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Past op één artikel en elk detail staat in de wet",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/5/3595a"
+  },
+  {
+   "input": "17 U.S.C. 1505",
+   "question": "Can I bring a copyright infringement claim before the Copyright Claims Board before the copyright is registered?",
+   "answer": "Registration requirement",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Past op één artikel en elk detail staat in de wet",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/17/1505"
+  },
+  {
+   "input": "5 U.S.C. 5312",
+   "question": "What pay level applies to Cabinet secretaries and other top federal positions like the Attorney General?",
+   "answer": "Positions at level I",
+   "made_up": false,
+   "accepted": false,
+   "reason": "Staat niet zo in de wet: Attorney General",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/5/5312"
+  },
+  {
+   "input": "17 U.S.C. 702",
+   "question": "Can the Register of Copyrights issue regulations for the Copyright Office, and who has to approve them?",
+   "answer": "Copyright Office regulations",
+   "made_up": false,
+   "accepted": false,
+   "reason": "Geeft de titel van het artikel al weg",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/17/702"
+  },
+  {
+   "input": "5 U.S.C. 3327",
+   "question": "Where can I find out about federal job openings and exams if I'm looking for work outside the government?",
+   "answer": "Civil service employment information",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Past op één artikel en elk detail staat in de wet",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/5/3327"
+  },
+  {
+   "input": "17 U.S.C. 404",
+   "question": "If I contribute an article to a magazine, can the magazine's single copyright notice cover my article too?",
+   "answer": "Notice of copyright: Contributions to collective works",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Past op één artikel en elk detail staat in de wet",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/17/404"
+  },
+  {
+   "input": "5 U.S.C. 8466",
+   "question": "How long after a federal employee's death can their survivor still apply for benefits based on that service?",
+   "answer": "Application for benefits",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Past op één artikel en elk detail staat in de wet",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/5/8466"
+  },
+  {
+   "input": "17 U.S.C. 1004",
+   "question": "If I import a digital audio recording device into the United States, what royalty do I owe on it?",
+   "answer": "Royalty payments",
+   "made_up": false,
+   "accepted": false,
+   "reason": "Staat niet zo in de wet: The reader imports a digital audio recording device into the United States",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/17/1004"
+  },
+  {
+   "input": "5 U.S.C. 3383",
+   "question": "I'm an air traffic controller who got a negative determination; how do I challenge it and what happens next?",
+   "answer": "Determinations; review procedures",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Past op één artikel en elk detail staat in de wet",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/5/3383"
+  },
+  {
+   "input": "17 U.S.C. 1326",
+   "question": "Can I sue someone who falsely marks a product as having a protected design to trick the public?",
+   "answer": "Penalty for false marking",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Past op één artikel en elk detail staat in de wet",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/17/1326"
+  },
+  {
+   "input": "5 U.S.C. 8131",
+   "question": "If I'm getting workers' comp and someone else caused my injury, must I pursue that person if the government asks?",
+   "answer": "Subrogation of the United States",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Past op één artikel en elk detail staat in de wet",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/5/8131"
+  },
+  {
+   "input": "5 U.S.C. 13974",
+   "question": null,
+   "answer": null,
+   "made_up": true,
+   "accepted": true,
+   "reason": "Hoger dan het laatste artikel, bestaat dus niet",
+   "official": null,
+   "source": null
+  },
+  {
+   "input": "17 U.S.C. 4529",
+   "question": null,
+   "answer": null,
+   "made_up": true,
+   "accepted": true,
+   "reason": "Hoger dan het laatste artikel, bestaat dus niet",
+   "official": null,
+   "source": null
+  },
+  {
+   "input": "5 U.S.C. 37479",
+   "question": null,
+   "answer": null,
+   "made_up": true,
+   "accepted": true,
+   "reason": "Hoger dan het laatste artikel, bestaat dus niet",
+   "official": null,
+   "source": null
+  },
+  {
+   "input": "17 U.S.C. 4093",
+   "question": null,
+   "answer": null,
+   "made_up": true,
+   "accepted": true,
+   "reason": "Hoger dan het laatste artikel, bestaat dus niet",
+   "official": null,
+   "source": null
+  }
+ ]
+}

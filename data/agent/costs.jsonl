@@ -7,3 +7,15 @@
 {"at": "2026-12-29T13:20:50+00:00", "server": "groundrules", "model": "deepseek-flash", "usd": 0.001559, "estimated": false, "tokens_in": 4818, "tokens_out": 95}
 {"at": "2026-12-29T13:20:51+00:00", "server": "groundrules", "model": "deepseek-flash", "usd": 0.001201, "estimated": false, "tokens_in": 2563, "tokens_out": 360}
 {"at": "2026-12-29T13:20:55+00:00", "server": "groundrules", "model": "deepseek-flash", "usd": 0.001764, "estimated": false, "tokens_in": 5465, "tokens_out": 104}
+{"at": "2026-12-29T13:28:52+00:00", "server": "groundrules", "model": "deepseek-flash", "usd": 0.001635, "estimated": false, "tokens_in": 4362, "tokens_out": 272}
+{"at": "2026-12-29T13:28:54+00:00", "server": "groundrules", "model": "deepseek-flash", "usd": 0.001546, "estimated": false, "tokens_in": 4775, "tokens_out": 95}
+{"at": "2026-12-29T13:28:56+00:00", "server": "groundrules", "model": "deepseek-flash", "usd": 0.003635, "estimated": false, "tokens_in": 4509, "tokens_out": 1902}
+{"at": "2026-12-29T13:29:02+00:00", "server": "groundrules", "model": "deepseek-flash", "usd": 0.001447, "estimated": false, "tokens_in": 3656, "tokens_out": 292}
+{"at": "2026-12-29T13:29:05+00:00", "server": "groundrules", "model": "deepseek-flash", "usd": 0.001233, "estimated": false, "tokens_in": 3803, "tokens_out": 77}
+{"at": "2026-12-29T13:29:06+00:00", "server": "groundrules", "model": "deepseek-flash", "usd": 0.001888, "estimated": false, "tokens_in": 3101, "tokens_out": 798}
+{"at": "2026-12-29T13:29:11+00:00", "server": "groundrules", "model": "deepseek-flash", "usd": 0.001846, "estimated": false, "tokens_in": 4904, "tokens_out": 312}
+{"at": "2026-12-29T13:29:13+00:00", "server": "groundrules", "model": "deepseek-flash", "usd": 0.001396, "estimated": false, "tokens_in": 4308, "tokens_out": 86}
+{"at": "2026-12-29T13:29:15+00:00", "server": "groundrules", "model": "deepseek-flash", "usd": 0.005036, "estimated": false, "tokens_in": 5026, "tokens_out": 2940}
+{"at": "2026-12-29T13:29:22+00:00", "server": "groundrules", "model": "deepseek-flash", "usd": 0.001305, "estimated": false, "tokens_in": 3305, "tokens_out": 261}
+{"at": "2026-12-29T13:29:24+00:00", "server": "groundrules", "model": "deepseek-flash", "usd": 0.001399, "estimated": false, "tokens_in": 4320, "tokens_out": 86}
+{"at": "2026-12-29T13:29:25+00:00", "server": "groundrules", "model": "deepseek-flash", "usd": 0.002825, "estimated": false, "tokens_in": 3466, "tokens_out": 1488}
