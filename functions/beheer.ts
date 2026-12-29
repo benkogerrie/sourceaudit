@@ -1,5 +1,8 @@
 // Read-only control panel. It reads the current state from main, so a switch shows without a new deployment.
-// Changes go through GitHub forms: only people with write access can use them, and no extra password or token exists.
+// Changes go through GitHub forms: only people with write access can use them.
+// Reading needs a Cloudflare Access login. This file checks the signed pass itself, because the Access rule for
+// sourceaudit.org does not cover the pages.dev address. Who may log in is set in Cloudflare, not here.
+import access from "../control/access.json";
 const REPO = "benkogerrie/sourceaudit";
 const RAW = `https://raw.githubusercontent.com/${REPO}/main/`;
 const ACTIONS = `https://github.com/${REPO}/actions/workflows/`;
@@ -64,7 +67,32 @@ ul.replaceChildren(...p.sort((a,b)=>a.draft-b.draft).map(x=>{const li=document.c
 a.href="https://github.com/${REPO}/pull/"+Number(x.number);a.textContent=x.title;t.className="tag "+(x.draft?"wacht":"bezig");t.textContent=x.draft?"Nog in de maak":"Klaar voor jouw besluit";
 const w=x.head.ref.split("/")[0];s.textContent="Van "+({claude:"Claude",codex:"ChatGPT",cursor:"Cursor"}[w]||"onbekend")+", laatst gewijzigd "+new Date(x.updated_at).toLocaleDateString("nl-NL",{day:"numeric",month:"long"});li.append(t,a,s);return li}))}catch{say("De open voorstellen konden niet worden geladen. Ververs de pagina later.")}})()`;
 
-export async function onRequestGet(): Promise<Response> {
+type Access = { team: string; audience: string };
+type Key = JsonWebKey & { kid: string };
+const bytes = (v: string) => Uint8Array.from(atob(v.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+const part = (v: string) => JSON.parse(new TextDecoder().decode(bytes(v)));
+
+export async function allowed(token: string | null, { team, audience }: Access, now = Date.now() / 1000): Promise<boolean> {
+  try {
+    const [head, body, signature, extra] = token!.split(".");
+    const { alg, kid } = part(head), claims = part(body), issuer = `https://${team}.cloudflareaccess.com`;
+    if (extra !== undefined || alg !== "RS256" || claims.iss !== issuer || ![claims.aud].flat().includes(audience)) return false;
+    if (!(claims.exp > now) || (claims.nbf ?? 0) > now + 60) return false;
+    const r = await fetch(issuer + "/cdn-cgi/access/certs", { signal: AbortSignal.timeout(8000) });
+    const jwk = r.ok && (await r.json() as { keys: Key[] }).keys.find((k) => k.kid === kid);
+    if (!jwk) return false;
+    const rsa = { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" };
+    const key = await crypto.subtle.importKey("jwk", jwk, rsa, false, ["verify"]);
+    return await crypto.subtle.verify(rsa, key, bytes(signature), new TextEncoder().encode(`${head}.${body}`));
+  } catch { return false; }
+}
+
+const closed = (status: number, text: string) => new Response(text, { status, headers: {
+  "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
+
+export async function onRequestGet({ request }: { request: Request }, settingsForLogin: Access = access): Promise<Response> {
+  if (!/^[a-z0-9-]+$/.test(settingsForLogin.team) || !settingsForLogin.audience) return closed(503, "Het beheerpaneel is dicht: het inloggen is nog niet ingesteld.");
+  if (!await allowed(request.headers.get("Cf-Access-Jwt-Assertion"), settingsForLogin)) return closed(403, "Geen toegang. Log in via https://sourceaudit.org/beheer");
   const [settings, index, board] = await Promise.all([read<Settings>("control/agent.json"), read<Index>("data/agent/index.json"), read<Board>("control/board.json")]);
   const file = index?.runs[0]?.file;
   const run = file ? await read<{ questions: Question[] }>("data/agent/runs/" + encodeURIComponent(file)) : null;
