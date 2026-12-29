@@ -48,7 +48,7 @@ def candidates(entries):
             needs = "{" in url or any(h.get("isRequired") for h in r.get("headers") or [])
             found.setdefault(url.rstrip("/"), {
                 "name": clean(s.get("name"), 120), "title": clean(s.get("title") or s.get("name"), 100),
-                "description": clean(s.get("description"), 200), "url": url, "needs_key": needs})
+                "description": clean(s.get("description"), 140), "url": url, "needs_key": needs})
     return sorted(found.values(), key=lambda x: x["url"])
 
 
@@ -129,7 +129,7 @@ def probe(entry):
             tools = [t for t in tools if isinstance(t, dict) and isinstance(t.get("name"), str)]
             read_only = [t for t in tools if isinstance(t.get("annotations"), dict) and t["annotations"].get("readOnlyHint") is True]
             return {**row, "status": "open", "tools": len(tools), "read_only_tools": len(read_only),
-                    "tool_names": [clean(t["name"], 60) for t in tools[:25]]}
+                    "tool_names": [clean(t["name"], 60) for t in tools[:8]]}
     except (requests.RequestException, urllib3.exceptions.HTTPError, OSError, ValueError, AttributeError, TypeError):
         return {**row, "status": "unreachable"}
 
@@ -210,9 +210,10 @@ def main():
     report = {"checked_at": started.isoformat(timespec="seconds"), "source": REGISTRY,
               "registry_entries": len(entries), "remote_endpoints": len(found), "checked": len(rows),
               "not_checked_host_limit": skipped,
-              "not_checked_time_limit": planned - len(rows), "counts": counts, "servers": rows}
+              "not_checked_time_limit": planned - len(rows), "counts": counts,
+              "servers": [{k: v for k, v in r.items() if k != "status"} for r in rows if r["status"] == "open"]}
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "latest.json").write_text(json.dumps(report, ensure_ascii=False, separators=(",", ":")) + "\n")
+    (OUT / "latest.json").write_text(json.dumps(report, ensure_ascii=False, separators=(",", ":")).replace("},{", "},\n{") + "\n")
     with open(OUT / "history.jsonl", "a") as f:
         f.write(json.dumps({k: report[k] for k in ("checked_at", "registry_entries", "remote_endpoints", "checked", "counts")}) + "\n")
     print(json.dumps({k: v for k, v in report.items() if k != "servers"}))

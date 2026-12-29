@@ -376,18 +376,18 @@ ${footer()}
 export function renderServers(inventory: Inventory | null, rated: Set<string>): string {
   const labels: Record<string, string> = { open: "answer without a key", key_required: "need a key or login", unreachable: "did not respond", no_mcp_answer: "gave no valid MCP answer", no_tool_list: "gave no tool list" };
   const body = inventory
-    ? `<p>${inventory.checked.toLocaleString("en")} public MCP endpoints from the <a href="https://registry.modelcontextprotocol.io">official MCP registry</a>, checked ${escapeHtml(inventory.checked_at.slice(0, 10))}. This list says who answers, not who is right. ${rated.size} servers have a tested SourceAudit score.</p>
+    ? `<p>${inventory.checked.toLocaleString("en")} public MCP endpoints from the <a href="https://registry.modelcontextprotocol.io">official MCP registry</a>, checked ${escapeHtml(inventory.checked_at.slice(0, 10))}. You can search the ${inventory.servers.length.toLocaleString("en")} that answer without a key. This list says who answers, not who is right. ${rated.size} servers have a tested SourceAudit score.</p>
   <ul>${Object.entries(inventory.counts).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<li>${n.toLocaleString("en")} ${escapeHtml(labels[k] ?? k)}</li>`).join("")}</ul>
-  <p><label for="server-query">Search by name, topic or tool</label><br><input id="server-query" type="search" autocomplete="off" style="font:inherit;padding:.5rem;width:100%;max-width:30rem"> <label><input id="server-open" type="checkbox" checked> Only servers that answer without a key</label></p>
-  <p id="server-count" role="status">Loading the list…</p>
-  <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Servers"><table><thead><tr><th>Server</th><th>Status</th><th>Tools</th></tr></thead><tbody id="server-rows" data-rated="${escapeHtml(JSON.stringify([...rated]))}"></tbody></table></div>
-  <p>Names and descriptions come from the publishers and are not checked. We send only the opening handshake and ask for the list of tools. We never run a tool here. At most five endpoints per host are checked${inventory.not_checked_host_limit ? `, so ${inventory.not_checked_host_limit.toLocaleString("en")} endpoints on shared platforms are left out` : ""}. <a href="/api/v1/servers.json">Full list as JSON</a></p>`
+  <p><label for="server-query">Search by name, topic or tool</label><br><input id="server-query" type="search" autocomplete="off" style="font:inherit;padding:.5rem;width:100%;max-width:30rem"></p>
+  <p id="server-count" role="status">Type at least two letters. The list loads when you start searching.</p>
+  <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Servers"><table><thead><tr><th>Server</th><th>SourceAudit score</th><th>Tools</th></tr></thead><tbody id="server-rows" data-rated="${escapeHtml(JSON.stringify([...rated]))}"></tbody></table></div>
+  <p>Names and descriptions come from the publishers and are not checked. We send only the opening handshake and ask for the list of tools. We never run a tool here. At most five endpoints per host are checked${inventory.not_checked_host_limit ? `, so ${inventory.not_checked_host_limit.toLocaleString("en")} endpoints on shared platforms are left out` : ""}.${inventory.not_checked_time_limit ? ` Another ${inventory.not_checked_time_limit.toLocaleString("en")} were not reached in time.` : ""} <a href="/api/v1/servers.json">Searchable list as JSON</a></p>`
     : "<p>The first inventory has not been published yet.</p>";
   return `${head("All servers — SourceAudit", "Searchable inventory of public MCP servers: which ones answer, and which tools they offer.", `<script type="module" src="/src/servers.ts"></script>`)}
 <body>
 ${chrome("servers")}
 <main id="main" class="prose">
-  <h1>All public MCP servers</h1>
+  <h1>Find a public MCP server</h1>
   ${body}
 </main>
 </body>
