@@ -1,1 +1,1 @@
-discover.py
+law.py
