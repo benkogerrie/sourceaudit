@@ -1,2 +1,2 @@
-/methodology /methodology.html 200
-/methodology/ /methodology.html 200
+# Cloudflare Pages already serves /page from dist/page.html.
+# Do not rewrite /page to /page.html: that loops with the HTML-extension redirect.

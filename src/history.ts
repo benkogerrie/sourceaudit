@@ -3,13 +3,15 @@ import { join } from "node:path";
 import { scorePilot } from "./engine/score";
 import type { PilotData } from "./engine/types";
 
-type Point = {
+export type HistoryPoint = {
   date: string;
   score: number | null;
   pillars: Record<string, number> | null;
   available: boolean | null;
   latency_ms: number | null;
 };
+
+type Point = HistoryPoint;
 
 export function trend(points: Point[]) {
   const last = points.at(-1)!;

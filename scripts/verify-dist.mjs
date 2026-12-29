@@ -1,8 +1,9 @@
 import { scorePilot } from "../src/engine/score.ts";
 import { loadHistory, trend } from "../src/history.ts";
+import { taskSlug } from "../src/routes.ts";
 import assert from "node:assert/strict";
-import { readFileSync, existsSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
+import { extname, join, relative } from "node:path";
 
 const dist = join(process.cwd(), "dist");
 const fail = (msg) => {
@@ -63,8 +64,14 @@ function json(rel) {
 mustExist("index.html");
 mustExist("methodology.html");
 mustExist("servers.html");
+mustExist("tasks.html");
+mustExist("404.html");
 mustExist("llms.txt");
 mustExist("favicon.svg");
+mustExist("favicon.ico");
+mustExist("og.png");
+mustExist("sitemap.xml");
+mustExist("robots.txt");
 
 const current = json("api/v1/scores.json");
 const evidence = json("api/v1/evidence.json");
@@ -137,8 +144,12 @@ if (!Array.isArray(evidence.followup_checks)) fail("evidence missing followup_ch
 const html = readFileSync(join(dist, "index.html"), "utf8");
 if (!html.includes("SourceAudit")) fail("index missing brand");
 if (!html.includes("Robbie Höll")) fail("index missing maintainer");
+if (!html.includes("AI Architect")) fail("index missing attribution role");
 if (!html.includes("d up")) fail("index missing live server");
-if (!html.includes("Unreachable")) fail("index missing gated section");
+if (!html.includes("unscored")) fail("index missing unscored mention");
+if (statSync(join(dist, "index.html")).size > 150_000) {
+  fail(`homepage is ${statSync(join(dist, "index.html")).size} bytes, expected under 150KB`);
+}
 
 const method = readFileSync(join(dist, "methodology.html"), "utf8");
 if (!method.includes("scripts/pilot.py")) fail("methodology missing pilot.py");
@@ -194,11 +205,11 @@ console.log("Verified legal texts and edition references");
 const {ratings}=json("api/v1/ratings.json");
 assert.equal(ratings.length,catalog.sources.length);
 assert.equal(new Set(ratings.map(r=>r.slug)).size,ratings.length);
-const homepage=readFileSync(join(dist,"index.html"),"utf8");
 for(const r of ratings){
   const s=catalog.sources.find(x=>x.slug===r.slug);
   assert.equal(s.id,r.task);
-  assert.ok(homepage.includes('id="rating-'+r.slug+'"'));
+  const taskPage = readFileSync(join(dist, "tasks", taskSlug(r.task) + ".html"), "utf8");
+  assert.ok(taskPage.includes('id="source-'+r.slug+'"'));
   mustExist(new URL(r.evidence_url).pathname.slice(1));
   assert.equal(r.observations,new Set(r.days.map(d=>d.date)).size);
   assert.equal(r.successful_days,r.days.filter(d=>d.ok).length);
@@ -221,6 +232,151 @@ for(const item of paired){
   assert.equal(pair.task,item.task);
   assert.equal(pair.sources.length,item.channels);
   assert.equal(pair.completed_operators,item.completed_operators);
-  assert.ok(homepage.includes('id="pair-'+item.task+'"'));
+  const taskPage = readFileSync(join(dist, "tasks", taskSlug(item.task) + ".html"), "utf8");
+  assert.ok(taskPage.includes('id="comparison"'));
 }
 console.log("Verified paired tests for",paired.length,"tasks");
+
+function walkHtml(dir, acc = []) {
+  for (const name of readdirSync(dir)) {
+    const p = join(dir, name);
+    const st = statSync(p);
+    if (st.isDirectory()) walkHtml(p, acc);
+    else if (extname(name) === ".html") acc.push(p);
+  }
+  return acc;
+}
+
+function attr(html, name) {
+  const m = html.match(new RegExp(`<meta[^>]+(?:name|property)="${name}"[^>]+content="([^"]*)"`, "i"))
+    || html.match(new RegExp(`<meta[^>]+content="([^"]*)"[^>]+(?:name|property)="${name}"`, "i"));
+  return m?.[1] ?? null;
+}
+
+function tag(html, name) {
+  const m = html.match(new RegExp(`<${name}[^>]*>([^<]*)</${name}>`, "i"));
+  return m?.[1] ?? null;
+}
+
+function canonicalPath(html) {
+  const m = html.match(/<link rel="canonical" href="([^"]+)"/);
+  if (!m) return null;
+  const url = new URL(m[1]);
+  return url.pathname;
+}
+
+const pages = walkHtml(dist);
+const titles = new Map();
+const descriptions = new Map();
+const canonicals = new Map();
+const indexable = [];
+for (const file of pages) {
+  const body = readFileSync(file, "utf8");
+  const title = tag(body, "title");
+  const description = attr(body, "description");
+  const canonical = canonicalPath(body);
+  const rel = relative(dist, file).replaceAll("\\", "/");
+  if (!title) fail(`${rel} missing title`);
+  if (!description) fail(`${rel} missing description`);
+  if (!canonical) fail(`${rel} missing canonical`);
+  if (titles.has(title)) fail(`duplicate title "${title}" (${titles.get(title)} and ${rel})`);
+  titles.set(title, rel);
+  if (descriptions.has(description)) fail(`duplicate description on ${descriptions.get(description)} and ${rel}`);
+  descriptions.set(description, rel);
+  if (canonicals.has(canonical)) fail(`duplicate canonical ${canonical}`);
+  canonicals.set(canonical, rel);
+  if (!body.includes('property="og:url"') || !body.includes('property="og:site_name"')) fail(`${rel} missing og:url or og:site_name`);
+  if (!body.includes('property="og:image"') || !body.includes("/og.png")) fail(`${rel} missing og:image`);
+  if (!body.includes('name="twitter:card"') || !body.includes("summary_large_image")) fail(`${rel} missing twitter card`);
+  if (!body.includes("/favicon.ico")) fail(`${rel} missing favicon.ico`);
+  const ldBlocks = [...body.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  for (const block of ldBlocks) {
+    let parsed;
+    try { parsed = JSON.parse(block[1]); }
+    catch (err) { fail(`${rel} invalid JSON-LD: ${err.message}`); }
+    const types = [].concat(parsed["@type"] ?? []);
+    if (!types.length) fail(`${rel} JSON-LD missing @type`);
+    const blob = JSON.stringify(parsed);
+    if (blob.includes("AggregateRating") || blob.includes('"@type":"Review"')) fail(`${rel} must not use AggregateRating/Review`);
+  }
+  const robots = attr(body, "robots") ?? "";
+  if (!robots.includes("noindex")) indexable.push({ rel, canonical, body, file });
+  if (rel === "404.html" && !robots.includes("noindex")) fail("404.html must be noindex");
+}
+
+const sitemap = readFileSync(join(dist, "sitemap.xml"), "utf8");
+const loc = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+const lastmod = [...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1]);
+if (loc.length !== lastmod.length) fail("sitemap loc/lastmod mismatch");
+if (lastmod.some((d) => !/^\d{4}-\d{2}-\d{2}/.test(d))) fail("sitemap lastmod is not a real date");
+if (lastmod.some((d) => d.slice(0, 10) > current.audit.started_at.slice(0, 10) && d.slice(0, 10) > catalog.as_of.slice(0, 10))) {
+  fail("sitemap lastmod is after the published measurement dates");
+}
+const sitemapSet = new Set(loc);
+for (const page of indexable) {
+  if (!sitemapSet.has(page.canonical)) fail(`sitemap missing ${page.canonical}`);
+}
+for (const path of loc) {
+  if (![...canonicals.keys()].includes(path)) fail(`sitemap extra ${path}`);
+}
+if (sitemapSet.has("/404") || sitemap.includes("404.html")) fail("sitemap must not list the 404 page");
+
+const robotsTxt = readFileSync(join(dist, "robots.txt"), "utf8");
+if (!robotsTxt.includes("https://sourceaudit.org/sitemap.xml")) fail("robots.txt must point at sitemap.xml");
+if (/Sitemap:\s*https:\/\/sourceaudit.org\/llms\.txt/.test(robotsTxt)) fail("robots.txt still declares llms.txt as sitemap");
+
+const knownVirtual = new Set(["/mcp"]);
+function distFileFor(pathname) {
+  if (pathname === "/") return join(dist, "index.html");
+  const clean = pathname.replace(/\/$/, "");
+  const candidates = [
+    join(dist, clean.slice(1) + ".html"),
+    join(dist, clean.slice(1), "index.html"),
+    join(dist, clean.slice(1)),
+  ];
+  return candidates.find((p) => existsSync(p));
+}
+for (const page of [...indexable, { rel: "404.html", body: readFileSync(join(dist, "404.html"), "utf8") }]) {
+  const hrefs = [...page.body.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+  for (const href of hrefs) {
+    if (href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("//") || href.startsWith("#")) continue;
+    const url = new URL(href, "https://sourceaudit.org/");
+    if (knownVirtual.has(url.pathname)) continue;
+    if (!distFileFor(url.pathname)) fail(`${page.rel} broken internal link ${href}`);
+  }
+}
+
+for (const s of current.servers) {
+  mustExist(`servers/${s.slug}.html`);
+  const page = readFileSync(join(dist, `servers/${s.slug}.html`), "utf8");
+  assert.ok(page.includes(`${s.score}/100`));
+  assert.ok(!page.includes("Not scored.") || page.includes(`Grade ${s.grade}`));
+}
+for (const g of current.unreachable_or_gated) {
+  mustExist(`servers/${g.slug}.html`);
+  const page = readFileSync(join(dist, `servers/${g.slug}.html`), "utf8");
+  assert.ok(page.includes("Not scored"));
+  assert.ok(!page.includes("received a SourceAudit composite of"));
+}
+
+const redirects = existsSync(join(dist, "_redirects")) ? readFileSync(join(dist, "_redirects"), "utf8") : "";
+for (const line of redirects.split("\n")) {
+  const text = line.replace(/#.*/g, "").trim();
+  if (!text) continue;
+  const [from, to] = text.split(/\s+/);
+  if (!from || !to) continue;
+  const a = from.replace(/\/$/, "");
+  const b = to.replace(/\.html$/, "").replace(/\/$/, "");
+  if (a === b) fail(`_redirects maps ${from} to its own HTML (${to})`);
+}
+
+for (const file of pages) {
+  const body = readFileSync(file, "utf8");
+  if (/>Permalink</.test(body)) fail(`${relative(dist, file)} still has generic Permalink link text`);
+  if (/>JSON receipt</.test(body)) fail(`${relative(dist, file)} still has generic JSON receipt link text`);
+  if (/>\s*badge\s*</i.test(body)) fail(`${relative(dist, file)} still has generic badge link text`);
+}
+
+assert.ok(html.includes("Independent MCP"));
+assert.ok(method.includes("canonical") || method.includes("og:url"));
+console.log("Verified SEO: unique titles/descriptions/canonicals, JSON-LD, sitemap, 404, redirects");

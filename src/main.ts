@@ -1,12 +1,15 @@
-import "@fontsource/ibm-plex-sans/latin-400.css";
-import "@fontsource/ibm-plex-sans/latin-600.css";
-import "@fontsource/ibm-plex-sans/latin-ext-400.css";
-import "@fontsource/ibm-plex-sans/latin-ext-600.css";
-import "@fontsource/ibm-plex-mono/latin-400.css";
-import "@fontsource/ibm-plex-mono/latin-600.css";
-import "@fontsource/source-serif-4/latin-600.css";
-import "@fontsource/source-serif-4/latin-700.css";
-import "./styles.css";
+import "./site";
+
+const hashMapEl = document.getElementById("hash-redirects");
+if (hashMapEl?.textContent) {
+  const map = JSON.parse(hashMapEl.textContent) as Record<string, string>;
+  const go = () => {
+    const key = location.hash.replace(/^#/, "");
+    if (key && map[key]) location.replace(map[key]);
+  };
+  go();
+  window.addEventListener("hashchange", go);
+}
 
 type RowPair = { row: HTMLTableRowElement; evidence: HTMLTableRowElement };
 
