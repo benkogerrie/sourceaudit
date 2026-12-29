@@ -10,7 +10,7 @@ import { mkdirSync, rmSync, writeFileSync, cpSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gatedBadgeSvg, gradeBadgeSvg } from "./engine/badge";
-import { renderIndex, renderLlmsTxt, renderMethodology } from "./engine/html";
+import { renderIndex, renderLlmsTxt, renderMethodology, renderServers } from "./engine/html";
 import { compactServer, followupsFor, scorePilot } from "./engine/score";
 import type { PilotData, ScoredServer } from "./engine/types";
 
