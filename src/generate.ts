@@ -14,9 +14,13 @@ import { gatedBadgeSvg, gradeBadgeSvg } from "./engine/badge";
 import { faviconIco, ogPng } from "./engine/image";
 import {
   render404,
+  renderAbout,
   renderIndex,
+  renderLlmsFullTxt,
   renderLlmsTxt,
   renderMethodology,
+  renderReport,
+  renderReports,
   renderServerPage,
   renderServers,
   renderTaskPage,
@@ -24,7 +28,9 @@ import {
 } from "./engine/html";
 import { compactServer, followupsFor } from "./engine/score";
 import { hashRedirects, homeJsonLd, sitemapXml } from "./engine/seo";
+import { aiCatalog, packageVersion, pretty, serverCard, serverJson } from "./discovery";
 import { taskSlug } from "./routes";
+import { atomFeed, reportLastmod, weeklyReports } from "./weekly";
 import type { PilotData, ScoredServer } from "./engine/types";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -72,10 +78,10 @@ function serverReceipt(s: ScoredServer, data: PilotData, dataset: string) {
 }
 
 function main() {
-  const {data, audit, servers, dataset, recent} = loadHistory(root);
+  const {data, audit, servers, dataset, recent, snapshots} = loadHistory(root);
   const publicDirRoot = join(root, "public");
-  for (const dir of ["api/v1/server", "badge", "data/history"]) rmSync(join(publicDirRoot, dir), {recursive:true, force:true});
-  for (const dir of ["servers", "tasks"]) rmSync(join(root, dir), {recursive:true, force:true});
+  for (const dir of ["api/v1/server", "badge", "data/history", "mcp", ".well-known"]) rmSync(join(publicDirRoot, dir), {recursive:true, force:true});
+  for (const dir of ["servers", "tasks", "reports"]) rmSync(join(root, dir), {recursive:true, force:true});
   buildLaw(root);
   write(join(publicDirRoot, "api/v1/history.json"), JSON.stringify({servers}) + "\n");
   cpSync(join(root, dataset), join(publicDirRoot, dataset));
@@ -181,7 +187,19 @@ function main() {
     write(join(publicDir, `badge/${g.slug}.svg`), gatedBadgeSvg(g.slug, g.status));
   }
 
-  write(join(publicDir, "llms.txt"), renderLlmsTxt(audit));
+  const weeks = weeklyReports(snapshots);
+  write(join(publicDir, "llms.txt"), renderLlmsTxt(audit, weeks));
+  write(join(publicDir, "llms-full.txt"), renderLlmsFullTxt(audit, weeks));
+  const version = packageVersion(root);
+  write(join(root, "server.json"), pretty(serverJson(version)));
+  write(join(publicDir, "server.json"), pretty(serverJson(version)));
+  write(join(publicDir, "mcp/server-card"), pretty(serverCard(version)));
+  write(join(publicDir, ".well-known/mcp/server-card.json"), pretty(serverCard(version)));
+  write(join(publicDir, ".well-known/ai-catalog.json"), pretty(aiCatalog()));
+  write(join(publicDir, "reports/feed.xml"), atomFeed(weeks));
+  for (const snap of snapshots) {
+    cpSync(join(root, snap.dataset), join(publicDir, snap.dataset));
+  }
 
   const compact = {
     audit: audit.audit,
@@ -216,6 +234,8 @@ function main() {
     renderServers(audit, inventory, new Set(audit.servers.map((x) => x.url.replace(/\/$/, "")))),
   );
   write(join(root, "tasks.html"), renderTasks(tasks, ratings, pairs, depth, registers));
+  write(join(root, "about.html"), renderAbout());
+  write(join(root, "reports.html"), renderReports(weeks));
   write(join(root, "404.html"), render404());
 
   const sitemap: { path: string; lastmod: string }[] = [
@@ -223,6 +243,8 @@ function main() {
     { path: "/methodology", lastmod: audit.audit.started_at },
     { path: "/servers", lastmod: audit.audit.started_at },
     { path: "/tasks", lastmod: tasks.as_of },
+    { path: "/about", lastmod: audit.audit.started_at },
+    { path: "/reports", lastmod: weeks.at(-1)!.startedAt },
   ];
   const slugs = new Set<string>();
   for (const s of [...audit.servers, ...audit.unreachable_or_gated]) {
@@ -240,6 +262,13 @@ function main() {
     write(join(root, "tasks", slug + ".html"), renderTaskPage(taskId, tasks, ratings, pairByTask.get(taskId), audit));
     const checked = ratings.find((r) => r.task === taskId)?.checked_at ?? tasks.as_of;
     sitemap.push({ path: "/tasks/" + slug, lastmod: checked });
+  }
+  const weekIds = new Set<string>();
+  for (const report of weeks) {
+    if (weekIds.has(report.id)) throw Error("Duplicate weekly report " + report.id);
+    weekIds.add(report.id);
+    write(join(root, "reports", report.id + ".html"), renderReport(report));
+    sitemap.push({ path: report.path, lastmod: reportLastmod(report) });
   }
   write(join(publicDir, "sitemap.xml"), sitemapXml(sitemap));
   write(join(publicDir, "og.png"), ogPng());

@@ -1,26 +1,31 @@
 # SourceAudit
 
-**Independent Live Audit for AI Sources & Agent Tools**  
+**Independent live audit of public MCP servers and AI sources**  
 [sourceaudit.org](https://sourceaudit.org)
 
-SourceAudit publishes **independent source ratings by task**. Each report covers a named operation and dated observations. Start at [ratings](https://sourceaudit.org/#ratings) or use [ratings.json](https://sourceaudit.org/api/v1/ratings.json).
+SourceAudit measures what public, auth-free MCP servers actually return: factual probes, unknown-input hygiene, silent failures, token size and speed. Operators cannot buy a score or a placement. Every number on the site is computed at build time from committed snapshots. If a server, metric or quote is not in the dataset, it does not appear.
 
-Call MCP `get_task_ratings` with `{"task":"geocode_place"}` to see every measured candidate, including failures. Use `recommend_source` separately to apply freshness and selection requirements. A sole qualifying source has no demonstrated advantage over untested alternatives.
+Maintained by Robbie Höll — AI Architect.
 
-Reports distinguish tool probe results from publisher retrieval checks. Fewer than seven observed days means limited evidence. Results cover at most 30 days and expire for default selection after 48 hours. Reports preserve dates and limitations after expiry. No rating certifies a publisher. SourceAudit’s own legal library is excluded. Payment and sponsorship are not scoring inputs. See [methodology](https://sourceaudit.org/methodology#selection) for corrections and scope.
+## Latest findings (weekly report 2026-W53)
 
-This repository ships a frozen, verified probe run (`data/pilot-2026-12-27.json`) and daily snapshots under `data/history/`. The build scores the latest available snapshot. **Nothing is invented.** If a server, metric, or quote is not in the dataset, it does not appear on the site.
+From snapshot `data/history/2026-12-28.json`. Full cite: [SourceAudit, Weekly Report 2026-W53](https://sourceaudit.org/reports/2026-w53).
 
-## Pilot 2026-12-27
+- SourceAudit tested **68** public MCP endpoints in this week's latest snapshot. **57 of 68** completed the five-pillar protocol without login; **11 of 68** were unreachable, auth-gated, or not fully audited. The run recorded **171** live tools/call probes.
+- **1 of 57** live servers was flagged `silent_false_negative` (a silent miss on a known input): GitMCP.
+- The largest fact-probe response among 57 live servers was GitMCP at **791,878** characters (~**197,970** estimated tokens).
+- **17 of 57** live servers were flagged `token_bloat_response` or `token_bloat_schema`.
+- **38 of 57** live servers returned unrelated documentation or library hits for a nonsense query instead of a clean not-found.
+- Among **56** servers scored in both weeks, the largest composite-score change was GitMCP: **−28** (from 50 to 22).
 
-| | |
-|---|---|
-| Endpoints tested | 28 |
-| Reachable without login | 19 |
-| Unreachable / auth-gated / not fully audited | 9 |
-| Live `tools/call` probes | 40 |
+Archive: [weekly reports](https://sourceaudit.org/reports) · [Atom feed](https://sourceaudit.org/reports/feed.xml).
 
-Runner: `scripts/pilot.py` + `scripts/mcpclient.py` (read-only MCP JSON-RPC). Leave those files intact.
+## Site
+
+- [Home](https://sourceaudit.org/) · [About](https://sourceaudit.org/about) · [Methodology](https://sourceaudit.org/methodology)
+- [Audited servers](https://sourceaudit.org/servers) · [Tasks](https://sourceaudit.org/tasks)
+- [llms.txt](https://sourceaudit.org/llms.txt) · [llms-full.txt](https://sourceaudit.org/llms-full.txt)
+- JSON: [scores](https://sourceaudit.org/api/v1/scores.json), [ratings](https://sourceaudit.org/api/v1/ratings.json), [tasks](https://sourceaudit.org/api/v1/tasks.json)
 
 ## Five pillars
 
@@ -43,26 +48,27 @@ npm run verify   # checks JSON / SVG / HTML outputs
 npm run dev      # local Vite
 ```
 
-Build outputs:
-
-- `/` MCP benchmark overview (links to detail pages)
-- `/servers` and `/servers/<slug>` audited MCP endpoints
-- `/tasks` and `/tasks/<task-slug>` measured operations
-- `/methodology`
-- `/sitemap.xml`
-- `/llms.txt`
-- `/api/v1/tasks.json` task catalog and supporting evidence
-- `/api/v1/history.json` daily observations
-- `/api/v1/scores.json`
-- `/api/v1/evidence.json`
-- `/api/v1/server/<slug>.json`
-- `/badge/<slug>.svg`
+Build outputs: `/`, `/about`, `/reports`, `/reports/<yyyy>-w<ww>`, `/servers/<slug>`, `/tasks/<task-slug>`, `/methodology`, `/sitemap.xml`, `/llms.txt`, `/llms-full.txt`, `/server.json`, `/.well-known/mcp/server-card.json`, `/.well-known/ai-catalog.json`, `/mcp/server-card`, `/api/v1/*`, `/badge/<slug>.svg`.
 
 Cloudflare Pages: build command `npm run build`, output directory `dist`.
 
 ## Weekly depth tests
 
 At least 30 facts per server against an independent reference where available. See [probes/depth](probes/depth/README.md), including how other agents propose questions. Results are in `data/depth` and at `/api/v1/depth.json`.
+
+## Badge
+
+On each [server page](https://sourceaudit.org/servers/deepwiki) there is a copy-paste Markdown and HTML snippet. Example for DeepWiki:
+
+```markdown
+[![SourceAudit](https://sourceaudit.org/badge/deepwiki.svg)](https://sourceaudit.org/servers/deepwiki)
+```
+
+```html
+<a href="https://sourceaudit.org/servers/deepwiki"><img src="https://sourceaudit.org/badge/deepwiki.svg" alt="SourceAudit badge for DeepWiki"></a>
+```
+
+The SVG is static (`/badge/<slug>.svg`). It is not for sale and does not change because an operator asked.
 
 ## Maintainer
 
