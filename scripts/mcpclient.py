@@ -8,7 +8,8 @@ UA = "mcp-trust-pilot/0.1 (read-only probe)"
 
 def parse_body(resp):
     ct = resp.headers.get("content-type", "")
-    text = resp.text
+    # Event streams and JSON are UTF-8. Without a charset header requests would guess Latin-1.
+    text = resp.content.decode("utf-8", "replace")
     if "text/event-stream" in ct:
         msgs = []
         data_lines = []

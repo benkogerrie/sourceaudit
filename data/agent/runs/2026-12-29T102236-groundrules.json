@@ -1,0 +1,543 @@
+{
+ "server": "groundrules",
+ "started_at": "2026-12-29T10:22:36+00:00",
+ "status": "onvolledig",
+ "note": null,
+ "facts": 27,
+ "made_up": 1,
+ "rejected": 31,
+ "usd": 0.002319,
+ "questions": [
+  {
+   "input": "5 U.S.C. 101",
+   "answer": "Executive departments",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Klopt met de officiële tekst",
+   "official": "Executive departments",
+   "source": "https://www.govinfo.gov/link/uscode/5/101"
+  },
+  {
+   "input": "5 U.S.C. 102",
+   "answer": "Military departments",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Klopt met de officiële tekst",
+   "official": "Military departments",
+   "source": "https://www.govinfo.gov/link/uscode/5/102"
+  },
+  {
+   "input": "5 U.S.C. 103",
+   "answer": "Government corporation",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Klopt met de officiële tekst",
+   "official": "Government corporation",
+   "source": "https://www.govinfo.gov/link/uscode/5/103"
+  },
+  {
+   "input": "5 U.S.C. 104",
+   "answer": "Independent establishment",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Klopt met de officiële tekst",
+   "official": "Independent establishment",
+   "source": "https://www.govinfo.gov/link/uscode/5/104"
+  },
+  {
+   "input": "5 U.S.C. 105",
+   "answer": "Executive agency",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Klopt met de officiële tekst",
+   "official": "Executive agency",
+   "source": "https://www.govinfo.gov/link/uscode/5/105"
+  },
+  {
+   "input": "5 U.S.C. 2101",
+   "answer": "Civil service; armed forces; uniformed services",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Klopt met de officiële tekst",
+   "official": "Civil service; armed forces; uniformed services",
+   "source": "https://www.govinfo.gov/link/uscode/5/2101"
+  },
+  {
+   "input": "5 U.S.C. 2102",
+   "answer": "The competitive service",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Klopt met de officiële tekst",
+   "official": "The competitive service",
+   "source": "https://www.govinfo.gov/link/uscode/5/2102"
+  },
+  {
+   "input": "5 U.S.C. 2103",
+   "answer": "The excepted service",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Klopt met de officiële tekst",
+   "official": "The excepted service",
+   "source": "https://www.govinfo.gov/link/uscode/5/2103"
+  },
+  {
+   "input": "5 U.S.C. 2105",
+   "answer": "Employee",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Klopt met de officiële tekst",
+   "official": "Employee",
+   "source": "https://www.govinfo.gov/link/uscode/5/2105"
+  },
+  {
+   "input": "5 U.S.C. 2108",
+   "answer": "Veteran; disabled veteran; preference eligible",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Klopt met de officiële tekst",
+   "official": "Veteran; disabled veteran; preference eligible",
+   "source": "https://www.govinfo.gov/link/uscode/5/2108"
+  },
+  {
+   "input": "5 U.S.C. 2301",
+   "answer": "Merit system principles",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Klopt met de officiële tekst",
+   "official": "Merit system principles",
+   "source": "https://www.govinfo.gov/link/uscode/5/2301"
+  },
+  {
+   "input": "5 U.S.C. 2302",
+   "answer": "Prohibited personnel practices",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Klopt met de officiële tekst",
+   "official": "Prohibited personnel practices",
+   "source": "https://www.govinfo.gov/link/uscode/5/2302"
+  },
+  {
+   "input": "5 U.S.C. 3101",
+   "answer": "Employment of attorneys; restrictions",
+   "made_up": false,
+   "accepted": false,
+   "reason": "Antwoord wijkt af van de officiële tekst",
+   "official": "General authority to employ",
+   "source": "https://www.govinfo.gov/link/uscode/5/3101"
+  },
+  {
+   "input": "5 U.S.C. 3102",
+   "answer": "Employment of readers and interpreters",
+   "made_up": false,
+   "accepted": false,
+   "reason": "Antwoord wijkt af van de officiële tekst",
+   "official": "Employment of personal assistants for handicapped employees, including blind and deaf employees",
+   "source": "https://www.govinfo.gov/link/uscode/5/3102"
+  },
+  {
+   "input": "5 U.S.C. 3111",
+   "answer": "Acceptance of volunteer service",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Klopt met de officiële tekst",
+   "official": "Acceptance of volunteer service",
+   "source": "https://www.govinfo.gov/link/uscode/5/3111"
+  },
+  {
+   "input": "5 U.S.C. 3131",
+   "answer": "The Senior Executive Service",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Klopt met de officiële tekst",
+   "official": "The Senior Executive Service",
+   "source": "https://www.govinfo.gov/link/uscode/5/3131"
+  },
+  {
+   "input": "5 U.S.C. 3132",
+   "answer": "Senior Executive Service positions",
+   "made_up": false,
+   "accepted": false,
+   "reason": "Antwoord wijkt af van de officiële tekst",
+   "official": "Definitions and exclusions",
+   "source": "https://www.govinfo.gov/link/uscode/5/3132"
+  },
+  {
+   "input": "5 U.S.C. 3301",
+   "answer": "Examinations; competitive service; individual consideration",
+   "made_up": false,
+   "accepted": false,
+   "reason": "Antwoord wijkt af van de officiële tekst",
+   "official": "Civil service; generally",
+   "source": "https://www.govinfo.gov/link/uscode/5/3301"
+  },
+  {
+   "input": "5 U.S.C. 3318",
+   "answer": "Competitive service; selection and appointment; veterans preference",
+   "made_up": false,
+   "accepted": false,
+   "reason": "Antwoord wijkt af van de officiële tekst",
+   "official": "Competitive service; selections using numerical ratings",
+   "source": "https://www.govinfo.gov/link/uscode/5/3318"
+  },
+  {
+   "input": "5 U.S.C. 3320",
+   "answer": "Excepted service; selection and appointment; veterans preference",
+   "made_up": false,
+   "accepted": false,
+   "reason": "Antwoord wijkt af van de officiële tekst",
+   "official": "Excepted service; government of the District of Columbia; selection",
+   "source": "https://www.govinfo.gov/link/uscode/5/3320"
+  },
+  {
+   "input": "5 U.S.C. 3341",
+   "answer": "Details; within Executive or military departments",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Klopt met de officiële tekst",
+   "official": "Details; within Executive or military departments",
+   "source": "https://www.govinfo.gov/link/uscode/5/3341"
+  },
+  {
+   "input": "5 U.S.C. 3345",
+   "answer": "Acting officer",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Klopt met de officiële tekst",
+   "official": "Acting officer",
+   "source": "https://www.govinfo.gov/link/uscode/5/3345"
+  },
+  {
+   "input": "5 U.S.C. 4101",
+   "answer": "Definitions",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Klopt met de officiële tekst",
+   "official": "Definitions",
+   "source": "https://www.govinfo.gov/link/uscode/5/4101"
+  },
+  {
+   "input": "5 U.S.C. 4501",
+   "answer": "Definitions",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Klopt met de officiële tekst",
+   "official": "Definitions",
+   "source": "https://www.govinfo.gov/link/uscode/5/4501"
+  },
+  {
+   "input": "5 U.S.C. 5101",
+   "answer": "Purpose",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Klopt met de officiële tekst",
+   "official": "Purpose",
+   "source": "https://www.govinfo.gov/link/uscode/5/5101"
+  },
+  {
+   "input": "5 U.S.C. 5102",
+   "answer": "Definitions; application",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Klopt met de officiële tekst",
+   "official": "Definitions; application",
+   "source": "https://www.govinfo.gov/link/uscode/5/5102"
+  },
+  {
+   "input": "5 U.S.C. 5301",
+   "answer": "Definitions",
+   "made_up": false,
+   "accepted": false,
+   "reason": "Antwoord wijkt af van de officiële tekst",
+   "official": "Policy",
+   "source": "https://www.govinfo.gov/link/uscode/5/5301"
+  },
+  {
+   "input": "5 U.S.C. 5302",
+   "answer": "Annual adjustments to rates of pay",
+   "made_up": false,
+   "accepted": false,
+   "reason": "Antwoord wijkt af van de officiële tekst",
+   "official": "Definitions",
+   "source": "https://www.govinfo.gov/link/uscode/5/5302"
+  },
+  {
+   "input": "5 U.S.C. 5311",
+   "answer": "Executive Schedule",
+   "made_up": false,
+   "accepted": false,
+   "reason": "Antwoord wijkt af van de officiële tekst",
+   "official": "The Executive Schedule",
+   "source": "https://www.govinfo.gov/link/uscode/5/5311"
+  },
+  {
+   "input": "5 U.S.C. 5331",
+   "answer": "General Schedule",
+   "made_up": false,
+   "accepted": false,
+   "reason": "Antwoord wijkt af van de officiële tekst",
+   "official": "Definitions; application",
+   "source": "https://www.govinfo.gov/link/uscode/5/5331"
+  },
+  {
+   "input": "5 U.S.C. 7101",
+   "answer": "Findings and purpose",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Klopt met de officiële tekst",
+   "official": "Findings and purpose",
+   "source": "https://www.govinfo.gov/link/uscode/5/7101"
+  },
+  {
+   "input": "5 U.S.C. 7102",
+   "answer": "Employees' rights",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Klopt met de officiële tekst",
+   "official": "Employees’ rights",
+   "source": "https://www.govinfo.gov/link/uscode/5/7102"
+  },
+  {
+   "input": "5 U.S.C. 7103",
+   "answer": "Definitions",
+   "made_up": false,
+   "accepted": false,
+   "reason": "Antwoord wijkt af van de officiële tekst",
+   "official": "Definitions; application",
+   "source": "https://www.govinfo.gov/link/uscode/5/7103"
+  },
+  {
+   "input": "5 U.S.C. 8401",
+   "answer": "Definitions",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Klopt met de officiële tekst",
+   "official": "Definitions",
+   "source": "https://www.govinfo.gov/link/uscode/5/8401"
+  },
+  {
+   "input": "5 U.S.C. 8901",
+   "answer": "Definitions",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Klopt met de officiële tekst",
+   "official": "Definitions",
+   "source": "https://www.govinfo.gov/link/uscode/5/8901"
+  },
+  {
+   "input": "5 U.S.C. 8981",
+   "answer": "Definitions",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Klopt met de officiële tekst",
+   "official": "Definitions",
+   "source": "https://www.govinfo.gov/link/uscode/5/8981"
+  },
+  {
+   "input": "5 U.S.C. 9003",
+   "answer": null,
+   "made_up": true,
+   "accepted": false,
+   "reason": "Zogenaamd verzonnen, maar bestaat echt",
+   "official": "Contracting authority",
+   "source": "https://www.govinfo.gov/link/uscode/5/9003"
+  },
+  {
+   "input": "5 U.S.C. 9004",
+   "answer": null,
+   "made_up": true,
+   "accepted": false,
+   "reason": "Zogenaamd verzonnen, maar bestaat echt",
+   "official": "Financing",
+   "source": "https://www.govinfo.gov/link/uscode/5/9004"
+  },
+  {
+   "input": "5 U.S.C. 9005",
+   "answer": null,
+   "made_up": true,
+   "accepted": false,
+   "reason": "Zogenaamd verzonnen, maar bestaat echt",
+   "official": "Preemption",
+   "source": "https://www.govinfo.gov/link/uscode/5/9005"
+  },
+  {
+   "input": "5 U.S.C. 9006",
+   "answer": null,
+   "made_up": true,
+   "accepted": false,
+   "reason": "Zogenaamd verzonnen, maar bestaat echt",
+   "official": "Studies, reports, and audits",
+   "source": "https://www.govinfo.gov/link/uscode/5/9006"
+  },
+  {
+   "input": "5 U.S.C. 9007",
+   "answer": null,
+   "made_up": true,
+   "accepted": false,
+   "reason": "Zogenaamd verzonnen, maar bestaat echt",
+   "official": "Jurisdiction of courts",
+   "source": "https://www.govinfo.gov/link/uscode/5/9007"
+  },
+  {
+   "input": "5 U.S.C. 9008",
+   "answer": null,
+   "made_up": true,
+   "accepted": false,
+   "reason": "Zogenaamd verzonnen, maar bestaat echt",
+   "official": "Administrative functions",
+   "source": "https://www.govinfo.gov/link/uscode/5/9008"
+  },
+  {
+   "input": "5 U.S.C. 2104",
+   "answer": "Preference eligibles",
+   "made_up": false,
+   "accepted": false,
+   "reason": "Antwoord wijkt af van de officiële tekst",
+   "official": "Officer",
+   "source": "https://www.govinfo.gov/link/uscode/5/2104"
+  },
+  {
+   "input": "5 U.S.C. 2107",
+   "answer": "Congressional employees",
+   "made_up": false,
+   "accepted": false,
+   "reason": "Antwoord wijkt af van de officiële tekst",
+   "official": "Congressional employee",
+   "source": "https://www.govinfo.gov/link/uscode/5/2107"
+  },
+  {
+   "input": "5 U.S.C. 2109",
+   "answer": "Applicants for employment",
+   "made_up": false,
+   "accepted": false,
+   "reason": "Antwoord wijkt af van de officiële tekst",
+   "official": "Air traffic controller; Secretary",
+   "source": "https://www.govinfo.gov/link/uscode/5/2109"
+  },
+  {
+   "input": "5 U.S.C. 2303",
+   "answer": "Prohibited personnel practices in the excepted service",
+   "made_up": false,
+   "accepted": false,
+   "reason": "Antwoord wijkt af van de officiële tekst",
+   "official": "Prohibited personnel practices in the Federal Bureau of Investigation",
+   "source": "https://www.govinfo.gov/link/uscode/5/2303"
+  },
+  {
+   "input": "5 U.S.C. 3321",
+   "answer": "Competitive service; certificates of eligibles",
+   "made_up": false,
+   "accepted": false,
+   "reason": "Antwoord wijkt af van de officiële tekst",
+   "official": "Competitive service; probationary period",
+   "source": "https://www.govinfo.gov/link/uscode/5/3321"
+  },
+  {
+   "input": "5 U.S.C. 3348",
+   "answer": "Veterans' preference",
+   "made_up": false,
+   "accepted": false,
+   "reason": "Antwoord wijkt af van de officiële tekst",
+   "official": "Vacant office",
+   "source": "https://www.govinfo.gov/link/uscode/5/3348"
+  },
+  {
+   "input": "5 U.S.C. 3373",
+   "answer": "Assignments of employees to and from State and local governments",
+   "made_up": false,
+   "accepted": false,
+   "reason": "Antwoord wijkt af van de officiële tekst",
+   "official": "Assignment of employees to State or local governments",
+   "source": "https://www.govinfo.gov/link/uscode/5/3373"
+  },
+  {
+   "input": "5 U.S.C. 4502",
+   "answer": "Awarding of cash awards to employees",
+   "made_up": false,
+   "accepted": false,
+   "reason": "Antwoord wijkt af van de officiële tekst",
+   "official": "General provisions",
+   "source": "https://www.govinfo.gov/link/uscode/5/4502"
+  },
+  {
+   "input": "5 U.S.C. 5115",
+   "answer": "Placement of positions in the appropriate class",
+   "made_up": false,
+   "accepted": false,
+   "reason": "Antwoord wijkt af van de officiële tekst",
+   "official": "Regulations",
+   "source": "https://www.govinfo.gov/link/uscode/5/5115"
+  },
+  {
+   "input": "17 U.S.C. 501",
+   "answer": "Infringement of copyright",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Klopt met de officiële tekst",
+   "official": "Infringement of copyright",
+   "source": "https://www.govinfo.gov/link/uscode/17/501"
+  },
+  {
+   "input": "17 U.S.C. 512",
+   "answer": "Limitations on liability relating to material online",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Klopt met de officiële tekst",
+   "official": "Limitations on liability relating to material online",
+   "source": "https://www.govinfo.gov/link/uscode/17/512"
+  },
+  {
+   "input": "5 U.S.C. 10101",
+   "answer": null,
+   "made_up": true,
+   "accepted": false,
+   "reason": "Zogenaamd verzonnen, maar bestaat echt",
+   "official": "Definitions",
+   "source": "https://www.govinfo.gov/link/uscode/5/10101"
+  },
+  {
+   "input": "5 U.S.C. 10102",
+   "answer": null,
+   "made_up": true,
+   "accepted": false,
+   "reason": "Zogenaamd verzonnen, maar bestaat echt",
+   "official": "Strategic human capital plan",
+   "source": "https://www.govinfo.gov/link/uscode/5/10102"
+  },
+  {
+   "input": "17 U.S.C. 1404",
+   "answer": null,
+   "made_up": true,
+   "accepted": false,
+   "reason": "Kan een vervallen artikel zijn",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/17/1404"
+  },
+  {
+   "input": "17 U.S.C. 1508",
+   "answer": null,
+   "made_up": true,
+   "accepted": false,
+   "reason": "Zogenaamd verzonnen, maar bestaat echt",
+   "official": "Review and confirmation by district court",
+   "source": "https://www.govinfo.gov/link/uscode/17/1508"
+  },
+  {
+   "input": "17 U.S.C. 5101",
+   "answer": null,
+   "made_up": true,
+   "accepted": true,
+   "reason": "Bestaat niet in de officiële tekst",
+   "official": null,
+   "source": null
+  },
+  {
+   "input": "5 U.S.C. 13105",
+   "answer": null,
+   "made_up": true,
+   "accepted": false,
+   "reason": "Zogenaamd verzonnen, maar bestaat echt",
+   "official": "Filing of reports",
+   "source": "https://www.govinfo.gov/link/uscode/5/13105"
+  }
+ ]
+}

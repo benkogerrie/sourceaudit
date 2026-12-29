@@ -1,0 +1,26 @@
+{
+  "enabled": false,
+  "monthly_limit_usd": 5,
+  "model": "deepseek-flash",
+  "price_per_million_usd": {
+    "input": 0.3,
+    "output": 1.2
+  },
+  "price_source": "https://api-docs.deepseek.com/quick_start/pricing (peak rate without cache discount, read 2026-12-28)",
+  "servers": {
+    "groundrules": {
+      "enabled": true,
+      "about": "Headings of sections in title 5 (Government Organization and Employees) and title 17 (Copyrights) of the United States Code",
+      "tool": "law_get_section",
+      "argument": "citation",
+      "get": "result.heading",
+      "input_format": "17 U.S.C. 510",
+      "input_pattern": "(?P<title>5|17) U\\.S\\.C\\. (?P<section>[0-9]{1,6}[a-z]?)",
+      "source_url": "https://www.govinfo.gov/link/uscode/{title}/{section}",
+      "law": {
+        "5": "usc05",
+        "17": "usc17"
+      }
+    }
+  }
+}
