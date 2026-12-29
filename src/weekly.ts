@@ -24,6 +24,8 @@ export type WeeklyReport = {
   year: number;
   week: number;
   snapshotDate: string;
+  /** True once a snapshot from a later ISO week exists, so this week can receive no newer measurement. */
+  final: boolean;
   startedAt: string;
   finishedAt: string;
   dataset: string;
@@ -63,7 +65,11 @@ function names(servers: ScoredServer[]): string {
   return servers.map((s) => s.name).join(", ");
 }
 
-export function weeklyFindings(audit: AuditIndex, previous: AuditIndex | null): WeeklyFinding[] {
+export function weeklyFindings(
+  audit: AuditIndex,
+  previous: AuditIndex | null,
+  dates: { current: string; previous: string } | null = null,
+): WeeklyFinding[] {
   const live = audit.servers;
   const L = live.length;
   const N = audit.summary.tested;
@@ -127,7 +133,8 @@ export function weeklyFindings(audit: AuditIndex, previous: AuditIndex | null): 
     slugs: noise.map((s) => s.slug),
   });
 
-  if (previous) {
+  if (previous && dates) {
+    const days = Math.round((Date.parse(dates.current) - Date.parse(dates.previous)) / 86400000);
     const prevBySlug = new Map(previous.servers.map((s) => [s.slug, s]));
     const deltas = live
       .map((s) => {
@@ -142,8 +149,8 @@ export function weeklyFindings(audit: AuditIndex, previous: AuditIndex | null): 
       const sign = biggest.delta > 0 ? "+" : "";
       out.push({
         id: "score-change",
-        title: "Biggest score change versus previous week",
-        body: `Among ${deltas.length} servers scored in both weeks, the largest composite-score change was ${biggest.name}: ${sign}${biggest.delta} (from ${biggest.from} to ${biggest.to}).`,
+        title: "Biggest score change since the previous report",
+        body: `Between ${displayDate(dates.previous)} and ${displayDate(dates.current)} (${days} day${days === 1 ? "" : "s"}), among ${deltas.length} servers scored on both dates, the largest composite-score change was ${biggest.name}: ${sign}${biggest.delta} (from ${biggest.from} to ${biggest.to}).`,
         slugs: [biggest.slug],
       });
     }
@@ -159,14 +166,18 @@ function rows(servers: ScoredServer[]): WeeklyRow[] {
   return servers.map((s) => ({ slug: s.slug, name: s.name, grade: s.grade, score: s.score }));
 }
 
-export function buildWeeklyReport(snap: HistorySnapshot, previous: HistorySnapshot | null): WeeklyReport {
+export function buildWeeklyReport(snap: HistorySnapshot, previous: HistorySnapshot | null, final: boolean): WeeklyReport {
   const week = isoWeekId(snap.date);
   const prevWeek = previous ? isoWeekId(previous.date) : null;
   const ranked = [...snap.audit.servers];
   const top = rows(ranked.slice(0, TOP_N));
   const bottom = rows([...ranked].reverse().slice(0, TOP_N).reverse());
-  const findings = weeklyFindings(snap.audit, previous?.audit ?? null);
-  const cite = `SourceAudit, Weekly Report ${week.label}, ${SITE_URL}${week.path}, ${displayDate(snap.date)}.`;
+  const findings = weeklyFindings(
+    snap.audit,
+    previous?.audit ?? null,
+    previous ? { current: snap.date, previous: previous.date } : null,
+  );
+  const cite = `SourceAudit, Weekly Report ${week.label}, ${SITE_URL}${week.path}, ${final ? "" : "provisional, measured "}${displayDate(snap.date)}.`;
   return {
     id: week.id,
     label: week.label,
@@ -174,6 +185,7 @@ export function buildWeeklyReport(snap: HistorySnapshot, previous: HistorySnapsh
     year: week.year,
     week: week.week,
     snapshotDate: snap.date,
+    final,
     startedAt: snap.audit.audit.started_at,
     finishedAt: snap.audit.audit.finished_at,
     dataset: snap.dataset,
@@ -197,7 +209,7 @@ export function weeklyReports(snapshots: HistorySnapshot[]): WeeklyReport[] {
   }
   const weeks = [...byWeek.values()].sort((a, b) => a.date.localeCompare(b.date) || a.dataset.localeCompare(b.dataset));
   if (!weeks.length) throw Error("No weekly snapshots");
-  return weeks.map((snap, i) => buildWeeklyReport(snap, i > 0 ? weeks[i - 1] : null));
+  return weeks.map((snap, i) => buildWeeklyReport(snap, i > 0 ? weeks[i - 1] : null, i < weeks.length - 1));
 }
 
 function xmlEscape(s: string): string {
@@ -211,7 +223,7 @@ export function atomFeed(reports: WeeklyReport[]): string {
   const entries = [...reports].reverse().map((r) => {
     const summary = r.findings.map((f) => f.body).join(" ");
     return `  <entry>
-    <title>${xmlEscape(`SourceAudit weekly report ${r.label}`)}</title>
+    <title>${xmlEscape(`SourceAudit weekly report ${r.label}${r.final ? "" : " (provisional)"}`)}</title>
     <link rel="alternate" href="${xmlEscape(SITE_URL + r.path)}"/>
     <id>${xmlEscape(SITE_URL + r.path)}</id>
     <published>${xmlEscape(r.startedAt)}</published>
@@ -228,7 +240,7 @@ export function atomFeed(reports: WeeklyReport[]): string {
   <id>${SITE_URL}/reports/feed.xml</id>
   <updated>${xmlEscape(updated)}</updated>
   <author><name>Robbie Höll</name></author>
-  <subtitle>Immutable ISO-week reports of SourceAudit MCP measurements. Maintained by Robbie Höll — AI Architect.</subtitle>
+  <subtitle>ISO-week reports of SourceAudit MCP measurements. The current week is provisional. Maintained by Robbie Höll — AI Architect.</subtitle>
 ${entries.join("\n")}
 </feed>
 `;

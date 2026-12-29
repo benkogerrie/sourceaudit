@@ -109,7 +109,7 @@ export const SERVERS_TITLE = "Audited MCP Servers — Independent Benchmark | So
 export const TASKS_TITLE = "MCP Tasks SourceAudit Tests — Independent Ratings";
 export const METHODOLOGY_TITLE = "Methodology — How SourceAudit Scores MCP Servers";
 export const ABOUT_TITLE = "About SourceAudit — Independent MCP Ratings, Maintainer and Policy";
-export const REPORTS_TITLE = "SourceAudit Weekly Reports — Immutable MCP Audit Findings";
+export const REPORTS_TITLE = "SourceAudit Weekly Reports — MCP Audit Findings";
 export const NOT_FOUND_TITLE = "Page not found — SourceAudit";
 
 export function reportDocumentTitle(label: string, date: string): string {

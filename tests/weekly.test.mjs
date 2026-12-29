@@ -61,3 +61,25 @@ test("registry server.json and server-card stay within schema limits", () => {
   assert.equal(catalog.specVersion, "1.0");
   assert.equal(catalog.entries[0].type, "application/mcp-server-card+json");
 });
+
+test("only a week followed by a later measured week is final", () => {
+  const { snapshots } = loadHistory(process.cwd());
+  const audit = snapshots[0].audit;
+  const at = (date) => ({ date, dataset: `data/history/${date}.json`, audit });
+  const one = weeklyReports([at("2026-12-28"), at("2026-12-29")]);
+  assert.equal(one.length, 1);
+  assert.equal(one[0].final, false);
+  assert.ok(one[0].cite.includes("provisional"));
+  const two = weeklyReports([at("2026-12-28"), at("2027-01-03"), at("2027-01-04")]);
+  assert.deepEqual(two.map((r) => [r.snapshotDate, r.final]), [["2027-01-03", true], ["2027-01-04", false]]);
+  assert.ok(!two[0].cite.includes("provisional"));
+});
+
+test("a score change names both dates and the days between them", () => {
+  const { snapshots } = loadHistory(process.cwd());
+  const audit = snapshots[0].audit;
+  const at = (date) => ({ date, dataset: `data/history/${date}.json`, audit });
+  const report = weeklyReports([at("2026-12-27"), at("2026-12-29")])[1];
+  const row = report.findings.find((f) => f.id === "score-change");
+  assert.ok(row.body.startsWith("Between 27 December 2026 and 29 December 2026 (2 days)"), row.body);
+});
