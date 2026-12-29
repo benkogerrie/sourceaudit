@@ -1,11 +1,11 @@
 {
  "exam": null,
  "cost_per_day": {
-  "2026-12-29": 0.03638
+  "2026-12-29": 0.060974
  },
  "cost_per_server": {
   "2026-12": {
-   "groundrules": 0.03638
+   "groundrules": 0.060974
   }
  },
  "runs": [
@@ -28,7 +28,7 @@
      "name": "GroundRules",
      "status": "getest",
      "note": null,
-     "tested_at": "2026-12-29T14:50:24+00:00",
+     "tested_at": "2026-12-29T15:08:37+00:00",
      "summary": {
       "bovenaan": 20,
       "lager": 2,
@@ -36,6 +36,66 @@
       "terecht niets": 4,
       "verzonnen antwoord": 0,
       "onleesbaar": 0,
+      "niet bereikbaar": 0
+     }
+    },
+    {
+     "name": "US Codex",
+     "status": "onleesbaar",
+     "note": "19 van 22 antwoorden konden wij niet lezen, dus geen oordeel",
+     "tested_at": "2026-12-29T15:09:32+00:00",
+     "summary": {
+      "bovenaan": 0,
+      "lager": 0,
+      "gemist": 3,
+      "terecht niets": 0,
+      "verzonnen antwoord": 0,
+      "onleesbaar": 19,
+      "niet bereikbaar": 0
+     }
+    },
+    {
+     "name": "US Code Federal Statutes",
+     "status": "getest",
+     "note": null,
+     "tested_at": "2026-12-29T15:09:46+00:00",
+     "summary": {
+      "bovenaan": 1,
+      "lager": 0,
+      "gemist": 21,
+      "terecht niets": 0,
+      "verzonnen antwoord": 0,
+      "onleesbaar": 0,
+      "niet bereikbaar": 0
+     }
+    },
+    {
+     "name": "US Code (Casey Hand)",
+     "status": "getest",
+     "note": null,
+     "tested_at": "2026-12-29T15:10:01+00:00",
+     "summary": {
+      "bovenaan": 17,
+      "lager": 2,
+      "gemist": 3,
+      "terecht niets": 0,
+      "verzonnen antwoord": 0,
+      "onleesbaar": 0,
+      "niet bereikbaar": 0
+     }
+    },
+    {
+     "name": "Corpus",
+     "status": "onleesbaar",
+     "note": "22 van 22 antwoorden konden wij niet lezen, dus geen oordeel",
+     "tested_at": "2026-12-29T15:14:34+00:00",
+     "summary": {
+      "bovenaan": 0,
+      "lager": 0,
+      "gemist": 0,
+      "terecht niets": 0,
+      "verzonnen antwoord": 0,
+      "onleesbaar": 22,
       "niet bereikbaar": 0
      }
     }
