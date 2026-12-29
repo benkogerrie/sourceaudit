@@ -15,7 +15,14 @@
         "17": "usc17"
       },
       "citation": "{title} U.S.C. {section}",
-      "source_url": "https://www.govinfo.gov/link/uscode/{title}/{section}"
+      "source_url": "https://www.govinfo.gov/link/uscode/{title}/{section}",
+      "test": {
+        "url": "https://law.agentlookups.ai/mcp",
+        "search_tool": "law_search",
+        "get_tool": "law_get_section",
+        "get_argument": "citation",
+        "get_path": "result.heading"
+      }
     }
   }
 }

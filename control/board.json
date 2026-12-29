@@ -4,7 +4,7 @@
     {"title": "Dagelijkse meting van MCP-servers", "state": "live", "who": "Automatisch", "next": "Loopt vanzelf"},
     {"title": "Wekelijkse test met 30 vragen per server", "state": "live", "who": "Automatisch", "next": "Draait elke maandag"},
     {"title": "Wekelijkse inventaris van openbare MCP-servers", "state": "live", "who": "Automatisch", "next": "Loopt vanzelf"},
-    {"title": "Vragenmaker met DeepSeek en dit beheerpaneel", "state": "bezig", "who": "Claude", "next": "Nieuwe proefronde met gewone gebruikersvragen, daarna GroundRules ermee testen"},
+    {"title": "Vragenmaker met DeepSeek en dit beheerpaneel", "state": "bezig", "who": "Claude", "next": "Proefronde met feitencontrole, lijst nalezen, daarna GroundRules ermee testen"},
     {"title": "Site beter vindbaar maken voor zoekmachines", "state": "live", "who": "Cursor", "next": "Klaar"},
     {"title": "Citeerbare weekrapporten en LLM-discovery", "state": "live", "who": "Cursor", "next": "Klaar", "link": "https://github.com/benkogerrie/sourceaudit/pull/16"},
     {"title": "Tsjechische bedrijfsregisters vergeleken, zes servers", "state": "live", "who": "Automatisch", "next": "Eerste officiële test op 2 januari, daarna elke maand", "link": "https://github.com/benkogerrie/sourceaudit/pull/18"},

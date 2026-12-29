@@ -9,3 +9,4 @@ Several agents work here, started from separate chats. `control/board.json` is t
 5. This repository is public. Never add keys, private mail, names of people who declined, or anything else not meant for everyone.
 6. The official source decides whether an answer is right, never a model or a majority of models.
 7. Only `scripts/agent.py` may make paid model calls. It enforces the switches and the monthly limit in `control/agent.json`.
+8. A question list is used on a server only after an agent other than the question model has read every question next to the law. Record that in `data/agent/reviews/<run file>`: `reviewed_by`, `run_sha256` and `removed` (input and reason). Then run `python scripts/agent.py index`.

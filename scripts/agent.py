@@ -3,7 +3,8 @@
 
 The script picks sections from the official text in data/law, so the right answer is known before
 any model is involved. The model only words the question. A second, blind call must then find the
-same section among look-alikes. That call can only reject a question, never change its answer.
+same section among look-alikes, and a third must back every detail with words from the law. The
+script looks those words up itself. Both calls can only reject a question, never change its answer.
 """
 import argparse
 import datetime as dt
@@ -22,7 +23,8 @@ ROOT = Path(__file__).resolve().parents[1]
 CONTROL = ROOT / "control/agent.json"
 DATA = ROOT / "data/agent"
 API = "https://api.deepseek.com/chat/completions"
-FACTS, UNKNOWN, BATCH, MAX_BATCHES, MAX_TOKENS = 30, 4, 12, 5, 3000
+FACTS, UNKNOWN, BATCH, MAX_BATCHES, MAX_TOKENS = 30, 4, 10, 6, 4000
+LONGEST = 8000  # characters: the fact check must be able to read the whole section
 
 
 def now():
@@ -143,7 +145,7 @@ def pick(s, used, rng, sections=official_sections):
     for title, code in s["law"].items():
         law = sections(code)
         seen = [h.lower() for h, _ in law.values()]
-        fit = [k for k, (h, text) in law.items() if seen.count(h.lower()) == 1 and len(words(h)) >= 2 and len(text) >= 300
+        fit = [k for k, (h, text) in law.items() if seen.count(h.lower()) == 1 and len(words(h)) >= 2 and 300 <= len(text) <= LONGEST
                and s["citation"].format(title=title, section=k) not in used]
         score = {k: alike(law[k][0], law[look_alikes(law, k, 1)[0]][0]) for k in fit}
         hard = sorted(fit, key=lambda k: (-score[k], k))
@@ -169,9 +171,10 @@ def made_up(s, used, rng, sections=official_sections):
 # Questions
 
 def write_prompt(rows):
-    items = [{"id": i, "heading": r["answer"], "text": r["text"][:1200]} for i, r in enumerate(rows, 1)]
+    items = [{"id": i, "heading": r["answer"], "text": r["text"]} for i, r in enumerate(rows, 1)]
     return f"""For each section of United States law below, write one question that an ordinary person might ask and that this section answers.
 Describe a situation or a need in everyday English, one sentence, at most 30 words. Make it specific enough that only this section fits.
+Use only facts from the text. Do not add examples, parties or situations that the text does not cover.
 Do not mention a section number, the law's name or the heading, and do not copy the heading's wording.
 Reply with JSON only: {{"questions":[{{"id":1,"question":"..."}}]}}
 {json.dumps(items, ensure_ascii=False)}"""
@@ -182,6 +185,44 @@ def blind_prompt(rows):
     return f"""For each question, choose the one section of law that answers it. Choose "none" if no option answers it or if more than one does equally well.
 Reply with JSON only: {{"answers":[{{"id":1,"choice":"A"}}]}}
 {json.dumps(items, ensure_ascii=False)}"""
+
+
+def facts_prompt(rows):
+    items = [{"id": i, "question": r["question"], "text": r["text"]} for i, r in enumerate(rows, 1)]
+    return f"""You are checking exam questions for mistakes. Each question must be answered by the text next to it, and every detail in it must agree with that text.
+Break each question into its details: who, what, when, under which condition. For each detail, copy the shortest passage of at least three words from the text that supports it, word for word. Use an empty quote if the text does not support the detail, says something different, or is about another kind of person, product or situation.
+Set "clear" to false if the question is so vague that a reader could not tell which subject it is about.
+Reply with JSON only: {{"checks":[{{"id":1,"clear":true,"details":[{{"detail":"...","quote":"..."}}]}}]}}
+{json.dumps(items, ensure_ascii=False)}"""
+
+
+def plain(text):
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", text.lower().translate(str.maketrans("", "", "'’‘"))).split())
+
+
+def unsupported(content, rows):
+    """{id: reason} for every question whose details the script cannot find in the law."""
+    try:
+        checks = {int(x["id"]): x for x in json.loads(content)["checks"]}
+    except (ValueError, KeyError, TypeError):
+        checks = {}
+    out = {}
+    for i, r in enumerate(rows, 1):
+        law = f" {plain(r['answer'] + ' ' + r['text'])} "
+        try:
+            c = checks[i]
+            details = [(" ".join(str(d["detail"]).split())[:120], plain(str(d["quote"]))) for d in c["details"]]
+            if c["clear"] is not True:
+                out[i] = "Te vaag"
+            elif not details:
+                out[i] = "Feitencontrole gaf geen bruikbaar antwoord"
+            else:
+                bad = [d for d, quote in details if len(quote.split()) < 3 or f" {quote} " not in law]
+                if bad:
+                    out[i] = "Staat niet zo in de wet: " + "; ".join(bad)
+        except (KeyError, TypeError):
+            out[i] = "Feitencontrole gaf geen bruikbaar antwoord"
+    return out
 
 
 def parse(content, key, field):
@@ -220,8 +261,13 @@ def batch(rows, s, rng, call, sections):
             left.append(r)
     choices = parse(call(blind_prompt(left)), "answers", "choice") if left else {}
     for i, r in enumerate(left, 1):
-        r["accepted"] = choices.get(i, "").upper() == r["right"]
-        r["reason"] = "Bij blinde controle kwam hetzelfde artikel eruit" if r["accepted"] else "Past niet duidelijk op één artikel"
+        if choices.get(i, "").upper() != r["right"]:
+            r["reason"] = "Past niet duidelijk op één artikel"
+    left = [r for r in left if not r["reason"]]
+    wrong = unsupported(call(facts_prompt(left)), left) if left else {}
+    for i, r in enumerate(left, 1):
+        r["accepted"] = i not in wrong
+        r["reason"] = wrong.get(i, "Past op één artikel en elk detail staat in de wet")
 
 
 def run(server, settings=current_settings, folder=DATA, post=requests.post, sections=official_sections, rng=None):
@@ -277,6 +323,14 @@ def write_index(folder=DATA):
     runs = []
     for p in sorted((Path(folder) / "runs").glob("*.json"), reverse=True)[:20]:
         runs.append({k: v for k, v in json.loads(p.read_text()).items() if k != "questions"} | {"file": p.name})
+        review = Path(folder) / "reviews" / p.name
+        if review.exists():
+            v = json.loads(review.read_text())
+            runs[-1]["review"] = {"by": v["reviewed_by"], "removed": len(v["removed"])}
+        result = Path(folder) / "results" / p.name
+        if result.exists():
+            v = json.loads(result.read_text())
+            runs[-1]["result"] = {k: v[k] for k in ("status", "note", "tested_at", "summary")}
     (Path(folder) / "index.json").write_text(json.dumps({"cost_per_day": days, "cost_per_server": servers, "runs": runs}, ensure_ascii=False, indent=1) + "\n")
 
 
@@ -295,11 +349,13 @@ def change(c, action, server=None, limit=None):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("command", choices=("run", "set", "validate"))
+    p.add_argument("command", choices=("run", "set", "validate", "index"))
     a = p.parse_args()
     c = validate(json.loads(CONTROL.read_text()))
     if a.command == "validate":
         print("Settings valid")
+    elif a.command == "index":
+        write_index()
     elif a.command == "set":
         change(c, os.environ["ACTION"], os.environ.get("SERVER"), os.environ.get("LIMIT"))
         CONTROL.write_text(json.dumps(c, ensure_ascii=False, indent=2) + "\n")

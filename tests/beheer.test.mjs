@@ -21,6 +21,13 @@ test("a user question is shown with its right answer", () => {
   assert.match(render(settings, index, board, q, new Date("2026-12-30")), /May I quote &#60;b&#62;\?<\/b> <small>Goede antwoord: 17 U\.S\.C\. 107, Fair use\./);
 });
 
+test("a test result is shown as provisional, and an unreadable one never as a score", () => {
+  const summary = { bovenaan: 20, lager: 5, gemist: 2, "terecht niets": 4, "verzonnen antwoord": 0, onleesbaar: 0, "niet bereikbaar": 0 };
+  const show = (status, note) => render(settings, { ...index, runs: [{ ...run, review: { by: "Claude", removed: 3 }, result: { status, note, tested_at: run.started_at, summary } }] }, board, []);
+  assert.match(show("getest", null), /20 van 27 vragen[^]*Telt niet mee in de ranglijst[^]*Nagelezen door Claude: 3/);
+  assert(!show("onleesbaar", "x").includes("20 van 27"));
+});
+
 test("missing data is reported, never shown as zero cost", async () => {
   assert.match(render(settings, null, board, null), /Onbekend/);
   const real = globalThis.fetch;
