@@ -17,7 +17,11 @@
    "made_up": 4,
    "rejected": 7,
    "usd": 0.025191,
-   "file": "2026-12-29T132848-groundrules.json"
+   "file": "2026-12-29T132848-groundrules.json",
+   "review": {
+    "by": "Claude",
+    "removed": 7
+   }
   },
   {
    "server": "groundrules",

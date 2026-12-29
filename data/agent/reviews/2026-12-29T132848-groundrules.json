@@ -1,0 +1,14 @@
+{
+ "reviewed_by": "Claude",
+ "reviewed_at": "2026-12-29",
+ "run_sha256": "2f8cd9cb94b382a8a184b2c848363cdcd546c0c21bc40bfa8621ead04ea8883b",
+ "removed": {
+  "5 U.S.C. 3522": "The section is about voluntary separation incentives, not early-retirement payments",
+  "5 U.S.C. 3375": "Does not say which kind of assignment. 5 U.S.C. 5724 also requires a written promise for moving costs",
+  "5 U.S.C. 1507": "5 U.S.C. 1204 also covers refusing a subpoena of the same board",
+  "5 U.S.C. 5110": "5 U.S.C. 5112 answers this too, and fits an employee's request better",
+  "5 U.S.C. 3327": "Turns the meaning around: the section is about people from outside the government, not work outside it",
+  "5 U.S.C. 8466": "5 U.S.C. 8345 has the same 30-year limit for the older retirement system",
+  "5 U.S.C. 8131": "Does not say that it is about federal employees, so other workers' compensation law fits too"
+ }
+}
