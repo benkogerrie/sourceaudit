@@ -1,3 +1,4 @@
+import type { Inventory } from "../inventory";
 import { depthSection, type DepthRun } from "../depth";
 import type {Paired} from "../comparisons";
 import {labels,type Report} from "../ratings";
@@ -34,7 +35,7 @@ function head(title: string, description: string, extra = ""): string {
   <meta name="description" content="${escapeHtml(description)}" />
   <meta name="theme-color" content="#161410" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="canonical" href="${SITE_URL}${title.includes("Methodology") ? "/methodology" : "/"}" />
+  <link rel="canonical" href="${SITE_URL}${title.includes("Methodology") ? "/methodology" : title.startsWith("All servers") ? "/servers" : "/"}" />
   <meta property="og:title" content="${escapeHtml(title)}" />
   <meta property="og:description" content="${escapeHtml(description)}" />
   <meta property="og:type" content="website" />
@@ -44,7 +45,7 @@ function head(title: string, description: string, extra = ""): string {
 `;
 }
 
-function chrome(active: "home" | "methodology"): string {
+function chrome(active: "home" | "methodology" | "servers"): string {
   return `
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
@@ -54,6 +55,7 @@ function chrome(active: "home" | "methodology"): string {
     </div>
     <nav aria-label="Primary">
       <a href="/"${active === "home" ? ' aria-current="page"' : ""}>Ratings</a>
+      <a href="/servers"${active === "servers" ? ' aria-current="page"' : ""}>All servers</a>
       <a href="/methodology"${active === "methodology" ? ' aria-current="page"' : ""}>Methodology</a>
       <a href="/llms.txt">llms.txt</a>
       <a href="/api/v1/ratings.json">ratings.json</a>
@@ -371,6 +373,28 @@ ${footer()}
 `;
 }
 
+export function renderServers(inventory: Inventory | null, rated: Set<string>): string {
+  const labels: Record<string, string> = { open: "answer without a key", key_required: "need a key or login", unreachable: "did not respond", no_mcp_answer: "gave no valid MCP answer", no_tool_list: "gave no tool list" };
+  const body = inventory
+    ? `<p>${inventory.checked.toLocaleString("en")} public MCP endpoints from the <a href="https://registry.modelcontextprotocol.io">official MCP registry</a>, checked ${escapeHtml(inventory.checked_at.slice(0, 10))}. This list says who answers, not who is right. ${rated.size} servers have a tested SourceAudit score.</p>
+  <ul>${Object.entries(inventory.counts).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<li>${n.toLocaleString("en")} ${escapeHtml(labels[k] ?? k)}</li>`).join("")}</ul>
+  <p><label for="server-query">Search by name, topic or tool</label><br><input id="server-query" type="search" autocomplete="off" style="font:inherit;padding:.5rem;width:100%;max-width:30rem"> <label><input id="server-open" type="checkbox" checked> Only servers that answer without a key</label></p>
+  <p id="server-count" role="status">Loading the list…</p>
+  <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Servers"><table><thead><tr><th>Server</th><th>Status</th><th>Tools</th></tr></thead><tbody id="server-rows" data-rated="${escapeHtml(JSON.stringify([...rated]))}"></tbody></table></div>
+  <p>Names and descriptions come from the publishers and are not checked. We send only the opening handshake and ask for the list of tools. We never run a tool here. At most five endpoints per host are checked${inventory.not_checked_host_limit ? `, so ${inventory.not_checked_host_limit.toLocaleString("en")} endpoints on shared platforms are left out` : ""}. <a href="/api/v1/servers.json">Full list as JSON</a></p>`
+    : "<p>The first inventory has not been published yet.</p>";
+  return `${head("All servers — SourceAudit", "Searchable inventory of public MCP servers: which ones answer, and which tools they offer.", `<script type="module" src="/src/servers.ts"></script>`)}
+<body>
+${chrome("servers")}
+<main id="main" class="prose">
+  <h1>All public MCP servers</h1>
+  ${body}
+</main>
+</body>
+</html>
+`;
+}
+
 export function renderMethodology(audit: AuditIndex): string {
   const w = audit.audit.weights;
   return `${head(
@@ -536,6 +560,7 @@ Weekly depth tests: https://sourceaudit.org/api/v1/depth.json lists at least 30 
 - ${SITE_URL}/api/v1/evidence.json
 - ${SITE_URL}/api/v1/server/<slug>.json
 - ${SITE_URL}/badge/<slug>.svg
+- ${SITE_URL}/api/v1/servers.json (inventory of public MCP servers; availability only, not a quality score)
 - ${SITE_URL}/methodology
 - ${SITE_URL}/llms.txt (this file)
 

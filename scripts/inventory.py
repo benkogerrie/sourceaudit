@@ -130,9 +130,9 @@ def probe(entry):
         return {**row, "status": "unreachable"}
 
 
-def fetch_registry(limit_pages=400):
-    entries, cursor = [], None
-    for _ in range(limit_pages):
+def fetch_registry(limit_pages=3000):
+    entries, cursor, seen = [], None, set()
+    for n in range(limit_pages):
         params = {"limit": 100, "version": "latest", **({"cursor": cursor} if cursor else {})}
         for attempt in range(4):
             try:
@@ -146,9 +146,14 @@ def fetch_registry(limit_pages=400):
         page = r.json()
         entries += page.get("servers") or []
         cursor = (page.get("metadata") or {}).get("nextCursor")
+        if n % 100 == 0:
+            print(f"page {n}, {len(entries)} entries, next {str(cursor)[:60]!r}", flush=True)
         if not cursor:
             return entries
-        time.sleep(0.1)
+        if cursor in seen:
+            raise RuntimeError("Registry pagination repeats itself")
+        seen.add(cursor)
+        time.sleep(0.05)
     raise RuntimeError("Registry pagination did not end")
 
 

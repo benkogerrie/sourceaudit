@@ -2,6 +2,8 @@ node_modules/
 dist/
 index.html
 methodology.html
+servers.html
+__pycache__/
 public/api/
 public/badge/
 public/data/
