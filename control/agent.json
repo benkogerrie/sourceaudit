@@ -1,5 +1,5 @@
 {
-  "enabled": true,
+  "enabled": false,
   "monthly_limit_usd": 5,
   "model": "deepseek-flash",
   "price_per_million_usd": {
