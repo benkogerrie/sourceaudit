@@ -1,5 +1,6 @@
 import {comparison} from "./comparisons";
 import { loadDepth } from "./depth";
+import { loadFindings } from "./findings";
 import { applyGrades } from "./grade";
 import { loadRegisters } from "./registers";
 import { loadInventory } from "./inventory";
@@ -16,6 +17,7 @@ import { faviconIco, ogPng } from "./engine/image";
 import {
   render404,
   renderAbout,
+  renderFindings,
   renderIndex,
   renderLlmsFullTxt,
   renderLlmsTxt,
@@ -239,6 +241,9 @@ function main() {
   );
   write(join(root, "tasks.html"), renderTasks(tasks, ratings, pairs, depth, registers));
   write(join(root, "about.html"), renderAbout());
+  const findings = loadFindings(root);
+  write(join(root, "findings.html"), renderFindings(findings));
+  write(join(publicDir, "api/v1/findings.json"), JSON.stringify(findings, null, 1) + "\n");
   write(join(root, "reports.html"), renderReports(weeks));
   write(join(root, "404.html"), render404());
 
@@ -248,6 +253,7 @@ function main() {
     { path: "/servers", lastmod: audit.audit.started_at },
     { path: "/tasks", lastmod: tasks.as_of },
     { path: "/about", lastmod: audit.audit.started_at },
+    { path: "/findings", lastmod: findings.published_at },
     { path: "/reports", lastmod: weeks.at(-1)!.startedAt },
   ];
   const slugs = new Set<string>();

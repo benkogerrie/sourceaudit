@@ -399,6 +399,11 @@ console.log("Verified SEO: unique titles/descriptions/canonicals, JSON-LD, sitem
 
 if (!sitemapSet.has("/about")) fail("sitemap missing /about");
 if (!sitemapSet.has("/reports")) fail("sitemap missing /reports");
+if (!sitemapSet.has("/findings")) fail("sitemap missing /findings");
+const findingsJson = json("api/v1/findings.json");
+const findingsPage = readFileSync(mustExist("findings.html"), "utf8");
+if (!findingsPage.includes(`datetime="${findingsJson.published_at}"`)) fail("findings missing publication time");
+for (const s of findingsJson.law.servers) for (const o of s.outdated) if (!findingsPage.includes(o.section)) fail(`findings missing ${o.section}`);
 const reportLocs = loc.filter((p) => /^\/reports\/\d{4}-w\d{2}$/.test(p));
 if (!reportLocs.length) fail("sitemap missing weekly report URLs");
 for (const path of reportLocs) {
