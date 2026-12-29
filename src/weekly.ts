@@ -228,7 +228,7 @@ export function atomFeed(reports: WeeklyReport[]): string {
     <id>${xmlEscape(SITE_URL + r.path)}</id>
     <published>${xmlEscape(r.startedAt)}</published>
     <updated>${xmlEscape(r.finishedAt || r.startedAt)}</updated>
-    <author><name>Robbie Höll</name></author>
+    <author><name>SourceAudit</name></author>
     <summary>${xmlEscape(summary)}</summary>
   </entry>`;
   });
@@ -239,8 +239,8 @@ export function atomFeed(reports: WeeklyReport[]): string {
   <link rel="alternate" href="${SITE_URL}/reports"/>
   <id>${SITE_URL}/reports/feed.xml</id>
   <updated>${xmlEscape(updated)}</updated>
-  <author><name>Robbie Höll</name></author>
-  <subtitle>ISO-week reports of SourceAudit MCP measurements. The current week is provisional. Maintained by Robbie Höll — AI Architect.</subtitle>
+  <author><name>SourceAudit</name></author>
+  <subtitle>ISO-week reports of SourceAudit MCP measurements. The current week is provisional.</subtitle>
 ${entries.join("\n")}
 </feed>
 `;

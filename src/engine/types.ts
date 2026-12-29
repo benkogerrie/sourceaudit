@@ -1,5 +1,5 @@
 export const AUDIT_ID = "pilot-2026-12-27";
-export const SCORING_VERSION = "0.1.0";
+export const SCORING_VERSION = "0.2.0";
 export const SITE_URL = "https://sourceaudit.org";
 
 export const WEIGHTS = {
@@ -103,7 +103,7 @@ export interface RawServer {
 }
 
 export interface RawUnreachable {
-  reason?: "auth" | "missing_reference" | null;
+  reason?: "auth" | "missing_reference" | "invalid_probe" | null;
   key?: string; name?: string;
   url: string;
   http_status: number | null;
@@ -145,7 +145,8 @@ export interface PillarScore {
   id: PillarId;
   label: string;
   weight: number;
-  score: number;
+  /** Null when the check does not apply to this kind of tool. */
+  score: number | null;
   notes: string[];
 }
 

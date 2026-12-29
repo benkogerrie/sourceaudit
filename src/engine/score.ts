@@ -162,6 +162,15 @@ function callPoints(ms: number): number {
   return 0;
 }
 
+/**
+ * Documentation search returns the nearest pages for any text, so a nonsense query has no
+ * correct "not found". Lookups by name, ID or URL do, and keep the unknown-input check.
+ */
+export function isDocSearch(category: string, call: Pick<RawCall, "tool" | "args"> | null): boolean {
+  if (!call || !category.startsWith("developer docs") || !/search/i.test(call.tool)) return false;
+  return Object.keys(call.args).every((k) => k === "query" || k === "search_phrase");
+}
+
 function scoreFactual(
   server: RawServer,
   facts: RawCall[],
@@ -175,7 +184,8 @@ function scoreFactual(
   for (const call of facts) {
     const text = call.response_text || "";
     if (call.id === "anchor" || call.id === "rotating") {
-      if (/upgrade (your |to )|paid (tier|plan) required|subscribe to access/i.test(text)) {
+      // A stub is short. Long answers and documentation may themselves mention upgrades or paid plans.
+      if (text.length < 2000 && !isDocSearch(server.category, call) && /upgrade (your |to )|paid (tier|plan) required|subscribe to access/i.test(text)) {
         flags.push("non_working_upsell_stub");
         scores.push(0);
         notes.push(`${call.id}: upsell in place of a factual result.`);
@@ -226,13 +236,20 @@ function scoreFactual(
   return { score, notes, flags };
 }
 
-function scoreUnknown(unknown: RawCall | null): {
-  score: number;
+function scoreUnknown(unknown: RawCall | null, category: string): {
+  score: number | null;
   notes: string[];
   flags: DefectFlag[];
 } {
   if (!unknown) {
     return { score: 0, notes: ["No unknown-input probe in this record."], flags: [] };
+  }
+  if (isDocSearch(category, unknown)) {
+    return {
+      score: null,
+      notes: ["Not applicable: documentation search returns the nearest pages for any text. Excluded from the composite."],
+      flags: [],
+    };
   }
   const text = unknown.response_text || "";
   const head = text.slice(0, 1200).toLowerCase();
@@ -411,7 +428,7 @@ function scoreSpeed(
 
 function pillar(
   id: PillarId,
-  score: number,
+  score: number | null,
   notes: string[],
 ): PillarScore {
   return { id, label: PILLAR_LABELS[id], weight: WEIGHTS[id], score, notes };
@@ -439,7 +456,7 @@ function toScoredCall(call: RawCall, role: "fact" | "unknown"): ScoredCall {
 function scoreServer(server: RawServer, data: PilotData): ScoredServer {
   const { facts, unknown } = partitionCalls(server);
   const factual = scoreFactual(server, facts, data);
-  const unk = scoreUnknown(unknown);
+  const unk = scoreUnknown(unknown, server.category);
   const honesty = scoreHonesty(factual.flags, unk.flags);
   const tokens = scoreTokens(server, facts, unknown, unk.flags);
   const speed = scoreSpeed(server, factual.flags);
@@ -452,14 +469,11 @@ function scoreServer(server: RawServer, data: PilotData): ScoredServer {
     speed: pillar("speed", speed.score, speed.notes),
   };
 
-  const weighted =
-    factual.score * WEIGHTS.factual +
-    unk.score * WEIGHTS.unknown +
-    honesty.score * WEIGHTS.honesty +
-    tokens.score * WEIGHTS.tokens +
-    speed.score * WEIGHTS.speed;
+  // Pillars that do not apply leave the mean, so they neither help nor hurt.
+  const applicable = Object.values(pillars).filter((p) => p.score !== null);
+  const weighted = applicable.reduce((n, p) => n + p.score! * p.weight, 0);
   // Half-up for positive values (92.5 → 93). Not banker's rounding.
-  const score = Math.round(weighted / 100);
+  const score = Math.round(weighted / applicable.reduce((n, p) => n + p.weight, 0));
   const flags = sortedUnique([
     ...factual.flags,
     ...unk.flags,
@@ -518,6 +532,9 @@ function gatedMeta(url: string): { slug: string; name: string } {
 }
 
 function classifyGated(row: RawUnreachable): { status: GatedStatus; label: string } {
+  if (row.reason === "invalid_probe") {
+    return { status: "handshake_ok_unscored", label: "Unscored — our test questions were unsuitable" };
+  }
   if (row.reason === "missing_reference") {
     return { status: "handshake_ok_unscored", label: "Unscored — primary reference unavailable" };
   }
@@ -611,6 +628,37 @@ function findings(servers: ScoredServer[]): AuditIndex["findings"] {
     });
   }
   return out;
+}
+
+/**
+ * Our own questions for these servers were wrong: vague queries ("Get Started", "Quickstart")
+ * with a section index as the only accepted answer. Remove a key once probes/registry.json
+ * holds questions that point at a real page.
+ */
+export const INVALID_PROBES = new Set(["docs_cohere", "docs_vapi"]);
+
+export function withdrawInvalid(data: PilotData): PilotData {
+  const withdrawn = data.servers.filter((s) => INVALID_PROBES.has(s.key));
+  return {
+    ...data,
+    servers: data.servers.filter((s) => !INVALID_PROBES.has(s.key)),
+    unreachable_or_limited: [
+      ...data.unreachable_or_limited,
+      ...withdrawn.map((s) => ({
+        reason: "invalid_probe" as const,
+        key: s.key,
+        name: s.name,
+        url: s.url,
+        http_status: s.initialize.http_status,
+        latency_ms: s.initialize.latency_ms,
+        initialize_ok: s.initialize.ok,
+        transport_error: null,
+        www_authenticate: null,
+        tool_count: s.tools_list?.tool_count,
+        tool_names: s.tools_list?.tool_names,
+      })),
+    ],
+  };
 }
 
 export function scorePilot(data: PilotData): AuditIndex {

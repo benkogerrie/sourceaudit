@@ -31,7 +31,7 @@ import { hashRedirects, homeJsonLd, sitemapXml } from "./engine/seo";
 import { aiCatalog, packageVersion, pretty, serverCard, serverJson } from "./discovery";
 import { taskSlug } from "./routes";
 import { atomFeed, reportLastmod, weeklyReports } from "./weekly";
-import type { PilotData, ScoredServer } from "./engine/types";
+import { SCORING_VERSION, type PilotData, type ScoredServer } from "./engine/types";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dataPath = join(root, "data", "pilot-2026-12-27.json");
@@ -73,7 +73,7 @@ function serverReceipt(s: ScoredServer, data: PilotData, dataset: string) {
     badge: `/badge/${s.slug}.svg`,
     evidence: `/api/v1/evidence.json`,
     dataset,
-    scoring_version: "0.1.0",
+    scoring_version: SCORING_VERSION,
   };
 }
 
@@ -178,7 +178,7 @@ function main() {
           probe: g.probe,
           badge: `/badge/${g.slug}.svg`,
           dataset,
-          scoring_version: "0.1.0",
+          scoring_version: SCORING_VERSION,
         },
         null,
         2,

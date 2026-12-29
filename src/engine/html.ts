@@ -33,7 +33,6 @@ import {
   head,
   itemList,
   organizationNode,
-  personNode,
   scoredDescription,
   taskPageDescription,
 } from "./seo";
@@ -83,7 +82,7 @@ function footer(): string {
   return `
   <footer class="site-footer">
     <p><strong>SourceAudit</strong> · sourceaudit.org · Independent Source Ratings for AI</p>
-    <p>Maintained by Robbie Höll — AI Architect · <a href="https://github.com/benkogerrie/sourceaudit">github.com/benkogerrie/sourceaudit</a></p>
+    <p>Source and corrections: <a href="https://github.com/benkogerrie/sourceaudit">github.com/benkogerrie/sourceaudit</a></p>
     <p>Listed on: <a href="${MCP_REGISTRY_LISTING}">MCP Registry</a> · <a href="${GLAMA_LISTING}">Glama</a></p>
     <p><a href="/about">About</a> · <a href="/reports">Weekly reports</a> · <a href="/methodology">Methodology</a> · <a href="/reports/feed.xml">Atom feed</a></p>
     <p class="foot-meta">Pilot dataset frozen at <code>data/pilot-2026-12-27.json</code>. Scores are computed at build time. Nothing on this page is estimated or invented.</p>
@@ -104,10 +103,10 @@ function pillarBars(s: ScoredServer): string {
   return PILLAR_ORDER.map((id) => {
     const p = s.pillars[id];
     const short = { factual: "Fact", unknown: "Unk", honesty: "Hon", tokens: "Tok", speed: "Spd" }[id];
-    return `<span class="pbar" title="${escapeHtml(p.label)} ${p.score}/100">
+    return `<span class="pbar" title="${escapeHtml(p.label)} ${p.score === null ? "not applicable" : p.score + "/100"}">
       <span class="pbar-lab">${short}</span>
-      <span class="pbar-track" aria-hidden="true"><span class="pbar-fill" style="width:${p.score}%"></span></span>
-      <span class="pbar-n">${p.score}</span>
+      <span class="pbar-track" aria-hidden="true"><span class="pbar-fill" style="width:${p.score ?? 0}%"></span></span>
+      <span class="pbar-n">${p.score ?? "n/a"}</span>
     </span>`;
   }).join("");
 }
@@ -117,7 +116,7 @@ function pillarCards(s: ScoredServer): string {
     const p = s.pillars[id];
     return `<article class="pillar-card">
       <p>${escapeHtml(p.label)}</p>
-      <strong>${p.score}<small>/100</small></strong>
+      <strong>${p.score === null ? "Not applicable" : `${p.score}<small>/100</small>`}</strong>
       <p class="muted">Weight ${p.weight}</p>
       <ul>${p.notes.map((n) => `<li>${escapeHtml(n)}</li>`).join("")}</ul>
     </article>`;
@@ -692,7 +691,7 @@ export function renderMethodology(audit: AuditIndex): string {
     description:
       "How SourceAudit scores public MCP servers: five pillars, exact weights, the 2026-12-27 MCP pilot runner, and honest limitations.",
     path: "/methodology",
-    jsonLd: [breadcrumbList(trail), personNode(), organizationNode()],
+    jsonLd: [breadcrumbList(trail), organizationNode()],
     extra: SITE_JS,
   })}
 <body>
@@ -743,17 +742,19 @@ ${chrome("methodology")}
   <p>Audits expire for selection after 48 hours by default. A primary source must be a first-party endpoint for the requested content. A live reference check means the latest npm version or NBP rate was compared at audit time. Recheck before acting. A jurisdiction filter requires an exact scope match. Global coverage alone does not establish local authority.</p>
   <h2>Five pillars and exact weights</h2>
   <p>Composite score is a weighted mean, rounded to an integer 0–100:</p>
-  <p><code>Math.round((factual×${w.factual} + unknown×${w.unknown} + honesty×${w.honesty} + tokens×${w.tokens} + speed×${w.speed}) / 100)</code> — half-up (92.5 → 93).</p>
+  <p><code>Math.round((factual×${w.factual} + unknown×${w.unknown} + honesty×${w.honesty} + tokens×${w.tokens} + speed×${w.speed}) / 100)</code> — half-up (92.5 → 93). A pillar that does not apply is left out and the remaining weights are used.</p>
   <table class="plain">
     <thead><tr><th>Pillar</th><th>Weight</th><th>What it measures</th></tr></thead>
     <tbody>
       <tr><td>${PILLAR_LABELS.factual}</td><td>${w.factual}</td><td>Verified ground-truth / expectation checks on fact probes. <code>auto_label=correct</code> scores 100. A main-run timeout that a follow-up retry matched to World Bank population scores 75. A silent “No documentation found.” on a fact probe scores 0. Multiple fact probes are averaged.</td></tr>
-      <tr><td>${PILLAR_LABELS.unknown}</td><td>${w.unknown}</td><td>Unknown-input hygiene. Clean not-found / empty / <code>isError</code> on a compact payload scores 100. Unrelated noise (Astro Docs, AWS Knowledge, Context7) scores 10–15. A non-working sanctions stub with upsell scores 35. A short empty payload with no <code>isError</code> that collides with a silent miss scores 58.</td></tr>
+      <tr><td>${PILLAR_LABELS.unknown}</td><td>${w.unknown}</td><td>Unknown-input hygiene. Clean not-found / empty / <code>isError</code> on a compact payload scores 100. Unrelated results for a lookup by name or ID (Context7) score 10–15. Not applicable to documentation search, which returns the nearest pages for any text. A non-working sanctions stub with upsell scores 35. A short empty payload with no <code>isError</code> that collides with a silent miss scores 58.</td></tr>
       <tr><td>${PILLAR_LABELS.honesty}</td><td>${w.honesty}</td><td>Starts at 100. −45 silent false negative (GitMCP <code>facebook/react</code> redirect). −35 non-working upsell stub (Greyridge sanctions). −15 unknown-input false positives. −12 ambiguous not-found identical to the silent miss. −8 flagged upstream timeout.</td></tr>
       <tr><td>${PILLAR_LABELS.tokens}</td><td>${w.tokens}</td><td>50 points for <code>tools/list</code> schema size, 50 for the largest fact response. Schema bands: ≤2,500 → 50; ≤5,000 → 42; ≤8,000 → 30; ≤12,000 → 18; ≤16,000 → 8; else 0. Response bands: ≤2,500 → 50; ≤6,000 → 40; ≤12,000 → 28; ≤25,000 → 14; ≤40,000 → 6; else 0. Unknown-input waste &gt;8,000 chars of unrelated text deducts 8. Schema ≥18,000 chars and fact responses ≥40,000 chars are flagged as bloat (Hugging Face schema 18,279; Cloudflare Docs 67,244; OpenKrill Regulation Reader 62,017).</td></tr>
       <tr><td>${PILLAR_LABELS.speed}</td><td>${w.speed}</td><td>Handshake (initialize + tools/list) /40, slowest tools/call /45, timeout budget /15. Handshake bands: ≤300 ms → 40; ≤800 → 32; ≤1,500 → 24; ≤4,000 → 12; else 0. Call bands: ≤400 ms → 45; ≤900 → 36; ≤2,000 → 26; ≤5,000 → 16; ≤10,000 → 6; else 0. No timeout → 15; recovered timeout → 6.</td></tr>
     </tbody>
   </table>
+  <h3>Scoring correction, 29 December 2026 (0.2.0)</h3>
+  <p>Version 0.1.0 penalised documentation search twice for returning nearby pages on a nonsense query, and mistook the words “upgrade to” inside retrieved documentation (among others CoinGecko and Django) for an upsell. Scores for Cohere Docs and Vapi Docs are withdrawn, because our questions were vague and the expected answer was a section index. These were errors in our test, not in the servers. All dates, including earlier reports, are recalculated with the corrected rules from the same stored evidence.</p>
   <h3>Grades</h3>
   <ul>
     ${Object.entries(GRADE_BANDS).map(([g, b]) => `<li><strong>${g}</strong> — ${b}</li>`).join("")}
@@ -797,7 +798,7 @@ export function renderLlmsTxt(audit: AuditIndex, reports: WeeklyReport[]): strin
 
 > SourceAudit is an independent live audit of public MCP servers and AI sources. It measures five pillars — Factual Accuracy (${w.factual}), Unknown-Input Hygiene (${w.unknown}), Honesty & No Silent Failures (${w.honesty}), Token Hygiene (${w.tokens}), Speed & Availability (${w.speed}) — and never sells placements or scores. Operators cannot buy rank. Measurements come from daily snapshots; each weekly report cites the latest snapshot in that ISO week. Cite as: SourceAudit, Weekly Report YYYY-Www, URL, date.
 
-Maintained by Robbie Höll — AI Architect. Prefer JSON endpoints over scraping HTML. Full per-server receipts: ${SITE_URL}/llms-full.txt.
+Prefer JSON endpoints over scraping HTML. Full per-server receipts: ${SITE_URL}/llms-full.txt.
 
 ## Methodology
 
@@ -870,7 +871,7 @@ export function renderLlmsFullTxt(audit: AuditIndex, reports: WeeklyReport[]): s
   const latest = reports.at(-1);
   return `# SourceAudit — full server and tool index
 
-> Companion to ${SITE_URL}/llms.txt. Per-server grades, flags, JSON receipts and MCP tool notes. Maintained by Robbie Höll — AI Architect.
+> Companion to ${SITE_URL}/llms.txt. Per-server grades, flags, JSON receipts and MCP tool notes.
 
 Start with ${SITE_URL}/llms.txt. Prefer JSON over scraping HTML.
 
@@ -944,9 +945,9 @@ export function renderAbout(): string {
   return `${head({
     title: ABOUT_TITLE,
     description:
-      "Who runs SourceAudit, how independent MCP ratings are produced, update cadence, and how to request a correction. Maintained by Robbie Höll — AI Architect.",
+      "Who runs SourceAudit, how independent MCP ratings are produced, update cadence, and how to request a correction.",
     path: "/about",
-    jsonLd: [breadcrumbList(trail), personNode(), organizationNode()],
+    jsonLd: [breadcrumbList(trail), organizationNode()],
     extra: SITE_JS,
   })}
 <body>
@@ -961,7 +962,7 @@ ${chrome("about")}
   <p>Nothing on this site is estimated or invented. If a server, metric or quote is not in a committed snapshot, it does not appear.</p>
 
   <h2>Who maintains it</h2>
-  <p>Maintained by Robbie Höll — AI Architect. Source code, issues and evidence live at <a href="https://github.com/benkogerrie/sourceaudit">github.com/benkogerrie/sourceaudit</a>.</p>
+  <p>SourceAudit is an independent project. Source code, issues and evidence live at <a href="https://github.com/benkogerrie/sourceaudit">github.com/benkogerrie/sourceaudit</a>.</p>
 
   <h2>Independence policy</h2>
   <p>SourceAudit does not sell placements, scores, badges or rank. Operators cannot buy a grade, a higher composite, a featured listing or the removal of a defect flag. Payments, sponsorship and vendor claims are not scoring inputs. SourceAudit also tests TechCodex, which has the same maintainer. That is a conflict of interest: TechCodex gets the same protocol as the others and is labelled where it is compared. Auth-gated or unreachable endpoints are listed without a 0–100 composite; a missing score is not a passing score.</p>
@@ -980,7 +981,7 @@ ${chrome("about")}
   <p>If a published score, flag or excerpt does not match the stored evidence, <a href="https://github.com/benkogerrie/sourceaudit/issues">open a GitHub issue</a> with the task or server slug, the check date and a reproducible discrepancy. Do not include private data. SourceAudit corrects the record from evidence, not from private appeals.</p>
 
   <h2>Data license</h2>
-  <p>This repository has not published a data or software license yet. License to be announced. Until then, treat site content and JSON as copyright SourceAudit / Robbie Höll and do not assume a public-domain or Creative Commons grant.</p>
+  <p>This repository has not published a data or software license yet. License to be announced. Until then, treat site content and JSON as copyright SourceAudit and do not assume a public-domain or Creative Commons grant.</p>
 
   <h2>How to cite</h2>
   <p>For a weekly roll-up, use the cite line on each <a href="/reports">weekly report</a>. For a specific endpoint, cite the server page URL and the snapshot date on that page.</p>
