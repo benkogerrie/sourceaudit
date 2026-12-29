@@ -31,12 +31,12 @@ export function depthSection(run: DepthRun | null, e: (s: string) => string): st
   return `<section class="picker" id="depth">
   <h2>Depth tests: at least 30 facts per server</h2>
   <p>The daily benchmark asks two facts. Here each server gets many more, plus made-up inputs that have no answer. “At least” is a cautious estimate for this scope: the lower end of the 95% interval. Tested ${e(run.started_at.slice(0, 10))}.</p>
-  <table><thead><tr><th>Server / scope</th><th>Correct when it answered</th><th>At least</th><th>No answer</th><th>Made-up inputs answered</th></tr></thead>
+  <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Depth results"><table><thead><tr><th>Server / scope</th><th>Correct when it answered</th><th>At least</th><th>No answer</th><th>Made-up inputs answered</th></tr></thead>
   <tbody>${rows.map((s) => {
     const x = s.summary;
     const label = `<td>${e(s.name)}<small>${e(s.scope)}${s.same_maintainer ? " · Same maintainer as SourceAudit" : ""}${s.checked_by ? "" : " · Questions not yet second-checked"}</small></td>`;
     return x ? `<tr>${label}<td>${x.correct} of ${x.answered}</td><td>${x.at_least_percent === null ? "–" : x.at_least_percent + "%"}</td><td>${x.no_answer}</td><td>${x.invented} of ${x.invented + x.correct_unknown}</td></tr>`
       : `<tr>${label}<td colspan="4">Unreachable</td></tr>`;
-  }).join("")}</tbody></table>
+  }).join("")}</tbody></table></div>
   <p>Scopes differ, so this is not a ranking. <a href="/methodology#depth">How depth tests work</a> · <a href="/api/v1/depth.json">Every question and answer</a></p></section>`;
 }
