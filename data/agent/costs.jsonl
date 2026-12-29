@@ -1,3 +1,9 @@
 {"at": "2026-12-29T10:22:36+00:00", "server": "groundrules", "model": "deepseek-flash", "usd": 0.001033, "estimated": false, "tokens_in": 512, "tokens_out": 733}
 {"at": "2026-12-29T10:22:41+00:00", "server": "groundrules", "model": "deepseek-flash", "usd": 0.000638, "estimated": false, "tokens_in": 927, "tokens_out": 300}
 {"at": "2026-12-29T10:22:43+00:00", "server": "groundrules", "model": "deepseek-flash", "usd": 0.000648, "estimated": false, "tokens_in": 1095, "tokens_out": 266}
+{"at": "2026-12-29T13:20:44+00:00", "server": "groundrules", "model": "deepseek-flash", "usd": 0.001179, "estimated": false, "tokens_in": 2745, "tokens_out": 296}
+{"at": "2026-12-29T13:20:46+00:00", "server": "groundrules", "model": "deepseek-flash", "usd": 0.001882, "estimated": false, "tokens_in": 5822, "tokens_out": 113}
+{"at": "2026-12-29T13:20:47+00:00", "server": "groundrules", "model": "deepseek-flash", "usd": 0.001285, "estimated": false, "tokens_in": 2472, "tokens_out": 453}
+{"at": "2026-12-29T13:20:50+00:00", "server": "groundrules", "model": "deepseek-flash", "usd": 0.001559, "estimated": false, "tokens_in": 4818, "tokens_out": 95}
+{"at": "2026-12-29T13:20:51+00:00", "server": "groundrules", "model": "deepseek-flash", "usd": 0.001201, "estimated": false, "tokens_in": 2563, "tokens_out": 360}
+{"at": "2026-12-29T13:20:55+00:00", "server": "groundrules", "model": "deepseek-flash", "usd": 0.001764, "estimated": false, "tokens_in": 5465, "tokens_out": 104}

@@ -1,0 +1,372 @@
+{
+ "server": "groundrules",
+ "started_at": "2026-12-29T13:20:40+00:00",
+ "status": "klaar",
+ "note": null,
+ "facts": 30,
+ "made_up": 4,
+ "rejected": 2,
+ "usd": 0.00887,
+ "questions": [
+  {
+   "input": "5 U.S.C. 2306",
+   "question": "If a new security program conflicts with the CIA's existing powers, which rules win?",
+   "answer": "Coordination with certain other provisions of law",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Bij blinde controle kwam hetzelfde artikel eruit",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/5/2306"
+  },
+  {
+   "input": "17 U.S.C. 1005",
+   "question": "Who collects the royalties that radio stations pay, and what happens to any unclaimed money after four years?",
+   "answer": "Deposit of royalty payments and deduction of expenses",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Bij blinde controle kwam hetzelfde artikel eruit",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/17/1005"
+  },
+  {
+   "input": "5 U.S.C. 5107",
+   "question": "How does my federal agency decide what job class and pay grade a position belongs to?",
+   "answer": "Classification of positions",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Bij blinde controle kwam hetzelfde artikel eruit",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/5/5107"
+  },
+  {
+   "input": "17 U.S.C. 801",
+   "question": "Who decides how much money online radio services must pay for music royalties?",
+   "answer": "Copyright Royalty Judges; appointment and functions",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Bij blinde controle kwam hetzelfde artikel eruit",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/17/801"
+  },
+  {
+   "input": "5 U.S.C. 3307",
+   "question": "Can a federal agency refuse to hire me because I'm over 35, and are there exceptions for firefighters or air traffic controllers?",
+   "answer": "Competitive service; maximum-age entrance requirements; exceptions",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Bij blinde controle kwam hetzelfde artikel eruit",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/5/3307"
+  },
+  {
+   "input": "17 U.S.C. 303",
+   "question": "Does an old unpublished manuscript from my grandmother still have copyright protection?",
+   "answer": "Duration of copyright: Works created but not published or copyrighted before January 1, 1978",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Bij blinde controle kwam hetzelfde artikel eruit",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/17/303"
+  },
+  {
+   "input": "5 U.S.C. 603",
+   "question": "When a federal agency proposes a new rule, what must it tell the public about the effect on small businesses?",
+   "answer": "Initial regulatory flexibility analysis",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Bij blinde controle kwam hetzelfde artikel eruit",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/5/603"
+  },
+  {
+   "input": "17 U.S.C. 105",
+   "question": "Can I copyright a pamphlet that my federal agency produced?",
+   "answer": "Subject matter of copyright: United States Government works",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Bij blinde controle kwam hetzelfde artikel eruit",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/17/105"
+  },
+  {
+   "input": "5 U.S.C. 5723",
+   "question": "Will my new federal job pay for me to move my family and car to Washington?",
+   "answer": "Travel and transportation expenses of new appointees and student trainees",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Bij blinde controle kwam hetzelfde artikel eruit",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/5/5723"
+  },
+  {
+   "input": "17 U.S.C. 204",
+   "question": "Does selling my copyright to a publisher count if we only agreed over the phone?",
+   "answer": "Execution of transfers of copyright ownership",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Bij blinde controle kwam hetzelfde artikel eruit",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/17/204"
+  },
+  {
+   "input": "5 U.S.C. 4702",
+   "question": "Where can I find research the government has done on improving how federal employees are managed?",
+   "answer": "Research programs",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Bij blinde controle kwam hetzelfde artikel eruit",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/5/4702"
+  },
+  {
+   "input": "17 U.S.C. 121",
+   "question": "Can a nonprofit make audio copies of a novel for blind readers without getting sued?",
+   "answer": "Limitations on exclusive rights: Reproduction for blind or other people with disabilities",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Bij blinde controle kwam hetzelfde artikel eruit",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/17/121"
+  },
+  {
+   "input": "5 U.S.C. 1104",
+   "question": "Can the President or a federal agency head hand off hiring and exam duties to someone else, and who ensures it's done fairly?",
+   "answer": "Delegation of authority for personnel management",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Bij blinde controle kwam hetzelfde artikel eruit",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/5/1104"
+  },
+  {
+   "input": "17 U.S.C. 903",
+   "question": "How can I officially transfer or license my chip design rights, and can I record that document with the Copyright Office?",
+   "answer": "Ownership, transfer, licensing, and recordation",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Bij blinde controle kwam hetzelfde artikel eruit",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/17/903"
+  },
+  {
+   "input": "5 U.S.C. 5739",
+   "question": "Can a federal agency test a new way to pay employee moving costs if it saves the government money?",
+   "answer": "Authority for relocation expenses test programs",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Bij blinde controle kwam hetzelfde artikel eruit",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/5/5739"
+  },
+  {
+   "input": "17 U.S.C. 120",
+   "question": "Can I take and sell photos of a copyrighted building visible from the street, or alter my own building without the architect's permission?",
+   "answer": "Scope of exclusive rights in architectural works",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Bij blinde controle kwam hetzelfde artikel eruit",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/17/120"
+  },
+  {
+   "input": "5 U.S.C. 3313",
+   "question": "In what order are applicants' names listed for federal competitive service jobs, especially disabled veterans?",
+   "answer": "Competitive service; registers of eligibles",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Bij blinde controle kwam hetzelfde artikel eruit",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/5/3313"
+  },
+  {
+   "input": "17 U.S.C. 707",
+   "question": "Where can I get free copyright registration forms, and can I buy copies of Copyright Office publications?",
+   "answer": "Copyright Office forms and publications",
+   "made_up": false,
+   "accepted": false,
+   "reason": "Geeft de titel van het artikel al weg",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/17/707"
+  },
+  {
+   "input": "5 U.S.C. 7521",
+   "question": "Can a federal agency fire or demote an administrative law judge without the Merit Systems Protection Board's approval?",
+   "answer": "Actions against administrative law judges",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Bij blinde controle kwam hetzelfde artikel eruit",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/5/7521"
+  },
+  {
+   "input": "17 U.S.C. 112",
+   "question": "Can a radio or TV station make one temporary copy of a song to use in its own broadcast without infringing copyright?",
+   "answer": "Limitations on exclusive rights: Ephemeral recordings",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Bij blinde controle kwam hetzelfde artikel eruit",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/17/112"
+  },
+  {
+   "input": "5 U.S.C. 8982",
+   "question": "Is there a federal program that lets eligible individuals buy vision coverage to supplement their health benefits?",
+   "answer": "Availability of vision benefits",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Bij blinde controle kwam hetzelfde artikel eruit",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/5/8982"
+  },
+  {
+   "input": "17 U.S.C. 905",
+   "question": "What exclusive rights does the owner of a protected semiconductor chip design have, like reproducing or importing it?",
+   "answer": "Exclusive rights in mask works",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Bij blinde controle kwam hetzelfde artikel eruit",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/17/905"
+  },
+  {
+   "input": "5 U.S.C. 1010",
+   "question": "Can I get copies of transcripts from federal agency proceedings or advisory committee meetings at cost?",
+   "answer": "Availability of transcripts",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Bij blinde controle kwam hetzelfde artikel eruit",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/5/1010"
+  },
+  {
+   "input": "17 U.S.C. 409",
+   "question": "What information do I need to provide on a copyright registration application, like author details and creation year?",
+   "answer": "Application for copyright registration",
+   "made_up": false,
+   "accepted": false,
+   "reason": "Geeft de titel van het artikel al weg",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/17/409"
+  },
+  {
+   "input": "5 U.S.C. 1215",
+   "question": "If the Special Counsel accuses a federal employee of wrongdoing and takes the complaint to the Merit Systems Protection Board, what rights does that employee have to reply and be heard?",
+   "answer": "Disciplinary action",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Bij blinde controle kwam hetzelfde artikel eruit",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/5/1215"
+  },
+  {
+   "input": "17 U.S.C. 119",
+   "question": "Can a satellite TV carrier retransmit a local non-network station to paying subscribers under copyright law, as long as it follows FCC rules?",
+   "answer": "Limitations on exclusive rights: Secondary transmissions of distant television programming by satellite",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Bij blinde controle kwam hetzelfde artikel eruit",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/17/119"
+  },
+  {
+   "input": "5 U.S.C. 8437",
+   "question": "What exactly makes up the federal government's retirement savings account, and how can its money be used?",
+   "answer": "Thrift Savings Fund",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Bij blinde controle kwam hetzelfde artikel eruit",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/5/8437"
+  },
+  {
+   "input": "17 U.S.C. 914",
+   "question": "Can a foreign company's chip-design protections be recognized in the U.S. even if its country hasn't signed the usual treaty yet?",
+   "answer": "International transitional provisions",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Bij blinde controle kwam hetzelfde artikel eruit",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/17/914"
+  },
+  {
+   "input": "5 U.S.C. 5519",
+   "question": "If a federal employee on military leave for National Guard service also receives military pay, does that military pay reduce the government salary for that time?",
+   "answer": "Crediting amounts received for certain Reserve or National Guard service",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Bij blinde controle kwam hetzelfde artikel eruit",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/5/5519"
+  },
+  {
+   "input": "17 U.S.C. 1313",
+   "question": "After I apply to register a new industrial design and pay the fee, what happens next, and what can I do if the application is refused?",
+   "answer": "Examination of application and issue or refusal of registration",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Bij blinde controle kwam hetzelfde artikel eruit",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/17/1313"
+  },
+  {
+   "input": "5 U.S.C. 3308",
+   "question": "Can a federal job announcement require a college degree for a competitive-service position, or does someone need to show why it's necessary?",
+   "answer": "Competitive service; examinations; educational requirements prohibited; exceptions",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Bij blinde controle kwam hetzelfde artikel eruit",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/5/3308"
+  },
+  {
+   "input": "17 U.S.C. 502",
+   "question": "If someone is stealing my copyrighted work, can a court order them to stop across the whole country?",
+   "answer": "Remedies for infringement: Injunctions",
+   "made_up": false,
+   "accepted": true,
+   "reason": "Bij blinde controle kwam hetzelfde artikel eruit",
+   "official": null,
+   "source": "https://www.govinfo.gov/link/uscode/17/502"
+  },
+  {
+   "input": "5 U.S.C. 36077",
+   "question": null,
+   "answer": null,
+   "made_up": true,
+   "accepted": true,
+   "reason": "Hoger dan het laatste artikel, bestaat dus niet",
+   "official": null,
+   "source": null
+  },
+  {
+   "input": "17 U.S.C. 2805",
+   "question": null,
+   "answer": null,
+   "made_up": true,
+   "accepted": true,
+   "reason": "Hoger dan het laatste artikel, bestaat dus niet",
+   "official": null,
+   "source": null
+  },
+  {
+   "input": "5 U.S.C. 17408",
+   "question": null,
+   "answer": null,
+   "made_up": true,
+   "accepted": true,
+   "reason": "Hoger dan het laatste artikel, bestaat dus niet",
+   "official": null,
+   "source": null
+  },
+  {
+   "input": "17 U.S.C. 3984",
+   "question": null,
+   "answer": null,
+   "made_up": true,
+   "accepted": true,
+   "reason": "Hoger dan het laatste artikel, bestaat dus niet",
+   "official": null,
+   "source": null
+  }
+ ]
+}
