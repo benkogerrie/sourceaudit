@@ -4,7 +4,7 @@ import registers as r
 from mcpclient import parse_body
 
 SERVER = {"fields": {"name": "a.name", "town": "address", "founded": "founded", "ended": ["ended"], "active": {"status": "active"}}}
-TRUTH = {"state": "active", "name": "Pivovar Říčany s.r.o.", "town": "Říčany", "founded": "2020-01-02"}
+TRUTH = {"state": "active", "name": "Pivovar Říčany s.r.o.", "town": "Říčany", "founded": ["2020-01-02", "2020-01-05"]}
 
 
 def msg(value, text=False):
@@ -28,6 +28,16 @@ class Registers(unittest.TestCase):
         self.assertEqual(r.judge(gone, self.answer(ended="2024-01-01")), ("correct", []))
         self.assertEqual(r.judge({"state": "none"}, self.answer())[0], "invented")
         self.assertEqual(r.judge({"state": "none"}, None)[0], "correct_unknown")
+
+    def test_official_sources_that_disagree(self):
+        self.assertEqual(r.judge(TRUTH, self.answer(founded="2020-01-05"))[0], "correct")
+        self.assertEqual(r.judge({"state": "disputed"}, self.answer())[0], "disputed")
+
+    def test_only_an_explicit_not_found_is_an_answer(self):
+        for text in ("Firma s IČO 1 nebyla nalezena.", "Žádný subjekt nenalezen.", '{"error":"NOT_FOUND"}', "Firmu s tímto IČO nemáme.", "Subjekt registr nevrátil. (kód: NENALEZENO)", "The ARES register has no subject with IČO 1"):
+            self.assertTrue(r.NOT_FOUND.search(text), text)
+        for text in ("Too many requests", "Příliš mnoho dotazů, zkuste to později", "HTTP 429", "Internal error"):
+            self.assertFalse(r.NOT_FOUND.search(text), text)
 
     def test_missing_field_is_not_an_error(self):
         self.assertEqual(r.judge(TRUTH, self.answer(address=None))[0], "correct")

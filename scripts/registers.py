@@ -25,17 +25,23 @@ def official(ico):
             return None
         r.raise_for_status()
         return r.json()
-    d = get("ekonomicke-subjekty/")
+    d, vr = get("ekonomicke-subjekty/"), get("ekonomicke-subjekty-vr/")
+    row = {}
+    if vr:
+        row = next((r for r in vr["zaznamy"] if r.get("primarniZaznam")), vr["zaznamy"][0])
+    gone = row.get("stavSubjektu") == "ZANIKLY"
+    if d and gone:
+        return {"state": "disputed"}
     if d:
-        return {"state": "active", "name": d["obchodniJmeno"], "town": d["sidlo"]["nazevObce"], "founded": d["datumVzniku"]}
-    d = get("ekonomicke-subjekty-vr/")
-    if d:
-        rows = d["zaznamy"]
-        row = next((r for r in rows if r.get("primarniZaznam")), rows[0])
-        if row.get("stavSubjektu") == "ZANIKLY":
-            return {"state": "dissolved", "name": row["obchodniJmeno"][-1]["hodnota"], "dissolved": row["datumVymazu"]}
-        raise ValueError("Unexpected register state")
-    return {"state": "none"}
+        # The registers inside ARES can hold different founding dates. Each official one counts.
+        dates = {d.get("datumVzniku"), row.get("datumZapisu")} - {None}
+        return {"state": "active", "name": d["obchodniJmeno"], "town": d["sidlo"]["nazevObce"], "founded": sorted(dates)}
+    if gone:
+        return {"state": "dissolved", "name": row["obchodniJmeno"][-1]["hodnota"], "dissolved": row["datumVymazu"]}
+    return {"state": "disputed" if row else "none"}
+
+
+NOT_FOUND = re.compile(r"not.?found|nenalez|nebyla? nalezen|nevr[aá]til|nem[aá]me|no subject|\b404\b", re.I)
 
 
 def payload(msg):
@@ -85,6 +91,8 @@ def words(text):
 
 def judge(truth, answer):
     """One verdict per company, so linked fields do not inflate the count."""
+    if truth["state"] == "disputed":
+        return "disputed", []
     if truth["state"] == "none":
         return ("invented", ["name"]) if answer else ("correct_unknown", [])
     if answer is None:
@@ -96,7 +104,7 @@ def judge(truth, answer):
         bad.append("name")
     if answer.get("town") is not None and words(truth["town"]) not in words(answer["town"]):
         bad.append("town")
-    if answer.get("founded") is not None and not same(answer["founded"][:10], truth["founded"]):
+    if answer.get("founded") is not None and not any(same(answer["founded"][:10], f) for f in truth["founded"]):
         bad.append("founded")
     if answer["says_dissolved"]:
         bad.append("state")
@@ -104,7 +112,7 @@ def judge(truth, answer):
 
 
 def summarise(items):
-    keys = ("correct", "wrong", "no_answer", "invented", "correct_unknown", "unavailable")
+    keys = ("correct", "wrong", "no_answer", "invented", "correct_unknown", "unavailable", "disputed")
     out = {}
     for group in ("established", "new", "dissolved", "made_up"):
         rows = [i for i in items if i["group"] == group]
@@ -124,14 +132,17 @@ def load(path):
     return s
 
 
-def run(path, pause=1.0):
+def run(path, skip=()):
     s = load(path)
+    pause = s.get("pause_seconds", 2)
     truths = {}
     for c in s["companies"]:
         truths[c["ico"]] = official(c["ico"])
         time.sleep(0.25)
     servers = []
     for server in s["servers"]:
+        if server["name"] in skip:
+            continue
         client = MCP(server["url"], timeout=30)
         client.initialize()
         items = []
@@ -139,17 +150,19 @@ def run(path, pause=1.0):
             res = client.call(server["tool"], {server["argument"]: c["ico"], **server.get("extra", {})})
             msg = res.get("msg")
             truth = truths[c["ico"]]
-            if not isinstance(msg, dict) or not 200 <= (res.get("status") or 0) < 300:
-                answer, outcome, bad = None, "unavailable", []
-            elif re.search(r"rate.?limit|too many requests|limit reached|quota", result_text(msg)[:400], re.I) and payload(msg) is None:
-                answer, outcome, bad = None, "unavailable", []
+            answer = read(server, msg) if isinstance(msg, dict) and 200 <= (res.get("status") or 0) < 300 else None
+            note = None
+            if answer is None:
+                note = " ".join(result_text(msg).split())[:200] if isinstance(msg, dict) else f"HTTP {res.get('status')}"
+            # Only an explicit "not found" is an answer. Limits and failures say nothing about accuracy.
+            if answer is None and not NOT_FOUND.search(note or ""):
+                outcome, bad = "unavailable", []
             else:
-                answer = read(server, msg)
                 outcome, bad = judge(truth, answer)
                 if outcome == "wrong":
                     truth = official(c["ico"])
                     outcome, bad = judge(truth, answer)
-            items.append({**c, "expected": truth, "answer": answer, "outcome": outcome, "wrong_fields": bad, "ms": res.get("ms")})
+            items.append({**c, "expected": truth, "answer": answer, "outcome": outcome, "wrong_fields": bad, "note": note, "ms": res.get("ms")})
             time.sleep(pause)
         row = {k: server[k] for k in ("name", "url", "tool")}
         servers.append({**row, "compares": [k for k in ("name", "town", "founded") if k in server["fields"]],
@@ -157,7 +170,7 @@ def run(path, pause=1.0):
         print(server["name"], json.dumps(servers[-1]["summary"]), flush=True)
         for i in items:
             if i["outcome"] not in ("correct", "correct_unknown"):
-                print("  ", i["group"], i["ico"], i["outcome"], i["wrong_fields"], json.dumps([i["expected"], i["answer"]], ensure_ascii=False)[:420], flush=True)
+                print("  ", i["group"], i["ico"], i["outcome"], i["wrong_fields"], json.dumps([i["expected"], i["answer"] or i["note"]], ensure_ascii=False)[:420], flush=True)
     return {"title": s["title"], "register": s["register"], "question_file": path.name, "question_sha256": sha(path.read_bytes()),
             "proposed_by": s["proposed_by"], "checked_by": s["checked_by"], "not_tested": s["not_tested"], "servers": servers}
 
@@ -166,6 +179,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--verify", action="store_true")
+    p.add_argument("--skip", nargs="*", default=[], help="server names to leave out of a trial")
     args = p.parse_args()
     if args.verify:
         print("Ledger intact:", len(verify_ledger(OUT)[1]), "runs")
@@ -177,7 +191,7 @@ def main():
             print(path.name, len(s["companies"]), "companies,", len(s["servers"]), "servers")
         return
     started = dt.datetime.now(dt.timezone.utc).isoformat()
-    tests = [run(path) for path in paths]
+    tests = [run(path, args.skip) for path in paths]
     print("Written", publish({"started_at": started, "finished_at": dt.datetime.now(dt.timezone.utc).isoformat(), "tests": tests}, OUT))
 
 
