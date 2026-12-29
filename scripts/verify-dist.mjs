@@ -1,4 +1,4 @@
-import { scorePilot } from "../src/engine/score.ts";
+import { gradeFor, scorePilot } from "../src/engine/score.ts";
 import { loadHistory, trend } from "../src/history.ts";
 import { taskSlug } from "../src/routes.ts";
 import assert from "node:assert/strict";
@@ -96,8 +96,11 @@ for (const s of [...current.servers, ...current.unreachable_or_gated]) {
   if (s.grade) {
     const svg = readFileSync(mustExist(`badge/${s.slug}.svg`), "utf8");
     assert.ok(svg.includes(s.grade));
-    assert.equal(Object.keys(points.at(-1).pillars).length, 5);
-  } else assert.equal(receipt.score, null);
+    const tested = json("api/v1/depth.json").servers.find((d) => d.server === s.slug)?.summary;
+    assert.ok(tested && tested.correct + tested.wrong + tested.no_answer >= 30, `${s.slug} has a letter without a depth test`);
+  } else if (s.pillars) assert.ok(readFileSync(mustExist(`badge/${s.slug}.svg`), "utf8").includes("Not graded"));
+  if (s.pillars) assert.equal(Object.keys(points.at(-1).pillars).length, 5);
+  else assert.equal(receipt.score, null);
 }
 const scores = scorePilot(json("data/pilot-2026-12-27.json"));
 if (scores.summary.tested !== 28) fail(`tested=${scores.summary.tested}, expected 28`);
@@ -110,8 +113,8 @@ if (scores.unreachable_or_gated.length !== 9) fail("unreachable length");
 for (const [slug, exp] of Object.entries(EXPECTED_SCORES)) {
   const s = scores.servers.find((x) => x.slug === slug);
   if (!s) fail(`missing scored slug ${slug}`);
-  if (s.score !== exp.score || s.grade !== exp.grade) {
-    fail(`${slug}: got ${s.grade} ${s.score}, expected ${exp.grade} ${exp.score}`);
+  if (s.score !== exp.score || gradeFor(s.score) !== exp.grade) {
+    fail(`${slug}: got ${gradeFor(s.score)} ${s.score}, expected ${exp.grade} ${exp.score}`);
   }
 
 }
@@ -363,7 +366,7 @@ for (const s of current.servers) {
   mustExist(`servers/${s.slug}.html`);
   const page = readFileSync(join(dist, `servers/${s.slug}.html`), "utf8");
   assert.ok(page.includes(`${s.score}/100`));
-  assert.ok(!page.includes("Not scored.") || page.includes(`Grade ${s.grade}`));
+  assert.ok(page.includes(s.grade ? `Grade ${s.grade}` : "Not graded"));
 }
 for (const g of current.unreachable_or_gated) {
   mustExist(`servers/${g.slug}.html`);

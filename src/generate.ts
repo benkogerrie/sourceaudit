@@ -1,5 +1,6 @@
 import {comparison} from "./comparisons";
 import { loadDepth } from "./depth";
+import { applyGrades } from "./grade";
 import { loadRegisters } from "./registers";
 import { loadInventory } from "./inventory";
 import {reports} from "./ratings";
@@ -49,6 +50,7 @@ function serverReceipt(s: ScoredServer, data: PilotData, dataset: string) {
     category: s.category,
     status: s.status,
     grade: s.grade,
+    grade_note: s.grade_note,
     score: s.score,
     trend: s.trend,
     pillars: s.pillars,
@@ -79,6 +81,8 @@ function serverReceipt(s: ScoredServer, data: PilotData, dataset: string) {
 
 function main() {
   const {data, audit, servers, dataset, recent, snapshots} = loadHistory(root);
+  const depth = loadDepth(root);
+  applyGrades(audit, depth);
   const publicDirRoot = join(root, "public");
   for (const dir of ["api/v1/server", "badge", "data/history", "mcp", ".well-known"]) rmSync(join(publicDirRoot, dir), {recursive:true, force:true});
   for (const dir of ["servers", "tasks", "reports"]) rmSync(join(root, dir), {recursive:true, force:true});
@@ -100,7 +104,6 @@ function main() {
   const tasks = catalog(audit, data, recent, official.sources);
   const registers = loadRegisters(root);
   if (registers) write(join(root,"public/api/v1/registers.json"),JSON.stringify(registers)+"\n");
-  const depth = loadDepth(root);
   if (depth) write(join(root,"public/api/v1/depth.json"),JSON.stringify(depth)+"\n");
   const inventory = loadInventory(root);
   if (inventory) write(join(root,"public/api/v1/servers.json"),JSON.stringify(inventory)+"\n");
@@ -211,6 +214,7 @@ function main() {
       url: s.url,
       category: s.category,
       grade: s.grade,
+      grade_note: s.grade_note,
       score: s.score,
       trend: s.trend,
       flags: s.flags,

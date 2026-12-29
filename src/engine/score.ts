@@ -499,7 +499,8 @@ function scoreServer(server: RawServer, data: PilotData): ScoredServer {
     url: server.url,
     category: server.category,
     status: "scored",
-    grade: gradeFor(score),
+    grade: null,
+    grade_note: "",
     score,
     pillars,
     flags,
@@ -700,6 +701,7 @@ export function compactServer(s: ScoredServer) {
     category: s.category,
     status: s.status,
     grade: s.grade,
+    grade_note: s.grade_note,
     score: s.score,
     pillars: Object.fromEntries(
       Object.entries(s.pillars).map(([k, p]) => [k, { score: p.score, weight: p.weight, notes: p.notes }]),

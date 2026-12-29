@@ -13,7 +13,6 @@ export type WeeklyFinding = {
 export type WeeklyRow = {
   slug: string;
   name: string;
-  grade: string;
   score: number;
 };
 
@@ -32,7 +31,6 @@ export type WeeklyReport = {
   previous: { id: string; label: string; path: string; snapshotDate: string } | null;
   findings: WeeklyFinding[];
   top: WeeklyRow[];
-  bottom: WeeklyRow[];
   summary: AuditIndex["summary"];
   cite: string;
 };
@@ -163,7 +161,7 @@ export function weeklyFindings(
 }
 
 function rows(servers: ScoredServer[]): WeeklyRow[] {
-  return servers.map((s) => ({ slug: s.slug, name: s.name, grade: s.grade, score: s.score }));
+  return servers.map((s) => ({ slug: s.slug, name: s.name, score: s.score }));
 }
 
 export function buildWeeklyReport(snap: HistorySnapshot, previous: HistorySnapshot | null, final: boolean): WeeklyReport {
@@ -171,7 +169,6 @@ export function buildWeeklyReport(snap: HistorySnapshot, previous: HistorySnapsh
   const prevWeek = previous ? isoWeekId(previous.date) : null;
   const ranked = [...snap.audit.servers];
   const top = rows(ranked.slice(0, TOP_N));
-  const bottom = rows([...ranked].reverse().slice(0, TOP_N).reverse());
   const findings = weeklyFindings(
     snap.audit,
     previous?.audit ?? null,
@@ -194,7 +191,6 @@ export function buildWeeklyReport(snap: HistorySnapshot, previous: HistorySnapsh
       : null,
     findings,
     top,
-    bottom,
     summary: snap.audit.summary,
     cite,
   };

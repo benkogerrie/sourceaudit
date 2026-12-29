@@ -16,13 +16,13 @@ function xml(s: string): string {
     .replaceAll('"', "&quot;");
 }
 
-export function gradeBadgeSvg(slug: string, grade: Grade, score: number): string {
+export function gradeBadgeSvg(slug: string, grade: Grade | null, score: number): string {
   const label = "SourceAudit";
-  const value = `${grade} ${score}`;
+  const value = grade ? `${grade} ${score}` : "Not graded";
   const left = 86;
-  const right = 58;
+  const right = grade ? 58 : 80;
   const w = left + right;
-  const fill = GRADE_FILL[grade];
+  const fill = grade ? GRADE_FILL[grade] : "#5c5852";
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="20" role="img" aria-label="${xml(label)}: ${xml(value)}">
   <title>${xml(label)} ${xml(slug)} ${xml(value)}</title>
