@@ -45,6 +45,16 @@ def official(ico):
 NOT_FOUND = re.compile(r"not.?found|nenalez|nebyla? nalezen|nevr[aá]til|nem[aá]me|no subject|\b404\b", re.I)
 
 
+def failure(msg, status):
+    """A fixed label. The server's own words are never stored: they can hold personal data."""
+    if not isinstance(msg, dict):
+        return "http_error" if status and not 200 <= status < 300 else "no_reply"
+    text = result_text(msg)
+    if re.search(r"rate.?limit|too many|quota|limit reached|-32029|limit \d+ dotaz|vy\u010derpal", text, re.I):
+        return "limit"
+    return "not_found" if NOT_FOUND.search(text) else "other_error"
+
+
 def payload(msg):
     """Structured content, or the first JSON object in the text."""
     result = msg.get("result") if isinstance(msg, dict) else None
@@ -154,18 +164,18 @@ def run(path, skip=()):
             msg = res.get("msg")
             truth = truths[c["ico"]]
             answer = read(server, msg) if isinstance(msg, dict) and 200 <= (res.get("status") or 0) < 300 else None
-            note = None
+            reason = None
             if answer is None:
-                note = " ".join(result_text(msg).split())[:200] if isinstance(msg, dict) else f"HTTP {res.get('status')}"
+                reason = failure(msg, res.get("status"))
             # Only an explicit "not found" is an answer. Limits and failures say nothing about accuracy.
-            if answer is None and not NOT_FOUND.search(note or ""):
+            if reason and reason != "not_found":
                 outcome, bad = "unavailable", []
             else:
                 outcome, bad = judge(truth, answer)
                 if outcome == "wrong":
                     truth = official(c["ico"])
                     outcome, bad = judge(truth, answer)
-            items.append({**c, "expected": truth, "answer": answer, "outcome": outcome, "wrong_fields": bad, "note": note, "ms": res.get("ms")})
+            items.append({**c, "expected": truth, "answer": answer, "outcome": outcome, "wrong_fields": bad, "reason": reason, "ms": res.get("ms")})
             time.sleep(pause)
         row = {k: server[k] for k in ("name", "url", "tool")}
         servers.append({**row, "compares": [k for k in ("name", "town", "founded") if k in server["fields"]],
@@ -173,7 +183,7 @@ def run(path, skip=()):
         print(server["name"], json.dumps(servers[-1]["summary"]), flush=True)
         for i in items:
             if i["outcome"] not in ("correct", "correct_unknown"):
-                print("  ", i["group"], i["ico"], i["outcome"], i["wrong_fields"], json.dumps([i["expected"], i["answer"] or i["note"]], ensure_ascii=False)[:420], flush=True)
+                print("  ", i["group"], i["ico"], i["outcome"], i["wrong_fields"], json.dumps([i["expected"], i["answer"] or i["reason"]], ensure_ascii=False)[:420], flush=True)
     return {"title": s["title"], "register": s["register"], "question_file": path.name, "question_sha256": sha(path.read_bytes()),
             "proposed_by": s["proposed_by"], "checked_by": s["checked_by"], "not_tested": s["not_tested"], "servers": servers}
 

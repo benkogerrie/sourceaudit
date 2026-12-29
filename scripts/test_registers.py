@@ -39,6 +39,14 @@ class Registers(unittest.TestCase):
         for text in ("Too many requests", "Příliš mnoho dotazů, zkuste to později", "HTTP 429", "Internal error"):
             self.assertFalse(r.NOT_FOUND.search(text), text)
 
+    def test_failures_become_fixed_labels(self):
+        def error(text):
+            return {"result": {"isError": True, "content": [{"type": "text", "text": text}]}}
+        self.assertEqual(r.failure(error("Jan Novák, born 1970: not found"), 200), "not_found")
+        self.assertEqual(r.failure(error("Vyčerpali jste denní limit 30 dotazů"), 200), "limit")
+        self.assertEqual(r.failure(error("Jan Novák"), 200), "other_error")
+        self.assertEqual(r.failure(None, 503), "http_error")
+
     def test_missing_field_is_not_an_error(self):
         self.assertEqual(r.judge(TRUTH, self.answer(address=None))[0], "correct")
 
