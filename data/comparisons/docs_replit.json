@@ -29,7 +29,7 @@
             "/teams/welcome"
           ],
           "sha256": "a739932aeb8b73dce7cacc72d5eacd9e86a235fb9e5f59723d7143babe42e3b3",
-          "ms": 1294
+          "ms": 788
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/chat/overview"
           ],
           "sha256": "f38ff6a823ee4363464c8a012fd90c107e066b295121c0cfd99be24ce01882e2",
-          "ms": 483
+          "ms": 326
         }
       ],
       "passed": 2,
@@ -59,8 +59,8 @@
             "/teams/welcome",
             "/chat/free-mode"
           ],
-          "sha256": "23b6d2090810b57bc9f024ce0169f8245936bf045fb4103badf9bf5964df248a",
-          "ms": 110
+          "sha256": "3c1414a68107a00e7ec45cae9c325cf88043cf61563d3be2c535145d3d0f635c",
+          "ms": 90
         },
         {
           "status": "pass",
@@ -71,7 +71,7 @@
             "/design/start-from-a-template",
             "/chat/import-a-project"
           ],
-          "sha256": "23b6d2090810b57bc9f024ce0169f8245936bf045fb4103badf9bf5964df248a",
+          "sha256": "3c1414a68107a00e7ec45cae9c325cf88043cf61563d3be2c535145d3d0f635c",
           "ms": 2
         }
       ],
@@ -92,8 +92,8 @@
             "/ja/home/get-started",
             "/ko/home/get-started"
           ],
-          "sha256": "b779592171126edbb822da255d37d25df670934ff7694f7392bd1cdc1532947f",
-          "ms": 238
+          "sha256": "c31c1217fe0e946940114052ac21e8bf22091fdac86837b32d563f3c453e2cbc",
+          "ms": 196
         },
         {
           "status": "pass",
@@ -104,7 +104,7 @@
             "/pt/chat/import-a-project",
             "/ja/chat/import-a-project"
           ],
-          "sha256": "b779592171126edbb822da255d37d25df670934ff7694f7392bd1cdc1532947f",
+          "sha256": "c31c1217fe0e946940114052ac21e8bf22091fdac86837b32d563f3c453e2cbc",
           "ms": 100
         }
       ],
@@ -126,7 +126,7 @@
             "/connectors/warehouses/snowflake"
           ],
           "sha256": "a2fa726dc6999e679d797846b75491659740be839a5f5f2c240014124a893ae2",
-          "ms": 372
+          "ms": 482
         },
         {
           "status": "miss",
@@ -138,7 +138,7 @@
             "/features/project-setup/configuration"
           ],
           "sha256": "c49221c60df66a248408e59c17251b401143cee45bc25baa43c62e92e8854402",
-          "ms": 320
+          "ms": 380
         }
       ],
       "archive": false,
@@ -146,5 +146,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-29T12:05:42.064764+00:00"
+  "started_at": "2026-12-30T11:38:41.833838+00:00"
 }

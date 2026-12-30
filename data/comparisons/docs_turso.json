@@ -29,7 +29,7 @@
             "/sdk/swift/quickstart"
           ],
           "sha256": "b0810953e15f28241e93830de13769fb9ac620fcc3630fd54e7fe0dfed52ada4",
-          "ms": 903
+          "ms": 1390
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/connect/python"
           ],
           "sha256": "109fa1c93ebccc3597e34390654510cc340a85b531f5bfb98e6dfbaa9d2bfd3e",
-          "ms": 417
+          "ms": 352
         }
       ],
       "passed": 2,
@@ -61,8 +61,8 @@
             "/sdk/rust/quickstart",
             "/sdk/go/quickstart"
           ],
-          "sha256": "fdf39dd951c7ca028f3417174d3d2077f90f5e1ea369690a90320c258e4dc73f",
-          "ms": 107
+          "sha256": "bba09d90d7f425b657bc028b2b90a8aab7ba238c2143140e9c5c8af4c7e1d299",
+          "ms": 59
         },
         {
           "status": "pass",
@@ -73,8 +73,8 @@
             "/connect/rust",
             "/connect/dart"
           ],
-          "sha256": "fdf39dd951c7ca028f3417174d3d2077f90f5e1ea369690a90320c258e4dc73f",
-          "ms": 3
+          "sha256": "bba09d90d7f425b657bc028b2b90a8aab7ba238c2143140e9c5c8af4c7e1d299",
+          "ms": 2
         }
       ],
       "passed": 2,
@@ -94,8 +94,8 @@
             "/sdk/activerecord/quickstart",
             "/sdk/c/quickstart"
           ],
-          "sha256": "189a4f11fccfa216cd732810f743182a9dd978ea569a69b2b96bb9164b1a7008",
-          "ms": 106
+          "sha256": "804a69b1a29b0ba62d01acb9f86b9e2fa6b351e6421650775968e67e257b05a2",
+          "ms": 239
         },
         {
           "status": "pass",
@@ -106,7 +106,7 @@
             "/connect/go",
             "/connect/java"
           ],
-          "sha256": "189a4f11fccfa216cd732810f743182a9dd978ea569a69b2b96bb9164b1a7008",
+          "sha256": "804a69b1a29b0ba62d01acb9f86b9e2fa6b351e6421650775968e67e257b05a2",
           "ms": 3
         }
       ],
@@ -128,7 +128,7 @@
             "/quickstart"
           ],
           "sha256": "6851efe23041b7296ded40a759709cc541c14ce0982803818caf18ca9cc7944f",
-          "ms": 486
+          "ms": 1199
         },
         {
           "status": "pass",
@@ -140,7 +140,7 @@
             "/sdk/authorization"
           ],
           "sha256": "73546f4a28a424ad13f709fb22e79370dad99d08f93d04a5508e2d6ae48460c0",
-          "ms": 290
+          "ms": 629
         }
       ],
       "archive": false,
@@ -172,5 +172,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-29T12:05:42.064764+00:00"
+  "started_at": "2026-12-30T11:38:41.833838+00:00"
 }

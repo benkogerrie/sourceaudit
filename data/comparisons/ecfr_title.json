@@ -30,14 +30,14 @@
         {
           "status": "miss",
           "evidence": [],
-          "sha256": "c51ae2378db17221b7a6205c344b7aa571a4631fc157cb9a1c4d7bfe4bf74151",
-          "ms": 420
+          "sha256": "77e92ec9385a6465f66f9fa97fa44a7bba71c0ab9e96f3e98c50298ee33c3f5a",
+          "ms": 29
         },
         {
           "status": "miss",
           "evidence": [],
-          "sha256": "dcb8837335cb620c33f88bab3eb65eeb3f88d3601a616c9831ea4126806d81e0",
-          "ms": 433
+          "sha256": "e0e1569d90a24e0683c552e9c5c63fc62f18e303000699a1f3bef581ea39f7fe",
+          "ms": 28
         }
       ],
       "passed": 0,
@@ -58,7 +58,7 @@
             "commodity and securities exchanges"
           ],
           "sha256": "dfeb6122357d396fd4b8d249187751aab2d3d9502332b033b2359a1609d5beea",
-          "ms": 213
+          "ms": 20
         },
         {
           "status": "pass",
@@ -66,7 +66,7 @@
             "food and drugs"
           ],
           "sha256": "483e712d57a1e02cde7b23d497b4e34f17c875bc97ed8f234ad6d223607f364e",
-          "ms": 199
+          "ms": 16
         }
       ],
       "passed": 2,
@@ -86,21 +86,21 @@
           "evidence": [
             "commodity and securities exchanges"
           ],
-          "sha256": "93c50674e21c7973c08e30041c9d5f48d0e270322ff9698f1dfaad52bfaf5991",
-          "ms": 433
+          "sha256": "9da191073283ca6491ed421549c6d922d7d9345fff880fd12ae136b61291c229",
+          "ms": 100
         },
         {
           "status": "pass",
           "evidence": [
             "food and drugs"
           ],
-          "sha256": "e4ef54697447f2970574a54f083718f942a5d4714aeeb53f9d7e740e1c2ced0c",
-          "ms": 167
+          "sha256": "ca26dd0d79e172fab1f6efe03d6db06795e567ccb98b95c5db9c3f13e64d21e4",
+          "ms": 76
         }
       ],
       "passed": 2,
       "complete": true
     }
   ],
-  "started_at": "2026-12-29T12:05:42.064764+00:00"
+  "started_at": "2026-12-30T11:38:41.833838+00:00"
 }

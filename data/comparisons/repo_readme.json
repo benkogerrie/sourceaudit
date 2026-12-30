@@ -36,7 +36,7 @@
             "license"
           ],
           "sha256": "9b6ac13cb03c06ae5643376cebd8d0e6cbae7ec0dd30a5cdc443a93160c348eb",
-          "ms": 144
+          "ms": 72
         },
         {
           "status": "pass",
@@ -45,7 +45,7 @@
             "license"
           ],
           "sha256": "ee86575a4126eb9e9e40f94679f85b9b2f090230924cf984153e1a15563e7ffd",
-          "ms": 118
+          "ms": 59
         }
       ],
       "passed": 2,
@@ -67,7 +67,7 @@
             "license"
           ],
           "sha256": "9b6ac13cb03c06ae5643376cebd8d0e6cbae7ec0dd30a5cdc443a93160c348eb",
-          "ms": 481
+          "ms": 457
         },
         {
           "status": "pass",
@@ -76,7 +76,7 @@
             "license"
           ],
           "sha256": "ee86575a4126eb9e9e40f94679f85b9b2f090230924cf984153e1a15563e7ffd",
-          "ms": 395
+          "ms": 183
         }
       ],
       "passed": 2,
@@ -92,26 +92,18 @@
       ],
       "results": [
         {
-          "status": "pass",
-          "evidence": [
-            "react",
-            "license"
-          ],
-          "sha256": "348d72cec632043859848987e47776bcaad920150bd28afa829a09ddf4493567",
-          "ms": 357
+          "status": "unavailable",
+          "error": "HTTP 403",
+          "ms": 15
         },
         {
-          "status": "pass",
-          "evidence": [
-            "vue",
-            "license"
-          ],
-          "sha256": "e2797a7e69fb5427529cbc571abeda601cca3f3992257c77a8438920e285f606",
-          "ms": 180
+          "status": "unavailable",
+          "error": "HTTP 403",
+          "ms": 15
         }
       ],
-      "passed": 2,
-      "complete": true
+      "passed": 0,
+      "complete": false
     },
     {
       "name": "GitMCP",
@@ -126,7 +118,7 @@
           "status": "miss",
           "evidence": [],
           "sha256": "c12efb897dc502663104a011a724fb9f0c443dc3ca61c0741fe3bbe0872d86ab",
-          "ms": 25588
+          "ms": 31484
         },
         {
           "status": "pass",
@@ -135,12 +127,12 @@
             "license"
           ],
           "sha256": "ee86575a4126eb9e9e40f94679f85b9b2f090230924cf984153e1a15563e7ffd",
-          "ms": 17199
+          "ms": 13891
         }
       ],
       "passed": 1,
       "complete": true
     }
   ],
-  "started_at": "2026-12-29T12:05:42.064764+00:00"
+  "started_at": "2026-12-30T11:38:41.833838+00:00"
 }

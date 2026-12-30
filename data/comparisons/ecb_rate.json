@@ -5,14 +5,14 @@
     {
       "query": "USD",
       "target": [
-        "1.0677"
+        "1.0662"
       ],
       "reference": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?lastNObservations=1&format=csvdata"
     },
     {
       "query": "GBP",
       "target": [
-        "0.83538"
+        "0.83415"
       ],
       "reference": "https://data-api.ecb.europa.eu/service/data/EXR/D.GBP.EUR.SP00.A?lastNObservations=1&format=csvdata"
     }
@@ -30,18 +30,18 @@
         {
           "status": "pass",
           "evidence": [
-            "1.0677"
+            "1.0662"
           ],
-          "sha256": "6640083123711d9d216788ad4e2fbd39b3827d87f0dedfd2c81929219c8798e5",
-          "ms": 539
+          "sha256": "f3b4806fcb5bd07a3c85b50cfb7775fa517fafe009fb1c06d9509982d7c95af5",
+          "ms": 298
         },
         {
           "status": "pass",
           "evidence": [
-            "0.83538"
+            "0.83415"
           ],
-          "sha256": "4c7f7f79880d18a662a74dd69a9d048a12ab33b77971289a6411fb8e1d9ef6fa",
-          "ms": 526
+          "sha256": "62b7ce8e0ae448d0f2c0be3af529616babc8b9d6007abd3cc4322aa8d06d761d",
+          "ms": 295
         }
       ],
       "passed": 2,
@@ -59,18 +59,18 @@
         {
           "status": "pass",
           "evidence": [
-            "1.0677"
+            "1.0662"
           ],
-          "sha256": "e2070a56f55cea88a3174a40e568e3a794274da8f1b673b090b6162f52d1daf2",
-          "ms": 69
+          "sha256": "6105660e2badaaefcf32b6b53c67c5d36a47029871a987c062ef3f45401ac1ee",
+          "ms": 36
         },
         {
           "status": "pass",
           "evidence": [
-            "0.83538"
+            "0.83415"
           ],
-          "sha256": "f43dc676523c8144cae51bcd03cc47223174dd06a4e984254f260b049232fcec",
-          "ms": 38
+          "sha256": "99497ccb239bb8086476745109d0d8ca174b1ea764b8b8c4b5980e8124129613",
+          "ms": 23
         }
       ],
       "passed": 2,
@@ -88,14 +88,14 @@
         {
           "status": "miss",
           "evidence": [],
-          "sha256": "7f23e09a24be4725e87b79cae27524e6c4b77268902d465d2228ee264a0c9c0a",
-          "ms": 1099
+          "sha256": "0b4c0ed88991a945ef2b60afeb2847cbda6dc6dd1b3fdbe531838ba0b281afad",
+          "ms": 2743
         },
         {
           "status": "miss",
           "evidence": [],
-          "sha256": "055e0be5bc02aa44ed98bb2f47558057daaa3642f3aa4eb8381332b604ec2652",
-          "ms": 1082
+          "sha256": "ddabf8720a04d63245cd3b6472bc5b8ea4e29958ebcab1ce8482f6339c291c2a",
+          "ms": 606
         }
       ],
       "passed": 0,
@@ -113,23 +113,23 @@
         {
           "status": "pass",
           "evidence": [
-            "1.0677"
+            "1.0662"
           ],
-          "sha256": "3bc4e1bded8cf7709513845836c16afb8b9a39d284fafc904ec67acc71422d11",
-          "ms": 553
+          "sha256": "3c3e793b94a3293a68bb20085cad6cbf21a242bdc6fe91338ac8075454e3253f",
+          "ms": 368
         },
         {
           "status": "pass",
           "evidence": [
-            "0.83538"
+            "0.83415"
           ],
-          "sha256": "3bc4e1bded8cf7709513845836c16afb8b9a39d284fafc904ec67acc71422d11",
-          "ms": 476
+          "sha256": "3c3e793b94a3293a68bb20085cad6cbf21a242bdc6fe91338ac8075454e3253f",
+          "ms": 277
         }
       ],
       "passed": 2,
       "complete": true
     }
   ],
-  "started_at": "2026-12-29T12:05:42.064764+00:00"
+  "started_at": "2026-12-30T11:38:41.833838+00:00"
 }

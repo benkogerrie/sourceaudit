@@ -26,22 +26,22 @@
             "/reference/api/nexus/introduction",
             "/reference/api/nexus/authentication",
             "/guides/nexus/mcp-server",
-            "/release-notes/2026"
+            "/changelog/2026"
           ],
-          "sha256": "24708558195fdc4cdd178ad3c226746ac51c4da3c2935b7295f2dcbe85d372a9",
-          "ms": 1051
+          "sha256": "c05b9b5f5062e655a47a222e2522d4d3ad22bd348a185b95b079ffae758f9cb1",
+          "ms": 645
         },
         {
           "status": "pass",
           "evidence": [
             "/guides/nexus/quickstart",
             "/guides/nexus/byoc/deploy",
-            "/release-notes/2026",
+            "/changelog/2026",
             "/guides/nexus/overview",
             "/discord"
           ],
-          "sha256": "d9751c7e00958cfa9544ec2d84506967e33431e16220e1cdee357616ca14dcf2",
-          "ms": 555
+          "sha256": "1a0bfec787e3bdbd9c42ae5dabd75a3b233a7db5a2f3761c1c536ee8a5c33966",
+          "ms": 673
         }
       ],
       "passed": 2,
@@ -61,8 +61,8 @@
             "/guides/nexus/mcp-server",
             "/guides/nexus/quickstart"
           ],
-          "sha256": "443f39bef856863178a91c3191708a1c0f87eb8a57895d0f5549cb0e26fff523",
-          "ms": 96
+          "sha256": "a56686355e58faa8ce94fd79a74ebf5fb5f0457515eed65e91310c9ef4bf1bce",
+          "ms": 61
         },
         {
           "status": "pass",
@@ -73,7 +73,7 @@
             "/guides/nexus/queries",
             "/guides/get-started/quickstart"
           ],
-          "sha256": "443f39bef856863178a91c3191708a1c0f87eb8a57895d0f5549cb0e26fff523",
+          "sha256": "a56686355e58faa8ce94fd79a74ebf5fb5f0457515eed65e91310c9ef4bf1bce",
           "ms": 2
         }
       ],
@@ -94,8 +94,8 @@
             "/guides/nexus/models",
             "/guides/nexus/overview"
           ],
-          "sha256": "0c5f5fda17562252268ab09da529908537e9ce2fcd13d5c98558945b333febeb",
-          "ms": 126
+          "sha256": "8dd0e63daaec5a0df2cb598d6e60da944850cfaef0c6f08d4d971506af434cc9",
+          "ms": 94
         },
         {
           "status": "pass",
@@ -106,8 +106,8 @@
             "/guides/nexus/models",
             "/guides/nexus/overview"
           ],
-          "sha256": "0c5f5fda17562252268ab09da529908537e9ce2fcd13d5c98558945b333febeb",
-          "ms": 10
+          "sha256": "8dd0e63daaec5a0df2cb598d6e60da944850cfaef0c6f08d4d971506af434cc9",
+          "ms": 8
         }
       ],
       "passed": 2,
@@ -128,7 +128,7 @@
             "/guides/nexus/configure-artifact-formats"
           ],
           "sha256": "6fbd77acb444c7cd6a4a6f3048d16822753db5836ce98d727e4f7cd6448d61d0",
-          "ms": 787
+          "ms": 983
         },
         {
           "status": "miss",
@@ -140,7 +140,7 @@
             "/guides/get-started/quickstart"
           ],
           "sha256": "22ae413dd9de76247b31d66a35230325b90cd7b238e220c97f8169ec6c202272",
-          "ms": 735
+          "ms": 654
         }
       ],
       "archive": false,
@@ -182,5 +182,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-29T12:05:42.064764+00:00"
+  "started_at": "2026-12-30T11:38:41.833838+00:00"
 }

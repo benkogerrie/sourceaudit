@@ -29,7 +29,7 @@
             "/phone-numbers/import-twilio"
           ],
           "sha256": "45878ec36768105050d560e4e9d83a6098c6508a3cbd78fbbfc7ba1f13c05854",
-          "ms": 1143
+          "ms": 641
         },
         {
           "status": "miss",
@@ -41,7 +41,7 @@
             "/chat/web-widget"
           ],
           "sha256": "38c0a0bf85b8e979439aa23b62f63bbaca5c8d8fdd74319a05a5d6d9a055f421",
-          "ms": 402
+          "ms": 416
         }
       ],
       "passed": 0,
@@ -58,7 +58,7 @@
             "/documentation/get-started/llms.txt"
           ],
           "sha256": "b71b4f85fd235951714504301c849196cc96695ddc49e3856fa3902703509e5d",
-          "ms": 49
+          "ms": 68
         },
         {
           "status": "pass",
@@ -66,7 +66,7 @@
             "/documentation/assistants/configuration-methods/llms.txt"
           ],
           "sha256": "b71b4f85fd235951714504301c849196cc96695ddc49e3856fa3902703509e5d",
-          "ms": 1
+          "ms": 0
         }
       ],
       "passed": 2,
@@ -86,8 +86,8 @@
             "/api-reference/chats/get",
             "/api-reference/sessions/get"
           ],
-          "sha256": "138010043bf84f9af3ae3fb88502bfb673b50c706fe7b921a42eaf0ba6975181",
-          "ms": 56
+          "sha256": "277ddf968764238b536375c45e91b76b06043c85795fbfeaf51c75d623593931",
+          "ms": 53
         },
         {
           "status": "miss",
@@ -98,7 +98,7 @@
             "/tools/api-request/configuration",
             "/tools/hang-up/configuration"
           ],
-          "sha256": "138010043bf84f9af3ae3fb88502bfb673b50c706fe7b921a42eaf0ba6975181",
+          "sha256": "277ddf968764238b536375c45e91b76b06043c85795fbfeaf51c75d623593931",
           "ms": 5
         }
       ],
@@ -119,8 +119,8 @@
             "/assistants/versioning/traffic-tab",
             "/api-reference/sessions/list"
           ],
-          "sha256": "4a87dffb47100ecca2075ac2ad4b2379868077195d74f5ea4cd5d1489a437f9a",
-          "ms": 505
+          "sha256": "8ba210afbc3f424861e64eb77c36b37129b3ad13220dbac1324803b7a20ee4bb",
+          "ms": 498
         },
         {
           "status": "miss",
@@ -132,7 +132,7 @@
             "/cli"
           ],
           "sha256": "392f37b0bb74a768b3d34645a4742d846c9627132de50dc463acd0d544aa1b9a",
-          "ms": 544
+          "ms": 473
         }
       ],
       "archive": false,
@@ -140,5 +140,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-29T12:05:42.064764+00:00"
+  "started_at": "2026-12-30T11:38:41.833838+00:00"
 }

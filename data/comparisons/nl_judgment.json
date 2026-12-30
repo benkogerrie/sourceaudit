@@ -36,7 +36,7 @@
             "hoge raad"
           ],
           "sha256": "3ba5ee01add758b3680270ac8a72bac3e9ac350cf350783c003d33ccba960d2f",
-          "ms": 1116
+          "ms": 814
         },
         {
           "status": "pass",
@@ -45,7 +45,7 @@
             "hoge raad"
           ],
           "sha256": "01e12846d849205e1c1cb0956b1f71419141192e6c46b09d30d0969af38e6847",
-          "ms": 623
+          "ms": 404
         }
       ],
       "passed": 2,
@@ -66,8 +66,8 @@
             "ECLI:NL:HR:2019:2006",
             "hoge raad"
           ],
-          "sha256": "cd57a9c3c23420c57bb26c66187614c09f72d891a8486e1eca9182c3d89dbdd8",
-          "ms": 4244
+          "sha256": "92df44f60a6b2f2565ce2a6754832c702c7feb7bd280ab755780a0bee72b657c",
+          "ms": 12807
         },
         {
           "status": "pass",
@@ -75,8 +75,8 @@
             "ECLI:NL:HR:1965:AB7079",
             "hoge raad"
           ],
-          "sha256": "15f6591eb9e7fe5113eab545b59358bfe86e4aceb1f2c4aaf8ed64829adae27a",
-          "ms": 1703
+          "sha256": "a87b4b4ba765d1369a2d1936de801abcc65eb607103eb9ed45223fcbbe22093e",
+          "ms": 1547
         }
       ],
       "passed": 2,
@@ -98,7 +98,7 @@
             "hoge raad"
           ],
           "sha256": "f98091744eda572667c4343a6f2bffb8f70c6181f83edcfabae91ad39115b56f",
-          "ms": 797
+          "ms": 377
         },
         {
           "status": "pass",
@@ -107,7 +107,7 @@
             "hoge raad"
           ],
           "sha256": "23cf4a6197508029119fdeb8fe17354b44e6976adcd5240d3f46725768356b3b",
-          "ms": 282
+          "ms": 221
         }
       ],
       "passed": 2,
@@ -125,12 +125,12 @@
         {
           "status": "unavailable",
           "error": "HTTP 429",
-          "ms": 132
+          "ms": 37
         },
         {
           "status": "unavailable",
           "error": "HTTP 429",
-          "ms": 64
+          "ms": 45
         }
       ],
       "passed": 0,
@@ -148,17 +148,17 @@
         {
           "status": "unavailable",
           "error": "ValueError",
-          "ms": 1855
+          "ms": 1090
         },
         {
           "status": "unavailable",
           "error": "ValueError",
-          "ms": 1340
+          "ms": 921
         }
       ],
       "passed": 0,
       "complete": false
     }
   ],
-  "started_at": "2026-12-29T12:05:42.064764+00:00"
+  "started_at": "2026-12-30T11:38:41.833838+00:00"
 }

@@ -29,7 +29,7 @@
             "/getting-started/ondemand-quickstart"
           ],
           "sha256": "1c4a2ec945cb0c2afe2c21ba399f6aaa70a47c0fedb15f19828b0b0aaac88257",
-          "ms": 972
+          "ms": 668
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/api-reference/list-deployments"
           ],
           "sha256": "6dd4b4454f5560f12562f8bba784583df7c7c8dfe277b33cf98431276c69e638",
-          "ms": 462
+          "ms": 473
         }
       ],
       "passed": 2,
@@ -62,7 +62,7 @@
             "/serverless/pricing"
           ],
           "sha256": "1da44275753791baba8ce1228cb50ce9926bf0e205760edd338dafe837b22096",
-          "ms": 99
+          "ms": 66
         },
         {
           "status": "pass",
@@ -94,8 +94,8 @@
             "/serverless/pricing",
             "/serverless/serverless-modes"
           ],
-          "sha256": "eedfad00f5fe1274f2e3ce39ff7845daa827bc52ed76084a86e0e7c45199df98",
-          "ms": 96
+          "sha256": "0de3f5f0a1ef5f9a711ed8427f9b7a7e4c1bf497338f469756a833ff1a428c8d",
+          "ms": 75
         },
         {
           "status": "miss",
@@ -106,7 +106,7 @@
             "/deployments/reservations",
             "/deployments/routers"
           ],
-          "sha256": "eedfad00f5fe1274f2e3ce39ff7845daa827bc52ed76084a86e0e7c45199df98",
+          "sha256": "0de3f5f0a1ef5f9a711ed8427f9b7a7e4c1bf497338f469756a833ff1a428c8d",
           "ms": 3
         }
       ],
@@ -128,7 +128,7 @@
             "/api-reference/specialized-model-inference/load"
           ],
           "sha256": "f28a1638524c773c6d988b64241f3a40ee1a9a5d1fbd8f2957e87736995eb69b",
-          "ms": 380
+          "ms": 506
         },
         {
           "status": "pass",
@@ -140,7 +140,7 @@
             "/guides/video-audio-inputs"
           ],
           "sha256": "22194a441fd379800de0e189ae0a56906f041ba8a2a7202883d5eabbf0fca2d2",
-          "ms": 404
+          "ms": 448
         }
       ],
       "archive": false,
@@ -182,5 +182,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-29T12:05:42.064764+00:00"
+  "started_at": "2026-12-30T11:38:41.833838+00:00"
 }

@@ -29,7 +29,7 @@
             "/margin-ws/websockets/connection-keep-alive"
           ],
           "sha256": "2db416d9aeacd24522a4e2e5bbbd2099d6d0847b0838b782ea85336c938cda3b",
-          "ms": 2235
+          "ms": 677
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/getting_started/api_keys"
           ],
           "sha256": "a929cfb74d4037e3277ef38fdd6fd9ed0bca28d2b6b2bb65a326326e8fbc751a",
-          "ms": 437
+          "ms": 345
         }
       ],
       "passed": 2,
@@ -58,7 +58,7 @@
             "/welcome/index"
           ],
           "sha256": "12c257ffafdc1554d564472fe490ebe4544517f3c05e7647ba1ff4bb15edeabf",
-          "ms": 97
+          "ms": 78
         },
         {
           "status": "pass",
@@ -82,15 +82,15 @@
         {
           "status": "miss",
           "evidence": [],
-          "sha256": "785ee7d29fc1bbfc8a5f979dd4bf8383cd9e837cd139a218de8ca0899bad0022",
-          "ms": 94
+          "sha256": "ed7af4d1f0e3f0774ca8c9e4d439e4293c4e676237245f8c6be17bcea7486990",
+          "ms": 81
         },
         {
           "status": "pass",
           "evidence": [
             "/sdks/overview"
           ],
-          "sha256": "785ee7d29fc1bbfc8a5f979dd4bf8383cd9e837cd139a218de8ca0899bad0022",
+          "sha256": "ed7af4d1f0e3f0774ca8c9e4d439e4293c4e676237245f8c6be17bcea7486990",
           "ms": 3
         }
       ],
@@ -111,8 +111,8 @@
             "/websockets/websocket-connection",
             "/getting_started/concert_rfqs"
           ],
-          "sha256": "0a3d1703b55e39c8d73ba2914df658af601df960b899fb7f6ce8c0ff5c040aa9",
-          "ms": 893
+          "sha256": "e499a3c9f902261bc9d6c047ceb0aa800e9476067bd191b3f9ef7a06845bb26f",
+          "ms": 357
         },
         {
           "status": "pass",
@@ -124,7 +124,7 @@
             "/cfbenchmarks/rest-passthrough"
           ],
           "sha256": "b4f148690869f8b1a067ffbeccdcd102306faf2f5297fae42db7d1e0dfad6e64",
-          "ms": 355
+          "ms": 377
         }
       ],
       "archive": false,
@@ -132,5 +132,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-29T12:05:42.064764+00:00"
+  "started_at": "2026-12-30T11:38:41.833838+00:00"
 }

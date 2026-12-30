@@ -30,14 +30,14 @@
         {
           "status": "miss",
           "evidence": [],
-          "sha256": "3f6e87c0bdb3f6739ecc0ce36fd96b7426d3ff5c900ce7d673e58e636f5132ef",
-          "ms": 460
+          "sha256": "e0e1569d90a24e0683c552e9c5c63fc62f18e303000699a1f3bef581ea39f7fe",
+          "ms": 35
         },
         {
           "status": "miss",
           "evidence": [],
-          "sha256": "dcb8837335cb620c33f88bab3eb65eeb3f88d3601a616c9831ea4126806d81e0",
-          "ms": 457
+          "sha256": "77e92ec9385a6465f66f9fa97fa44a7bba71c0ab9e96f3e98c50298ee33c3f5a",
+          "ms": 32
         }
       ],
       "passed": 0,
@@ -58,7 +58,7 @@
             "nutrition labeling of food"
           ],
           "sha256": "1031a9ac25d0244e8cc366b730d7fbcec31cd52e8eb243d8c16b4ac2375cbce0",
-          "ms": 316
+          "ms": 29
         },
         {
           "status": "pass",
@@ -66,7 +66,7 @@
             "designation of ingredients"
           ],
           "sha256": "d07b6ee2e94daccd5e999ac800a247bbe1dfb7bc959932aee94d3e0101cc2682",
-          "ms": 240
+          "ms": 17
         }
       ],
       "passed": 2,
@@ -87,7 +87,7 @@
             "nutrition labeling of food"
           ],
           "sha256": "038903fa3ee20c892275d46cc17baec5d5b2c5f0786044bd20e55c543615895a",
-          "ms": 158
+          "ms": 77
         },
         {
           "status": "pass",
@@ -95,7 +95,7 @@
             "designation of ingredients"
           ],
           "sha256": "38b763f30f606ce19ad98f2727462e5495784d258e0ebe3f5766c9373bfec885",
-          "ms": 145
+          "ms": 58
         }
       ],
       "passed": 2,
@@ -111,19 +111,25 @@
       ],
       "results": [
         {
-          "status": "unavailable",
-          "error": "ValueError",
-          "ms": 531
+          "status": "pass",
+          "evidence": [
+            "nutrition labeling of food"
+          ],
+          "sha256": "1a3be6b92089878db31c7496f6e7578d0598ff7efbd6d89d989b4f324776be65",
+          "ms": 624
         },
         {
-          "status": "unavailable",
-          "error": "ValueError",
-          "ms": 197
+          "status": "pass",
+          "evidence": [
+            "designation of ingredients"
+          ],
+          "sha256": "db42276e0cc49e2a5a4071fa2e8023cdab2db4115429684b0947b242b0bc8954",
+          "ms": 148
         }
       ],
-      "passed": 0,
-      "complete": false
+      "passed": 2,
+      "complete": true
     }
   ],
-  "started_at": "2026-12-29T12:05:42.064764+00:00"
+  "started_at": "2026-12-30T11:38:41.833838+00:00"
 }

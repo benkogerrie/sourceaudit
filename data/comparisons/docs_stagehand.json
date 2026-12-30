@@ -20,16 +20,9 @@
       "url": "https://docs.stagehand.dev/mcp",
       "results": [
         {
-          "status": "pass",
-          "evidence": [
-            "/v4/first-steps/introduction",
-            "/v3/first-steps/introduction",
-            "/v4/best-practices/deployments",
-            "/v3/best-practices/deployments",
-            "/v3/integrations/convex/configuration"
-          ],
-          "sha256": "df4f5b7ec5a94a4db446563c91cafa01d5c586aa64252c78936c7ec292c12770",
-          "ms": 1425
+          "status": "unavailable",
+          "error": "ValueError",
+          "ms": 18382
         },
         {
           "status": "pass",
@@ -41,11 +34,11 @@
             "/v4/basics/act"
           ],
           "sha256": "5de8325ff0a7b253e6459a342a644993bb1243685d862ec35bc32fe863ce6137",
-          "ms": 545
+          "ms": 368
         }
       ],
-      "passed": 2,
-      "complete": true
+      "passed": 1,
+      "complete": false
     },
     {
       "name": "Publisher documentation index",
@@ -62,7 +55,7 @@
             "/v4/cookbooks/overview"
           ],
           "sha256": "30ee4be9b82a0e4470d5185a75744f9ebeb73f2265063dd90f8ae173c2b40116",
-          "ms": 116
+          "ms": 61
         },
         {
           "status": "pass",
@@ -88,7 +81,7 @@
             "/v4/reference/stagehand"
           ],
           "sha256": "0adf69888cfbbad5f368eb75319e815c403e33ece4f634d6a3950510a47b4fed",
-          "ms": 223
+          "ms": 90
         },
         {
           "status": "pass",
@@ -117,7 +110,7 @@
             "/v3/first-steps/introduction"
           ],
           "sha256": "25d178407fc077761ce24cc1c37b75059fd30c06e5b32b3fd2e1f5aa8c615eb7",
-          "ms": 428
+          "ms": 593
         },
         {
           "status": "miss",
@@ -129,7 +122,7 @@
             "/v3/references/context"
           ],
           "sha256": "350ba77ad4e317f2ae20df5000982c4b16eb012945a33dc8608dc62ea76fa92c",
-          "ms": 536
+          "ms": 554
         }
       ],
       "archive": false,
@@ -137,5 +130,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-29T12:05:42.064764+00:00"
+  "started_at": "2026-12-30T11:38:41.833838+00:00"
 }

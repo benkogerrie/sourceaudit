@@ -29,7 +29,7 @@
             "/docs/products/play/questing"
           ],
           "sha256": "483b41ba862870dd0fcef16d2678ae240e42bb54da5fa5509f28d4663a5f45ec",
-          "ms": 979
+          "ms": 1018
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/audience/connect/x"
           ],
           "sha256": "fca2d009259f09cb840b07be44067a512e34ceac91d9cde11ba858521ff5d0b6",
-          "ms": 430
+          "ms": 380
         }
       ],
       "passed": 2,
@@ -62,7 +62,7 @@
             "/audience/how-audience-works"
           ],
           "sha256": "0a5ce081cfed4f74fdfacf946b64defd017ae69c318bd8c524c6ce4bd4adc4ad",
-          "ms": 796
+          "ms": 412
         },
         {
           "status": "pass",
@@ -94,8 +94,8 @@
             "/docs/immutable",
             "/audience/account/webhooks"
           ],
-          "sha256": "0dc89bd97dcf61f4f5413a1f4d65f4c4e466ce2f809b541a4a313c36c04687a7",
-          "ms": 107
+          "sha256": "31e9972db55e518a60ae38054e565d0f11c26680fa9cc3070ae50e13a35889ee",
+          "ms": 113
         },
         {
           "status": "pass",
@@ -106,7 +106,7 @@
             "/audience/glossary",
             "/audience/quickstart"
           ],
-          "sha256": "0dc89bd97dcf61f4f5413a1f4d65f4c4e466ce2f809b541a4a313c36c04687a7",
+          "sha256": "31e9972db55e518a60ae38054e565d0f11c26680fa9cc3070ae50e13a35889ee",
           "ms": 2
         }
       ],
@@ -114,5 +114,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-29T12:05:42.064764+00:00"
+  "started_at": "2026-12-30T11:38:41.833838+00:00"
 }

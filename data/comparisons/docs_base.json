@@ -29,7 +29,7 @@
             "/base-chain/api-reference/rpc-overview"
           ],
           "sha256": "8aee0f32a651ac1035ad8a0b483903cc8d8624d1a8940043972e4c716758ff78",
-          "ms": 870
+          "ms": 573
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/build-on-base/deploy-a-smart-contract"
           ],
           "sha256": "b251dfd172db7b2e9a7ce0625b9325da354db5e712f2ddff18a84c7fee993947",
-          "ms": 515
+          "ms": 397
         }
       ],
       "passed": 2,
@@ -53,16 +53,16 @@
       "url": "https://docs.base.org/llms.txt",
       "results": [
         {
-          "status": "pass",
+          "status": "miss",
           "evidence": [
-            "/get-started/resources-for-ai-agents",
             "/index",
             "/get-started/base",
             "/specifications/overview",
-            "/specifications/base-transactions"
+            "/specifications/base-transactions",
+            "/get-started/base-batches"
           ],
-          "sha256": "b16467d6e429f42e73e8af853dccf22f368f3828753efbd87b6d923f2fb721fb",
-          "ms": 489
+          "sha256": "42cb910d114ba86ebbc445d1f678648f7fad4a95ee8e6d1c67b4cdd2185238f3",
+          "ms": 124
         },
         {
           "status": "pass",
@@ -73,11 +73,11 @@
             "/build-on-base/issue-rwa/issue-units",
             "/build-on-base/ledgers/deposit"
           ],
-          "sha256": "b16467d6e429f42e73e8af853dccf22f368f3828753efbd87b6d923f2fb721fb",
-          "ms": 2
+          "sha256": "42cb910d114ba86ebbc445d1f678648f7fad4a95ee8e6d1c67b4cdd2185238f3",
+          "ms": 3
         }
       ],
-      "passed": 2,
+      "passed": 1,
       "complete": true
     },
     {
@@ -95,7 +95,7 @@
             "/get-started/base-batches"
           ],
           "sha256": "78ef9712595127494764c866483c8d17e74a6866931165ed90e50d07178dc87c",
-          "ms": 153
+          "ms": 69
         },
         {
           "status": "pass",
@@ -107,7 +107,7 @@
             "/build-on-base/overview"
           ],
           "sha256": "78ef9712595127494764c866483c8d17e74a6866931165ed90e50d07178dc87c",
-          "ms": 4
+          "ms": 3
         }
       ],
       "passed": 1,
@@ -128,7 +128,7 @@
             "/specifications/base-protocol/bridging/base-solana-bridge"
           ],
           "sha256": "daabdfd3092125515683a0b960c2f7a8bb6d02d5078d69b60cc2423445ef4ae4",
-          "ms": 469
+          "ms": 494
         },
         {
           "status": "miss",
@@ -140,7 +140,7 @@
             "/sdks/base-anvil"
           ],
           "sha256": "7ee8533a158f8d1e262b24fe2aec6a9d64dc53b0a41d87bdcd1ed0835206eedd",
-          "ms": 551
+          "ms": 609
         }
       ],
       "archive": false,
@@ -148,5 +148,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-29T12:05:42.064764+00:00"
+  "started_at": "2026-12-30T11:38:41.833838+00:00"
 }

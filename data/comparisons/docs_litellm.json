@@ -29,7 +29,7 @@
             "/docs/simple_proxy"
           ],
           "sha256": "b1388fa27f447d2d4b3d0ce20b8393cc806435afbfce13d7dea7fbf2b9f4e959",
-          "ms": 562
+          "ms": 341
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/docs/completion/multiple_deployments"
           ],
           "sha256": "be6cf25ee1db28d0d4d0fc53437e84555b5a2d5267f40d75935eda4f7f8117d9",
-          "ms": 485
+          "ms": 211
         }
       ],
       "passed": 1,
@@ -61,8 +61,8 @@
             "/docs/skills_gateway",
             "/docs/proxy/guardrails/cato_networks"
           ],
-          "sha256": "a610f013d81fa9e812cdd7ef942db796fa71a63b7720917791e88d5e1b22f7b1",
-          "ms": 190
+          "sha256": "eadd89b73caac8efa2c1719c7396f714c2ff7a127093132cb6399ee3463e7935",
+          "ms": 65
         },
         {
           "status": "miss",
@@ -73,7 +73,7 @@
             "/docs/python_sdk",
             "/docs/proxy/deploy/autoscaling"
           ],
-          "sha256": "a610f013d81fa9e812cdd7ef942db796fa71a63b7720917791e88d5e1b22f7b1",
+          "sha256": "eadd89b73caac8efa2c1719c7396f714c2ff7a127093132cb6399ee3463e7935",
           "ms": 11
         }
       ],
@@ -94,8 +94,8 @@
             "/docs/providers/vercel_ai_gateway",
             "/blog/ai-gateway-identity-and-finops"
           ],
-          "sha256": "7a3af44f25a0277abb8ea9972771ef24fa8445062cdb988596a6278e03682e25",
-          "ms": 67
+          "sha256": "f9abd2e1d81216a97b027d7caa01d5569abf9d9414dadcfb5a905dee0bceafb2",
+          "ms": 39
         },
         {
           "status": "pass",
@@ -106,8 +106,8 @@
             "/docs/litellm_core",
             "/docs/proxy/deploy"
           ],
-          "sha256": "7a3af44f25a0277abb8ea9972771ef24fa8445062cdb988596a6278e03682e25",
-          "ms": 11
+          "sha256": "f9abd2e1d81216a97b027d7caa01d5569abf9d9414dadcfb5a905dee0bceafb2",
+          "ms": 12
         }
       ],
       "passed": 1,
@@ -128,7 +128,7 @@
             "/docs/search/parallel_ai"
           ],
           "sha256": "3b69490e7d2d63266ca1f1a376bd35c8d5891d794f94e066783e88afa1a87f33",
-          "ms": 540
+          "ms": 527
         },
         {
           "status": "miss",
@@ -139,8 +139,8 @@
             "/docs/providers/replicate",
             "/docs/proxy/deploy/helm"
           ],
-          "sha256": "51441cd0b5356d2dbd57a9b0c9c685829698f0e293585637d95f215c797a5310",
-          "ms": 507
+          "sha256": "b288287c7e803050752d9b4b88dca28216915e9d481cc31bef3505e8fa58db4d",
+          "ms": 598
         }
       ],
       "archive": false,
@@ -148,5 +148,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-29T12:05:42.064764+00:00"
+  "started_at": "2026-12-30T11:38:41.833838+00:00"
 }

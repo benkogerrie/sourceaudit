@@ -29,7 +29,7 @@
             "/integrations/lovable-api"
           ],
           "sha256": "0009f078a2928b052e356498812e4977843d91ee74f2c99e8966cecf19820327",
-          "ms": 876
+          "ms": 551
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/integrations/aws"
           ],
           "sha256": "9909e7af1426af15062faad469fbfb52a1c1cefd4e899a3413846d96b594a612",
-          "ms": 444
+          "ms": 529
         }
       ],
       "passed": 2,
@@ -62,7 +62,7 @@
             "/api-reference/versioning"
           ],
           "sha256": "22b4d8489285e535b44e171e63ff8b34fcb090e2472f13094f543dc901bc8a09",
-          "ms": 141
+          "ms": 74
         },
         {
           "status": "pass",
@@ -74,7 +74,7 @@
             "/api-reference/workspaces/list-workspaces"
           ],
           "sha256": "22b4d8489285e535b44e171e63ff8b34fcb090e2472f13094f543dc901bc8a09",
-          "ms": 0
+          "ms": 1
         }
       ],
       "passed": 2,
@@ -95,7 +95,7 @@
             "/integrations/any-api"
           ],
           "sha256": "4f4742a065739db71fd9d45850abbe0bc6da99a41ddf8d82c02569f7445d52e7",
-          "ms": 104
+          "ms": 72
         },
         {
           "status": "pass",
@@ -107,7 +107,7 @@
             "/features/api-keys"
           ],
           "sha256": "4f4742a065739db71fd9d45850abbe0bc6da99a41ddf8d82c02569f7445d52e7",
-          "ms": 5
+          "ms": 4
         }
       ],
       "passed": 2,
@@ -128,7 +128,7 @@
             "/api-reference/projects/list-projects"
           ],
           "sha256": "824a1208bccbe56fc7bb4446c0565aa5bf188f994fa392fdb0982d98ad03c994",
-          "ms": 438
+          "ms": 479
         },
         {
           "status": "miss",
@@ -140,7 +140,7 @@
             "/api-reference/deploy-domains/publish-project"
           ],
           "sha256": "503af7abd1e636cad7610eab3669d63222a426e4346c9392f1752729f0c8a9b4",
-          "ms": 505
+          "ms": 661
         }
       ],
       "archive": false,
@@ -148,5 +148,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-29T12:05:42.064764+00:00"
+  "started_at": "2026-12-30T11:38:41.833838+00:00"
 }

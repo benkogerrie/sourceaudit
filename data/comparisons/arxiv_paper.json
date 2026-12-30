@@ -36,7 +36,7 @@
             "vaswani"
           ],
           "sha256": "af8c8702f1c65b70972fefe2118fa8cc09a609999b1d612be5e02986162e6326",
-          "ms": 44
+          "ms": 55
         },
         {
           "status": "pass",
@@ -44,8 +44,8 @@
             "bert",
             "devlin"
           ],
-          "sha256": "00ac10d15f7e4c93a875a3de3a08352e4e05511863be97ebacc7551573a1b337",
-          "ms": 34
+          "sha256": "dab568b0a86ade336c02d873fa9156dc8da5d7326b1ba04cedf21f96f0f46aac",
+          "ms": 24
         }
       ],
       "passed": 2,
@@ -66,8 +66,8 @@
             "attention is all you need",
             "vaswani"
           ],
-          "sha256": "379a4e4c427e65c17d0821ecc79dea722f4b3bd2030dfd14b68b1017695dfda9",
-          "ms": 174
+          "sha256": "84e690177d2989ae17def3fb2411a6cb808fb180b56a76a6a76189f93014aa64",
+          "ms": 244
         },
         {
           "status": "pass",
@@ -75,8 +75,8 @@
             "bert",
             "devlin"
           ],
-          "sha256": "6e9e5467508ca96900992488ad2cd325eb35d042f80b62f9680fd36c45a67907",
-          "ms": 146
+          "sha256": "237c2ebfa181580686c9a6532316e4722ed878fc107e9bd55dcbeea56132eb2f",
+          "ms": 98
         }
       ],
       "passed": 2,
@@ -94,12 +94,12 @@
         {
           "status": "unavailable",
           "error": "HTTP 429",
-          "ms": 69
+          "ms": 96
         },
         {
           "status": "unavailable",
           "error": "HTTP 429",
-          "ms": 56
+          "ms": 105
         }
       ],
       "passed": 0,
@@ -115,19 +115,27 @@
       ],
       "results": [
         {
-          "status": "unavailable",
-          "error": "ValueError",
-          "ms": 571
+          "status": "pass",
+          "evidence": [
+            "attention is all you need",
+            "vaswani"
+          ],
+          "sha256": "b0c12d3c142104cace4a9baf86f6e07b40cdd15aa506b6c63761d2b15a221f0e",
+          "ms": 900
         },
         {
-          "status": "unavailable",
-          "error": "ValueError",
-          "ms": 194
+          "status": "pass",
+          "evidence": [
+            "bert",
+            "devlin"
+          ],
+          "sha256": "987522b8ffb5e7278f81e535fc1917733170fb226792c12d7a60c767b035b97b",
+          "ms": 122
         }
       ],
-      "passed": 0,
-      "complete": false
+      "passed": 2,
+      "complete": true
     }
   ],
-  "started_at": "2026-12-29T12:05:42.064764+00:00"
+  "started_at": "2026-12-30T11:38:41.833838+00:00"
 }

@@ -29,7 +29,7 @@
             "/guides/getting-started-release-management"
           ],
           "sha256": "86d116d6848dd2715cce9e5b3c52f5d563fb24685dec36d0965e5e3767ebf8e7",
-          "ms": 1186
+          "ms": 893
         },
         {
           "status": "miss",
@@ -41,7 +41,7 @@
             "/integrate/opencode"
           ],
           "sha256": "b4e1c14ec75d42d741344d9a6ae3e98b17896048372b6a966fdf0ab0f887dec7",
-          "ms": 659
+          "ms": 544
         }
       ],
       "passed": 0,
@@ -58,7 +58,7 @@
             "/get-started/llms.txt"
           ],
           "sha256": "9f4ef9dc10784c97669d9d5b82673070482f897538b5588396722ada2f603ac3",
-          "ms": 59
+          "ms": 57
         },
         {
           "status": "pass",
@@ -91,7 +91,7 @@
             "/api/get-addons"
           ],
           "sha256": "2e6adb1f50ef5e320adf1dad4ae86a24596bb69139af1eadf332e57d8aefa601",
-          "ms": 48
+          "ms": 56
         },
         {
           "status": "miss",
@@ -110,5 +110,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-29T12:05:42.064764+00:00"
+  "started_at": "2026-12-30T11:38:41.833838+00:00"
 }

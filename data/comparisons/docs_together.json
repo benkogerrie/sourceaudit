@@ -28,8 +28,8 @@
             "/docs/glm-5.3-quickstart",
             "/docs/nextjs-chat-quickstart"
           ],
-          "sha256": "b0665aca85c0e135351900d8fa6a39b033c59e2eb4d8716fc425c50996b5ca72",
-          "ms": 1031
+          "sha256": "8eee6b3487749dcc3d72ad5a7c3bf0f2dc6e4a0a12f5a9fbf28b8284f05ce97d",
+          "ms": 720
         },
         {
           "status": "pass",
@@ -40,8 +40,8 @@
             "/docs/how-to-build-coding-agents",
             "/docs/how-to-use-openclaw"
           ],
-          "sha256": "6eb1dbd1a9082d8620eb4922971b80b23ef9599aa6ec7cf2cc0d90ff58ece737",
-          "ms": 488
+          "sha256": "034ec7f37ce42562ccb14dbfcb5e165b1d0f65d07db87c484f9224509b221856",
+          "ms": 402
         }
       ],
       "passed": 2,
@@ -61,8 +61,8 @@
             "/docs/gpu-clusters-quickstart",
             "/docs/kimi-k3-quickstart"
           ],
-          "sha256": "00f9e6071a520e9813a5c59701e162fcca34a2a50b45774bff131e6c8211dfc8",
-          "ms": 99
+          "sha256": "5474c20836a1910485faba058a48ba273117ba264261a391e5fe7c09dd4f2a1e",
+          "ms": 78
         },
         {
           "status": "pass",
@@ -73,8 +73,8 @@
             "/docs/how-to-use-cline",
             "/docs/how-to-use-opencode"
           ],
-          "sha256": "00f9e6071a520e9813a5c59701e162fcca34a2a50b45774bff131e6c8211dfc8",
-          "ms": 4
+          "sha256": "5474c20836a1910485faba058a48ba273117ba264261a391e5fe7c09dd4f2a1e",
+          "ms": 3
         }
       ],
       "passed": 2,
@@ -94,8 +94,8 @@
             "/docs/fine-tuning/quickstart",
             "/docs/gpu-clusters-quickstart"
           ],
-          "sha256": "b98865ed5e50d275c5bcb92ffa47c1979d63921a9ad4d227f223a1adce5a2b28",
-          "ms": 96
+          "sha256": "a3a257072d054cfb9e7a708a365d8c9691649dbbff9806265e5149c47b6cc534",
+          "ms": 89
         },
         {
           "status": "miss",
@@ -106,7 +106,7 @@
             "/docs/dedicated-endpoints/models",
             "/docs/inference/recommended-models"
           ],
-          "sha256": "b98865ed5e50d275c5bcb92ffa47c1979d63921a9ad4d227f223a1adce5a2b28",
+          "sha256": "a3a257072d054cfb9e7a708a365d8c9691649dbbff9806265e5149c47b6cc534",
           "ms": 4
         }
       ],
@@ -128,7 +128,7 @@
             "/docs/quickstart"
           ],
           "sha256": "a2da801ff31a4ef804d5234eae05a207dfaf2df0a38ff8dd68d552da7fdbb02f",
-          "ms": 905
+          "ms": 542
         },
         {
           "status": "miss",
@@ -140,7 +140,7 @@
             "/docs/nextjs-chat-quickstart"
           ],
           "sha256": "b722f563159a52a5545c3d2fdff7a4a09320214b26e0fa152d49496e2306fb6f",
-          "ms": 348
+          "ms": 395
         }
       ],
       "archive": false,
@@ -148,5 +148,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-29T12:05:42.064764+00:00"
+  "started_at": "2026-12-30T11:38:41.833838+00:00"
 }
