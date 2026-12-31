@@ -36,7 +36,7 @@
             "vaswani"
           ],
           "sha256": "af8c8702f1c65b70972fefe2118fa8cc09a609999b1d612be5e02986162e6326",
-          "ms": 55
+          "ms": 70
         },
         {
           "status": "pass",
@@ -44,8 +44,8 @@
             "bert",
             "devlin"
           ],
-          "sha256": "dab568b0a86ade336c02d873fa9156dc8da5d7326b1ba04cedf21f96f0f46aac",
-          "ms": 24
+          "sha256": "00ac10d15f7e4c93a875a3de3a08352e4e05511863be97ebacc7551573a1b337",
+          "ms": 67
         }
       ],
       "passed": 2,
@@ -66,8 +66,8 @@
             "attention is all you need",
             "vaswani"
           ],
-          "sha256": "84e690177d2989ae17def3fb2411a6cb808fb180b56a76a6a76189f93014aa64",
-          "ms": 244
+          "sha256": "74b200b120cdea207df4f2456065d1d9dfb78e72551037749a4d90e69a292b71",
+          "ms": 223
         },
         {
           "status": "pass",
@@ -75,8 +75,8 @@
             "bert",
             "devlin"
           ],
-          "sha256": "237c2ebfa181580686c9a6532316e4722ed878fc107e9bd55dcbeea56132eb2f",
-          "ms": 98
+          "sha256": "5169ee095bfcbd00f4b3bdc4d007a7e8d5a8faf836aa2ec6c1ad61744966ba6b",
+          "ms": 161
         }
       ],
       "passed": 2,
@@ -94,12 +94,12 @@
         {
           "status": "unavailable",
           "error": "HTTP 429",
-          "ms": 96
+          "ms": 141
         },
         {
           "status": "unavailable",
           "error": "HTTP 429",
-          "ms": 105
+          "ms": 103
         }
       ],
       "passed": 0,
@@ -120,8 +120,8 @@
             "attention is all you need",
             "vaswani"
           ],
-          "sha256": "b0c12d3c142104cace4a9baf86f6e07b40cdd15aa506b6c63761d2b15a221f0e",
-          "ms": 900
+          "sha256": "c061015a50e385a2e36962c81a0f3878d76afba9d9c02d61e8b1dc6cdbaa9db8",
+          "ms": 1058
         },
         {
           "status": "pass",
@@ -129,13 +129,13 @@
             "bert",
             "devlin"
           ],
-          "sha256": "987522b8ffb5e7278f81e535fc1917733170fb226792c12d7a60c767b035b97b",
-          "ms": 122
+          "sha256": "ded36abdf435b9ac397dd3e7d08a05f5a7d1bed6ada6472e32c5550b0e405156",
+          "ms": 493
         }
       ],
       "passed": 2,
       "complete": true
     }
   ],
-  "started_at": "2026-12-30T11:38:41.833838+00:00"
+  "started_at": "2026-12-31T12:04:13.287846+00:00"
 }

@@ -32,16 +32,16 @@
           "evidence": [
             "wolfsburg"
           ],
-          "sha256": "b751af9f90564752e7376da636539c88c461ab8254e1151642073d0b742a1c0d",
-          "ms": 25
+          "sha256": "90b9d3b2fef5a46761fce8bd66365cff58c4f874782edc5a93bc02f90d8782be",
+          "ms": 160
         },
         {
           "status": "pass",
           "evidence": [
             "walldorf"
           ],
-          "sha256": "96c5f0bc2ec379beed7617344db2e30626b621f697ef883bfe329b852e84da34",
-          "ms": 18
+          "sha256": "c5587d48c24ae1ab1374b389b6111bf14ebacb3b6e2e4e2fdd627f3b3ea51f37",
+          "ms": 407
         }
       ],
       "passed": 2,
@@ -59,12 +59,12 @@
         {
           "status": "unavailable",
           "error": "HTTP 400",
-          "ms": 453
+          "ms": 760
         },
         {
           "status": "unavailable",
           "error": "HTTP 400",
-          "ms": 358
+          "ms": 518
         }
       ],
       "passed": 0,
@@ -84,17 +84,20 @@
           "evidence": [
             "wolfsburg"
           ],
-          "sha256": "b9f979da36bdea0b85b7ec528422f46c72f59b378731bc0f731cedf8efb56f2c",
-          "ms": 10861
+          "sha256": "b2b50293fb1521239322a7cef33d76751b4fc45602e7729ff43986116a4e7343",
+          "ms": 695
         },
         {
-          "status": "unavailable",
-          "error": "ReadTimeout",
-          "ms": 6106
+          "status": "pass",
+          "evidence": [
+            "walldorf"
+          ],
+          "sha256": "7210c2aeb112846560bebd2f1e45042b283ff358a509161a0b331b845735111e",
+          "ms": 515
         }
       ],
-      "passed": 1,
-      "complete": false
+      "passed": 2,
+      "complete": true
     },
     {
       "name": "Open Company Atlas",
@@ -109,18 +112,18 @@
           "status": "miss",
           "evidence": [],
           "sha256": "ffd84fef6be62c8e8bbaa88fa58a6f3592f90da05a014bbe3ac79b49283a4574",
-          "ms": 581
+          "ms": 1012
         },
         {
           "status": "miss",
           "evidence": [],
           "sha256": "8e0d927de56f03a129fb0d53ce15005c18201e6002a17467c82c4460eef5c389",
-          "ms": 121
+          "ms": 186
         }
       ],
       "passed": 0,
       "complete": true
     }
   ],
-  "started_at": "2026-12-30T11:38:41.833838+00:00"
+  "started_at": "2026-12-31T12:04:13.287846+00:00"
 }

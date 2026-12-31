@@ -29,7 +29,7 @@
             "/sdk/swift/quickstart"
           ],
           "sha256": "b0810953e15f28241e93830de13769fb9ac620fcc3630fd54e7fe0dfed52ada4",
-          "ms": 1390
+          "ms": 820
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/connect/python"
           ],
           "sha256": "109fa1c93ebccc3597e34390654510cc340a85b531f5bfb98e6dfbaa9d2bfd3e",
-          "ms": 352
+          "ms": 790
         }
       ],
       "passed": 2,
@@ -62,7 +62,7 @@
             "/sdk/go/quickstart"
           ],
           "sha256": "bba09d90d7f425b657bc028b2b90a8aab7ba238c2143140e9c5c8af4c7e1d299",
-          "ms": 59
+          "ms": 154
         },
         {
           "status": "pass",
@@ -74,7 +74,7 @@
             "/connect/dart"
           ],
           "sha256": "bba09d90d7f425b657bc028b2b90a8aab7ba238c2143140e9c5c8af4c7e1d299",
-          "ms": 2
+          "ms": 3
         }
       ],
       "passed": 2,
@@ -95,7 +95,7 @@
             "/sdk/c/quickstart"
           ],
           "sha256": "804a69b1a29b0ba62d01acb9f86b9e2fa6b351e6421650775968e67e257b05a2",
-          "ms": 239
+          "ms": 122
         },
         {
           "status": "pass",
@@ -127,8 +127,8 @@
             "/sdk/swift/quickstart",
             "/quickstart"
           ],
-          "sha256": "6851efe23041b7296ded40a759709cc541c14ce0982803818caf18ca9cc7944f",
-          "ms": 1199
+          "sha256": "afdc38271847e248c16725093c303eabf9289326de51c834ea6108238d968db7",
+          "ms": 560
         },
         {
           "status": "pass",
@@ -139,8 +139,8 @@
             "/connect/python",
             "/sdk/authorization"
           ],
-          "sha256": "73546f4a28a424ad13f709fb22e79370dad99d08f93d04a5508e2d6ae48460c0",
-          "ms": 629
+          "sha256": "997e544c34bcf84b42762b1ba0a13bb508407681241dfce70728fdb50ce37c33",
+          "ms": 345
         }
       ],
       "archive": false,
@@ -172,5 +172,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-30T11:38:41.833838+00:00"
+  "started_at": "2026-12-31T12:04:13.287846+00:00"
 }

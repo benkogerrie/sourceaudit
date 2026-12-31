@@ -29,7 +29,7 @@
             "/integrations/vercel/eve/quickstart"
           ],
           "sha256": "b2f2aafb27ce0b90fbeace28544e8b522776fb174448c9fff87cfdc70c625466",
-          "ms": 652
+          "ms": 995
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/platform/webhooks/overview"
           ],
           "sha256": "1badfc9a3ffdb836e8010eae6db9d6602f0bad02f0f60db5260ad2c009114498",
-          "ms": 323
+          "ms": 442
         }
       ],
       "passed": 2,
@@ -62,7 +62,7 @@
             "/integrations/mcp/setup"
           ],
           "sha256": "8929ac230bc66fbcacf2c8249e517176daa2ee4af9db806f2fdfb52875dcda7d",
-          "ms": 68
+          "ms": 111
         },
         {
           "status": "miss",
@@ -91,7 +91,7 @@
             "/welcome/what-is-browserbase"
           ],
           "sha256": "93370406165e5efa98da181c83cf7e3462edb43d7065f83eb2c2e7c779effe7a",
-          "ms": 82
+          "ms": 103
         },
         {
           "status": "miss",
@@ -103,7 +103,7 @@
             "/platform/identity/overview"
           ],
           "sha256": "93370406165e5efa98da181c83cf7e3462edb43d7065f83eb2c2e7c779effe7a",
-          "ms": 2
+          "ms": 3
         }
       ],
       "passed": 0,
@@ -124,7 +124,7 @@
             "/integrations/val-town/slack-scout"
           ],
           "sha256": "c4cacb703a11a4750a9376b4d8d3b95c0c0564eb0871ecfed0e6927648a547e2",
-          "ms": 492
+          "ms": 526
         },
         {
           "status": "miss",
@@ -135,8 +135,8 @@
             "/account/enterprise/byos-setup-guide",
             "/platform/browser/long-sessions/overview"
           ],
-          "sha256": "3805a87975bf2ece59205d03d4b37d7c2fe51b7bc4724b98ef2f1e5d3323b601",
-          "ms": 431
+          "sha256": "0886e0f67972bc0f25c709c75c6b609b3de5e5b7c903759836abbc8566058cc0",
+          "ms": 406
         }
       ],
       "archive": false,
@@ -144,5 +144,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-30T11:38:41.833838+00:00"
+  "started_at": "2026-12-31T12:04:13.287846+00:00"
 }

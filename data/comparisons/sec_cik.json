@@ -32,12 +32,12 @@
         {
           "status": "unavailable",
           "error": "HTTP 403",
-          "ms": 42
+          "ms": 54
         },
         {
           "status": "unavailable",
           "error": "HTTP 403",
-          "ms": 27
+          "ms": 41
         }
       ],
       "passed": 0,
@@ -55,12 +55,12 @@
         {
           "status": "unavailable",
           "error": "SSLError",
-          "ms": 48
+          "ms": 258
         },
         {
           "status": "unavailable",
           "error": "SSLError",
-          "ms": 40
+          "ms": 211
         }
       ],
       "passed": 0,
@@ -78,17 +78,17 @@
         {
           "status": "unavailable",
           "error": "HTTP 403",
-          "ms": 24
+          "ms": 66
         },
         {
           "status": "unavailable",
           "error": "HTTP 403",
-          "ms": 46
+          "ms": 70
         }
       ],
       "passed": 0,
       "complete": false
     }
   ],
-  "started_at": "2026-12-30T11:38:41.833838+00:00"
+  "started_at": "2026-12-31T12:04:13.287846+00:00"
 }

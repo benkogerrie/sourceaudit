@@ -32,16 +32,16 @@
           "evidence": [
             "fill-mask"
           ],
-          "sha256": "6253e9ed80667aa79b9fab8516ec8fdab366c84df9cece0f02140d56b8e83d43",
-          "ms": 27
+          "sha256": "769c870c78ebca8cbb3fa1189a9f9bfeb9a827b92ab759309380cfe1af6c6c1d",
+          "ms": 108
         },
         {
           "status": "pass",
           "evidence": [
             "text-generation"
           ],
-          "sha256": "b3241b216221fd94ce7e318ead65bd044b2602a7e424361c4b9003ebab59b5c4",
-          "ms": 30
+          "sha256": "7593b8b30dc45a71646de8cfbacfe87b36727d5c249d20f1cdf325d4eec6aff9",
+          "ms": 114
         }
       ],
       "passed": 2,
@@ -61,16 +61,16 @@
           "evidence": [
             "fill-mask"
           ],
-          "sha256": "bbc73060c56a41adbf525a4cc680be2fbbbcecea5045166fd21bdd20f8fb3c3a",
-          "ms": 91
+          "sha256": "0f2c68387fe71a20b82ef8d0b5f58cc0ff2a2ab6e085c3528da5e9a13275ec0e",
+          "ms": 188
         },
         {
           "status": "pass",
           "evidence": [
             "text-generation"
           ],
-          "sha256": "cf70bc25799c878aa8f5a8278aaaf2220079d5adb27814b8804746a492150d1f",
-          "ms": 71
+          "sha256": "5099af66545aae6f9befc6a86ae78e230eaf33ed0da04c5a9829a2a1477dde85",
+          "ms": 168
         }
       ],
       "passed": 2,
@@ -90,21 +90,21 @@
           "evidence": [
             "fill-mask"
           ],
-          "sha256": "3e7f025e44abb9d3314a126ed5566e8f11d08ee938663fc02e03d9a2cd0d136f",
-          "ms": 72
+          "sha256": "190b44a3486876afb09353549f882e6d47651f5cb927e9f898c977485a1ba960",
+          "ms": 313
         },
         {
           "status": "pass",
           "evidence": [
             "text-generation"
           ],
-          "sha256": "66edd1ccb20abe30db7097094e0077aac9ee47dd30abb683736ff3cea53ec6a0",
-          "ms": 35
+          "sha256": "9ad41d7d5c408abea30196152a0c62d1171381c534098654950ff261d71cc895",
+          "ms": 109
         }
       ],
       "passed": 2,
       "complete": true
     }
   ],
-  "started_at": "2026-12-30T11:38:41.833838+00:00"
+  "started_at": "2026-12-31T12:04:13.287846+00:00"
 }

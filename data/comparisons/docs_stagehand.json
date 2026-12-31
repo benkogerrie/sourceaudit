@@ -20,9 +20,16 @@
       "url": "https://docs.stagehand.dev/mcp",
       "results": [
         {
-          "status": "unavailable",
-          "error": "ValueError",
-          "ms": 18382
+          "status": "pass",
+          "evidence": [
+            "/v4/first-steps/introduction",
+            "/v3/first-steps/introduction",
+            "/v4/best-practices/deployments",
+            "/v3/best-practices/deployments",
+            "/v3/integrations/convex/configuration"
+          ],
+          "sha256": "f4597e5d31ecb62aba111ca677651efc30c96be2612a49ecb90dc4728483892a",
+          "ms": 1023
         },
         {
           "status": "pass",
@@ -34,11 +41,11 @@
             "/v4/basics/act"
           ],
           "sha256": "5de8325ff0a7b253e6459a342a644993bb1243685d862ec35bc32fe863ce6137",
-          "ms": 368
+          "ms": 405
         }
       ],
-      "passed": 1,
-      "complete": false
+      "passed": 2,
+      "complete": true
     },
     {
       "name": "Publisher documentation index",
@@ -55,7 +62,7 @@
             "/v4/cookbooks/overview"
           ],
           "sha256": "30ee4be9b82a0e4470d5185a75744f9ebeb73f2265063dd90f8ae173c2b40116",
-          "ms": 61
+          "ms": 232
         },
         {
           "status": "pass",
@@ -81,7 +88,7 @@
             "/v4/reference/stagehand"
           ],
           "sha256": "0adf69888cfbbad5f368eb75319e815c403e33ece4f634d6a3950510a47b4fed",
-          "ms": 90
+          "ms": 137
         },
         {
           "status": "pass",
@@ -109,8 +116,8 @@
             "/v4/reference/stagehand",
             "/v3/first-steps/introduction"
           ],
-          "sha256": "25d178407fc077761ce24cc1c37b75059fd30c06e5b32b3fd2e1f5aa8c615eb7",
-          "ms": 593
+          "sha256": "ffc71bd29bd9c56cb161da47678d98bbd113f063a45bb828dbee0f374e350672",
+          "ms": 408
         },
         {
           "status": "miss",
@@ -122,7 +129,7 @@
             "/v3/references/context"
           ],
           "sha256": "350ba77ad4e317f2ae20df5000982c4b16eb012945a33dc8608dc62ea76fa92c",
-          "ms": 554
+          "ms": 385
         }
       ],
       "archive": false,
@@ -130,5 +137,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-30T11:38:41.833838+00:00"
+  "started_at": "2026-12-31T12:04:13.287846+00:00"
 }

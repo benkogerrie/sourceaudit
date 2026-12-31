@@ -29,7 +29,7 @@
             "/demo/reference/endpoint-overview"
           ],
           "sha256": "42e016eac64720a1387a6759e925c897010d3b0a67670241fbf3757788651ad7",
-          "ms": 731
+          "ms": 1427
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/docs/how-to"
           ],
           "sha256": "c3f7ea68af596eb8f761829015d964097da4861b9cf0a121b841e7e43e53d767",
-          "ms": 350
+          "ms": 443
         }
       ],
       "passed": 2,
@@ -62,7 +62,7 @@
             "/demo/reference/authentication"
           ],
           "sha256": "d588ef9bc53049004005ef7b2db0167a15a9f5e9c1af0ff797362287167e2da3",
-          "ms": 35
+          "ms": 48
         },
         {
           "status": "pass",
@@ -74,7 +74,7 @@
             "/reference/exchanges"
           ],
           "sha256": "d588ef9bc53049004005ef7b2db0167a15a9f5e9c1af0ff797362287167e2da3",
-          "ms": 2
+          "ms": 3
         }
       ],
       "passed": 2,
@@ -92,8 +92,8 @@
             "/docs/api-status",
             "/reference/api-usage"
           ],
-          "sha256": "5a732f101d15e546591aaa78c31eec9727d0e0f882acb56a66017259819c56ba",
-          "ms": 60
+          "sha256": "166057c6fdba950d53fb0215278dc891a7fdc8157f03ec9fdd7eca10b1ef2f99",
+          "ms": 57
         },
         {
           "status": "pass",
@@ -104,8 +104,8 @@
             "/docs/querying-coin-data",
             "/docs/querying-onchain-data"
           ],
-          "sha256": "5a732f101d15e546591aaa78c31eec9727d0e0f882acb56a66017259819c56ba",
-          "ms": 2
+          "sha256": "166057c6fdba950d53fb0215278dc891a7fdc8157f03ec9fdd7eca10b1ef2f99",
+          "ms": 3
         }
       ],
       "passed": 2,
@@ -125,8 +125,8 @@
             "/ai-integration/openclaw",
             "/docs/data-delivery-methods"
           ],
-          "sha256": "da112f8b7e48c24d137935c383a1980a18a18a52c3042e71e78254207c197856",
-          "ms": 605
+          "sha256": "bfe10ddf61ee3310c2cac8e76bbcf78e319c1148e3a0a9dac24f5f59814e7fad",
+          "ms": 635
         },
         {
           "status": "pass",
@@ -138,13 +138,47 @@
             "/demo/reference/endpoint-overview"
           ],
           "sha256": "64f9f179aecec6ad68acb7fdfefb02fd9324c5af3f6455a1d9b5405f8e947dc3",
-          "ms": 277
+          "ms": 421
         }
       ],
       "archive": false,
       "passed": 1,
       "complete": true
+    },
+    {
+      "name": "Common Crawl · July 2026",
+      "operator": "commoncrawl",
+      "url": "https://datasets-server.huggingface.co/search?dataset=commoncrawl%2Fllms.txt&config=CC-MAIN-2026-30&split=train&query=docs.coingecko.com&length=5",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/docs/setting-up-your-api-key",
+            "/docs/api-status",
+            "/reference/api-usage",
+            "/demo/reference/authentication",
+            "/reference/authentication"
+          ],
+          "sha256": "67b777e2e69a4a6e9c6e16aba3d3d300025588cdc140d55c3a347be7126257e9",
+          "ms": 2
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/docs/data-delivery-methods",
+            "/docs/querying-coin-data",
+            "/docs/querying-onchain-data",
+            "/reference/search-data",
+            "/demo/reference/search-data"
+          ],
+          "sha256": "67b777e2e69a4a6e9c6e16aba3d3d300025588cdc140d55c3a347be7126257e9",
+          "ms": 2
+        }
+      ],
+      "archive": true,
+      "passed": 2,
+      "complete": true
     }
   ],
-  "started_at": "2026-12-30T11:38:41.833838+00:00"
+  "started_at": "2026-12-31T12:04:13.287846+00:00"
 }

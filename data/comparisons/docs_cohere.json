@@ -29,7 +29,7 @@
             "/page/chunking-strategies"
           ],
           "sha256": "78531f5023a15ccd08bcdadf504b28924f2a36d8700f00d090661484ecf64fcb",
-          "ms": 820
+          "ms": 1501
         },
         {
           "status": "miss",
@@ -41,7 +41,7 @@
             "/docs/sem-search-quickstart"
           ],
           "sha256": "7fddf48addbfcb54fa645f54e1d13ffee0461d115141b50dbfa7cda9fd8b7c9e",
-          "ms": 416
+          "ms": 717
         }
       ],
       "passed": 0,
@@ -58,7 +58,7 @@
             "/v2/docs/get-started/llms.txt"
           ],
           "sha256": "706f1006766b219ccc5ee49051438b256ecbeb2a48d058c53b682cbdee878813",
-          "ms": 48
+          "ms": 80
         },
         {
           "status": "pass",
@@ -88,7 +88,7 @@
             "/reference/get-connector"
           ],
           "sha256": "c86ca9444b3f248fe2ea4a694661f87bc33c907e8f5783819958a201ee3fe12a",
-          "ms": 46
+          "ms": 78
         },
         {
           "status": "miss",
@@ -119,7 +119,7 @@
             "/changelog"
           ],
           "sha256": "893a3e07765ce1327cd3b3c5fe09b9dd59dc1e00eb63f6bd0581b63ca212e87a",
-          "ms": 637
+          "ms": 390
         },
         {
           "status": "miss",
@@ -129,7 +129,7 @@
             "/changelog"
           ],
           "sha256": "aab105437801776910d5bcb54d778d77d9839f1b1e6f2150d77e1ad1fb65fd4f",
-          "ms": 378
+          "ms": 407
         }
       ],
       "archive": false,
@@ -137,5 +137,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-30T11:38:41.833838+00:00"
+  "started_at": "2026-12-31T12:04:13.287846+00:00"
 }

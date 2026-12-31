@@ -29,7 +29,7 @@
             "/developer-resources/manual-license-key-fulfillment"
           ],
           "sha256": "ff5b95b90c307bfab8ef3b66c9ebee34e3ae9327676a358a325377b60d911ab6",
-          "ms": 615
+          "ms": 1033
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/changelog/v0.15.1"
           ],
           "sha256": "219e98123c784086c604c140ab1fc34c4214c298b0bc82afc34b167006a9fcf2",
-          "ms": 390
+          "ms": 486
         }
       ],
       "passed": 2,
@@ -62,7 +62,7 @@
             "/developer-resources/subscription-upgrade-downgrade"
           ],
           "sha256": "a1dd79f2289f519050ada6b9f63c41e0ea9ee4b94e4a54478bf0844bbffd77cc",
-          "ms": 76
+          "ms": 153
         },
         {
           "status": "pass",
@@ -88,12 +88,12 @@
         {
           "status": "unavailable",
           "error": "ValueError",
-          "ms": 183
+          "ms": 246
         },
         {
           "status": "unavailable",
           "error": "ValueError",
-          "ms": 179
+          "ms": 308
         }
       ],
       "passed": 0,
@@ -113,8 +113,8 @@
             "/developer-resources/dodo-sync",
             "/developer-resources/inline-checkout"
           ],
-          "sha256": "99cc75c4f1b4507e207e60603c7dd87dc0b2e9c547e398d44764870624d3aed2",
-          "ms": 679
+          "sha256": "3f7039b5363e82e24b60c9de413f68cb57af7c766f75eea7330b42a43316e539",
+          "ms": 531
         },
         {
           "status": "pass",
@@ -126,7 +126,7 @@
             "/developer-resources/sdks/rust"
           ],
           "sha256": "61b449a633d9e6cf371ea25fd12afda107e0b49977f0901d3ebfdb2d5547fb64",
-          "ms": 546
+          "ms": 460
         }
       ],
       "archive": false,
@@ -134,5 +134,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-30T11:38:41.833838+00:00"
+  "started_at": "2026-12-31T12:04:13.287846+00:00"
 }

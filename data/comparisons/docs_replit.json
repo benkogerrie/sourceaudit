@@ -28,20 +28,20 @@
             "/features/monetization/whop-payments",
             "/teams/welcome"
           ],
-          "sha256": "a739932aeb8b73dce7cacc72d5eacd9e86a235fb9e5f59723d7143babe42e3b3",
-          "ms": 788
+          "sha256": "33669c68c9918c1663262acfc4a6754629f1e878781f4493a58ad61c36d7eb37",
+          "ms": 1060
         },
         {
           "status": "pass",
           "evidence": [
             "/home/start-a-conversation",
+            "/chat/overview",
+            "/features/platforms/chatgpt",
             "/home/understand-your-workspace",
-            "/welcome",
-            "/chat/chats",
-            "/chat/overview"
+            "/welcome"
           ],
-          "sha256": "f38ff6a823ee4363464c8a012fd90c107e066b295121c0cfd99be24ce01882e2",
-          "ms": 326
+          "sha256": "11fcdee949711d4e2c7caf6e147a8c7982e96bb47b3e359aa050212666755c52",
+          "ms": 522
         }
       ],
       "passed": 2,
@@ -59,8 +59,8 @@
             "/teams/welcome",
             "/chat/free-mode"
           ],
-          "sha256": "3c1414a68107a00e7ec45cae9c325cf88043cf61563d3be2c535145d3d0f635c",
-          "ms": 90
+          "sha256": "4b284adb6d100e5bd7bbeaa1db3d08a5877f14c94a1e62d1c7f4f4a05016b3e6",
+          "ms": 114
         },
         {
           "status": "pass",
@@ -71,8 +71,8 @@
             "/design/start-from-a-template",
             "/chat/import-a-project"
           ],
-          "sha256": "3c1414a68107a00e7ec45cae9c325cf88043cf61563d3be2c535145d3d0f635c",
-          "ms": 2
+          "sha256": "4b284adb6d100e5bd7bbeaa1db3d08a5877f14c94a1e62d1c7f4f4a05016b3e6",
+          "ms": 3
         }
       ],
       "passed": 2,
@@ -92,8 +92,8 @@
             "/ja/home/get-started",
             "/ko/home/get-started"
           ],
-          "sha256": "c31c1217fe0e946940114052ac21e8bf22091fdac86837b32d563f3c453e2cbc",
-          "ms": 196
+          "sha256": "d7eee6d1b8b7b036e19dfd955033ac651e877db8d324002b40de70b9abde2cd6",
+          "ms": 414
         },
         {
           "status": "pass",
@@ -104,8 +104,8 @@
             "/pt/chat/import-a-project",
             "/ja/chat/import-a-project"
           ],
-          "sha256": "c31c1217fe0e946940114052ac21e8bf22091fdac86837b32d563f3c453e2cbc",
-          "ms": 100
+          "sha256": "d7eee6d1b8b7b036e19dfd955033ac651e877db8d324002b40de70b9abde2cd6",
+          "ms": 121
         }
       ],
       "passed": 2,
@@ -125,8 +125,8 @@
             "/features/troubleshooting/mobile-app",
             "/connectors/warehouses/snowflake"
           ],
-          "sha256": "a2fa726dc6999e679d797846b75491659740be839a5f5f2c240014124a893ae2",
-          "ms": 482
+          "sha256": "dc25283733991687732b3629b48609b7ae67517c005d9ea438535cba7458efe4",
+          "ms": 469
         },
         {
           "status": "miss",
@@ -137,8 +137,8 @@
             "/features/troubleshooting/mobile-app",
             "/features/project-setup/configuration"
           ],
-          "sha256": "c49221c60df66a248408e59c17251b401143cee45bc25baa43c62e92e8854402",
-          "ms": 380
+          "sha256": "9e244f09fe094ef0100d7731b1a8d0242ede8c1468e3df7b24b28d90c0973ff6",
+          "ms": 315
         }
       ],
       "archive": false,
@@ -146,5 +146,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-30T11:38:41.833838+00:00"
+  "started_at": "2026-12-31T12:04:13.287846+00:00"
 }

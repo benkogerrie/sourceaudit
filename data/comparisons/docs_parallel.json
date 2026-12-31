@@ -29,7 +29,7 @@
             "/search/best-practices"
           ],
           "sha256": "574f780eda66e15cb23f3cb53b029707380e54c9d01359b3358342b299411afd",
-          "ms": 626
+          "ms": 1167
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/llms-full.txt"
           ],
           "sha256": "6f1a750f6fc5cde6070bfaf63dbbb1cfcb61288ddc822fbf2d7a28514cb9d588",
-          "ms": 443
+          "ms": 576
         }
       ],
       "passed": 2,
@@ -62,7 +62,7 @@
             "/getting-started/glossary"
           ],
           "sha256": "db1455dc4518c9b90cbf33a518199c76858c6b3cfa29aa3ac5c014bcb179e614",
-          "ms": 64
+          "ms": 262
         },
         {
           "status": "pass",
@@ -74,7 +74,7 @@
             "/decisions/decisions-quickstart"
           ],
           "sha256": "db1455dc4518c9b90cbf33a518199c76858c6b3cfa29aa3ac5c014bcb179e614",
-          "ms": 1
+          "ms": 2
         }
       ],
       "passed": 2,
@@ -95,7 +95,7 @@
             "/getting-started/overview"
           ],
           "sha256": "b0e22696954ea608d680e004af51b150e95a22c2142ecc3e81ba0a7682f66a9e",
-          "ms": 70
+          "ms": 108
         },
         {
           "status": "pass",
@@ -128,19 +128,19 @@
             "/task-api/group-api"
           ],
           "sha256": "effe69fc9620c6922a603e06a18fca43bac07426d54adaa44cb73e6d8e7cc421",
-          "ms": 640
+          "ms": 524
         },
         {
           "status": "pass",
           "evidence": [
             "/getting-started/choose-an-api",
-            "/integrations/aws-marketplace",
             "/resources/changelog",
+            "/integrations/aws-marketplace",
             "/place-search/place-search-quickstart",
             "/responses-api/examples/direct-requests"
           ],
-          "sha256": "848d5209dbd8c4a68b56464b8024d96e875e0ce0ca1d7647e82575519c698215",
-          "ms": 555
+          "sha256": "e46c000fb094808b5d81e4399b724d057d682b3317d428c78a39a8e57bf5dc8a",
+          "ms": 477
         }
       ],
       "archive": false,
@@ -182,5 +182,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-30T11:38:41.833838+00:00"
+  "started_at": "2026-12-31T12:04:13.287846+00:00"
 }

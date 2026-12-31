@@ -29,7 +29,7 @@
             "/trading/combos/market-makers"
           ],
           "sha256": "27c5322b0112822673a7a803a91b557c241bdfd21c42616bdf2ba4192caa41c9",
-          "ms": 599
+          "ms": 1053
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/resources/error-codes"
           ],
           "sha256": "665483bba9f402ac933ae0d6e910d5788483cf1274c4bc45c9c357910da478c8",
-          "ms": 358
+          "ms": 554
         }
       ],
       "passed": 2,
@@ -62,7 +62,7 @@
             "/migrate/clob-sdk-to-unified-sdk"
           ],
           "sha256": "36ba2d4a59002ae227d2613d6a0a394e14277709e6b1f08a7123b3b282464aa7",
-          "ms": 67
+          "ms": 107
         },
         {
           "status": "pass",
@@ -95,7 +95,7 @@
             "/cn/migrate/clob-sdk-to-unified-sdk"
           ],
           "sha256": "0d1ad926d6db79da0a934fb1a1c4fef8925dcdd6a370ab10da556ed1a058409e",
-          "ms": 94
+          "ms": 134
         },
         {
           "status": "pass",
@@ -107,7 +107,7 @@
             "/api-reference/markets/list-markets"
           ],
           "sha256": "0d1ad926d6db79da0a934fb1a1c4fef8925dcdd6a370ab10da556ed1a058409e",
-          "ms": 10
+          "ms": 12
         }
       ],
       "passed": 2,
@@ -128,7 +128,7 @@
             "/market-data/realtime-data"
           ],
           "sha256": "abe74904b006bc814ed4cab6aff20cfc177a889445eeb56ba409937f41c37764",
-          "ms": 534
+          "ms": 4236
         },
         {
           "status": "miss",
@@ -140,7 +140,7 @@
             "/market-data/discover-markets"
           ],
           "sha256": "86847bdae287449542d93771476fdd1985c7cc2d7173cb602de748921148af84",
-          "ms": 424
+          "ms": 506
         }
       ],
       "archive": false,
@@ -148,5 +148,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-30T11:38:41.833838+00:00"
+  "started_at": "2026-12-31T12:04:13.287846+00:00"
 }

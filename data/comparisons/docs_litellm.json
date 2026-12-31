@@ -29,7 +29,7 @@
             "/docs/simple_proxy"
           ],
           "sha256": "b1388fa27f447d2d4b3d0ce20b8393cc806435afbfce13d7dea7fbf2b9f4e959",
-          "ms": 341
+          "ms": 3752
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/docs/completion/multiple_deployments"
           ],
           "sha256": "be6cf25ee1db28d0d4d0fc53437e84555b5a2d5267f40d75935eda4f7f8117d9",
-          "ms": 211
+          "ms": 542
         }
       ],
       "passed": 1,
@@ -61,8 +61,8 @@
             "/docs/skills_gateway",
             "/docs/proxy/guardrails/cato_networks"
           ],
-          "sha256": "eadd89b73caac8efa2c1719c7396f714c2ff7a127093132cb6399ee3463e7935",
-          "ms": 65
+          "sha256": "e68ce7df2d91b1b7e936fa7fec13549b0ad91ed28a321803620a9379b78efd61",
+          "ms": 156
         },
         {
           "status": "miss",
@@ -73,8 +73,8 @@
             "/docs/python_sdk",
             "/docs/proxy/deploy/autoscaling"
           ],
-          "sha256": "eadd89b73caac8efa2c1719c7396f714c2ff7a127093132cb6399ee3463e7935",
-          "ms": 11
+          "sha256": "e68ce7df2d91b1b7e936fa7fec13549b0ad91ed28a321803620a9379b78efd61",
+          "ms": 13
         }
       ],
       "passed": 1,
@@ -94,8 +94,8 @@
             "/docs/providers/vercel_ai_gateway",
             "/blog/ai-gateway-identity-and-finops"
           ],
-          "sha256": "f9abd2e1d81216a97b027d7caa01d5569abf9d9414dadcfb5a905dee0bceafb2",
-          "ms": 39
+          "sha256": "66cc79f79851f588b102923458a662f36692808b6d6516752b59739cb4bab10c",
+          "ms": 86
         },
         {
           "status": "pass",
@@ -106,8 +106,8 @@
             "/docs/litellm_core",
             "/docs/proxy/deploy"
           ],
-          "sha256": "f9abd2e1d81216a97b027d7caa01d5569abf9d9414dadcfb5a905dee0bceafb2",
-          "ms": 12
+          "sha256": "66cc79f79851f588b102923458a662f36692808b6d6516752b59739cb4bab10c",
+          "ms": 13
         }
       ],
       "passed": 1,
@@ -128,7 +128,7 @@
             "/docs/search/parallel_ai"
           ],
           "sha256": "3b69490e7d2d63266ca1f1a376bd35c8d5891d794f94e066783e88afa1a87f33",
-          "ms": 527
+          "ms": 690
         },
         {
           "status": "miss",
@@ -139,14 +139,46 @@
             "/docs/providers/replicate",
             "/docs/proxy/deploy/helm"
           ],
-          "sha256": "b288287c7e803050752d9b4b88dca28216915e9d481cc31bef3505e8fa58db4d",
-          "ms": 598
+          "sha256": "9ea9b6fc527daeff57af6088d6090994a6db54e4f5271aed70b16e5e7d1688b7",
+          "ms": 589
         }
       ],
       "archive": false,
       "passed": 0,
       "complete": true
+    },
+    {
+      "name": "Common Crawl · July 2026",
+      "operator": "commoncrawl",
+      "url": "https://datasets-server.huggingface.co/search?dataset=commoncrawl%2Fllms.txt&config=CC-MAIN-2026-30&split=train&query=docs.litellm.ai&length=5",
+      "results": [
+        {
+          "status": "miss",
+          "evidence": [
+            "/docs/learn/enterprise_quickstart",
+            "/completion/supported",
+            "/release_notes/tags/fireworks-ai"
+          ],
+          "sha256": "9647420954a94a4c9bd6e8866b2fb7b034ad1e3c732092ba771f845e02e3e342",
+          "ms": 1
+        },
+        {
+          "status": "miss",
+          "evidence": [
+            "/contact",
+            "/docs/enterprise",
+            "/release_notes",
+            "/completion/output",
+            "/release_notes/archive"
+          ],
+          "sha256": "9647420954a94a4c9bd6e8866b2fb7b034ad1e3c732092ba771f845e02e3e342",
+          "ms": 0
+        }
+      ],
+      "archive": true,
+      "passed": 0,
+      "complete": true
     }
   ],
-  "started_at": "2026-12-30T11:38:41.833838+00:00"
+  "started_at": "2026-12-31T12:04:13.287846+00:00"
 }

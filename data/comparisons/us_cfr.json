@@ -30,14 +30,14 @@
         {
           "status": "miss",
           "evidence": [],
-          "sha256": "e0e1569d90a24e0683c552e9c5c63fc62f18e303000699a1f3bef581ea39f7fe",
-          "ms": 35
+          "sha256": "3444f56ecd6205bd9bf94372d577fe7d618d073bdd70ea04661665b2328b29d1",
+          "ms": 468
         },
         {
           "status": "miss",
           "evidence": [],
-          "sha256": "77e92ec9385a6465f66f9fa97fa44a7bba71c0ab9e96f3e98c50298ee33c3f5a",
-          "ms": 32
+          "sha256": "bc55e5e7653f75feb63f35845c09d44736656216230d97cea2555bde4b4f3590",
+          "ms": 483
         }
       ],
       "passed": 0,
@@ -58,7 +58,7 @@
             "nutrition labeling of food"
           ],
           "sha256": "1031a9ac25d0244e8cc366b730d7fbcec31cd52e8eb243d8c16b4ac2375cbce0",
-          "ms": 29
+          "ms": 421
         },
         {
           "status": "pass",
@@ -66,7 +66,7 @@
             "designation of ingredients"
           ],
           "sha256": "d07b6ee2e94daccd5e999ac800a247bbe1dfb7bc959932aee94d3e0101cc2682",
-          "ms": 17
+          "ms": 499
         }
       ],
       "passed": 2,
@@ -87,7 +87,7 @@
             "nutrition labeling of food"
           ],
           "sha256": "038903fa3ee20c892275d46cc17baec5d5b2c5f0786044bd20e55c543615895a",
-          "ms": 77
+          "ms": 125
         },
         {
           "status": "pass",
@@ -95,7 +95,7 @@
             "designation of ingredients"
           ],
           "sha256": "38b763f30f606ce19ad98f2727462e5495784d258e0ebe3f5766c9373bfec885",
-          "ms": 58
+          "ms": 109
         }
       ],
       "passed": 2,
@@ -116,7 +116,7 @@
             "nutrition labeling of food"
           ],
           "sha256": "1a3be6b92089878db31c7496f6e7578d0598ff7efbd6d89d989b4f324776be65",
-          "ms": 624
+          "ms": 1031
         },
         {
           "status": "pass",
@@ -124,12 +124,12 @@
             "designation of ingredients"
           ],
           "sha256": "db42276e0cc49e2a5a4071fa2e8023cdab2db4115429684b0947b242b0bc8954",
-          "ms": 148
+          "ms": 211
         }
       ],
       "passed": 2,
       "complete": true
     }
   ],
-  "started_at": "2026-12-30T11:38:41.833838+00:00"
+  "started_at": "2026-12-31T12:04:13.287846+00:00"
 }

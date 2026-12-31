@@ -29,7 +29,7 @@
             "/changelog/2026"
           ],
           "sha256": "c05b9b5f5062e655a47a222e2522d4d3ad22bd348a185b95b079ffae758f9cb1",
-          "ms": 645
+          "ms": 936
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/discord"
           ],
           "sha256": "1a0bfec787e3bdbd9c42ae5dabd75a3b233a7db5a2f3761c1c536ee8a5c33966",
-          "ms": 673
+          "ms": 842
         }
       ],
       "passed": 2,
@@ -61,8 +61,8 @@
             "/guides/nexus/mcp-server",
             "/guides/nexus/quickstart"
           ],
-          "sha256": "a56686355e58faa8ce94fd79a74ebf5fb5f0457515eed65e91310c9ef4bf1bce",
-          "ms": 61
+          "sha256": "c0ef7658023a75e6ff8ea762db00860902c201df410d242558d9e15e1c3213d5",
+          "ms": 169
         },
         {
           "status": "pass",
@@ -73,7 +73,7 @@
             "/guides/nexus/queries",
             "/guides/get-started/quickstart"
           ],
-          "sha256": "a56686355e58faa8ce94fd79a74ebf5fb5f0457515eed65e91310c9ef4bf1bce",
+          "sha256": "c0ef7658023a75e6ff8ea762db00860902c201df410d242558d9e15e1c3213d5",
           "ms": 2
         }
       ],
@@ -94,8 +94,8 @@
             "/guides/nexus/models",
             "/guides/nexus/overview"
           ],
-          "sha256": "8dd0e63daaec5a0df2cb598d6e60da944850cfaef0c6f08d4d971506af434cc9",
-          "ms": 94
+          "sha256": "6a93afb8514991bc1629beae355dbecfb6f69473db0b8d1c6d9dda30f4cf1ebe",
+          "ms": 129
         },
         {
           "status": "pass",
@@ -106,8 +106,8 @@
             "/guides/nexus/models",
             "/guides/nexus/overview"
           ],
-          "sha256": "8dd0e63daaec5a0df2cb598d6e60da944850cfaef0c6f08d4d971506af434cc9",
-          "ms": 8
+          "sha256": "6a93afb8514991bc1629beae355dbecfb6f69473db0b8d1c6d9dda30f4cf1ebe",
+          "ms": 10
         }
       ],
       "passed": 2,
@@ -128,7 +128,7 @@
             "/guides/nexus/configure-artifact-formats"
           ],
           "sha256": "6fbd77acb444c7cd6a4a6f3048d16822753db5836ce98d727e4f7cd6448d61d0",
-          "ms": 983
+          "ms": 905
         },
         {
           "status": "miss",
@@ -139,8 +139,8 @@
             "/guides/nexus/byoc/fireworks/use-models",
             "/guides/get-started/quickstart"
           ],
-          "sha256": "22ae413dd9de76247b31d66a35230325b90cd7b238e220c97f8169ec6c202272",
-          "ms": 654
+          "sha256": "806ead6ab8cdfea22511f686fe0122f72746ab553d220e67046c17bf4897d852",
+          "ms": 451
         }
       ],
       "archive": false,
@@ -162,7 +162,7 @@
             "/troubleshooting/pinecone-attribute-errors-with-langchain"
           ],
           "sha256": "e49c6f3484969adce43ba4bd1117b8a5fd9a8b0f7b7aa66d640170b2f77f7ade",
-          "ms": 2
+          "ms": 3
         },
         {
           "status": "miss",
@@ -174,7 +174,7 @@
             "/guides/get-started/quickstart"
           ],
           "sha256": "e49c6f3484969adce43ba4bd1117b8a5fd9a8b0f7b7aa66d640170b2f77f7ade",
-          "ms": 2
+          "ms": 3
         }
       ],
       "archive": true,
@@ -182,5 +182,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-30T11:38:41.833838+00:00"
+  "started_at": "2026-12-31T12:04:13.287846+00:00"
 }

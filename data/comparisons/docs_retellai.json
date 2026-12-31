@@ -29,7 +29,7 @@
             "/api-references/create-retell-llm"
           ],
           "sha256": "15310342e84993c61d72d237c1637eaef5f13877d402c9cf2621582efe8f579f",
-          "ms": 1094
+          "ms": 1029
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/build/conversation-flow/overview"
           ],
           "sha256": "2a4a15a331da2eeccc25b5ff24482afd686cf6190b652f793b19a30922211f4d",
-          "ms": 810
+          "ms": 509
         }
       ],
       "passed": 2,
@@ -62,7 +62,7 @@
             "/deploy/custom-telephony"
           ],
           "sha256": "bf6938709d86b5a27b8d891428e44c4690226161acf4b931721cec09115db082",
-          "ms": 74
+          "ms": 114
         },
         {
           "status": "pass",
@@ -73,7 +73,7 @@
             "/build/conversation-flow/global-setting"
           ],
           "sha256": "bf6938709d86b5a27b8d891428e44c4690226161acf4b931721cec09115db082",
-          "ms": 3
+          "ms": 4
         }
       ],
       "passed": 2,
@@ -94,7 +94,7 @@
             "/api-references/list-retell-llms"
           ],
           "sha256": "e7eb05408c40167d2222d97a059e36c65f9dc232efe2382fcd125746d9ad45d8",
-          "ms": 71
+          "ms": 116
         },
         {
           "status": "pass",
@@ -105,7 +105,7 @@
             "/build/conversation-flow/global-setting"
           ],
           "sha256": "e7eb05408c40167d2222d97a059e36c65f9dc232efe2382fcd125746d9ad45d8",
-          "ms": 3
+          "ms": 4
         }
       ],
       "passed": 2,
@@ -126,7 +126,7 @@
             "/get-started/cli"
           ],
           "sha256": "525b80a0aa69dcce1c8f66def3b3f27b36fa35080199d14bdd0c28d42dab7c14",
-          "ms": 373
+          "ms": 537
         },
         {
           "status": "miss",
@@ -138,7 +138,7 @@
             "/api-references/list-campaign"
           ],
           "sha256": "02ce2fb0da4552ef552b9f169d2cdedfedff7138acfaeab0d9a11f0c0772e2e8",
-          "ms": 434
+          "ms": 406
         }
       ],
       "archive": false,
@@ -146,5 +146,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-30T11:38:41.833838+00:00"
+  "started_at": "2026-12-31T12:04:13.287846+00:00"
 }

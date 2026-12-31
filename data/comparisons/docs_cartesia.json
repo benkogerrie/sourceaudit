@@ -29,7 +29,7 @@
             "/integrations/community/anam-cartesia"
           ],
           "sha256": "b0d88ac6cf38a23b99b24e16369f6fb2ce5752c28ec166827a438bf93c7382da",
-          "ms": 708
+          "ms": 1096
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/2026-03-01/api-reference/stt/turns/websocket"
           ],
           "sha256": "5be1dcb4849818da501bb1d445721b3a14f6d69ca1a9782c087fe352a1ce8a9c",
-          "ms": 1757
+          "ms": 502
         }
       ],
       "passed": 2,
@@ -62,7 +62,7 @@
             "/integrations/community/truefoundry"
           ],
           "sha256": "1a95201cf2343a91bb85ebcdde97db3d9ca88182b63dfa7e28211ced5c047fb8",
-          "ms": 632
+          "ms": 681
         },
         {
           "status": "pass",
@@ -94,8 +94,8 @@
             "/integrations/community/bandwidth-cartesia",
             "/integrations/community/bolna-cartesia"
           ],
-          "sha256": "0429a9da6df3e8d16d259c39d7aa1e48fdd5deab4ba1149fbdf81e2891990807",
-          "ms": 85
+          "sha256": "0d6e972c08da4ca971249d6b7f2c9c1d98010fb1774469722cf22920303d6eb9",
+          "ms": 156
         },
         {
           "status": "pass",
@@ -106,8 +106,8 @@
             "/ja-jp/get-started/realtime-text-to-speech-quickstart",
             "/use-the-api/stt/migrate-from-elevenlabs-realtime-speech-to-text/auto"
           ],
-          "sha256": "0429a9da6df3e8d16d259c39d7aa1e48fdd5deab4ba1149fbdf81e2891990807",
-          "ms": 14
+          "sha256": "0d6e972c08da4ca971249d6b7f2c9c1d98010fb1774469722cf22920303d6eb9",
+          "ms": 16
         }
       ],
       "passed": 1,
@@ -128,7 +128,7 @@
             "/use-the-api/stt/migrate-from-deepgram-flux"
           ],
           "sha256": "7fe93788398c567704e8ee491ed42754cca93d55eb4b3ab8d5dced6fae80492d",
-          "ms": 565
+          "ms": 641
         },
         {
           "status": "pass",
@@ -140,13 +140,47 @@
             "/api-reference/stt/turns/websocket"
           ],
           "sha256": "d4fc4c29d4e201ce9bdf97b3d1ce3bba791bcb251c0f35060f4d337078f631a2",
-          "ms": 645
+          "ms": 513
         }
       ],
       "archive": false,
       "passed": 1,
       "complete": true
+    },
+    {
+      "name": "Common Crawl · July 2026",
+      "operator": "commoncrawl",
+      "url": "https://datasets-server.huggingface.co/search?dataset=commoncrawl%2Fllms.txt&config=CC-MAIN-2026-30&split=train&query=docs.cartesia.ai&length=5",
+      "results": [
+        {
+          "status": "pass",
+          "evidence": [
+            "/get-started/overview",
+            "/build-with-cartesia/tts-models/sonic-3-to-sonic-3-5",
+            "/integrations/community/anam-cartesia",
+            "/integrations/community/bandwidth-cartesia",
+            "/integrations/community/truefoundry"
+          ],
+          "sha256": "17e5204108b4c4d87f269d420bf2a70c75255ed727d6144a523ed5466d8be9a2",
+          "ms": 2
+        },
+        {
+          "status": "pass",
+          "evidence": [
+            "/get-started/realtime-speech-to-text-quickstart",
+            "/get-started/realtime-text-to-speech-quickstart",
+            "/api-reference/stt/websocket",
+            "/api-reference/stt/turns/websocket",
+            "/api-reference/tts/bytes"
+          ],
+          "sha256": "17e5204108b4c4d87f269d420bf2a70c75255ed727d6144a523ed5466d8be9a2",
+          "ms": 2
+        }
+      ],
+      "archive": true,
+      "passed": 2,
+      "complete": true
     }
   ],
-  "started_at": "2026-12-30T11:38:41.833838+00:00"
+  "started_at": "2026-12-31T12:04:13.287846+00:00"
 }
