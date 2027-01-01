@@ -29,7 +29,7 @@
             "/sdk/swift/quickstart"
           ],
           "sha256": "b0810953e15f28241e93830de13769fb9ac620fcc3630fd54e7fe0dfed52ada4",
-          "ms": 820
+          "ms": 1000
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/connect/python"
           ],
           "sha256": "109fa1c93ebccc3597e34390654510cc340a85b531f5bfb98e6dfbaa9d2bfd3e",
-          "ms": 790
+          "ms": 448
         }
       ],
       "passed": 2,
@@ -62,7 +62,7 @@
             "/sdk/go/quickstart"
           ],
           "sha256": "bba09d90d7f425b657bc028b2b90a8aab7ba238c2143140e9c5c8af4c7e1d299",
-          "ms": 154
+          "ms": 274
         },
         {
           "status": "pass",
@@ -74,7 +74,7 @@
             "/connect/dart"
           ],
           "sha256": "bba09d90d7f425b657bc028b2b90a8aab7ba238c2143140e9c5c8af4c7e1d299",
-          "ms": 3
+          "ms": 2
         }
       ],
       "passed": 2,
@@ -95,7 +95,7 @@
             "/sdk/c/quickstart"
           ],
           "sha256": "804a69b1a29b0ba62d01acb9f86b9e2fa6b351e6421650775968e67e257b05a2",
-          "ms": 122
+          "ms": 138
         },
         {
           "status": "pass",
@@ -107,7 +107,7 @@
             "/connect/java"
           ],
           "sha256": "804a69b1a29b0ba62d01acb9f86b9e2fa6b351e6421650775968e67e257b05a2",
-          "ms": 3
+          "ms": 2
         }
       ],
       "passed": 2,
@@ -128,7 +128,7 @@
             "/quickstart"
           ],
           "sha256": "afdc38271847e248c16725093c303eabf9289326de51c834ea6108238d968db7",
-          "ms": 560
+          "ms": 562
         },
         {
           "status": "pass",
@@ -140,7 +140,7 @@
             "/sdk/authorization"
           ],
           "sha256": "997e544c34bcf84b42762b1ba0a13bb508407681241dfce70728fdb50ce37c33",
-          "ms": 345
+          "ms": 557
         }
       ],
       "archive": false,
@@ -172,5 +172,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-31T12:04:13.287846+00:00"
+  "started_at": "2027-01-01T12:16:30.148001+00:00"
 }

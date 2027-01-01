@@ -29,7 +29,7 @@
             "/phone-numbers/import-twilio"
           ],
           "sha256": "45878ec36768105050d560e4e9d83a6098c6508a3cbd78fbbfc7ba1f13c05854",
-          "ms": 958
+          "ms": 1452
         },
         {
           "status": "miss",
@@ -41,7 +41,7 @@
             "/chat/web-widget"
           ],
           "sha256": "9b62aa6c97465f6a4e03995b2b277a40666a1b9290ce519a4a0fe2bbbb9fe8a8",
-          "ms": 493
+          "ms": 666
         }
       ],
       "passed": 0,
@@ -58,7 +58,7 @@
             "/documentation/get-started/llms.txt"
           ],
           "sha256": "8f9727f90f185c942f4c40df0b1f9889bb0fc0b9529c8d574452bd0cbca079e5",
-          "ms": 87
+          "ms": 95
         },
         {
           "status": "pass",
@@ -66,7 +66,7 @@
             "/documentation/assistants/configuration-methods/llms.txt"
           ],
           "sha256": "8f9727f90f185c942f4c40df0b1f9889bb0fc0b9529c8d574452bd0cbca079e5",
-          "ms": 1
+          "ms": 0
         }
       ],
       "passed": 2,
@@ -87,7 +87,7 @@
             "/api-reference/sessions/get"
           ],
           "sha256": "43bca70ca7b45106c757a870ee1bb2503987290d9fff536e198cce2d213e54de",
-          "ms": 236
+          "ms": 79
         },
         {
           "status": "miss",
@@ -99,7 +99,7 @@
             "/tools/hang-up/configuration"
           ],
           "sha256": "43bca70ca7b45106c757a870ee1bb2503987290d9fff536e198cce2d213e54de",
-          "ms": 6
+          "ms": 4
         }
       ],
       "passed": 0,
@@ -120,7 +120,7 @@
             "/api-reference/sessions/list"
           ],
           "sha256": "8ba210afbc3f424861e64eb77c36b37129b3ad13220dbac1324803b7a20ee4bb",
-          "ms": 349
+          "ms": 411
         },
         {
           "status": "miss",
@@ -132,7 +132,7 @@
             "/cli"
           ],
           "sha256": "392f37b0bb74a768b3d34645a4742d846c9627132de50dc463acd0d544aa1b9a",
-          "ms": 541
+          "ms": 471
         }
       ],
       "archive": false,
@@ -140,5 +140,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-31T12:04:13.287846+00:00"
+  "started_at": "2027-01-01T12:16:30.148001+00:00"
 }

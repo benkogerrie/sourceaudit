@@ -30,14 +30,14 @@
         {
           "status": "miss",
           "evidence": [],
-          "sha256": "3444f56ecd6205bd9bf94372d577fe7d618d073bdd70ea04661665b2328b29d1",
-          "ms": 468
+          "sha256": "d9a4004308d03f976e70ab9fc46ec69fa397788d99966c5436eab4901db39031",
+          "ms": 403
         },
         {
           "status": "miss",
           "evidence": [],
-          "sha256": "bc55e5e7653f75feb63f35845c09d44736656216230d97cea2555bde4b4f3590",
-          "ms": 483
+          "sha256": "d9a4004308d03f976e70ab9fc46ec69fa397788d99966c5436eab4901db39031",
+          "ms": 362
         }
       ],
       "passed": 0,
@@ -58,7 +58,7 @@
             "nutrition labeling of food"
           ],
           "sha256": "1031a9ac25d0244e8cc366b730d7fbcec31cd52e8eb243d8c16b4ac2375cbce0",
-          "ms": 421
+          "ms": 355
         },
         {
           "status": "pass",
@@ -66,7 +66,7 @@
             "designation of ingredients"
           ],
           "sha256": "d07b6ee2e94daccd5e999ac800a247bbe1dfb7bc959932aee94d3e0101cc2682",
-          "ms": 499
+          "ms": 303
         }
       ],
       "passed": 2,
@@ -87,7 +87,7 @@
             "nutrition labeling of food"
           ],
           "sha256": "038903fa3ee20c892275d46cc17baec5d5b2c5f0786044bd20e55c543615895a",
-          "ms": 125
+          "ms": 144
         },
         {
           "status": "pass",
@@ -95,7 +95,7 @@
             "designation of ingredients"
           ],
           "sha256": "38b763f30f606ce19ad98f2727462e5495784d258e0ebe3f5766c9373bfec885",
-          "ms": 109
+          "ms": 130
         }
       ],
       "passed": 2,
@@ -115,21 +115,21 @@
           "evidence": [
             "nutrition labeling of food"
           ],
-          "sha256": "1a3be6b92089878db31c7496f6e7578d0598ff7efbd6d89d989b4f324776be65",
-          "ms": 1031
+          "sha256": "193ef94bd85f6e2222541b2d2dd49ad8d52f78828ef3a163c34168743d989fdc",
+          "ms": 1598
         },
         {
           "status": "pass",
           "evidence": [
             "designation of ingredients"
           ],
-          "sha256": "db42276e0cc49e2a5a4071fa2e8023cdab2db4115429684b0947b242b0bc8954",
-          "ms": 211
+          "sha256": "af2c4e069a17e5bdb0f1efafd1473537081cc8ea6cb5c418ab7e29b6171630e4",
+          "ms": 529
         }
       ],
       "passed": 2,
       "complete": true
     }
   ],
-  "started_at": "2026-12-31T12:04:13.287846+00:00"
+  "started_at": "2027-01-01T12:16:30.148001+00:00"
 }

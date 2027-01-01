@@ -29,7 +29,7 @@
             "/guides/build/agentic-search"
           ],
           "sha256": "16b7a0f083edb6ce337028eafaad6e55a8841488c735b2168344e31803dd120f",
-          "ms": 1072
+          "ms": 1093
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/docs/run-chroma/clients"
           ],
           "sha256": "38a5f966e0ba5864335d16f232f299254ebd4bd65abc251687a9ca8a35cc58ea",
-          "ms": 639
+          "ms": 472
         }
       ],
       "passed": 2,
@@ -58,7 +58,7 @@
             "/docs/overview/introduction"
           ],
           "sha256": "dad68958d19a5119230b7dabbfb3ac87e76a70b90a5ce3f48195832aa081a84a",
-          "ms": 110
+          "ms": 263
         },
         {
           "status": "pass",
@@ -84,7 +84,7 @@
             "/docs/overview/introduction"
           ],
           "sha256": "813c318a03a34b4362b344512448cfc923b4a9fc0daeb1aa20e44da96d24d545",
-          "ms": 102
+          "ms": 150
         },
         {
           "status": "pass",
@@ -93,7 +93,7 @@
             "/docs/overview/getting-started"
           ],
           "sha256": "813c318a03a34b4362b344512448cfc923b4a9fc0daeb1aa20e44da96d24d545",
-          "ms": 2
+          "ms": 1
         }
       ],
       "passed": 2,
@@ -113,8 +113,8 @@
             "/docs/cli/sample-apps",
             "/docs/run-chroma/clients"
           ],
-          "sha256": "58abfde6ddfba35717eb21a008126915468e6c2b0fe7b8f8a3cf4c2ebac57d0e",
-          "ms": 383
+          "sha256": "5cf93ccb25436e09c3e74be1051c1b548aada024e13ffb5459d8c5db2a8bd07a",
+          "ms": 414
         },
         {
           "status": "pass",
@@ -126,7 +126,7 @@
             "/docs/cli/run"
           ],
           "sha256": "a100eb38d03aa92eb00b1107e70de2389f418140b95d816be0c7b6d58e7d33c8",
-          "ms": 446
+          "ms": 421
         }
       ],
       "archive": false,
@@ -134,5 +134,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-31T12:04:13.287846+00:00"
+  "started_at": "2027-01-01T12:16:30.148001+00:00"
 }

@@ -24,12 +24,12 @@
           "evidence": [
             "/developer-resources/integration-guide",
             "/api-reference/introduction",
-            "/developer-resources/usage-based-billing-guide",
             "/developer-resources/mobile-integration",
+            "/developer-resources/usage-based-billing-guide",
             "/developer-resources/manual-license-key-fulfillment"
           ],
-          "sha256": "ff5b95b90c307bfab8ef3b66c9ebee34e3ae9327676a358a325377b60d911ab6",
-          "ms": 1033
+          "sha256": "1844f3b9b83f5ceea25a51498512d2cdf30f7681ebc4418dbee39dd576ffb10f",
+          "ms": 959
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/changelog/v0.15.1"
           ],
           "sha256": "219e98123c784086c604c140ab1fc34c4214c298b0bc82afc34b167006a9fcf2",
-          "ms": 486
+          "ms": 670
         }
       ],
       "passed": 2,
@@ -61,8 +61,8 @@
             "/developer-resources/manual-license-key-fulfillment",
             "/developer-resources/subscription-upgrade-downgrade"
           ],
-          "sha256": "a1dd79f2289f519050ada6b9f63c41e0ea9ee4b94e4a54478bf0844bbffd77cc",
-          "ms": 153
+          "sha256": "486b851ae7033859b45d561aee8f7037d2bcac39125f3ffd805ace13837b1a6f",
+          "ms": 130
         },
         {
           "status": "pass",
@@ -73,8 +73,8 @@
             "/developer-resources/usage-based-billing-guide",
             "/developer-resources/manual-license-key-fulfillment"
           ],
-          "sha256": "a1dd79f2289f519050ada6b9f63c41e0ea9ee4b94e4a54478bf0844bbffd77cc",
-          "ms": 2
+          "sha256": "486b851ae7033859b45d561aee8f7037d2bcac39125f3ffd805ace13837b1a6f",
+          "ms": 1
         }
       ],
       "passed": 2,
@@ -88,12 +88,12 @@
         {
           "status": "unavailable",
           "error": "ValueError",
-          "ms": 246
+          "ms": 370
         },
         {
           "status": "unavailable",
           "error": "ValueError",
-          "ms": 308
+          "ms": 282
         }
       ],
       "passed": 0,
@@ -114,7 +114,7 @@
             "/developer-resources/inline-checkout"
           ],
           "sha256": "3f7039b5363e82e24b60c9de413f68cb57af7c766f75eea7330b42a43316e539",
-          "ms": 531
+          "ms": 665
         },
         {
           "status": "pass",
@@ -126,7 +126,7 @@
             "/developer-resources/sdks/rust"
           ],
           "sha256": "61b449a633d9e6cf371ea25fd12afda107e0b49977f0901d3ebfdb2d5547fb64",
-          "ms": 460
+          "ms": 518
         }
       ],
       "archive": false,
@@ -134,5 +134,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-31T12:04:13.287846+00:00"
+  "started_at": "2027-01-01T12:16:30.148001+00:00"
 }

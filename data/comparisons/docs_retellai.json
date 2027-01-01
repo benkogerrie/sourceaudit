@@ -29,7 +29,7 @@
             "/api-references/create-retell-llm"
           ],
           "sha256": "15310342e84993c61d72d237c1637eaef5f13877d402c9cf2621582efe8f579f",
-          "ms": 1029
+          "ms": 1351
         },
         {
           "status": "pass",
@@ -40,8 +40,8 @@
             "/build/overview",
             "/build/conversation-flow/overview"
           ],
-          "sha256": "2a4a15a331da2eeccc25b5ff24482afd686cf6190b652f793b19a30922211f4d",
-          "ms": 509
+          "sha256": "7d709dab80604aabaf7f340e75f4cdba20f01f25e5b595cc7f14a0b3113b77bb",
+          "ms": 710
         }
       ],
       "passed": 2,
@@ -62,7 +62,7 @@
             "/deploy/custom-telephony"
           ],
           "sha256": "bf6938709d86b5a27b8d891428e44c4690226161acf4b931721cec09115db082",
-          "ms": 114
+          "ms": 129
         },
         {
           "status": "pass",
@@ -73,7 +73,7 @@
             "/build/conversation-flow/global-setting"
           ],
           "sha256": "bf6938709d86b5a27b8d891428e44c4690226161acf4b931721cec09115db082",
-          "ms": 4
+          "ms": 3
         }
       ],
       "passed": 2,
@@ -93,8 +93,8 @@
             "/api-references/get-retell-llm",
             "/api-references/list-retell-llms"
           ],
-          "sha256": "e7eb05408c40167d2222d97a059e36c65f9dc232efe2382fcd125746d9ad45d8",
-          "ms": 116
+          "sha256": "6ebb020b0a2577e5a69e2296f85835d5cb4280f2b4f515b5333a327ee5157d80",
+          "ms": 146
         },
         {
           "status": "pass",
@@ -104,8 +104,8 @@
             "/build/conversation-flow/global-node",
             "/build/conversation-flow/global-setting"
           ],
-          "sha256": "e7eb05408c40167d2222d97a059e36c65f9dc232efe2382fcd125746d9ad45d8",
-          "ms": 4
+          "sha256": "6ebb020b0a2577e5a69e2296f85835d5cb4280f2b4f515b5333a327ee5157d80",
+          "ms": 3
         }
       ],
       "passed": 2,
@@ -126,7 +126,7 @@
             "/get-started/cli"
           ],
           "sha256": "525b80a0aa69dcce1c8f66def3b3f27b36fa35080199d14bdd0c28d42dab7c14",
-          "ms": 537
+          "ms": 500
         },
         {
           "status": "miss",
@@ -138,7 +138,7 @@
             "/api-references/list-campaign"
           ],
           "sha256": "02ce2fb0da4552ef552b9f169d2cdedfedff7138acfaeab0d9a11f0c0772e2e8",
-          "ms": 406
+          "ms": 502
         }
       ],
       "archive": false,
@@ -146,5 +146,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-31T12:04:13.287846+00:00"
+  "started_at": "2027-01-01T12:16:30.148001+00:00"
 }

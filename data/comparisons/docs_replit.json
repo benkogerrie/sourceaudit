@@ -29,7 +29,7 @@
             "/teams/welcome"
           ],
           "sha256": "33669c68c9918c1663262acfc4a6754629f1e878781f4493a58ad61c36d7eb37",
-          "ms": 1060
+          "ms": 1386
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/welcome"
           ],
           "sha256": "11fcdee949711d4e2c7caf6e147a8c7982e96bb47b3e359aa050212666755c52",
-          "ms": 522
+          "ms": 430
         }
       ],
       "passed": 2,
@@ -60,7 +60,7 @@
             "/chat/free-mode"
           ],
           "sha256": "4b284adb6d100e5bd7bbeaa1db3d08a5877f14c94a1e62d1c7f4f4a05016b3e6",
-          "ms": 114
+          "ms": 122
         },
         {
           "status": "pass",
@@ -72,7 +72,7 @@
             "/chat/import-a-project"
           ],
           "sha256": "4b284adb6d100e5bd7bbeaa1db3d08a5877f14c94a1e62d1c7f4f4a05016b3e6",
-          "ms": 3
+          "ms": 2
         }
       ],
       "passed": 2,
@@ -92,8 +92,8 @@
             "/ja/home/get-started",
             "/ko/home/get-started"
           ],
-          "sha256": "d7eee6d1b8b7b036e19dfd955033ac651e877db8d324002b40de70b9abde2cd6",
-          "ms": 414
+          "sha256": "267aeeb2a7909d291a73ac14b1417cd16962ba2d1a9585b00d67d15675438edc",
+          "ms": 281
         },
         {
           "status": "pass",
@@ -104,8 +104,8 @@
             "/pt/chat/import-a-project",
             "/ja/chat/import-a-project"
           ],
-          "sha256": "d7eee6d1b8b7b036e19dfd955033ac651e877db8d324002b40de70b9abde2cd6",
-          "ms": 121
+          "sha256": "267aeeb2a7909d291a73ac14b1417cd16962ba2d1a9585b00d67d15675438edc",
+          "ms": 81
         }
       ],
       "passed": 2,
@@ -126,7 +126,7 @@
             "/connectors/warehouses/snowflake"
           ],
           "sha256": "dc25283733991687732b3629b48609b7ae67517c005d9ea438535cba7458efe4",
-          "ms": 469
+          "ms": 372
         },
         {
           "status": "miss",
@@ -138,7 +138,7 @@
             "/features/project-setup/configuration"
           ],
           "sha256": "9e244f09fe094ef0100d7731b1a8d0242ede8c1468e3df7b24b28d90c0973ff6",
-          "ms": 315
+          "ms": 329
         }
       ],
       "archive": false,
@@ -146,5 +146,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-31T12:04:13.287846+00:00"
+  "started_at": "2027-01-01T12:16:30.148001+00:00"
 }

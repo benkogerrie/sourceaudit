@@ -12,7 +12,7 @@
     {
       "query": "vue",
       "target": [
-        "3.5.48"
+        "3.5.49"
       ],
       "reference": "https://registry.npmjs.org/vue/latest"
     }
@@ -33,15 +33,15 @@
             "19.3.1"
           ],
           "sha256": "ecf8c02b9096a7813842d87fae50a707a8809c5c3d0ec6b359ac51d40188ff6f",
-          "ms": 45
+          "ms": 59
         },
         {
           "status": "pass",
           "evidence": [
-            "3.5.48"
+            "3.5.49"
           ],
-          "sha256": "225e7b2b7149d877ba2d3787411599b0cc913d512f3f991ef572e26a63d3e42a",
-          "ms": 39
+          "sha256": "b02b35b9686b5d53d63ff8a5c6d95e0a0306de463a7823a7a05d25b8a209999d",
+          "ms": 52
         }
       ],
       "passed": 2,
@@ -62,15 +62,15 @@
             "19.3.1"
           ],
           "sha256": "064c493a849b19baa73e8e50436a67fc5dd284274abe51b6718735bce6ae288e",
-          "ms": 248
+          "ms": 312
         },
         {
           "status": "pass",
           "evidence": [
-            "3.5.48"
+            "3.5.49"
           ],
-          "sha256": "4815b663ca44c4428af9eb225315389cbbf628f90293be632c31313fc5a813ce",
-          "ms": 190
+          "sha256": "fbec65dac7702cd99462d2abe5f302fa9b55d09c819d0a563068122c0e7a409a",
+          "ms": 221
         }
       ],
       "passed": 2,
@@ -91,15 +91,15 @@
             "19.3.1"
           ],
           "sha256": "9cc9c3de5441a2eea7f41f52f3f2a15a4fc51f90c0b72741f0d7638643a85e67",
-          "ms": 220
+          "ms": 139
         },
         {
           "status": "pass",
           "evidence": [
-            "3.5.48"
+            "3.5.49"
           ],
-          "sha256": "b8edaef95121e44c0ffcc737bc322154ff1b990ae196caddf8f0d6d5de9d35a3",
-          "ms": 298
+          "sha256": "3bcfeca0f53a4a7ad4438dd145ab736c9bfa67ae02b5f81c7ccb3a99f13806d7",
+          "ms": 347
         }
       ],
       "passed": 2,
@@ -120,20 +120,20 @@
             "19.3.1"
           ],
           "sha256": "d096392fd8e94e7d98027e1188516a1f23b1d79c10d1eb00d996bd4e4cf2c13e",
-          "ms": 518
+          "ms": 444
         },
         {
           "status": "pass",
           "evidence": [
-            "3.5.48"
+            "3.5.49"
           ],
-          "sha256": "a88830d701afb2698de74b6ebf42b40ee5fbc2e0394bf3e738cc9be14e3ed205",
-          "ms": 78
+          "sha256": "1dfcea2f638309930a00bdc35da47f23b4aedbbd1c7f200ac0957cbaf4d980cd",
+          "ms": 54
         }
       ],
       "passed": 2,
       "complete": true
     }
   ],
-  "started_at": "2026-12-31T12:04:13.287846+00:00"
+  "started_at": "2027-01-01T12:16:30.148001+00:00"
 }

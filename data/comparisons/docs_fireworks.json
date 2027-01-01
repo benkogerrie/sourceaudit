@@ -29,7 +29,7 @@
             "/getting-started/ondemand-quickstart"
           ],
           "sha256": "1c4a2ec945cb0c2afe2c21ba399f6aaa70a47c0fedb15f19828b0b0aaac88257",
-          "ms": 1427
+          "ms": 880
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/api-reference/list-deployments"
           ],
           "sha256": "6dd4b4454f5560f12562f8bba784583df7c7c8dfe277b33cf98431276c69e638",
-          "ms": 508
+          "ms": 455
         }
       ],
       "passed": 2,
@@ -61,8 +61,8 @@
             "/serverless/serverless-modes",
             "/serverless/pricing"
           ],
-          "sha256": "24c95003b6613edf9c8b8990831a22b39519c5d816a9ac465546eaa77300bf05",
-          "ms": 114
+          "sha256": "f64b938ccd5bd575b7fe9f006b7782902866e709fec0abf455d777fc3d22cf11",
+          "ms": 148
         },
         {
           "status": "pass",
@@ -73,8 +73,8 @@
             "/deployments/routers",
             "/nexus/quickstart"
           ],
-          "sha256": "24c95003b6613edf9c8b8990831a22b39519c5d816a9ac465546eaa77300bf05",
-          "ms": 4
+          "sha256": "f64b938ccd5bd575b7fe9f006b7782902866e709fec0abf455d777fc3d22cf11",
+          "ms": 2
         }
       ],
       "passed": 2,
@@ -94,8 +94,8 @@
             "/serverless/pricing",
             "/serverless/serverless-modes"
           ],
-          "sha256": "0e7f524e6981d70040a93e290927cb39782856d1f20514a3f002015c72202c8e",
-          "ms": 100
+          "sha256": "11418985e57fca2273bcd414ff0f79e789a830badf7e5badc9a2347d9a50d259",
+          "ms": 133
         },
         {
           "status": "miss",
@@ -106,8 +106,8 @@
             "/deployments/reservations",
             "/deployments/routers"
           ],
-          "sha256": "0e7f524e6981d70040a93e290927cb39782856d1f20514a3f002015c72202c8e",
-          "ms": 4
+          "sha256": "11418985e57fca2273bcd414ff0f79e789a830badf7e5badc9a2347d9a50d259",
+          "ms": 3
         }
       ],
       "passed": 0,
@@ -128,7 +128,7 @@
             "/api-reference/specialized-model-inference/load"
           ],
           "sha256": "f28a1638524c773c6d988b64241f3a40ee1a9a5d1fbd8f2957e87736995eb69b",
-          "ms": 1427
+          "ms": 578
         },
         {
           "status": "pass",
@@ -140,7 +140,7 @@
             "/guides/video-audio-inputs"
           ],
           "sha256": "22194a441fd379800de0e189ae0a56906f041ba8a2a7202883d5eabbf0fca2d2",
-          "ms": 657
+          "ms": 581
         }
       ],
       "archive": false,
@@ -162,7 +162,7 @@
             "/guides/batch-inference"
           ],
           "sha256": "c33d6a6f4cc324122b7d8ac68e60c047b577a54a8111e8abc0b8651a2dffe2c4",
-          "ms": 3
+          "ms": 2
         },
         {
           "status": "miss",
@@ -174,7 +174,7 @@
             "/deployments/routers"
           ],
           "sha256": "c33d6a6f4cc324122b7d8ac68e60c047b577a54a8111e8abc0b8651a2dffe2c4",
-          "ms": 3
+          "ms": 2
         }
       ],
       "archive": true,
@@ -182,5 +182,5 @@
       "complete": true
     }
   ],
-  "started_at": "2026-12-31T12:04:13.287846+00:00"
+  "started_at": "2027-01-01T12:16:30.148001+00:00"
 }
