@@ -29,7 +29,7 @@
             "/integrations"
           ],
           "sha256": "20bcb0f6b699dfba8a8988e8412462697f059d8f2ad5f358498b529e38a8bc18",
-          "ms": 1130
+          "ms": 929
         },
         {
           "status": "pass",
@@ -38,10 +38,10 @@
             "/cookbooks/frameworks/gemini-3-with-mem0-mcp",
             "/vibecoding",
             "/integrations/camel-ai",
-            "/integrations/vercel-ai-sdk"
+            "/core-concepts/how-it-works"
           ],
-          "sha256": "c73bf06dd04727d28e5934bd1b00f44409d9c5c675b3caf4ddc6a7fcc9601f84",
-          "ms": 871
+          "sha256": "fc03c05f2d2d48f85d3358effc5ab29e2c250d002f063f4f0ceda498100dcbba",
+          "ms": 434
         }
       ],
       "passed": 2,
@@ -62,7 +62,7 @@
             "/integrations"
           ],
           "sha256": "125e754b9cd853198a403526014f02122dd4b6f880b9f6b18c5ff68bd1325112",
-          "ms": 433
+          "ms": 342
         },
         {
           "status": "pass",
@@ -74,7 +74,7 @@
             "/cookbooks/integrations/supabase"
           ],
           "sha256": "125e754b9cd853198a403526014f02122dd4b6f880b9f6b18c5ff68bd1325112",
-          "ms": 2
+          "ms": 3
         }
       ],
       "passed": 2,
@@ -95,7 +95,7 @@
             "/platform/contribute"
           ],
           "sha256": "fd12d8bb4d625d947cd4407e21b79169c8e1b5e65f382f43bf5f2f37a29cf909",
-          "ms": 195
+          "ms": 222
         },
         {
           "status": "pass",
@@ -105,7 +105,7 @@
             "/cookbooks/frameworks/gemini-3-with-mem0-mcp"
           ],
           "sha256": "fd12d8bb4d625d947cd4407e21b79169c8e1b5e65f382f43bf5f2f37a29cf909",
-          "ms": 2
+          "ms": 3
         }
       ],
       "passed": 2,
@@ -126,7 +126,7 @@
             "/cookbooks/essentials/building-ai-companion"
           ],
           "sha256": "78c1f82ec6ed29630f66bd56d27d83089ccf2246f20205d5b8d90ea679d07653",
-          "ms": 373
+          "ms": 636
         },
         {
           "status": "miss",
@@ -138,7 +138,7 @@
             "/integrations/langchain"
           ],
           "sha256": "088052f60fb8705fa85c78bd068be399768a4263e9b93f9ffc45aa9b2d77eaa3",
-          "ms": 518
+          "ms": 457
         }
       ],
       "archive": false,
@@ -146,5 +146,5 @@
       "complete": true
     }
   ],
-  "started_at": "2027-01-01T12:16:30.148001+00:00"
+  "started_at": "2027-01-02T11:11:31.384611+00:00"
 }

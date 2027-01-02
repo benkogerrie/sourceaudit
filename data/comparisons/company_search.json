@@ -32,16 +32,16 @@
           "evidence": [
             "wolfsburg"
           ],
-          "sha256": "b9df82b6c9757824a2da6d7f1cfe3cc2255c0700da328a927808c2e34d2f4cb8",
-          "ms": 113
+          "sha256": "1d02b6c8f70a35d9a95198ebc9c8b9230e39e8272148c7993838c589b81b60b9",
+          "ms": 112
         },
         {
           "status": "pass",
           "evidence": [
             "walldorf"
           ],
-          "sha256": "a6ce4d06f0f3251a03b96e75ed60aea9764e30b3469933eaf7507e1fd5ac5a01",
-          "ms": 102
+          "sha256": "87566564bdc83a2019aa1fe899c3ccd88ff27c793e57a32bade8947299c78208",
+          "ms": 83
         }
       ],
       "passed": 2,
@@ -59,12 +59,12 @@
         {
           "status": "unavailable",
           "error": "HTTP 400",
-          "ms": 1142
+          "ms": 720
         },
         {
           "status": "unavailable",
           "error": "HTTP 400",
-          "ms": 504
+          "ms": 422
         }
       ],
       "passed": 0,
@@ -80,24 +80,18 @@
       ],
       "results": [
         {
-          "status": "pass",
-          "evidence": [
-            "wolfsburg"
-          ],
-          "sha256": "13f4b6193c2f4ba00c8af0f9b54827a7f41c7720148bd0ccfdf438b2139f346b",
-          "ms": 12285
+          "status": "unavailable",
+          "error": "ReadTimeout",
+          "ms": 8228
         },
         {
-          "status": "pass",
-          "evidence": [
-            "walldorf"
-          ],
-          "sha256": "10bea936fd663e15d1d77e78271ea765fd5cb4ccb1cf73ae38667301d769b993",
-          "ms": 13014
+          "status": "unavailable",
+          "error": "ConnectionError",
+          "ms": 5732
         }
       ],
-      "passed": 2,
-      "complete": true
+      "passed": 0,
+      "complete": false
     },
     {
       "name": "Open Company Atlas",
@@ -111,19 +105,19 @@
         {
           "status": "miss",
           "evidence": [],
-          "sha256": "22b0fb1e82e6ee35f70ce38a85654a8410ee9488fa4173809519db0723a7de54",
-          "ms": 997
+          "sha256": "fbac2b776895b5c65f52452f1cecd08a4eaa936f6cab5f1349c7c36d48e89a66",
+          "ms": 856
         },
         {
           "status": "miss",
           "evidence": [],
-          "sha256": "a97288113ad8a45f3003227e8adf7c750c68d2646a4f13e02ee78fc5bd65f9c2",
-          "ms": 172
+          "sha256": "1c49507aa431f9cd3a6a225591e538cf4dc3affa8ff7a3e0913ad4a8e8922a39",
+          "ms": 168
         }
       ],
       "passed": 0,
       "complete": true
     }
   ],
-  "started_at": "2027-01-01T12:16:30.148001+00:00"
+  "started_at": "2027-01-02T11:11:31.384611+00:00"
 }

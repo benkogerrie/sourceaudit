@@ -29,16 +29,23 @@
             "/v3/integrations/convex/configuration"
           ],
           "sha256": "df4f5b7ec5a94a4db446563c91cafa01d5c586aa64252c78936c7ec292c12770",
-          "ms": 928
+          "ms": 1413
         },
         {
-          "status": "unavailable",
-          "error": "ValueError",
-          "ms": 18187
+          "status": "pass",
+          "evidence": [
+            "/v4/first-steps/choosing-your-path",
+            "/v4/integrations/cli-agents/overview",
+            "/v3/first-steps/installation",
+            "/v3/basics/act",
+            "/v4/basics/act"
+          ],
+          "sha256": "5de8325ff0a7b253e6459a342a644993bb1243685d862ec35bc32fe863ce6137",
+          "ms": 364
         }
       ],
-      "passed": 1,
-      "complete": false
+      "passed": 2,
+      "complete": true
     },
     {
       "name": "Publisher documentation index",
@@ -55,7 +62,7 @@
             "/v4/cookbooks/overview"
           ],
           "sha256": "30ee4be9b82a0e4470d5185a75744f9ebeb73f2265063dd90f8ae173c2b40116",
-          "ms": 135
+          "ms": 171
         },
         {
           "status": "pass",
@@ -81,7 +88,7 @@
             "/v4/reference/stagehand"
           ],
           "sha256": "0adf69888cfbbad5f368eb75319e815c403e33ece4f634d6a3950510a47b4fed",
-          "ms": 169
+          "ms": 176
         },
         {
           "status": "pass",
@@ -89,7 +96,7 @@
             "/v4/first-steps/choosing-your-path"
           ],
           "sha256": "0adf69888cfbbad5f368eb75319e815c403e33ece4f634d6a3950510a47b4fed",
-          "ms": 1
+          "ms": 2
         }
       ],
       "passed": 1,
@@ -110,7 +117,7 @@
             "/v3/first-steps/introduction"
           ],
           "sha256": "ffc71bd29bd9c56cb161da47678d98bbd113f063a45bb828dbee0f374e350672",
-          "ms": 538
+          "ms": 728
         },
         {
           "status": "miss",
@@ -122,7 +129,7 @@
             "/v3/references/context"
           ],
           "sha256": "350ba77ad4e317f2ae20df5000982c4b16eb012945a33dc8608dc62ea76fa92c",
-          "ms": 413
+          "ms": 662
         }
       ],
       "archive": false,
@@ -130,5 +137,5 @@
       "complete": true
     }
   ],
-  "started_at": "2027-01-01T12:16:30.148001+00:00"
+  "started_at": "2027-01-02T11:11:31.384611+00:00"
 }

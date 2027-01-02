@@ -29,7 +29,7 @@
             "/docs/nextjs-chat-quickstart"
           ],
           "sha256": "93ef8e3751311656fa5d1be2ebca7a60fb703bd8a3f9b6844da59e483583bb7e",
-          "ms": 916
+          "ms": 865
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/docs/how-to-use-openclaw"
           ],
           "sha256": "034ec7f37ce42562ccb14dbfcb5e165b1d0f65d07db87c484f9224509b221856",
-          "ms": 544
+          "ms": 397
         }
       ],
       "passed": 2,
@@ -62,7 +62,7 @@
             "/docs/kimi-k3-quickstart"
           ],
           "sha256": "5474c20836a1910485faba058a48ba273117ba264261a391e5fe7c09dd4f2a1e",
-          "ms": 182
+          "ms": 214
         },
         {
           "status": "pass",
@@ -74,7 +74,7 @@
             "/docs/how-to-use-opencode"
           ],
           "sha256": "5474c20836a1910485faba058a48ba273117ba264261a391e5fe7c09dd4f2a1e",
-          "ms": 3
+          "ms": 5
         }
       ],
       "passed": 2,
@@ -95,7 +95,7 @@
             "/docs/gpu-clusters-quickstart"
           ],
           "sha256": "88c06b81776dbc157a0583911bb211d68234007d74dace768c509f4110b680d1",
-          "ms": 164
+          "ms": 123
         },
         {
           "status": "miss",
@@ -107,7 +107,7 @@
             "/docs/inference/recommended-models"
           ],
           "sha256": "88c06b81776dbc157a0583911bb211d68234007d74dace768c509f4110b680d1",
-          "ms": 3
+          "ms": 5
         }
       ],
       "passed": 1,
@@ -128,7 +128,7 @@
             "/docs/quickstart"
           ],
           "sha256": "f4aeced690d3e0f81511fbb0b78629ceb8643987358d7cc58504df43cba7da8e",
-          "ms": 763
+          "ms": 477
         },
         {
           "status": "miss",
@@ -140,7 +140,7 @@
             "/docs/nextjs-chat-quickstart"
           ],
           "sha256": "b722f563159a52a5545c3d2fdff7a4a09320214b26e0fa152d49496e2306fb6f",
-          "ms": 395
+          "ms": 482
         }
       ],
       "archive": false,
@@ -148,5 +148,5 @@
       "complete": true
     }
   ],
-  "started_at": "2027-01-01T12:16:30.148001+00:00"
+  "started_at": "2027-01-02T11:11:31.384611+00:00"
 }

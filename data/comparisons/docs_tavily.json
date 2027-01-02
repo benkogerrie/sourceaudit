@@ -29,7 +29,7 @@
             "/documentation/best-practices/best-practices-crawl"
           ],
           "sha256": "97f50e2e472f5a3870f6fdd9bcaeb48c49c319871766403013602c8d80998dae",
-          "ms": 933
+          "ms": 963
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/documentation/tavily-cli"
           ],
           "sha256": "dbb1a4ea8b3d46606ea26dcbd140b0c2dd0327ea7c324ac61196aa54279fb268",
-          "ms": 478
+          "ms": 374
         }
       ],
       "passed": 2,
@@ -58,7 +58,7 @@
             "/documentation/rate-limits"
           ],
           "sha256": "574266d694513af93613115e4f3d429bdd789b155bafc10e374c265c7e512e75",
-          "ms": 339
+          "ms": 321
         },
         {
           "status": "pass",
@@ -87,7 +87,7 @@
             "/documentation/rate-limits"
           ],
           "sha256": "768a329a5d4ecbdc15abbbf0c09e46acfde6a447ddf71c7d076276c425732bc7",
-          "ms": 143
+          "ms": 162
         },
         {
           "status": "miss",
@@ -120,7 +120,7 @@
             "/documentation/integrations/openai"
           ],
           "sha256": "98e11d2ad46cd86279dec87dab3d369e3f46c92d493c98760cd0817caa9cf322",
-          "ms": 340
+          "ms": 540
         },
         {
           "status": "pass",
@@ -132,7 +132,7 @@
             "/documentation/api-reference/endpoint/extract"
           ],
           "sha256": "35179c492420a468577e01505fdcaa3d797a1ed14fe6771f70ed4d172c8b990c",
-          "ms": 487
+          "ms": 473
         }
       ],
       "archive": false,
@@ -140,5 +140,5 @@
       "complete": true
     }
   ],
-  "started_at": "2027-01-01T12:16:30.148001+00:00"
+  "started_at": "2027-01-02T11:11:31.384611+00:00"
 }

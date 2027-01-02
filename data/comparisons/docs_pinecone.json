@@ -29,7 +29,7 @@
             "/changelog/2026"
           ],
           "sha256": "c05b9b5f5062e655a47a222e2522d4d3ad22bd348a185b95b079ffae758f9cb1",
-          "ms": 905
+          "ms": 894
         },
         {
           "status": "pass",
@@ -40,8 +40,8 @@
             "/guides/nexus/overview",
             "/discord"
           ],
-          "sha256": "e54cc71b42a53f707ef78b6b0348fb20ed91a6852c922a30e827249b21a96d26",
-          "ms": 466
+          "sha256": "1a0bfec787e3bdbd9c42ae5dabd75a3b233a7db5a2f3761c1c536ee8a5c33966",
+          "ms": 497
         }
       ],
       "passed": 2,
@@ -62,7 +62,7 @@
             "/guides/nexus/quickstart"
           ],
           "sha256": "c0ef7658023a75e6ff8ea762db00860902c201df410d242558d9e15e1c3213d5",
-          "ms": 134
+          "ms": 189
         },
         {
           "status": "pass",
@@ -74,7 +74,7 @@
             "/guides/get-started/quickstart"
           ],
           "sha256": "c0ef7658023a75e6ff8ea762db00860902c201df410d242558d9e15e1c3213d5",
-          "ms": 1
+          "ms": 2
         }
       ],
       "passed": 2,
@@ -94,8 +94,8 @@
             "/guides/nexus/models",
             "/guides/nexus/overview"
           ],
-          "sha256": "6864e9486e7416c12ee67f1d4d8772183384c580d54103b48bb4ab5de40a368c",
-          "ms": 146
+          "sha256": "acaa5a58e899574aea6b7c59b6098e046927ecdc225e70764be5fd9ff1004a8c",
+          "ms": 184
         },
         {
           "status": "pass",
@@ -106,8 +106,8 @@
             "/guides/nexus/models",
             "/guides/nexus/overview"
           ],
-          "sha256": "6864e9486e7416c12ee67f1d4d8772183384c580d54103b48bb4ab5de40a368c",
-          "ms": 7
+          "sha256": "acaa5a58e899574aea6b7c59b6098e046927ecdc225e70764be5fd9ff1004a8c",
+          "ms": 11
         }
       ],
       "passed": 2,
@@ -128,7 +128,7 @@
             "/guides/nexus/configure-artifact-formats"
           ],
           "sha256": "6fbd77acb444c7cd6a4a6f3048d16822753db5836ce98d727e4f7cd6448d61d0",
-          "ms": 812
+          "ms": 668
         },
         {
           "status": "miss",
@@ -140,7 +140,7 @@
             "/guides/get-started/quickstart"
           ],
           "sha256": "806ead6ab8cdfea22511f686fe0122f72746ab553d220e67046c17bf4897d852",
-          "ms": 751
+          "ms": 468
         }
       ],
       "archive": false,
@@ -162,7 +162,7 @@
             "/troubleshooting/pinecone-attribute-errors-with-langchain"
           ],
           "sha256": "e49c6f3484969adce43ba4bd1117b8a5fd9a8b0f7b7aa66d640170b2f77f7ade",
-          "ms": 2
+          "ms": 3
         },
         {
           "status": "miss",
@@ -174,7 +174,7 @@
             "/guides/get-started/quickstart"
           ],
           "sha256": "e49c6f3484969adce43ba4bd1117b8a5fd9a8b0f7b7aa66d640170b2f77f7ade",
-          "ms": 2
+          "ms": 3
         }
       ],
       "archive": true,
@@ -182,5 +182,5 @@
       "complete": true
     }
   ],
-  "started_at": "2027-01-01T12:16:30.148001+00:00"
+  "started_at": "2027-01-02T11:11:31.384611+00:00"
 }

@@ -29,7 +29,7 @@
             "/coinbase-for-agents/skill"
           ],
           "sha256": "ed04f6268ac0824e63be8d489e046cb1cb06c2172fd6c8a6f078bf0c74ddedea",
-          "ms": 991
+          "ms": 824
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/x402/seller/get-discovered"
           ],
           "sha256": "3a75625e5a7548e3ba1f04767f3945162856877022f40c3cd0280c1fba8eba42",
-          "ms": 436
+          "ms": 358
         }
       ],
       "passed": 2,
@@ -62,7 +62,7 @@
             "/coinbase-for-agents/wallet-mcp/references/agent-key-mode"
           ],
           "sha256": "01372e6339c4aa2c3c20d1f12660491696fe783fa74782dc3f6c2abf2b52fbe8",
-          "ms": 242
+          "ms": 189
         },
         {
           "status": "pass",
@@ -74,7 +74,7 @@
             "/staking/staking-delegation-guides/solana/phantom/set-up-and-fund-phantom-wallet"
           ],
           "sha256": "01372e6339c4aa2c3c20d1f12660491696fe783fa74782dc3f6c2abf2b52fbe8",
-          "ms": 2
+          "ms": 5
         }
       ],
       "passed": 2,
@@ -95,7 +95,7 @@
             "/coinbase-wallet/reference/base-pay/charge"
           ],
           "sha256": "a764c136da46009c364cdd9c71e19b44473687c7a199ebd3bb2bec701dd43182",
-          "ms": 162
+          "ms": 246
         },
         {
           "status": "pass",
@@ -107,7 +107,7 @@
             "/sdks/cdp-sdks-v2/frontend/@coinbase/cdp-react/Components/Fund.README"
           ],
           "sha256": "a764c136da46009c364cdd9c71e19b44473687c7a199ebd3bb2bec701dd43182",
-          "ms": 24
+          "ms": 48
         }
       ],
       "passed": 2,
@@ -128,7 +128,7 @@
             "/coinbase-wallet/overview"
           ],
           "sha256": "4a9f660be4c78f64c24c06f4877db26055d127eb90e4d96fdba9180fb75ea797",
-          "ms": 542
+          "ms": 1779
         },
         {
           "status": "miss",
@@ -140,7 +140,7 @@
             "/payments/payment-acceptance/top-up-links"
           ],
           "sha256": "5e8b7328d7ca43bfe779740e33464ccb2d3a13abf4a7e068e98a87930b349008",
-          "ms": 419
+          "ms": 1246
         }
       ],
       "archive": false,
@@ -170,5 +170,5 @@
       "complete": true
     }
   ],
-  "started_at": "2027-01-01T12:16:30.148001+00:00"
+  "started_at": "2027-01-02T11:11:31.384611+00:00"
 }

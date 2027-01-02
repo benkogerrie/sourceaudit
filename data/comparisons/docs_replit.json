@@ -28,8 +28,8 @@
             "/features/monetization/whop-payments",
             "/teams/welcome"
           ],
-          "sha256": "33669c68c9918c1663262acfc4a6754629f1e878781f4493a58ad61c36d7eb37",
-          "ms": 1386
+          "sha256": "3ab7bf5f9acbf65970386c9230c48cd7500edb4448d08ce81760b25373e46c1e",
+          "ms": 899
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/welcome"
           ],
           "sha256": "11fcdee949711d4e2c7caf6e147a8c7982e96bb47b3e359aa050212666755c52",
-          "ms": 430
+          "ms": 380
         }
       ],
       "passed": 2,
@@ -59,8 +59,8 @@
             "/teams/welcome",
             "/chat/free-mode"
           ],
-          "sha256": "4b284adb6d100e5bd7bbeaa1db3d08a5877f14c94a1e62d1c7f4f4a05016b3e6",
-          "ms": 122
+          "sha256": "ce20c522d1234b36bd0cb5303b2db226c187b3129944434d428bee089cb5bb89",
+          "ms": 185
         },
         {
           "status": "pass",
@@ -71,8 +71,8 @@
             "/design/start-from-a-template",
             "/chat/import-a-project"
           ],
-          "sha256": "4b284adb6d100e5bd7bbeaa1db3d08a5877f14c94a1e62d1c7f4f4a05016b3e6",
-          "ms": 2
+          "sha256": "ce20c522d1234b36bd0cb5303b2db226c187b3129944434d428bee089cb5bb89",
+          "ms": 3
         }
       ],
       "passed": 2,
@@ -92,8 +92,8 @@
             "/ja/home/get-started",
             "/ko/home/get-started"
           ],
-          "sha256": "267aeeb2a7909d291a73ac14b1417cd16962ba2d1a9585b00d67d15675438edc",
-          "ms": 281
+          "sha256": "e7a2ee2804556c19eed8241f5718011a7dfbc974d6ff085dbdbe0491935c5e92",
+          "ms": 383
         },
         {
           "status": "pass",
@@ -104,8 +104,8 @@
             "/pt/chat/import-a-project",
             "/ja/chat/import-a-project"
           ],
-          "sha256": "267aeeb2a7909d291a73ac14b1417cd16962ba2d1a9585b00d67d15675438edc",
-          "ms": 81
+          "sha256": "e7a2ee2804556c19eed8241f5718011a7dfbc974d6ff085dbdbe0491935c5e92",
+          "ms": 135
         }
       ],
       "passed": 2,
@@ -126,7 +126,7 @@
             "/connectors/warehouses/snowflake"
           ],
           "sha256": "dc25283733991687732b3629b48609b7ae67517c005d9ea438535cba7458efe4",
-          "ms": 372
+          "ms": 605
         },
         {
           "status": "miss",
@@ -138,7 +138,7 @@
             "/features/project-setup/configuration"
           ],
           "sha256": "9e244f09fe094ef0100d7731b1a8d0242ede8c1468e3df7b24b28d90c0973ff6",
-          "ms": 329
+          "ms": 404
         }
       ],
       "archive": false,
@@ -146,5 +146,5 @@
       "complete": true
     }
   ],
-  "started_at": "2027-01-01T12:16:30.148001+00:00"
+  "started_at": "2027-01-02T11:11:31.384611+00:00"
 }

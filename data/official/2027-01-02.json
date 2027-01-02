@@ -1,0 +1,330 @@
+{
+  "started_at": "2027-01-02T11:11:27.336Z",
+  "sources": [
+    {
+      "id": "ecb_rate",
+      "checks": [
+        {
+          "key": "USD",
+          "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?lastNObservations=1&format=csvdata",
+          "record": {
+            "currency": "USD",
+            "per_eur": 1.0585,
+            "as_of": "2026-12-31"
+          },
+          "retrieved_at": "2027-01-02T11:11:28.423Z",
+          "ok": true
+        },
+        {
+          "key": "GBP",
+          "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.GBP.EUR.SP00.A?lastNObservations=1&format=csvdata",
+          "record": {
+            "currency": "GBP",
+            "per_eur": 0.833,
+            "as_of": "2026-12-31"
+          },
+          "retrieved_at": "2027-01-02T11:11:30.939Z",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "ecfr_title",
+      "checks": [
+        {
+          "key": "17",
+          "url": "https://www.ecfr.gov/api/versioner/v1/titles.json",
+          "record": {
+            "title": "Commodity and Securities Exchanges",
+            "up_to_date_as_of": "2026-12-30"
+          },
+          "retrieved_at": "2027-01-02T11:11:28.281Z",
+          "ok": true
+        },
+        {
+          "key": "21",
+          "url": "https://www.ecfr.gov/api/versioner/v1/titles.json",
+          "record": {
+            "title": "Food and Drugs",
+            "up_to_date_as_of": "2026-12-30"
+          },
+          "retrieved_at": "2027-01-02T11:11:28.319Z",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "eu_celex",
+      "checks": [
+        {
+          "key": "32016R0679",
+          "url": "https://publications.europa.eu/webapi/rdf/sparql?query=PREFIX%20cdm%3A%20%3Chttp%3A%2F%2Fpublications.europa.eu%2Fontology%2Fcdm%23%3E%20SELECT%20%3Fs%20%3Ftitle%20WHERE%20%7B%20%3Fs%20cdm%3Aresource_legal_id_celex%20%2232016R0679%22%5E%5E%3Chttp%3A%2F%2Fwww.w3.org%2F2001%2FXMLSchema%23string%3E%20.%20%3Fe%20cdm%3Aexpression_belongs_to_work%20%3Fs%20%3B%20cdm%3Aexpression_uses_language%20%3Chttp%3A%2F%2Fpublications.europa.eu%2Fresource%2Fauthority%2Flanguage%2FENG%3E%20%3B%20cdm%3Aexpression_title%20%3Ftitle%20.%20%7D%20LIMIT%201&format=application%2Fsparql-results%2Bjson",
+          "record": {
+            "title": "Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data, and repealing Directive 95/46/EC (General Data Protection Regulation) (Text with EEA relevance)",
+            "link": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679"
+          },
+          "retrieved_at": "2027-01-02T11:11:28.435Z",
+          "ok": true
+        },
+        {
+          "key": "32024R1689",
+          "url": "https://publications.europa.eu/webapi/rdf/sparql?query=PREFIX%20cdm%3A%20%3Chttp%3A%2F%2Fpublications.europa.eu%2Fontology%2Fcdm%23%3E%20SELECT%20%3Fs%20%3Ftitle%20WHERE%20%7B%20%3Fs%20cdm%3Aresource_legal_id_celex%20%2232024R1689%22%5E%5E%3Chttp%3A%2F%2Fwww.w3.org%2F2001%2FXMLSchema%23string%3E%20.%20%3Fe%20cdm%3Aexpression_belongs_to_work%20%3Fs%20%3B%20cdm%3Aexpression_uses_language%20%3Chttp%3A%2F%2Fpublications.europa.eu%2Fresource%2Fauthority%2Flanguage%2FENG%3E%20%3B%20cdm%3Aexpression_title%20%3Ftitle%20.%20%7D%20LIMIT%201&format=application%2Fsparql-results%2Bjson",
+          "record": {
+            "title": "Regulation (EU) 2024/1689 of the European Parliament and of the Council of 13 June 2024 laying down harmonised rules on artificial intelligence and amending Regulations (EC) No 300/2008, (EU) No 167/2013, (EU) No 168/2013, (EU) 2018/858, (EU) 2018/1139 and (EU) 2019/2144 and Directives 2014/90/EU, (EU) 2016/797 and (EU) 2020/1828 (Artificial Intelligence Act) (Text with EEA relevance)",
+            "link": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689"
+          },
+          "retrieved_at": "2027-01-02T11:11:28.919Z",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "eurostat_population",
+      "checks": [
+        {
+          "key": "NL-2023",
+          "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjan?geo=NL&age=TOTAL&sex=T&time=2023",
+          "record": {
+            "country": "NL",
+            "year": "2023",
+            "population": 17811291,
+            "dataset": "demo_pjan"
+          },
+          "retrieved_at": "2027-01-02T11:11:28.594Z",
+          "ok": true
+        },
+        {
+          "key": "DE-2023",
+          "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjan?geo=DE&age=TOTAL&sex=T&time=2023",
+          "record": {
+            "country": "DE",
+            "year": "2023",
+            "population": 83118501,
+            "dataset": "demo_pjan"
+          },
+          "retrieved_at": "2027-01-02T11:11:29.051Z",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "nl_cpi",
+      "checks": [
+        {
+          "key": "2023",
+          "url": "https://opendata.cbs.nl/ODataApi/OData/83131NED/TypedDataSet?$filter=Perioden%20eq%20%272023JJ00%27&$top=1",
+          "record": {
+            "year": "2023",
+            "cpi": 126.09,
+            "base": "2015 = 100"
+          },
+          "retrieved_at": "2027-01-02T11:11:28.397Z",
+          "ok": true
+        },
+        {
+          "key": "2024",
+          "url": "https://opendata.cbs.nl/ODataApi/OData/83131NED/TypedDataSet?$filter=Perioden%20eq%20%272024JJ00%27&$top=1",
+          "record": {
+            "year": "2024",
+            "cpi": 130.31,
+            "base": "2015 = 100"
+          },
+          "retrieved_at": "2027-01-02T11:11:28.825Z",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "nl_gazette",
+      "checks": [
+        {
+          "key": "STB-2023-89",
+          "url": "https://zoek.officielebekendmakingen.nl/stb-2023-89.xml",
+          "record": {
+            "title": "Besluit van 20 maart 2023 tot vaststelling van het tijdstip van inwerkingtreding van de Omgevingswet",
+            "link": "https://zoek.officielebekendmakingen.nl/stb-2023-89.html"
+          },
+          "retrieved_at": "2027-01-02T11:11:28.323Z",
+          "ok": true
+        },
+        {
+          "key": "STB-2016-156",
+          "url": "https://zoek.officielebekendmakingen.nl/stb-2016-156.xml",
+          "record": {
+            "title": "Wet van 23 maart 2016, houdende regels over het beschermen en benutten van de fysieke leefomgeving (Omgevingswet)",
+            "link": "https://zoek.officielebekendmakingen.nl/stb-2016-156.html"
+          },
+          "retrieved_at": "2027-01-02T11:11:29.349Z",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "nl_judgment",
+      "checks": [
+        {
+          "key": "ECLI:NL:HR:2019:2006",
+          "url": "https://data.rechtspraak.nl/uitspraken/content?id=ECLI:NL:HR:2019:2006",
+          "record": {
+            "court": "Hoge Raad",
+            "decision_date": "2019-12-20",
+            "link": "https://uitspraken.rechtspraak.nl/details?id=ECLI:NL:HR:2019:2006"
+          },
+          "retrieved_at": "2027-01-02T11:11:28.247Z",
+          "ok": true
+        },
+        {
+          "key": "ECLI:NL:HR:1965:AB7079",
+          "url": "https://data.rechtspraak.nl/uitspraken/content?id=ECLI:NL:HR:1965:AB7079",
+          "record": {
+            "court": "Hoge Raad",
+            "decision_date": "1965-11-05",
+            "link": "https://uitspraken.rechtspraak.nl/details?id=ECLI:NL:HR:1965:AB7079"
+          },
+          "retrieved_at": "2027-01-02T11:11:28.735Z",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "nl_law",
+      "checks": [
+        {
+          "key": "BWBR0001840",
+          "url": "https://wetten.overheid.nl/BWBR0001840/2023-02-22",
+          "record": {
+            "title": "wetten.nl - Regeling - Grondwet - BWBR0001840"
+          },
+          "retrieved_at": "2027-01-02T11:11:29.098Z",
+          "ok": true
+        },
+        {
+          "key": "BWBR0005289",
+          "url": "https://wetten.overheid.nl/BWBR0005289/2026-12-09",
+          "record": {
+            "title": "wetten.nl - Regeling - Burgerlijk Wetboek Boek 6 - BWBR0005289"
+          },
+          "retrieved_at": "2027-01-02T11:11:30.361Z",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "sec_cik",
+      "checks": [
+        {
+          "key": "320193",
+          "url": "https://data.sec.gov/submissions/CIK0000320193.json",
+          "record": {
+            "name": "Apple Inc.",
+            "cik": "0000320193",
+            "tickers": "AAPL"
+          },
+          "retrieved_at": "2027-01-02T11:11:28.203Z",
+          "ok": true
+        },
+        {
+          "key": "789019",
+          "url": "https://data.sec.gov/submissions/CIK0000789019.json",
+          "record": {
+            "name": "MICROSOFT CORP",
+            "cik": "0000789019",
+            "tickers": "MSFT"
+          },
+          "retrieved_at": "2027-01-02T11:11:28.231Z",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "us_debt",
+      "checks": [
+        {
+          "key": "LATEST",
+          "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?sort=-record_date&page%5Bsize%5D=1",
+          "record": {
+            "as_of": "2026-12-30",
+            "currency": "USD",
+            "total": "40902130961921.10"
+          },
+          "retrieved_at": "2027-01-02T11:11:28.568Z",
+          "ok": true
+        },
+        {
+          "key": "2024-01-02",
+          "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?filter=record_date:eq:2024-01-02",
+          "record": {
+            "as_of": "2024-01-02",
+            "currency": "USD",
+            "total": "33990127522066.83"
+          },
+          "retrieved_at": "2027-01-02T11:11:28.794Z",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "us_register",
+      "checks": [
+        {
+          "key": "2021-01765",
+          "url": "https://www.federalregister.gov/api/v1/documents/2021-01765.json",
+          "record": {
+            "title": "Protecting Public Health and the Environment and Restoring Science To Tackle the Climate Crisis",
+            "publication_date": "2021-01-25",
+            "link": "https://www.govinfo.gov/content/pkg/FR-2021-01-25/pdf/2021-01765.pdf"
+          },
+          "retrieved_at": "2027-01-02T11:11:28.268Z",
+          "ok": true
+        },
+        {
+          "key": "2021-01766",
+          "url": "https://www.federalregister.gov/api/v1/documents/2021-01766.json",
+          "record": {
+            "title": "Protecting the Federal Workforce and Requiring Mask-Wearing",
+            "publication_date": "2021-01-25",
+            "link": "https://www.govinfo.gov/content/pkg/FR-2021-01-25/pdf/2021-01766.pdf"
+          },
+          "retrieved_at": "2027-01-02T11:11:28.320Z",
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "cpi": {
+    "url": "https://opendata.cbs.nl/ODataApi/OData/83131NED/TypedDataSet?$filter=Bestedingscategorieen%20eq%20%27T001112%20%20%27&$select=Perioden,CPI_1,Bestedingscategorieen",
+    "retrieved_at": "2027-01-02T11:11:31.090Z",
+    "values": {
+      "1996": 68.94,
+      "1997": 70.4,
+      "1998": 71.78,
+      "1999": 73.32,
+      "2000": 75.06,
+      "2001": 78.17,
+      "2002": 80.74,
+      "2003": 82.43,
+      "2004": 83.48,
+      "2005": 84.88,
+      "2006": 85.82,
+      "2007": 87.2,
+      "2008": 89.37,
+      "2009": 90.44,
+      "2010": 91.59,
+      "2011": 93.73,
+      "2012": 96.04,
+      "2013": 98.44,
+      "2014": 99.4,
+      "2015": 100,
+      "2016": 100.32,
+      "2017": 101.7,
+      "2018": 103.44,
+      "2019": 106.16,
+      "2020": 107.51,
+      "2021": 110.39,
+      "2022": 121.43,
+      "2023": 126.09,
+      "2024": 130.31,
+      "2025": 134.56
+    }
+  }
+}

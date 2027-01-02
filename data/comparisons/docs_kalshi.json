@@ -29,7 +29,7 @@
             "/margin-ws/websockets/connection-keep-alive"
           ],
           "sha256": "2db416d9aeacd24522a4e2e5bbbd2099d6d0847b0838b782ea85336c938cda3b",
-          "ms": 1324
+          "ms": 1154
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/getting_started/api_keys"
           ],
           "sha256": "a929cfb74d4037e3277ef38fdd6fd9ed0bca28d2b6b2bb65a326326e8fbc751a",
-          "ms": 437
+          "ms": 361
         }
       ],
       "passed": 2,
@@ -58,7 +58,7 @@
             "/welcome/index"
           ],
           "sha256": "6823963d406fc9af7ee3e3eaa5fc340f361bf53d57bb41bea8f28bd98e7867eb",
-          "ms": 152
+          "ms": 222
         },
         {
           "status": "pass",
@@ -68,7 +68,7 @@
             "/getting_started/mcp"
           ],
           "sha256": "6823963d406fc9af7ee3e3eaa5fc340f361bf53d57bb41bea8f28bd98e7867eb",
-          "ms": 2
+          "ms": 4
         }
       ],
       "passed": 2,
@@ -82,16 +82,16 @@
         {
           "status": "miss",
           "evidence": [],
-          "sha256": "baa51d76d21dd7757f40df0c327f7d330b987fd3ce67d52888bf42e6bb4fe4c5",
-          "ms": 122
+          "sha256": "dd90a39484a599f1b10d67dcb4218d09a5d464df5ab512e23bcf4f0cbf3f06c7",
+          "ms": 171
         },
         {
           "status": "pass",
           "evidence": [
             "/sdks/overview"
           ],
-          "sha256": "baa51d76d21dd7757f40df0c327f7d330b987fd3ce67d52888bf42e6bb4fe4c5",
-          "ms": 2
+          "sha256": "dd90a39484a599f1b10d67dcb4218d09a5d464df5ab512e23bcf4f0cbf3f06c7",
+          "ms": 4
         }
       ],
       "passed": 1,
@@ -112,7 +112,7 @@
             "/getting_started/concert_rfqs"
           ],
           "sha256": "0a3d1703b55e39c8d73ba2914df658af601df960b899fb7f6ce8c0ff5c040aa9",
-          "ms": 504
+          "ms": 401
         },
         {
           "status": "pass",
@@ -124,7 +124,7 @@
             "/cfbenchmarks/rest-passthrough"
           ],
           "sha256": "17ed765f80005c4ac70d317106b6be325c2f16b6b7c3c7eb80d09ad6ca990d44",
-          "ms": 554
+          "ms": 508
         }
       ],
       "archive": false,
@@ -132,5 +132,5 @@
       "complete": true
     }
   ],
-  "started_at": "2027-01-01T12:16:30.148001+00:00"
+  "started_at": "2027-01-02T11:11:31.384611+00:00"
 }

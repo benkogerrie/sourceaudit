@@ -36,7 +36,7 @@
             "vaswani"
           ],
           "sha256": "af8c8702f1c65b70972fefe2118fa8cc09a609999b1d612be5e02986162e6326",
-          "ms": 81
+          "ms": 129
         },
         {
           "status": "pass",
@@ -45,7 +45,7 @@
             "devlin"
           ],
           "sha256": "00ac10d15f7e4c93a875a3de3a08352e4e05511863be97ebacc7551573a1b337",
-          "ms": 47
+          "ms": 180
         }
       ],
       "passed": 2,
@@ -66,8 +66,8 @@
             "attention is all you need",
             "vaswani"
           ],
-          "sha256": "c1a9b4198aa3d79c2766ba4f719e68724b172a85080502576ddc5be88829c0ac",
-          "ms": 214
+          "sha256": "5b59c733926945482b4d46350bee2caf94139f50c2a08e8ec61435acaeecdd71",
+          "ms": 342
         },
         {
           "status": "pass",
@@ -75,8 +75,8 @@
             "bert",
             "devlin"
           ],
-          "sha256": "101da1553af8e1dad7096f1c3a8acf9f25861017034bc65513d0c7363191c781",
-          "ms": 159
+          "sha256": "782ac99a5a3995530fd2da0d239c2c4c1b4c96709946cd6f19d8187f0949ec7b",
+          "ms": 142
         }
       ],
       "passed": 2,
@@ -94,12 +94,12 @@
         {
           "status": "unavailable",
           "error": "HTTP 429",
-          "ms": 110
+          "ms": 146
         },
         {
           "status": "unavailable",
           "error": "HTTP 429",
-          "ms": 89
+          "ms": 123
         }
       ],
       "passed": 0,
@@ -121,7 +121,7 @@
             "vaswani"
           ],
           "sha256": "e8be2a6b798ad5347d9106b9005e8cd7c076ec8234367ef43c35078e3f9ecbbd",
-          "ms": 1238
+          "ms": 1107
         },
         {
           "status": "pass",
@@ -130,12 +130,12 @@
             "devlin"
           ],
           "sha256": "ea8296fa9b4a95187f65ef75f54587836c4cd3fe521330f4561b16a2e0d03d9b",
-          "ms": 208
+          "ms": 401
         }
       ],
       "passed": 2,
       "complete": true
     }
   ],
-  "started_at": "2027-01-01T12:16:30.148001+00:00"
+  "started_at": "2027-01-02T11:11:31.384611+00:00"
 }

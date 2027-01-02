@@ -29,7 +29,7 @@
             "/trading/combos/market-makers"
           ],
           "sha256": "27c5322b0112822673a7a803a91b557c241bdfd21c42616bdf2ba4192caa41c9",
-          "ms": 1041
+          "ms": 932
         },
         {
           "status": "pass",
@@ -41,7 +41,7 @@
             "/resources/error-codes"
           ],
           "sha256": "665483bba9f402ac933ae0d6e910d5788483cf1274c4bc45c9c357910da478c8",
-          "ms": 460
+          "ms": 389
         }
       ],
       "passed": 2,
@@ -61,8 +61,8 @@
             "/migrate/polymarket-v2/sdk-integrations",
             "/migrate/clob-sdk-to-unified-sdk"
           ],
-          "sha256": "ee8f68f3d4fe06b59662128012a6196ab73d5dab9dab784d345ba57b6680b6ed",
-          "ms": 130
+          "sha256": "dc0faaee283842aade7c7f3c8128cc18a29ceeece5b1fcf98835da767836e874",
+          "ms": 163
         },
         {
           "status": "pass",
@@ -73,8 +73,8 @@
             "/market-data/discover-markets",
             "/perps/learn-about-trading/markets"
           ],
-          "sha256": "ee8f68f3d4fe06b59662128012a6196ab73d5dab9dab784d345ba57b6680b6ed",
-          "ms": 0
+          "sha256": "dc0faaee283842aade7c7f3c8128cc18a29ceeece5b1fcf98835da767836e874",
+          "ms": 1
         }
       ],
       "passed": 2,
@@ -94,8 +94,8 @@
             "/migrate/polymarket-v2/sdk-integrations",
             "/cn/migrate/clob-sdk-to-unified-sdk"
           ],
-          "sha256": "002385865777dfb5b7ad086121fd5a0c627a61d6f1cd2c313cdd8d01092eb084",
-          "ms": 135
+          "sha256": "e663f274f304f83b0d316383a9c1dd43676802e35d767f0b491fc9aa2ff3bcd1",
+          "ms": 237
         },
         {
           "status": "pass",
@@ -106,8 +106,8 @@
             "/concepts/markets-events",
             "/api-reference/markets/list-markets"
           ],
-          "sha256": "002385865777dfb5b7ad086121fd5a0c627a61d6f1cd2c313cdd8d01092eb084",
-          "ms": 8
+          "sha256": "e663f274f304f83b0d316383a9c1dd43676802e35d767f0b491fc9aa2ff3bcd1",
+          "ms": 14
         }
       ],
       "passed": 2,
@@ -128,7 +128,7 @@
             "/market-data/realtime-data"
           ],
           "sha256": "abe74904b006bc814ed4cab6aff20cfc177a889445eeb56ba409937f41c37764",
-          "ms": 515
+          "ms": 664
         },
         {
           "status": "miss",
@@ -140,7 +140,7 @@
             "/market-data/discover-markets"
           ],
           "sha256": "86847bdae287449542d93771476fdd1985c7cc2d7173cb602de748921148af84",
-          "ms": 554
+          "ms": 650
         }
       ],
       "archive": false,
@@ -148,5 +148,5 @@
       "complete": true
     }
   ],
-  "started_at": "2027-01-01T12:16:30.148001+00:00"
+  "started_at": "2027-01-02T11:11:31.384611+00:00"
 }
