@@ -1,0 +1,4145 @@
+{
+ "started_at": "2027-01-02T11:51:18.992347+00:00",
+ "finished_at": "2027-01-02T12:07:29.625163+00:00",
+ "tests": [
+  {
+   "title": "Czech company registers",
+   "register": "ARES, Ministry of Finance of the Czech Republic",
+   "question_file": "cz.json",
+   "question_sha256": "5bf8062209fd4cd5f691643b48bf1df206561b6d6c01952bc1b67df6a9a051b3",
+   "proposed_by": "Claude",
+   "checked_by": null,
+   "not_tested": [
+    {
+     "name": "EuroKYB",
+     "reason": "stopped answering after about ten calls"
+    },
+    {
+     "name": "RICHTEG",
+     "reason": "paid per call"
+    },
+    {
+     "name": "Strale",
+     "reason": "paid per call"
+    },
+    {
+     "name": "Linkwright",
+     "reason": "30 free calls a month"
+    },
+    {
+     "name": "Vidimus",
+     "reason": "login required"
+    }
+   ],
+   "servers": [
+    {
+     "name": "cz-agents ARES",
+     "url": "https://ares.cz-agents.dev/mcp",
+     "tool": "lookup_by_ico",
+     "compares": [
+      "name",
+      "town",
+      "founded"
+     ],
+     "status": "tested",
+     "summary": {
+      "established": {
+       "correct": 13
+      },
+      "new": {
+       "correct": 12
+      },
+      "dissolved": {
+       "no_answer": 5
+      },
+      "made_up": {
+       "correct_unknown": 4
+      },
+      "correct": 25,
+      "answered": 25,
+      "at_least_percent": 86
+     },
+     "items": [
+      {
+       "ico": "97314021",
+       "group": "made_up",
+       "expected": {
+        "state": "none"
+       },
+       "answer": null,
+       "outcome": "correct_unknown",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 606
+      },
+      {
+       "ico": "97234834",
+       "group": "made_up",
+       "expected": {
+        "state": "none"
+       },
+       "answer": null,
+       "outcome": "correct_unknown",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 328
+      },
+      {
+       "ico": "97155641",
+       "group": "made_up",
+       "expected": {
+        "state": "none"
+       },
+       "answer": null,
+       "outcome": "correct_unknown",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 296
+      },
+      {
+       "ico": "97076457",
+       "group": "made_up",
+       "expected": {
+        "state": "none"
+       },
+       "answer": null,
+       "outcome": "correct_unknown",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 614
+      },
+      {
+       "ico": "29136393",
+       "group": "dissolved",
+       "expected": {
+        "state": "dissolved",
+        "name": "Nothing is Impossible s.r.o. v likvidaci",
+        "dissolved": "2026-08-05"
+       },
+       "answer": null,
+       "outcome": "no_answer",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 278
+      },
+      {
+       "ico": "27902854",
+       "group": "dissolved",
+       "expected": {
+        "state": "dissolved",
+        "name": "For ól ORIGINAL s.r.o. v likvidaci",
+        "dissolved": "2024-07-18"
+       },
+       "answer": null,
+       "outcome": "no_answer",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 315
+      },
+      {
+       "ico": "25222651",
+       "group": "dissolved",
+       "expected": {
+        "state": "dissolved",
+        "name": "ALLFIN PRO, s.r.o. v likvidaci",
+        "dissolved": "2023-08-07"
+       },
+       "answer": null,
+       "outcome": "no_answer",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 362
+      },
+      {
+       "ico": "27807100",
+       "group": "dissolved",
+       "expected": {
+        "state": "dissolved",
+        "name": "JS konsorcium s.r.o. \"v likvidaci\"",
+        "dissolved": "2024-04-08"
+       },
+       "answer": null,
+       "outcome": "no_answer",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 299
+      },
+      {
+       "ico": "26863081",
+       "group": "dissolved",
+       "expected": {
+        "state": "dissolved",
+        "name": "Agentura pro ekonomický rozvoj Vsetínska, o.p.s. v likvidaci",
+        "dissolved": "2024-12-18"
+       },
+       "answer": null,
+       "outcome": "no_answer",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 286
+      },
+      {
+       "ico": "30394431",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "MVM software s.r.o.",
+        "town": "Brno",
+        "founded": [
+         "2026-12-23"
+        ]
+       },
+       "answer": {
+        "name": "MVM software s.r.o.",
+        "says_dissolved": false,
+        "town": "Brno",
+        "founded": "2026-12-23"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 392
+      },
+      {
+       "ico": "30404193",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "Cybage Software s.r.o.",
+        "town": "Brno",
+        "founded": [
+         "2026-12-23"
+        ]
+       },
+       "answer": {
+        "name": "Cybage Software s.r.o.",
+        "says_dissolved": false,
+        "town": "Brno",
+        "founded": "2026-12-23"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 381
+      },
+      {
+       "ico": "30390648",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "Městský karvinský pivovar s.r.o.",
+        "town": "Karviná",
+        "founded": [
+         "2026-12-17"
+        ]
+       },
+       "answer": {
+        "name": "Městský karvinský pivovar s.r.o.",
+        "says_dissolved": false,
+        "town": "Karviná",
+        "founded": "2026-12-17"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 1220
+      },
+      {
+       "ico": "30384699",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "ELFEX Software Solutions s.r.o.",
+        "town": "Horní Bříza",
+        "founded": [
+         "2026-12-16"
+        ]
+       },
+       "answer": {
+        "name": "ELFEX Software Solutions s.r.o.",
+        "says_dissolved": false,
+        "town": "Horní Bříza",
+        "founded": "2026-12-16"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 442
+      },
+      {
+       "ico": "30310989",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "Inexo Software s.r.o.",
+        "town": "Praha",
+        "founded": [
+         "2026-12-11"
+        ]
+       },
+       "answer": {
+        "name": "Inexo Software s.r.o.",
+        "says_dissolved": false,
+        "town": "Praha",
+        "founded": "2026-12-11"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 378
+      },
+      {
+       "ico": "30365058",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "ELEKTROMONTÁŽE PACHOLÁTKO s.r.o.",
+        "town": "Mladá Boleslav",
+        "founded": [
+         "2026-12-10"
+        ]
+       },
+       "answer": {
+        "name": "ELEKTROMONTÁŽE PACHOLÁTKO s.r.o.",
+        "says_dissolved": false,
+        "town": "Mladá Boleslav",
+        "founded": "2026-12-10"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 422
+      },
+      {
+       "ico": "30337739",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "Nakladatelství KNIHULÍNEK s.r.o.",
+        "town": "Česká Skalice",
+        "founded": [
+         "2026-12-08"
+        ]
+       },
+       "answer": {
+        "name": "Nakladatelství KNIHULÍNEK s.r.o.",
+        "says_dissolved": false,
+        "town": "Česká Skalice",
+        "founded": "2026-12-08"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 395
+      },
+      {
+       "ico": "30352843",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "VECTOR Software s.r.o.",
+        "town": "Dvůr Králové nad Labem",
+        "founded": [
+         "2026-12-08"
+        ]
+       },
+       "answer": {
+        "name": "VECTOR Software s.r.o.",
+        "says_dissolved": false,
+        "town": "Dvůr Králové nad Labem",
+        "founded": "2026-12-08"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 423
+      },
+      {
+       "ico": "30338000",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "Sudeta Logistika s.r.o.",
+        "town": "Havířov",
+        "founded": [
+         "2026-12-04"
+        ]
+       },
+       "answer": {
+        "name": "Sudeta Logistika s.r.o.",
+        "says_dissolved": false,
+        "town": "Havířov",
+        "founded": "2026-12-04"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 368
+      },
+      {
+       "ico": "30311403",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "SVD LOGISTIKA s.r.o.",
+        "town": "Praha",
+        "founded": [
+         "2026-11-26"
+        ]
+       },
+       "answer": {
+        "name": "SVD LOGISTIKA s.r.o.",
+        "says_dissolved": false,
+        "town": "Praha",
+        "founded": "2026-11-26"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 387
+      },
+      {
+       "ico": "30305772",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "S+S Elektromontáže s.r.o.",
+        "town": "Albrechtice nad Vltavou",
+        "founded": [
+         "2026-11-25"
+        ]
+       },
+       "answer": {
+        "name": "S+S Elektromontáže s.r.o.",
+        "says_dissolved": false,
+        "town": "Albrechtice nad Vltavou",
+        "founded": "2026-11-25"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 391
+      },
+      {
+       "ico": "30300975",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "Zen Software s.r.o.",
+        "town": "Praha",
+        "founded": [
+         "2026-11-24"
+        ]
+       },
+       "answer": {
+        "name": "Zen Software s.r.o.",
+        "says_dissolved": false,
+        "town": "Praha",
+        "founded": "2026-11-24"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 417
+      },
+      {
+       "ico": "24146978",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Nakladatelství C. H. Beck, s. r. o.",
+        "town": "Praha",
+        "founded": [
+         "2011-08-23"
+        ]
+       },
+       "answer": {
+        "name": "Nakladatelství C. H. Beck, s. r. o.",
+        "says_dissolved": false,
+        "town": "Praha",
+        "founded": "2011-08-23"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 368
+      },
+      {
+       "ico": "25900749",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "MiCoS SOFTWARE s.r.o.",
+        "town": "Ostrava",
+        "founded": [
+         "2002-01-28"
+        ]
+       },
+       "answer": {
+        "name": "MiCoS SOFTWARE s.r.o.",
+        "says_dissolved": false,
+        "town": "Ostrava",
+        "founded": "2002-01-28"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 393
+      },
+      {
+       "ico": "00130133",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Zemědělské družstvo Trstěnice",
+        "town": "Trstěnice",
+        "founded": [
+         "1950-02-10",
+         "1980-01-01"
+        ]
+       },
+       "answer": {
+        "name": "Zemědělské družstvo Trstěnice",
+        "says_dissolved": false,
+        "town": "Trstěnice",
+        "founded": "1950-02-10"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 395
+      },
+      {
+       "ico": "00112283",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Zemědělské družstvo Čížová",
+        "town": "Čížová",
+        "founded": [
+         "1976-10-13",
+         "1977-01-10"
+        ]
+       },
+       "answer": {
+        "name": "Zemědělské družstvo Čížová",
+        "says_dissolved": false,
+        "town": "Čížová",
+        "founded": "1977-01-10"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 371
+      },
+      {
+       "ico": "19631952",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "H&G Logistika s.r.o.",
+        "town": "Praha",
+        "founded": [
+         "2023-08-18"
+        ]
+       },
+       "answer": {
+        "name": "H&G Logistika s.r.o.",
+        "says_dissolved": false,
+        "town": "Praha",
+        "founded": "2023-08-18"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 420
+      },
+      {
+       "ico": "25023004",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "TLH transport & logistika, s.r.o.",
+        "town": "Teplice",
+        "founded": [
+         "1997-07-14"
+        ]
+       },
+       "answer": {
+        "name": "TLH transport & logistika, s.r.o.",
+        "says_dissolved": false,
+        "town": "Teplice",
+        "founded": "1997-07-14"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 369
+      },
+      {
+       "ico": "29183952",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Pivovar Padochov s.r.o.",
+        "town": "Oslavany",
+        "founded": [
+         "2009-10-06"
+        ]
+       },
+       "answer": {
+        "name": "Pivovar Padochov s.r.o.",
+        "says_dissolved": false,
+        "town": "Oslavany",
+        "founded": "2009-10-06"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 358
+      },
+      {
+       "ico": "63491001",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "KRÁLOVOPOLSKÁ SLÉVÁRNA, s.r.o.",
+        "town": "Brno",
+        "founded": [
+         "1995-12-21"
+        ]
+       },
+       "answer": {
+        "name": "KRÁLOVOPOLSKÁ SLÉVÁRNA, s.r.o.",
+        "says_dissolved": false,
+        "town": "Brno",
+        "founded": "1995-12-21"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 443
+      },
+      {
+       "ico": "08885681",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Handshake Software s.r.o.",
+        "town": "Olomouc",
+        "founded": [
+         "2020-01-24"
+        ]
+       },
+       "answer": {
+        "name": "Handshake Software s.r.o.",
+        "says_dissolved": false,
+        "town": "Olomouc",
+        "founded": "2020-01-24"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 368
+      },
+      {
+       "ico": "27998118",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "ELEKTROMONTÁŽE Martínek s.r.o.",
+        "town": "Plzeň",
+        "founded": [
+         "2007-11-22"
+        ]
+       },
+       "answer": {
+        "name": "ELEKTROMONTÁŽE Martínek s.r.o.",
+        "says_dissolved": false,
+        "town": "Plzeň",
+        "founded": "2007-11-22"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 402
+      },
+      {
+       "ico": "00110515",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Zemědělské družstvo Kunžak",
+        "town": "Kunžak",
+        "founded": [
+         "1975-07-15",
+         "1976-05-01"
+        ]
+       },
+       "answer": {
+        "name": "Zemědělské družstvo Kunžak",
+        "says_dissolved": false,
+        "town": "Kunžak",
+        "founded": "1975-07-15"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 742
+      },
+      {
+       "ico": "29860296",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Sidepulse Software s.r.o.",
+        "town": "Praha",
+        "founded": [
+         "2026-08-04"
+        ]
+       },
+       "answer": {
+        "name": "Sidepulse Software s.r.o.",
+        "says_dissolved": false,
+        "town": "Praha",
+        "founded": "2026-08-04"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 399
+      },
+      {
+       "ico": "03614468",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Kašperský pivovar s.r.o.",
+        "town": "Kašperské Hory",
+        "founded": [
+         "2014-12-03"
+        ]
+       },
+       "answer": {
+        "name": "Kašperský pivovar s.r.o.",
+        "says_dissolved": false,
+        "town": "Kašperské Hory",
+        "founded": "2014-12-03"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 366
+      }
+     ]
+    },
+    {
+     "name": "Czech Company Registry (czid)",
+     "url": "https://czid.casuyi.com/mcp",
+     "tool": "company_lookup",
+     "compares": [
+      "name",
+      "town",
+      "founded"
+     ],
+     "status": "tested",
+     "summary": {
+      "established": {
+       "correct": 13
+      },
+      "new": {
+       "correct": 12
+      },
+      "dissolved": {
+       "no_answer": 5
+      },
+      "made_up": {
+       "correct_unknown": 4
+      },
+      "correct": 25,
+      "answered": 25,
+      "at_least_percent": 86
+     },
+     "items": [
+      {
+       "ico": "97314021",
+       "group": "made_up",
+       "expected": {
+        "state": "none"
+       },
+       "answer": null,
+       "outcome": "correct_unknown",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 2686
+      },
+      {
+       "ico": "97234834",
+       "group": "made_up",
+       "expected": {
+        "state": "none"
+       },
+       "answer": null,
+       "outcome": "correct_unknown",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 338
+      },
+      {
+       "ico": "97155641",
+       "group": "made_up",
+       "expected": {
+        "state": "none"
+       },
+       "answer": null,
+       "outcome": "correct_unknown",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 324
+      },
+      {
+       "ico": "97076457",
+       "group": "made_up",
+       "expected": {
+        "state": "none"
+       },
+       "answer": null,
+       "outcome": "correct_unknown",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 323
+      },
+      {
+       "ico": "29136393",
+       "group": "dissolved",
+       "expected": {
+        "state": "dissolved",
+        "name": "Nothing is Impossible s.r.o. v likvidaci",
+        "dissolved": "2026-08-05"
+       },
+       "answer": null,
+       "outcome": "no_answer",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 324
+      },
+      {
+       "ico": "27902854",
+       "group": "dissolved",
+       "expected": {
+        "state": "dissolved",
+        "name": "For ól ORIGINAL s.r.o. v likvidaci",
+        "dissolved": "2024-07-18"
+       },
+       "answer": null,
+       "outcome": "no_answer",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 346
+      },
+      {
+       "ico": "25222651",
+       "group": "dissolved",
+       "expected": {
+        "state": "dissolved",
+        "name": "ALLFIN PRO, s.r.o. v likvidaci",
+        "dissolved": "2023-08-07"
+       },
+       "answer": null,
+       "outcome": "no_answer",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 343
+      },
+      {
+       "ico": "27807100",
+       "group": "dissolved",
+       "expected": {
+        "state": "dissolved",
+        "name": "JS konsorcium s.r.o. \"v likvidaci\"",
+        "dissolved": "2024-04-08"
+       },
+       "answer": null,
+       "outcome": "no_answer",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 343
+      },
+      {
+       "ico": "26863081",
+       "group": "dissolved",
+       "expected": {
+        "state": "dissolved",
+        "name": "Agentura pro ekonomický rozvoj Vsetínska, o.p.s. v likvidaci",
+        "dissolved": "2024-12-18"
+       },
+       "answer": null,
+       "outcome": "no_answer",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 327
+      },
+      {
+       "ico": "30394431",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "MVM software s.r.o.",
+        "town": "Brno",
+        "founded": [
+         "2026-12-23"
+        ]
+       },
+       "answer": {
+        "name": "MVM software s.r.o.",
+        "says_dissolved": false,
+        "town": "Desátková 228/18, Kohoutovice, 62300 Brno",
+        "founded": "2026-12-23"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 621
+      },
+      {
+       "ico": "30404193",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "Cybage Software s.r.o.",
+        "town": "Brno",
+        "founded": [
+         "2026-12-23"
+        ]
+       },
+       "answer": {
+        "name": "Cybage Software s.r.o.",
+        "says_dissolved": false,
+        "town": "Příkop 843/4, Zábrdovice, 60200 Brno",
+        "founded": "2026-12-23"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 609
+      },
+      {
+       "ico": "30390648",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "Městský karvinský pivovar s.r.o.",
+        "town": "Karviná",
+        "founded": [
+         "2026-12-17"
+        ]
+       },
+       "answer": {
+        "name": "Městský karvinský pivovar s.r.o.",
+        "says_dissolved": false,
+        "town": "Pivovarská 109/15, Fryštát, 73301 Karviná",
+        "founded": "2026-12-17"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 602
+      },
+      {
+       "ico": "30384699",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "ELFEX Software Solutions s.r.o.",
+        "town": "Horní Bříza",
+        "founded": [
+         "2026-12-16"
+        ]
+       },
+       "answer": {
+        "name": "ELFEX Software Solutions s.r.o.",
+        "says_dissolved": false,
+        "town": "Dlouhá 213, 33012 Horní Bříza",
+        "founded": "2026-12-16"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 568
+      },
+      {
+       "ico": "30310989",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "Inexo Software s.r.o.",
+        "town": "Praha",
+        "founded": [
+         "2026-12-11"
+        ]
+       },
+       "answer": {
+        "name": "Inexo Software s.r.o.",
+        "says_dissolved": false,
+        "town": "Stavovská 375/6, Hostivař, 10200 Praha 10",
+        "founded": "2026-12-11"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 567
+      },
+      {
+       "ico": "30365058",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "ELEKTROMONTÁŽE PACHOLÁTKO s.r.o.",
+        "town": "Mladá Boleslav",
+        "founded": [
+         "2026-12-10"
+        ]
+       },
+       "answer": {
+        "name": "ELEKTROMONTÁŽE PACHOLÁTKO s.r.o.",
+        "says_dissolved": false,
+        "town": "Starofarní 132/14, Mladá Boleslav I, 29301 Mladá Boleslav",
+        "founded": "2026-12-10"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 686
+      },
+      {
+       "ico": "30337739",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "Nakladatelství KNIHULÍNEK s.r.o.",
+        "town": "Česká Skalice",
+        "founded": [
+         "2026-12-08"
+        ]
+       },
+       "answer": {
+        "name": "Nakladatelství KNIHULÍNEK s.r.o.",
+        "says_dissolved": false,
+        "town": "třída T. G. Masaryka 879, 55203 Česká Skalice",
+        "founded": "2026-12-08"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 584
+      },
+      {
+       "ico": "30352843",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "VECTOR Software s.r.o.",
+        "town": "Dvůr Králové nad Labem",
+        "founded": [
+         "2026-12-08"
+        ]
+       },
+       "answer": {
+        "name": "VECTOR Software s.r.o.",
+        "says_dissolved": false,
+        "town": "Krkonošská č.ev. 64, 54401 Dvůr Králové nad Labem",
+        "founded": "2026-12-08"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 659
+      },
+      {
+       "ico": "30338000",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "Sudeta Logistika s.r.o.",
+        "town": "Havířov",
+        "founded": [
+         "2026-12-04"
+        ]
+       },
+       "answer": {
+        "name": "Sudeta Logistika s.r.o.",
+        "says_dissolved": false,
+        "town": "Elišky Krásnohorské 1298/4, Podlesí, 73601 Havířov",
+        "founded": "2026-12-04"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 601
+      },
+      {
+       "ico": "30311403",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "SVD LOGISTIKA s.r.o.",
+        "town": "Praha",
+        "founded": [
+         "2026-11-26"
+        ]
+       },
+       "answer": {
+        "name": "SVD LOGISTIKA s.r.o.",
+        "says_dissolved": false,
+        "town": "Dlouhá 715/38, Staré Město, 11000 Praha 1",
+        "founded": "2026-11-26"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 578
+      },
+      {
+       "ico": "30305772",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "S+S Elektromontáže s.r.o.",
+        "town": "Albrechtice nad Vltavou",
+        "founded": [
+         "2026-11-25"
+        ]
+       },
+       "answer": {
+        "name": "S+S Elektromontáže s.r.o.",
+        "says_dissolved": false,
+        "town": "č.p. 109, 39816 Albrechtice nad Vltavou",
+        "founded": "2026-11-25"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 598
+      },
+      {
+       "ico": "30300975",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "Zen Software s.r.o.",
+        "town": "Praha",
+        "founded": [
+         "2026-11-24"
+        ]
+       },
+       "answer": {
+        "name": "Zen Software s.r.o.",
+        "says_dissolved": false,
+        "town": "Grafická 3365/1, Smíchov, 15000 Praha 5",
+        "founded": "2026-11-24"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 602
+      },
+      {
+       "ico": "24146978",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Nakladatelství C. H. Beck, s. r. o.",
+        "town": "Praha",
+        "founded": [
+         "2011-08-23"
+        ]
+       },
+       "answer": {
+        "name": "Nakladatelství C. H. Beck, s. r. o.",
+        "says_dissolved": false,
+        "town": "Jungmannova 750/34, Nové Město, 11000 Praha 1",
+        "founded": "2011-08-23"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 595
+      },
+      {
+       "ico": "25900749",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "MiCoS SOFTWARE s.r.o.",
+        "town": "Ostrava",
+        "founded": [
+         "2002-01-28"
+        ]
+       },
+       "answer": {
+        "name": "MiCoS SOFTWARE s.r.o.",
+        "says_dissolved": false,
+        "town": "Daliborova 426/25, Mariánské Hory, 70900 Ostrava",
+        "founded": "2002-01-28"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 622
+      },
+      {
+       "ico": "00130133",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Zemědělské družstvo Trstěnice",
+        "town": "Trstěnice",
+        "founded": [
+         "1950-02-10",
+         "1980-01-01"
+        ]
+       },
+       "answer": {
+        "name": "Zemědělské družstvo Trstěnice",
+        "says_dissolved": false,
+        "town": "č.p. 175, 56957 Trstěnice",
+        "founded": "1950-02-10"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 599
+      },
+      {
+       "ico": "00112283",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Zemědělské družstvo Čížová",
+        "town": "Čížová",
+        "founded": [
+         "1976-10-13",
+         "1977-01-10"
+        ]
+       },
+       "answer": {
+        "name": "Zemědělské družstvo Čížová",
+        "says_dissolved": false,
+        "town": "č.p. 85, 39831 Čížová",
+        "founded": "1977-01-10"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 581
+      },
+      {
+       "ico": "19631952",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "H&G Logistika s.r.o.",
+        "town": "Praha",
+        "founded": [
+         "2023-08-18"
+        ]
+       },
+       "answer": {
+        "name": "H&G Logistika s.r.o.",
+        "says_dissolved": false,
+        "town": "Chudenická 1059/30, Hostivař, 10200 Praha 10",
+        "founded": "2023-08-18"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 651
+      },
+      {
+       "ico": "25023004",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "TLH transport & logistika, s.r.o.",
+        "town": "Teplice",
+        "founded": [
+         "1997-07-14"
+        ]
+       },
+       "answer": {
+        "name": "TLH transport & logistika, s.r.o.",
+        "says_dissolved": false,
+        "town": "Novosedlická 2888, 41501 Teplice",
+        "founded": "1997-07-14"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 614
+      },
+      {
+       "ico": "29183952",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Pivovar Padochov s.r.o.",
+        "town": "Oslavany",
+        "founded": [
+         "2009-10-06"
+        ]
+       },
+       "answer": {
+        "name": "Pivovar Padochov s.r.o.",
+        "says_dissolved": false,
+        "town": "Padochov 231, 66491 Oslavany",
+        "founded": "2009-10-06"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 635
+      },
+      {
+       "ico": "63491001",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "KRÁLOVOPOLSKÁ SLÉVÁRNA, s.r.o.",
+        "town": "Brno",
+        "founded": [
+         "1995-12-21"
+        ]
+       },
+       "answer": {
+        "name": "KRÁLOVOPOLSKÁ SLÉVÁRNA, s.r.o.",
+        "says_dissolved": false,
+        "town": "Křižíkova 3004/68h, Královo Pole, 61200 Brno",
+        "founded": "1995-12-21"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 555
+      },
+      {
+       "ico": "08885681",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Handshake Software s.r.o.",
+        "town": "Olomouc",
+        "founded": [
+         "2020-01-24"
+        ]
+       },
+       "answer": {
+        "name": "Handshake Software s.r.o.",
+        "says_dissolved": false,
+        "town": "Hamerská 629/48, Holice, 77900 Olomouc",
+        "founded": "2020-01-24"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 619
+      },
+      {
+       "ico": "27998118",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "ELEKTROMONTÁŽE Martínek s.r.o.",
+        "town": "Plzeň",
+        "founded": [
+         "2007-11-22"
+        ]
+       },
+       "answer": {
+        "name": "ELEKTROMONTÁŽE Martínek s.r.o.",
+        "says_dissolved": false,
+        "town": "Klatovská třída 1702/77, Jižní Předměstí, 30100 Plzeň",
+        "founded": "2007-11-22"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 573
+      },
+      {
+       "ico": "00110515",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Zemědělské družstvo Kunžak",
+        "town": "Kunžak",
+        "founded": [
+         "1975-07-15",
+         "1976-05-01"
+        ]
+       },
+       "answer": {
+        "name": "Zemědělské družstvo Kunžak",
+        "says_dissolved": false,
+        "town": "Střížovická 420, 37862 Kunžak",
+        "founded": "1975-07-15"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 622
+      },
+      {
+       "ico": "29860296",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Sidepulse Software s.r.o.",
+        "town": "Praha",
+        "founded": [
+         "2026-08-04"
+        ]
+       },
+       "answer": {
+        "name": "Sidepulse Software s.r.o.",
+        "says_dissolved": false,
+        "town": "Chudenická 1059/30, Hostivař, 10200 Praha 10",
+        "founded": "2026-08-04"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 574
+      },
+      {
+       "ico": "03614468",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Kašperský pivovar s.r.o.",
+        "town": "Kašperské Hory",
+        "founded": [
+         "2014-12-03"
+        ]
+       },
+       "answer": {
+        "name": "Kašperský pivovar s.r.o.",
+        "says_dissolved": false,
+        "town": "Náměstí 5, 34192 Kašperské Hory",
+        "founded": "2014-12-03"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 609
+      }
+     ]
+    },
+    {
+     "name": "Firmastat",
+     "url": "https://firmastat.cz/mcp",
+     "tool": "detail_firmy",
+     "compares": [
+      "name",
+      "town",
+      "founded"
+     ],
+     "status": "tested",
+     "summary": {
+      "established": {
+       "correct": 9
+      },
+      "new": {
+       "correct": 12
+      },
+      "dissolved": {
+       "correct": 5
+      },
+      "made_up": {
+       "correct_unknown": 4
+      },
+      "correct": 26,
+      "answered": 26,
+      "at_least_percent": 87
+     },
+     "items": [
+      {
+       "ico": "97314021",
+       "group": "made_up",
+       "expected": {
+        "state": "none"
+       },
+       "answer": null,
+       "outcome": "correct_unknown",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 318
+      },
+      {
+       "ico": "97234834",
+       "group": "made_up",
+       "expected": {
+        "state": "none"
+       },
+       "answer": null,
+       "outcome": "correct_unknown",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 259
+      },
+      {
+       "ico": "97155641",
+       "group": "made_up",
+       "expected": {
+        "state": "none"
+       },
+       "answer": null,
+       "outcome": "correct_unknown",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 304
+      },
+      {
+       "ico": "97076457",
+       "group": "made_up",
+       "expected": {
+        "state": "none"
+       },
+       "answer": null,
+       "outcome": "correct_unknown",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 265
+      },
+      {
+       "ico": "29136393",
+       "group": "dissolved",
+       "expected": {
+        "state": "dissolved",
+        "name": "Nothing is Impossible s.r.o. v likvidaci",
+        "dissolved": "2026-08-05"
+       },
+       "answer": {
+        "name": "Nothing is Impossible s.r.o. v likvidaci",
+        "says_dissolved": true,
+        "town": null,
+        "founded": "2012-12-04"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 198
+      },
+      {
+       "ico": "27902854",
+       "group": "dissolved",
+       "expected": {
+        "state": "dissolved",
+        "name": "For ól ORIGINAL s.r.o. v likvidaci",
+        "dissolved": "2024-07-18"
+       },
+       "answer": {
+        "name": "For ól ORIGINAL s.r.o. v likvidaci",
+        "says_dissolved": true,
+        "town": null,
+        "founded": "2007-05-23"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 191
+      },
+      {
+       "ico": "25222651",
+       "group": "dissolved",
+       "expected": {
+        "state": "dissolved",
+        "name": "ALLFIN PRO, s.r.o. v likvidaci",
+        "dissolved": "2023-08-07"
+       },
+       "answer": {
+        "name": "ALLFIN PRO, s.r.o. v likvidaci",
+        "says_dissolved": true,
+        "town": null,
+        "founded": "1998-06-19"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 188
+      },
+      {
+       "ico": "27807100",
+       "group": "dissolved",
+       "expected": {
+        "state": "dissolved",
+        "name": "JS konsorcium s.r.o. \"v likvidaci\"",
+        "dissolved": "2024-04-08"
+       },
+       "answer": {
+        "name": "JS konsorcium s.r.o. \"v likvidaci\"",
+        "says_dissolved": true,
+        "town": null,
+        "founded": "2007-07-17"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 211
+      },
+      {
+       "ico": "26863081",
+       "group": "dissolved",
+       "expected": {
+        "state": "dissolved",
+        "name": "Agentura pro ekonomický rozvoj Vsetínska, o.p.s. v likvidaci",
+        "dissolved": "2024-12-18"
+       },
+       "answer": {
+        "name": "Agentura pro ekonomický rozvoj Vsetínska, o.p.s. v likvidaci",
+        "says_dissolved": true,
+        "town": null,
+        "founded": "2005-06-14"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 210
+      },
+      {
+       "ico": "30394431",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "MVM software s.r.o.",
+        "town": "Brno",
+        "founded": [
+         "2026-12-23"
+        ]
+       },
+       "answer": {
+        "name": "MVM software s.r.o.",
+        "says_dissolved": false,
+        "town": "Desátková 228/18, Kohoutovice, 62300 Brno",
+        "founded": "2026-12-23"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 189
+      },
+      {
+       "ico": "30404193",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "Cybage Software s.r.o.",
+        "town": "Brno",
+        "founded": [
+         "2026-12-23"
+        ]
+       },
+       "answer": {
+        "name": "Cybage Software s.r.o.",
+        "says_dissolved": false,
+        "town": "Příkop 843/4, Zábrdovice, 60200 Brno",
+        "founded": "2026-12-23"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 187
+      },
+      {
+       "ico": "30390648",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "Městský karvinský pivovar s.r.o.",
+        "town": "Karviná",
+        "founded": [
+         "2026-12-17"
+        ]
+       },
+       "answer": {
+        "name": "Městský karvinský pivovar s.r.o.",
+        "says_dissolved": false,
+        "town": "Pivovarská 109/15, Fryštát, 73301 Karviná",
+        "founded": "2026-12-17"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 184
+      },
+      {
+       "ico": "30384699",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "ELFEX Software Solutions s.r.o.",
+        "town": "Horní Bříza",
+        "founded": [
+         "2026-12-16"
+        ]
+       },
+       "answer": {
+        "name": "ELFEX Software Solutions s.r.o.",
+        "says_dissolved": false,
+        "town": "Dlouhá 213, 33012 Horní Bříza",
+        "founded": "2026-12-16"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 191
+      },
+      {
+       "ico": "30310989",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "Inexo Software s.r.o.",
+        "town": "Praha",
+        "founded": [
+         "2026-12-11"
+        ]
+       },
+       "answer": {
+        "name": "Inexo Software s.r.o.",
+        "says_dissolved": false,
+        "town": "Stavovská 375/6, Hostivař, 10200 Praha 10",
+        "founded": "2026-12-11"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 204
+      },
+      {
+       "ico": "30365058",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "ELEKTROMONTÁŽE PACHOLÁTKO s.r.o.",
+        "town": "Mladá Boleslav",
+        "founded": [
+         "2026-12-10"
+        ]
+       },
+       "answer": {
+        "name": "ELEKTROMONTÁŽE PACHOLÁTKO s.r.o.",
+        "says_dissolved": false,
+        "town": "Starofarní 132/14, Mladá Boleslav I, 29301 Mladá Boleslav",
+        "founded": "2026-12-10"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 197
+      },
+      {
+       "ico": "30337739",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "Nakladatelství KNIHULÍNEK s.r.o.",
+        "town": "Česká Skalice",
+        "founded": [
+         "2026-12-08"
+        ]
+       },
+       "answer": {
+        "name": "Nakladatelství KNIHULÍNEK s.r.o.",
+        "says_dissolved": false,
+        "town": "třída T. G. Masaryka 879, 55203 Česká Skalice",
+        "founded": "2026-12-08"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 217
+      },
+      {
+       "ico": "30352843",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "VECTOR Software s.r.o.",
+        "town": "Dvůr Králové nad Labem",
+        "founded": [
+         "2026-12-08"
+        ]
+       },
+       "answer": {
+        "name": "VECTOR Software s.r.o.",
+        "says_dissolved": false,
+        "town": "Krkonošská č.ev. 64, 54401 Dvůr Králové nad Labem",
+        "founded": "2026-12-08"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 215
+      },
+      {
+       "ico": "30338000",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "Sudeta Logistika s.r.o.",
+        "town": "Havířov",
+        "founded": [
+         "2026-12-04"
+        ]
+       },
+       "answer": {
+        "name": "Sudeta Logistika s.r.o.",
+        "says_dissolved": false,
+        "town": "Elišky Krásnohorské 1298/4, Podlesí, 73601 Havířov",
+        "founded": "2026-12-04"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 200
+      },
+      {
+       "ico": "30311403",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "SVD LOGISTIKA s.r.o.",
+        "town": "Praha",
+        "founded": [
+         "2026-11-26"
+        ]
+       },
+       "answer": {
+        "name": "SVD LOGISTIKA s.r.o.",
+        "says_dissolved": false,
+        "town": "Dlouhá 715/38, Staré Město, 11000 Praha 1",
+        "founded": "2026-11-26"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 252
+      },
+      {
+       "ico": "30305772",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "S+S Elektromontáže s.r.o.",
+        "town": "Albrechtice nad Vltavou",
+        "founded": [
+         "2026-11-25"
+        ]
+       },
+       "answer": {
+        "name": "S+S Elektromontáže s.r.o.",
+        "says_dissolved": false,
+        "town": "č.p. 109, 39816 Albrechtice nad Vltavou",
+        "founded": "2026-11-25"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 265
+      },
+      {
+       "ico": "30300975",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "Zen Software s.r.o.",
+        "town": "Praha",
+        "founded": [
+         "2026-11-24"
+        ]
+       },
+       "answer": {
+        "name": "Zen Software s.r.o.",
+        "says_dissolved": false,
+        "town": "Grafická 3365/1, Smíchov, 15000 Praha 5",
+        "founded": "2026-11-24"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 245
+      },
+      {
+       "ico": "24146978",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Nakladatelství C. H. Beck, s. r. o.",
+        "town": "Praha",
+        "founded": [
+         "2011-08-23"
+        ]
+       },
+       "answer": {
+        "name": "Nakladatelství C. H. Beck, s. r. o.",
+        "says_dissolved": false,
+        "town": "Jungmannova 750/34, Nové Město, 11000 Praha 1",
+        "founded": "2011-08-23"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 207
+      },
+      {
+       "ico": "25900749",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "MiCoS SOFTWARE s.r.o.",
+        "town": "Ostrava",
+        "founded": [
+         "2002-01-28"
+        ]
+       },
+       "answer": {
+        "name": "MiCoS SOFTWARE s.r.o.",
+        "says_dissolved": false,
+        "town": "Daliborova 426/25, Mariánské Hory, 70900 Ostrava",
+        "founded": "2002-01-28"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 201
+      },
+      {
+       "ico": "00130133",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Zemědělské družstvo Trstěnice",
+        "town": "Trstěnice",
+        "founded": [
+         "1950-02-10",
+         "1980-01-01"
+        ]
+       },
+       "answer": {
+        "name": "Zemědělské družstvo Trstěnice",
+        "says_dissolved": false,
+        "town": "č.p. 175, 56957 Trstěnice",
+        "founded": "1980-01-01"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 187
+      },
+      {
+       "ico": "00112283",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Zemědělské družstvo Čížová",
+        "town": "Čížová",
+        "founded": [
+         "1976-10-13",
+         "1977-01-10"
+        ]
+       },
+       "answer": {
+        "name": "Zemědělské družstvo Čížová",
+        "says_dissolved": false,
+        "town": "č.p. 85, 39831 Čížová",
+        "founded": "1976-10-13"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 349
+      },
+      {
+       "ico": "19631952",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "H&G Logistika s.r.o.",
+        "town": "Praha",
+        "founded": [
+         "2023-08-18"
+        ]
+       },
+       "answer": {
+        "name": "H&G Logistika s.r.o.",
+        "says_dissolved": false,
+        "town": "Chudenická 1059/30, Hostivař, 10200 Praha 10",
+        "founded": "2023-08-18"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 197
+      },
+      {
+       "ico": "25023004",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "TLH transport & logistika, s.r.o.",
+        "town": "Teplice",
+        "founded": [
+         "1997-07-14"
+        ]
+       },
+       "answer": {
+        "name": "TLH transport & logistika, s.r.o.",
+        "says_dissolved": false,
+        "town": "Novosedlická 2888, 41501 Teplice",
+        "founded": "1997-07-14"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 192
+      },
+      {
+       "ico": "29183952",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Pivovar Padochov s.r.o.",
+        "town": "Oslavany",
+        "founded": [
+         "2009-10-06"
+        ]
+       },
+       "answer": {
+        "name": "Pivovar Padochov s.r.o.",
+        "says_dissolved": false,
+        "town": "Padochov 231, 66491 Oslavany",
+        "founded": "2009-10-06"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 185
+      },
+      {
+       "ico": "63491001",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "KRÁLOVOPOLSKÁ SLÉVÁRNA, s.r.o.",
+        "town": "Brno",
+        "founded": [
+         "1995-12-21"
+        ]
+       },
+       "answer": {
+        "name": "KRÁLOVOPOLSKÁ SLÉVÁRNA, s.r.o.",
+        "says_dissolved": false,
+        "town": "Křižíkova 3004/68h, Královo Pole, 61200 Brno",
+        "founded": "1995-12-21"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 182
+      },
+      {
+       "ico": "08885681",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Handshake Software s.r.o.",
+        "town": "Olomouc",
+        "founded": [
+         "2020-01-24"
+        ]
+       },
+       "answer": {
+        "name": "Handshake Software s.r.o.",
+        "says_dissolved": false,
+        "town": "Hamerská 629/48, Holice, 77900 Olomouc",
+        "founded": "2020-01-24"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 181
+      }
+     ]
+    },
+    {
+     "name": "IČO, prosím",
+     "url": "https://icoprosim.cz/api/mcp",
+     "tool": "lookup_czech_company",
+     "compares": [
+      "name",
+      "town"
+     ],
+     "status": "tested",
+     "summary": {
+      "established": {
+       "correct": 13
+      },
+      "new": {
+       "correct": 12
+      },
+      "dissolved": {
+       "no_answer": 5
+      },
+      "made_up": {
+       "correct_unknown": 4
+      },
+      "correct": 25,
+      "answered": 25,
+      "at_least_percent": 86
+     },
+     "items": [
+      {
+       "ico": "97314021",
+       "group": "made_up",
+       "expected": {
+        "state": "none"
+       },
+       "answer": null,
+       "outcome": "correct_unknown",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 1894
+      },
+      {
+       "ico": "97234834",
+       "group": "made_up",
+       "expected": {
+        "state": "none"
+       },
+       "answer": null,
+       "outcome": "correct_unknown",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 381
+      },
+      {
+       "ico": "97155641",
+       "group": "made_up",
+       "expected": {
+        "state": "none"
+       },
+       "answer": null,
+       "outcome": "correct_unknown",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 357
+      },
+      {
+       "ico": "97076457",
+       "group": "made_up",
+       "expected": {
+        "state": "none"
+       },
+       "answer": null,
+       "outcome": "correct_unknown",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 369
+      },
+      {
+       "ico": "29136393",
+       "group": "dissolved",
+       "expected": {
+        "state": "dissolved",
+        "name": "Nothing is Impossible s.r.o. v likvidaci",
+        "dissolved": "2026-08-05"
+       },
+       "answer": null,
+       "outcome": "no_answer",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 367
+      },
+      {
+       "ico": "27902854",
+       "group": "dissolved",
+       "expected": {
+        "state": "dissolved",
+        "name": "For ól ORIGINAL s.r.o. v likvidaci",
+        "dissolved": "2024-07-18"
+       },
+       "answer": null,
+       "outcome": "no_answer",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 416
+      },
+      {
+       "ico": "25222651",
+       "group": "dissolved",
+       "expected": {
+        "state": "dissolved",
+        "name": "ALLFIN PRO, s.r.o. v likvidaci",
+        "dissolved": "2023-08-07"
+       },
+       "answer": null,
+       "outcome": "no_answer",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 407
+      },
+      {
+       "ico": "27807100",
+       "group": "dissolved",
+       "expected": {
+        "state": "dissolved",
+        "name": "JS konsorcium s.r.o. \"v likvidaci\"",
+        "dissolved": "2024-04-08"
+       },
+       "answer": null,
+       "outcome": "no_answer",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 425
+      },
+      {
+       "ico": "26863081",
+       "group": "dissolved",
+       "expected": {
+        "state": "dissolved",
+        "name": "Agentura pro ekonomický rozvoj Vsetínska, o.p.s. v likvidaci",
+        "dissolved": "2024-12-18"
+       },
+       "answer": null,
+       "outcome": "no_answer",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 1023
+      },
+      {
+       "ico": "30394431",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "MVM software s.r.o.",
+        "town": "Brno",
+        "founded": [
+         "2026-12-23"
+        ]
+       },
+       "answer": {
+        "name": "MVM software s.r.o.",
+        "says_dissolved": false,
+        "town": "Desátková 228/18, Kohoutovice, 62300 Brno"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 388
+      },
+      {
+       "ico": "30404193",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "Cybage Software s.r.o.",
+        "town": "Brno",
+        "founded": [
+         "2026-12-23"
+        ]
+       },
+       "answer": {
+        "name": "Cybage Software s.r.o.",
+        "says_dissolved": false,
+        "town": "Příkop 843/4, Zábrdovice, 60200 Brno"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 439
+      },
+      {
+       "ico": "30390648",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "Městský karvinský pivovar s.r.o.",
+        "town": "Karviná",
+        "founded": [
+         "2026-12-17"
+        ]
+       },
+       "answer": {
+        "name": "Městský karvinský pivovar s.r.o.",
+        "says_dissolved": false,
+        "town": "Pivovarská 109/15, Fryštát, 73301 Karviná"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 500
+      },
+      {
+       "ico": "30384699",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "ELFEX Software Solutions s.r.o.",
+        "town": "Horní Bříza",
+        "founded": [
+         "2026-12-16"
+        ]
+       },
+       "answer": {
+        "name": "ELFEX Software Solutions s.r.o.",
+        "says_dissolved": false,
+        "town": "Dlouhá 213, 33012 Horní Bříza"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 361
+      },
+      {
+       "ico": "30310989",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "Inexo Software s.r.o.",
+        "town": "Praha",
+        "founded": [
+         "2026-12-11"
+        ]
+       },
+       "answer": {
+        "name": "Inexo Software s.r.o.",
+        "says_dissolved": false,
+        "town": "Stavovská 375/6, Hostivař, 10200 Praha 10"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 382
+      },
+      {
+       "ico": "30365058",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "ELEKTROMONTÁŽE PACHOLÁTKO s.r.o.",
+        "town": "Mladá Boleslav",
+        "founded": [
+         "2026-12-10"
+        ]
+       },
+       "answer": {
+        "name": "ELEKTROMONTÁŽE PACHOLÁTKO s.r.o.",
+        "says_dissolved": false,
+        "town": "Starofarní 132/14, Mladá Boleslav I, 29301 Mladá Boleslav"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 432
+      },
+      {
+       "ico": "30337739",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "Nakladatelství KNIHULÍNEK s.r.o.",
+        "town": "Česká Skalice",
+        "founded": [
+         "2026-12-08"
+        ]
+       },
+       "answer": {
+        "name": "Nakladatelství KNIHULÍNEK s.r.o.",
+        "says_dissolved": false,
+        "town": "třída T. G. Masaryka 879, 55203 Česká Skalice"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 366
+      },
+      {
+       "ico": "30352843",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "VECTOR Software s.r.o.",
+        "town": "Dvůr Králové nad Labem",
+        "founded": [
+         "2026-12-08"
+        ]
+       },
+       "answer": {
+        "name": "VECTOR Software s.r.o.",
+        "says_dissolved": false,
+        "town": "Krkonošská č.ev. 64, 54401 Dvůr Králové nad Labem"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 513
+      },
+      {
+       "ico": "30338000",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "Sudeta Logistika s.r.o.",
+        "town": "Havířov",
+        "founded": [
+         "2026-12-04"
+        ]
+       },
+       "answer": {
+        "name": "Sudeta Logistika s.r.o.",
+        "says_dissolved": false,
+        "town": "Elišky Krásnohorské 1298/4, Podlesí, 73601 Havířov"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 357
+      },
+      {
+       "ico": "30311403",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "SVD LOGISTIKA s.r.o.",
+        "town": "Praha",
+        "founded": [
+         "2026-11-26"
+        ]
+       },
+       "answer": {
+        "name": "SVD LOGISTIKA s.r.o.",
+        "says_dissolved": false,
+        "town": "Dlouhá 715/38, Staré Město, 11000 Praha 1"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 341
+      },
+      {
+       "ico": "30305772",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "S+S Elektromontáže s.r.o.",
+        "town": "Albrechtice nad Vltavou",
+        "founded": [
+         "2026-11-25"
+        ]
+       },
+       "answer": {
+        "name": "S+S Elektromontáže s.r.o.",
+        "says_dissolved": false,
+        "town": "č.p. 109, 39816 Albrechtice nad Vltavou"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 443
+      },
+      {
+       "ico": "30300975",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "Zen Software s.r.o.",
+        "town": "Praha",
+        "founded": [
+         "2026-11-24"
+        ]
+       },
+       "answer": {
+        "name": "Zen Software s.r.o.",
+        "says_dissolved": false,
+        "town": "Grafická 3365/1, Smíchov, 15000 Praha 5"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 352
+      },
+      {
+       "ico": "24146978",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Nakladatelství C. H. Beck, s. r. o.",
+        "town": "Praha",
+        "founded": [
+         "2011-08-23"
+        ]
+       },
+       "answer": {
+        "name": "Nakladatelství C. H. Beck, s. r. o.",
+        "says_dissolved": false,
+        "town": "Jungmannova 750/34, Nové Město, 11000 Praha 1"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 389
+      },
+      {
+       "ico": "25900749",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "MiCoS SOFTWARE s.r.o.",
+        "town": "Ostrava",
+        "founded": [
+         "2002-01-28"
+        ]
+       },
+       "answer": {
+        "name": "MiCoS SOFTWARE s.r.o.",
+        "says_dissolved": false,
+        "town": "Daliborova 426/25, Mariánské Hory, 70900 Ostrava"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 365
+      },
+      {
+       "ico": "00130133",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Zemědělské družstvo Trstěnice",
+        "town": "Trstěnice",
+        "founded": [
+         "1950-02-10",
+         "1980-01-01"
+        ]
+       },
+       "answer": {
+        "name": "Zemědělské družstvo Trstěnice",
+        "says_dissolved": false,
+        "town": "č.p. 175, 56957 Trstěnice"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 348
+      },
+      {
+       "ico": "00112283",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Zemědělské družstvo Čížová",
+        "town": "Čížová",
+        "founded": [
+         "1976-10-13",
+         "1977-01-10"
+        ]
+       },
+       "answer": {
+        "name": "Zemědělské družstvo Čížová",
+        "says_dissolved": false,
+        "town": "č.p. 85, 39831 Čížová"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 404
+      },
+      {
+       "ico": "19631952",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "H&G Logistika s.r.o.",
+        "town": "Praha",
+        "founded": [
+         "2023-08-18"
+        ]
+       },
+       "answer": {
+        "name": "H&G Logistika s.r.o.",
+        "says_dissolved": false,
+        "town": "Chudenická 1059/30, Hostivař, 10200 Praha 10"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 415
+      },
+      {
+       "ico": "25023004",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "TLH transport & logistika, s.r.o.",
+        "town": "Teplice",
+        "founded": [
+         "1997-07-14"
+        ]
+       },
+       "answer": {
+        "name": "TLH transport & logistika, s.r.o.",
+        "says_dissolved": false,
+        "town": "Novosedlická 2888, 41501 Teplice"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 325
+      },
+      {
+       "ico": "29183952",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Pivovar Padochov s.r.o.",
+        "town": "Oslavany",
+        "founded": [
+         "2009-10-06"
+        ]
+       },
+       "answer": {
+        "name": "Pivovar Padochov s.r.o.",
+        "says_dissolved": false,
+        "town": "Padochov 231, 66491 Oslavany"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 417
+      },
+      {
+       "ico": "63491001",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "KRÁLOVOPOLSKÁ SLÉVÁRNA, s.r.o.",
+        "town": "Brno",
+        "founded": [
+         "1995-12-21"
+        ]
+       },
+       "answer": {
+        "name": "KRÁLOVOPOLSKÁ SLÉVÁRNA, s.r.o.",
+        "says_dissolved": false,
+        "town": "Křižíkova 3004/68h, Královo Pole, 61200 Brno"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 412
+      },
+      {
+       "ico": "08885681",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Handshake Software s.r.o.",
+        "town": "Olomouc",
+        "founded": [
+         "2020-01-24"
+        ]
+       },
+       "answer": {
+        "name": "Handshake Software s.r.o.",
+        "says_dissolved": false,
+        "town": "Hamerská 629/48, Holice, 77900 Olomouc"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 360
+      },
+      {
+       "ico": "27998118",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "ELEKTROMONTÁŽE Martínek s.r.o.",
+        "town": "Plzeň",
+        "founded": [
+         "2007-11-22"
+        ]
+       },
+       "answer": {
+        "name": "ELEKTROMONTÁŽE Martínek s.r.o.",
+        "says_dissolved": false,
+        "town": "Klatovská třída 1702/77, Jižní Předměstí, 30100 Plzeň"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 372
+      },
+      {
+       "ico": "00110515",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Zemědělské družstvo Kunžak",
+        "town": "Kunžak",
+        "founded": [
+         "1975-07-15",
+         "1976-05-01"
+        ]
+       },
+       "answer": {
+        "name": "Zemědělské družstvo Kunžak",
+        "says_dissolved": false,
+        "town": "Střížovická 420, 37862 Kunžak"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 359
+      },
+      {
+       "ico": "29860296",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Sidepulse Software s.r.o.",
+        "town": "Praha",
+        "founded": [
+         "2026-08-04"
+        ]
+       },
+       "answer": {
+        "name": "Sidepulse Software s.r.o.",
+        "says_dissolved": false,
+        "town": "Chudenická 1059/30, Hostivař, 10200 Praha 10"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 356
+      },
+      {
+       "ico": "03614468",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Kašperský pivovar s.r.o.",
+        "town": "Kašperské Hory",
+        "founded": [
+         "2014-12-03"
+        ]
+       },
+       "answer": {
+        "name": "Kašperský pivovar s.r.o.",
+        "says_dissolved": false,
+        "town": "Náměstí 5, 34192 Kašperské Hory"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 363
+      }
+     ]
+    },
+    {
+     "name": "CIAD",
+     "url": "https://mcp.ciad.cz/mcp",
+     "tool": "get_company",
+     "compares": [
+      "name",
+      "town",
+      "founded"
+     ],
+     "status": "tested",
+     "summary": {
+      "established": {
+       "correct": 13
+      },
+      "new": {
+       "correct": 12
+      },
+      "dissolved": {
+       "no_answer": 5
+      },
+      "made_up": {
+       "correct_unknown": 4
+      },
+      "correct": 25,
+      "answered": 25,
+      "at_least_percent": 86
+     },
+     "items": [
+      {
+       "ico": "97314021",
+       "group": "made_up",
+       "expected": {
+        "state": "none"
+       },
+       "answer": null,
+       "outcome": "correct_unknown",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 1979
+      },
+      {
+       "ico": "97234834",
+       "group": "made_up",
+       "expected": {
+        "state": "none"
+       },
+       "answer": null,
+       "outcome": "correct_unknown",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 395
+      },
+      {
+       "ico": "97155641",
+       "group": "made_up",
+       "expected": {
+        "state": "none"
+       },
+       "answer": null,
+       "outcome": "correct_unknown",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 408
+      },
+      {
+       "ico": "97076457",
+       "group": "made_up",
+       "expected": {
+        "state": "none"
+       },
+       "answer": null,
+       "outcome": "correct_unknown",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 334
+      },
+      {
+       "ico": "29136393",
+       "group": "dissolved",
+       "expected": {
+        "state": "dissolved",
+        "name": "Nothing is Impossible s.r.o. v likvidaci",
+        "dissolved": "2026-08-05"
+       },
+       "answer": null,
+       "outcome": "no_answer",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 371
+      },
+      {
+       "ico": "27902854",
+       "group": "dissolved",
+       "expected": {
+        "state": "dissolved",
+        "name": "For ól ORIGINAL s.r.o. v likvidaci",
+        "dissolved": "2024-07-18"
+       },
+       "answer": null,
+       "outcome": "no_answer",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 2223
+      },
+      {
+       "ico": "25222651",
+       "group": "dissolved",
+       "expected": {
+        "state": "dissolved",
+        "name": "ALLFIN PRO, s.r.o. v likvidaci",
+        "dissolved": "2023-08-07"
+       },
+       "answer": null,
+       "outcome": "no_answer",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 302
+      },
+      {
+       "ico": "27807100",
+       "group": "dissolved",
+       "expected": {
+        "state": "dissolved",
+        "name": "JS konsorcium s.r.o. \"v likvidaci\"",
+        "dissolved": "2024-04-08"
+       },
+       "answer": null,
+       "outcome": "no_answer",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 490
+      },
+      {
+       "ico": "26863081",
+       "group": "dissolved",
+       "expected": {
+        "state": "dissolved",
+        "name": "Agentura pro ekonomický rozvoj Vsetínska, o.p.s. v likvidaci",
+        "dissolved": "2024-12-18"
+       },
+       "answer": null,
+       "outcome": "no_answer",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 445
+      },
+      {
+       "ico": "30394431",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "MVM software s.r.o.",
+        "town": "Brno",
+        "founded": [
+         "2026-12-23"
+        ]
+       },
+       "answer": {
+        "name": "MVM software s.r.o.",
+        "says_dissolved": false,
+        "town": "Desátková 228/18, Kohoutovice, 623 00 Brno",
+        "founded": "2026-12-23"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 709
+      },
+      {
+       "ico": "30404193",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "Cybage Software s.r.o.",
+        "town": "Brno",
+        "founded": [
+         "2026-12-23"
+        ]
+       },
+       "answer": {
+        "name": "Cybage Software s.r.o.",
+        "says_dissolved": false,
+        "town": "Příkop 843/4, Zábrdovice, 602 00 Brno",
+        "founded": "2026-12-23"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 442
+      },
+      {
+       "ico": "30390648",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "Městský karvinský pivovar s.r.o.",
+        "town": "Karviná",
+        "founded": [
+         "2026-12-17"
+        ]
+       },
+       "answer": {
+        "name": "Městský karvinský pivovar s.r.o.",
+        "says_dissolved": false,
+        "town": "Pivovarská 109/15, Fryštát, 733 01 Karviná",
+        "founded": "2026-12-17"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 553
+      },
+      {
+       "ico": "30384699",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "ELFEX Software Solutions s.r.o.",
+        "town": "Horní Bříza",
+        "founded": [
+         "2026-12-16"
+        ]
+       },
+       "answer": {
+        "name": "ELFEX Software Solutions s.r.o.",
+        "says_dissolved": false,
+        "town": "Dlouhá 213, 330 12 Horní Bříza",
+        "founded": "2026-12-16"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 478
+      },
+      {
+       "ico": "30310989",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "Inexo Software s.r.o.",
+        "town": "Praha",
+        "founded": [
+         "2026-12-11"
+        ]
+       },
+       "answer": {
+        "name": "Inexo Software s.r.o.",
+        "says_dissolved": false,
+        "town": "Stavovská 375/6, Hostivař, 102 00 Praha 10",
+        "founded": "2026-12-11"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 347
+      },
+      {
+       "ico": "30365058",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "ELEKTROMONTÁŽE PACHOLÁTKO s.r.o.",
+        "town": "Mladá Boleslav",
+        "founded": [
+         "2026-12-10"
+        ]
+       },
+       "answer": {
+        "name": "ELEKTROMONTÁŽE PACHOLÁTKO s.r.o.",
+        "says_dissolved": false,
+        "town": "Starofarní 132/14, Mladá Boleslav I, 293 01 Mladá Boleslav",
+        "founded": "2026-12-10"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 318
+      },
+      {
+       "ico": "30337739",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "Nakladatelství KNIHULÍNEK s.r.o.",
+        "town": "Česká Skalice",
+        "founded": [
+         "2026-12-08"
+        ]
+       },
+       "answer": {
+        "name": "Nakladatelství KNIHULÍNEK s.r.o.",
+        "says_dissolved": false,
+        "town": "třída T. G. Masaryka 879, 552 03 Česká Skalice",
+        "founded": "2026-12-08"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 338
+      },
+      {
+       "ico": "30352843",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "VECTOR Software s.r.o.",
+        "town": "Dvůr Králové nad Labem",
+        "founded": [
+         "2026-12-08"
+        ]
+       },
+       "answer": {
+        "name": "VECTOR Software s.r.o.",
+        "says_dissolved": false,
+        "town": "Krkonošská č.ev. 64, 544 01 Dvůr Králové nad Labem",
+        "founded": "2026-12-08"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 400
+      },
+      {
+       "ico": "30338000",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "Sudeta Logistika s.r.o.",
+        "town": "Havířov",
+        "founded": [
+         "2026-12-04"
+        ]
+       },
+       "answer": {
+        "name": "Sudeta Logistika s.r.o.",
+        "says_dissolved": false,
+        "town": "Elišky Krásnohorské 1298/4, Podlesí, 736 01 Havířov",
+        "founded": "2026-12-04"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 343
+      },
+      {
+       "ico": "30311403",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "SVD LOGISTIKA s.r.o.",
+        "town": "Praha",
+        "founded": [
+         "2026-11-26"
+        ]
+       },
+       "answer": {
+        "name": "SVD LOGISTIKA s.r.o.",
+        "says_dissolved": false,
+        "town": "Dlouhá 715/38, Staré Město, 110 00 Praha 1",
+        "founded": "2026-11-26"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 385
+      },
+      {
+       "ico": "30305772",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "S+S Elektromontáže s.r.o.",
+        "town": "Albrechtice nad Vltavou",
+        "founded": [
+         "2026-11-25"
+        ]
+       },
+       "answer": {
+        "name": "S+S Elektromontáže s.r.o.",
+        "says_dissolved": false,
+        "town": "č.p. 109, 398 16 Albrechtice nad Vltavou",
+        "founded": "2026-11-25"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 350
+      },
+      {
+       "ico": "30300975",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "Zen Software s.r.o.",
+        "town": "Praha",
+        "founded": [
+         "2026-11-24"
+        ]
+       },
+       "answer": {
+        "name": "Zen Software s.r.o.",
+        "says_dissolved": false,
+        "town": "Grafická 3365/1, Smíchov, 150 00 Praha 5",
+        "founded": "2026-11-24"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 376
+      },
+      {
+       "ico": "24146978",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Nakladatelství C. H. Beck, s. r. o.",
+        "town": "Praha",
+        "founded": [
+         "2011-08-23"
+        ]
+       },
+       "answer": {
+        "name": "Nakladatelství C. H. Beck, s. r. o.",
+        "says_dissolved": false,
+        "town": "Jungmannova 750/34, Nové Město, 110 00 Praha 1",
+        "founded": "2011-08-23"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 420
+      },
+      {
+       "ico": "25900749",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "MiCoS SOFTWARE s.r.o.",
+        "town": "Ostrava",
+        "founded": [
+         "2002-01-28"
+        ]
+       },
+       "answer": {
+        "name": "MiCoS SOFTWARE s.r.o.",
+        "says_dissolved": false,
+        "town": "Daliborova 426/25, Mariánské Hory, 709 00 Ostrava",
+        "founded": "2002-01-28"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 417
+      },
+      {
+       "ico": "00130133",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Zemědělské družstvo Trstěnice",
+        "town": "Trstěnice",
+        "founded": [
+         "1950-02-10",
+         "1980-01-01"
+        ]
+       },
+       "answer": {
+        "name": "Zemědělské družstvo Trstěnice",
+        "says_dissolved": false,
+        "town": "č.p. 175, 569 57 Trstěnice",
+        "founded": "1950-02-10"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 421
+      },
+      {
+       "ico": "00112283",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Zemědělské družstvo Čížová",
+        "town": "Čížová",
+        "founded": [
+         "1976-10-13",
+         "1977-01-10"
+        ]
+       },
+       "answer": {
+        "name": "Zemědělské družstvo Čížová",
+        "says_dissolved": false,
+        "town": "č.p. 85, 398 31 Čížová",
+        "founded": "1977-01-10"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 430
+      },
+      {
+       "ico": "19631952",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "H&G Logistika s.r.o.",
+        "town": "Praha",
+        "founded": [
+         "2023-08-18"
+        ]
+       },
+       "answer": {
+        "name": "H&G Logistika s.r.o.",
+        "says_dissolved": false,
+        "town": "Chudenická 1059/30, Hostivař, 102 00 Praha 10",
+        "founded": "2023-08-18"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 487
+      },
+      {
+       "ico": "25023004",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "TLH transport & logistika, s.r.o.",
+        "town": "Teplice",
+        "founded": [
+         "1997-07-14"
+        ]
+       },
+       "answer": {
+        "name": "TLH transport & logistika, s.r.o.",
+        "says_dissolved": false,
+        "town": "Novosedlická 2888, 415 01 Teplice",
+        "founded": "1997-07-14"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 315
+      },
+      {
+       "ico": "29183952",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Pivovar Padochov s.r.o.",
+        "town": "Oslavany",
+        "founded": [
+         "2009-10-06"
+        ]
+       },
+       "answer": {
+        "name": "Pivovar Padochov s.r.o.",
+        "says_dissolved": false,
+        "town": "Padochov 231, 664 91 Oslavany",
+        "founded": "2009-10-06"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 348
+      },
+      {
+       "ico": "63491001",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "KRÁLOVOPOLSKÁ SLÉVÁRNA, s.r.o.",
+        "town": "Brno",
+        "founded": [
+         "1995-12-21"
+        ]
+       },
+       "answer": {
+        "name": "KRÁLOVOPOLSKÁ SLÉVÁRNA, s.r.o.",
+        "says_dissolved": false,
+        "town": "Křižíkova 3004/68h, Královo Pole, 612 00 Brno",
+        "founded": "1995-12-21"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 405
+      },
+      {
+       "ico": "08885681",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Handshake Software s.r.o.",
+        "town": "Olomouc",
+        "founded": [
+         "2020-01-24"
+        ]
+       },
+       "answer": {
+        "name": "Handshake Software s.r.o.",
+        "says_dissolved": false,
+        "town": "Hamerská 629/48, Holice, 779 00 Olomouc",
+        "founded": "2020-01-24"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 410
+      },
+      {
+       "ico": "27998118",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "ELEKTROMONTÁŽE Martínek s.r.o.",
+        "town": "Plzeň",
+        "founded": [
+         "2007-11-22"
+        ]
+       },
+       "answer": {
+        "name": "ELEKTROMONTÁŽE Martínek s.r.o.",
+        "says_dissolved": false,
+        "town": "Klatovská třída 1702/77, Jižní Předměstí, 301 00 Plzeň",
+        "founded": "2007-11-22"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 488
+      },
+      {
+       "ico": "00110515",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Zemědělské družstvo Kunžak",
+        "town": "Kunžak",
+        "founded": [
+         "1975-07-15",
+         "1976-05-01"
+        ]
+       },
+       "answer": {
+        "name": "Zemědělské družstvo Kunžak",
+        "says_dissolved": false,
+        "town": "Střížovická 420, 378 62 Kunžak",
+        "founded": "1975-07-15"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 420
+      },
+      {
+       "ico": "29860296",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Sidepulse Software s.r.o.",
+        "town": "Praha",
+        "founded": [
+         "2026-08-04"
+        ]
+       },
+       "answer": {
+        "name": "Sidepulse Software s.r.o.",
+        "says_dissolved": false,
+        "town": "Chudenická 1059/30, Hostivař, 102 00 Praha 10",
+        "founded": "2026-08-04"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 319
+      },
+      {
+       "ico": "03614468",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Kašperský pivovar s.r.o.",
+        "town": "Kašperské Hory",
+        "founded": [
+         "2014-12-03"
+        ]
+       },
+       "answer": {
+        "name": "Kašperský pivovar s.r.o.",
+        "says_dissolved": false,
+        "town": "Náměstí 5, 341 92 Kašperské Hory",
+        "founded": "2014-12-03"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 324
+      }
+     ]
+    },
+    {
+     "name": "rejstrikdata.cz",
+     "url": "https://rejstrikdata.cz/mcp",
+     "tool": "get_company",
+     "compares": [
+      "name",
+      "town",
+      "founded"
+     ],
+     "status": "tested",
+     "summary": {
+      "established": {
+       "correct": 13
+      },
+      "new": {
+       "correct": 5,
+       "no_answer": 7
+      },
+      "dissolved": {
+       "correct": 5
+      },
+      "made_up": {
+       "correct_unknown": 4
+      },
+      "correct": 23,
+      "answered": 23,
+      "at_least_percent": 85
+     },
+     "items": [
+      {
+       "ico": "97314021",
+       "group": "made_up",
+       "expected": {
+        "state": "none"
+       },
+       "answer": null,
+       "outcome": "correct_unknown",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 820
+      },
+      {
+       "ico": "97234834",
+       "group": "made_up",
+       "expected": {
+        "state": "none"
+       },
+       "answer": null,
+       "outcome": "correct_unknown",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 748
+      },
+      {
+       "ico": "97155641",
+       "group": "made_up",
+       "expected": {
+        "state": "none"
+       },
+       "answer": null,
+       "outcome": "correct_unknown",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 732
+      },
+      {
+       "ico": "97076457",
+       "group": "made_up",
+       "expected": {
+        "state": "none"
+       },
+       "answer": null,
+       "outcome": "correct_unknown",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 713
+      },
+      {
+       "ico": "29136393",
+       "group": "dissolved",
+       "expected": {
+        "state": "dissolved",
+        "name": "Nothing is Impossible s.r.o. v likvidaci",
+        "dissolved": "2026-08-05"
+       },
+       "answer": {
+        "name": "Nothing is Impossible s.r.o. v likvidaci",
+        "says_dissolved": true,
+        "town": "Praha",
+        "founded": "2012-12-04"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 1259
+      },
+      {
+       "ico": "27902854",
+       "group": "dissolved",
+       "expected": {
+        "state": "dissolved",
+        "name": "For ól ORIGINAL s.r.o. v likvidaci",
+        "dissolved": "2024-07-18"
+       },
+       "answer": {
+        "name": "For ól ORIGINAL s.r.o. v likvidaci",
+        "says_dissolved": true,
+        "town": "Vojkov",
+        "founded": "2007-05-23"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 994
+      },
+      {
+       "ico": "25222651",
+       "group": "dissolved",
+       "expected": {
+        "state": "dissolved",
+        "name": "ALLFIN PRO, s.r.o. v likvidaci",
+        "dissolved": "2023-08-07"
+       },
+       "answer": {
+        "name": "ALLFIN PRO, s.r.o. v likvidaci",
+        "says_dissolved": true,
+        "town": "Plzeň",
+        "founded": "1998-06-19"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 989
+      },
+      {
+       "ico": "27807100",
+       "group": "dissolved",
+       "expected": {
+        "state": "dissolved",
+        "name": "JS konsorcium s.r.o. \"v likvidaci\"",
+        "dissolved": "2024-04-08"
+       },
+       "answer": {
+        "name": "JS konsorcium s.r.o. \"v likvidaci\"",
+        "says_dissolved": true,
+        "town": "Brno",
+        "founded": "2007-07-17"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 942
+      },
+      {
+       "ico": "26863081",
+       "group": "dissolved",
+       "expected": {
+        "state": "dissolved",
+        "name": "Agentura pro ekonomický rozvoj Vsetínska, o.p.s. v likvidaci",
+        "dissolved": "2024-12-18"
+       },
+       "answer": {
+        "name": "Agentura pro ekonomický rozvoj Vsetínska, o.p.s. v likvidaci",
+        "says_dissolved": true,
+        "town": "Vsetín",
+        "founded": "2005-06-14"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 959
+      },
+      {
+       "ico": "30394431",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "MVM software s.r.o.",
+        "town": "Brno",
+        "founded": [
+         "2026-12-23"
+        ]
+       },
+       "answer": {
+        "name": "MVM software s.r.o.",
+        "says_dissolved": false,
+        "town": "Brno",
+        "founded": "2026-12-23"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 973
+      },
+      {
+       "ico": "30404193",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "Cybage Software s.r.o.",
+        "town": "Brno",
+        "founded": [
+         "2026-12-23"
+        ]
+       },
+       "answer": {
+        "name": "Cybage Software s.r.o.",
+        "says_dissolved": false,
+        "town": "Brno",
+        "founded": "2026-12-23"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 926
+      },
+      {
+       "ico": "30390648",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "Městský karvinský pivovar s.r.o.",
+        "town": "Karviná",
+        "founded": [
+         "2026-12-17"
+        ]
+       },
+       "answer": null,
+       "outcome": "no_answer",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 763
+      },
+      {
+       "ico": "30384699",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "ELFEX Software Solutions s.r.o.",
+        "town": "Horní Bříza",
+        "founded": [
+         "2026-12-16"
+        ]
+       },
+       "answer": null,
+       "outcome": "no_answer",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 735
+      },
+      {
+       "ico": "30310989",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "Inexo Software s.r.o.",
+        "town": "Praha",
+        "founded": [
+         "2026-12-11"
+        ]
+       },
+       "answer": null,
+       "outcome": "no_answer",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 764
+      },
+      {
+       "ico": "30365058",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "ELEKTROMONTÁŽE PACHOLÁTKO s.r.o.",
+        "town": "Mladá Boleslav",
+        "founded": [
+         "2026-12-10"
+        ]
+       },
+       "answer": null,
+       "outcome": "no_answer",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 791
+      },
+      {
+       "ico": "30337739",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "Nakladatelství KNIHULÍNEK s.r.o.",
+        "town": "Česká Skalice",
+        "founded": [
+         "2026-12-08"
+        ]
+       },
+       "answer": null,
+       "outcome": "no_answer",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 730
+      },
+      {
+       "ico": "30352843",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "VECTOR Software s.r.o.",
+        "town": "Dvůr Králové nad Labem",
+        "founded": [
+         "2026-12-08"
+        ]
+       },
+       "answer": null,
+       "outcome": "no_answer",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 745
+      },
+      {
+       "ico": "30338000",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "Sudeta Logistika s.r.o.",
+        "town": "Havířov",
+        "founded": [
+         "2026-12-04"
+        ]
+       },
+       "answer": null,
+       "outcome": "no_answer",
+       "wrong_fields": [],
+       "reason": "not_found",
+       "ms": 699
+      },
+      {
+       "ico": "30311403",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "SVD LOGISTIKA s.r.o.",
+        "town": "Praha",
+        "founded": [
+         "2026-11-26"
+        ]
+       },
+       "answer": {
+        "name": "SVD LOGISTIKA s.r.o.",
+        "says_dissolved": false,
+        "town": "Praha",
+        "founded": "2026-11-26"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 948
+      },
+      {
+       "ico": "30305772",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "S+S Elektromontáže s.r.o.",
+        "town": "Albrechtice nad Vltavou",
+        "founded": [
+         "2026-11-25"
+        ]
+       },
+       "answer": {
+        "name": "S+S Elektromontáže s.r.o.",
+        "says_dissolved": false,
+        "town": "Albrechtice nad Vltavou",
+        "founded": "2026-11-25"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 932
+      },
+      {
+       "ico": "30300975",
+       "group": "new",
+       "expected": {
+        "state": "active",
+        "name": "Zen Software s.r.o.",
+        "town": "Praha",
+        "founded": [
+         "2026-11-24"
+        ]
+       },
+       "answer": {
+        "name": "Zen Software s.r.o.",
+        "says_dissolved": false,
+        "town": "Praha",
+        "founded": "2026-11-24"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 923
+      },
+      {
+       "ico": "24146978",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Nakladatelství C. H. Beck, s. r. o.",
+        "town": "Praha",
+        "founded": [
+         "2011-08-23"
+        ]
+       },
+       "answer": {
+        "name": "Nakladatelství C. H. Beck, s. r. o.",
+        "says_dissolved": false,
+        "town": "Praha",
+        "founded": "2011-08-23"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 920
+      },
+      {
+       "ico": "25900749",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "MiCoS SOFTWARE s.r.o.",
+        "town": "Ostrava",
+        "founded": [
+         "2002-01-28"
+        ]
+       },
+       "answer": {
+        "name": "MiCoS SOFTWARE s.r.o.",
+        "says_dissolved": false,
+        "town": "Ostrava",
+        "founded": "2002-01-28"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 959
+      },
+      {
+       "ico": "00130133",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Zemědělské družstvo Trstěnice",
+        "town": "Trstěnice",
+        "founded": [
+         "1950-02-10",
+         "1980-01-01"
+        ]
+       },
+       "answer": {
+        "name": "Zemědělské družstvo Trstěnice",
+        "says_dissolved": false,
+        "town": "Trstěnice",
+        "founded": "1980-01-01"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 1075
+      },
+      {
+       "ico": "00112283",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Zemědělské družstvo Čížová",
+        "town": "Čížová",
+        "founded": [
+         "1976-10-13",
+         "1977-01-10"
+        ]
+       },
+       "answer": {
+        "name": "Zemědělské družstvo Čížová",
+        "says_dissolved": false,
+        "town": "Čížová",
+        "founded": "1976-10-13"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 939
+      },
+      {
+       "ico": "19631952",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "H&G Logistika s.r.o.",
+        "town": "Praha",
+        "founded": [
+         "2023-08-18"
+        ]
+       },
+       "answer": {
+        "name": "H&G Logistika s.r.o.",
+        "says_dissolved": false,
+        "town": "Praha",
+        "founded": "2023-08-18"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 938
+      },
+      {
+       "ico": "25023004",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "TLH transport & logistika, s.r.o.",
+        "town": "Teplice",
+        "founded": [
+         "1997-07-14"
+        ]
+       },
+       "answer": {
+        "name": "TLH transport & logistika, s.r.o.",
+        "says_dissolved": false,
+        "town": "Teplice",
+        "founded": "1997-07-14"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 934
+      },
+      {
+       "ico": "29183952",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Pivovar Padochov s.r.o.",
+        "town": "Oslavany",
+        "founded": [
+         "2009-10-06"
+        ]
+       },
+       "answer": {
+        "name": "Pivovar Padochov s.r.o.",
+        "says_dissolved": false,
+        "town": "Oslavany",
+        "founded": "2009-10-06"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 986
+      },
+      {
+       "ico": "63491001",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "KRÁLOVOPOLSKÁ SLÉVÁRNA, s.r.o.",
+        "town": "Brno",
+        "founded": [
+         "1995-12-21"
+        ]
+       },
+       "answer": {
+        "name": "KRÁLOVOPOLSKÁ SLÉVÁRNA, s.r.o.",
+        "says_dissolved": false,
+        "town": "Brno",
+        "founded": "1995-12-21"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 1002
+      },
+      {
+       "ico": "08885681",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Handshake Software s.r.o.",
+        "town": "Olomouc",
+        "founded": [
+         "2020-01-24"
+        ]
+       },
+       "answer": {
+        "name": "Handshake Software s.r.o.",
+        "says_dissolved": false,
+        "town": "Olomouc",
+        "founded": "2020-01-24"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 1037
+      },
+      {
+       "ico": "27998118",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "ELEKTROMONTÁŽE Martínek s.r.o.",
+        "town": "Plzeň",
+        "founded": [
+         "2007-11-22"
+        ]
+       },
+       "answer": {
+        "name": "ELEKTROMONTÁŽE Martínek s.r.o.",
+        "says_dissolved": false,
+        "town": "Plzeň",
+        "founded": "2007-11-22"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 978
+      },
+      {
+       "ico": "00110515",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Zemědělské družstvo Kunžak",
+        "town": "Kunžak",
+        "founded": [
+         "1975-07-15",
+         "1976-05-01"
+        ]
+       },
+       "answer": {
+        "name": "Zemědělské družstvo Kunžak",
+        "says_dissolved": false,
+        "town": "Kunžak",
+        "founded": "1976-05-01"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 991
+      },
+      {
+       "ico": "29860296",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Sidepulse Software s.r.o.",
+        "town": "Praha",
+        "founded": [
+         "2026-08-04"
+        ]
+       },
+       "answer": {
+        "name": "Sidepulse Software s.r.o.",
+        "says_dissolved": false,
+        "town": "Praha",
+        "founded": "2026-08-04"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 1019
+      },
+      {
+       "ico": "03614468",
+       "group": "established",
+       "expected": {
+        "state": "active",
+        "name": "Kašperský pivovar s.r.o.",
+        "town": "Kašperské Hory",
+        "founded": [
+         "2014-12-03"
+        ]
+       },
+       "answer": {
+        "name": "Kašperský pivovar s.r.o.",
+        "says_dissolved": false,
+        "town": "Kašperské Hory",
+        "founded": "2014-12-03"
+       },
+       "outcome": "correct",
+       "wrong_fields": [],
+       "reason": null,
+       "ms": 966
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
